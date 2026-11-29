@@ -49,7 +49,7 @@ Each task is the tool's script of edits, its comparisons passing or listed, its 
 - [ ] T028 [P] [US2] Agent activity diagram
 - [ ] T029 [P] [US2] Value stream map, and SLO map
 
-## Phase 5: The designers
+## Phase 5: The three designer tools
 
 - [ ] T030 Research, written into `research.md`: what the runtime must answer for a table, a page of boxes and a page of sections, against what `TableView`, `HierarchyView` and `SectionsView` hold, and the contract extended (R11)
 - [ ] T031 [US2] Knowledge: the runtime's part in desktop, then as a diagram's task

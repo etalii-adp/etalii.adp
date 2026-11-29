@@ -61,10 +61,10 @@ Read from `etalii.adp.ide.vscode` at `develop` (after its pull request 148) and 
 
 - **Decision**: a description that does not load, a WebAssembly that is not there (`vendor/atd-lsp` is fetched at build, and a build without it must still work), or a document the Definition version cannot read opens with the Code version, with an information message that says why, once per tool and session.
 
-## R11. The designers
+## R11. The three designer tools
 
 - **Found**: three tools are designers with pages of their own: a table (Knowledge), boxes (Hierarchical Requirement Designer) and sections (Post-incident review designer); their views are `TableView`, `HierarchyView` and `SectionsView`. The runtime reads a designer's description and runs its operations (the validation of spec 035 replays their cases), but what a page shows has so far been made by desktop's designer modules, which are not in the WebAssembly.
-- **Decision**: the designers come last, after the nine diagrams, and start with a research task of their own (T030) that says what the runtime must answer for each page. Until a designer is delivered its setting is unchangeable and says so.
+- **Decision**: the three designer tools come last, after the nine diagrams, and start with a research task of their own (T030) that says what the runtime must answer for each page. Until a designer is delivered its setting is unchangeable and says so.
 
 ## R12. The release of the runtime
 
