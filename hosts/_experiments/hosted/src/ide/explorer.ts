@@ -4,6 +4,7 @@ import { h } from 'preact';
 import { $, $$, $maybe, clamp, draw, raise, redraw } from '../common/dom';
 import { reason } from '../common/reason';
 import { closePopup, copy, dialog, menu, place, toast, type MenuEntry } from '../common/popups';
+import { SETTINGS_FILE } from '../storage/rules';
 import { body, panelElements, show } from './docks';
 import {
   Explorer,
@@ -14,6 +15,7 @@ import {
   type Naming,
   type TreeLine,
 } from './explorer.tsx';
+import { KEYS, pressed } from './keys';
 import { acceptsOf, inSentence, KINDS } from './kinds';
 import { byId, fileOf, inside, isBox, shownChildren, modeOf, ownerOf, path, readOnlyBy, ROOT, showAll } from './model';
 import { levelOf, openDoc, pick, reveal } from './open';
@@ -85,10 +87,10 @@ const on: ExplorerActions = {
         expand(item, false);
         renderExplorer();
       } else if (item.parent) openDoc(item.parent);
-    } else if (event.key === 'F2' && !item.pseudo && !readOnlyBy(item)) {
+    } else if (pressed(event, KEYS.rename) && !item.pseudo && !readOnlyBy(item)) {
       event.preventDefault();
       rename(item);
-    } else if (event.key === 'Delete' && !item.pseudo && !readOnlyBy(item) && item !== ROOT) void remove(item);
+    } else if (pressed(event, KEYS.remove) && !item.pseudo && !readOnlyBy(item) && item !== ROOT) void remove(item);
     else if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
       event.preventDefault();
       const rect = rows[i].getBoundingClientRect();
@@ -314,11 +316,19 @@ export function linkRepo(parent: Item): void {
 
 const changed = (item: Item): boolean => !!item.vcs || (item.children || []).some(changed);
 
+/* the kinds of item a level takes, as the entries of a menu, each of which adds one to it */
+const newEntries = (level: Item): MenuEntry[] =>
+  acceptsOf(level).map(kind => ({
+    label: KINDS[kind].label,
+    icon: KINDS[kind].icon,
+    action: () => void add(level, kind),
+  }));
+
 /* the context menu of an item: what it offers depends on the item */
 export function contextMenu(item: Item): MenuEntry[] {
   if (item.pseudo)
     return [
-      { label: 'Open', shortcut: 'Enter', action: () => openDoc(item) },
+      { label: 'Open', shortcut: KEYS.open, action: () => openDoc(item) },
       '-',
       {
         label: 'Git',
@@ -327,7 +337,7 @@ export function contextMenu(item: Item): MenuEntry[] {
           { label: 'Show History', action: () => show('git') },
           {
             label: item.ignored ? 'Remove from .gitignore' : 'Add to .gitignore',
-            disabled: item.name === '.adp' ? '.adp files are always committed' : null,
+            disabled: item.name === SETTINGS_FILE ? '.adp files are always committed' : null,
             action: () => {
               project.git
                 .setIgnored(ownerOf(item), fileOf(item), !item.ignored)
@@ -349,21 +359,17 @@ export function contextMenu(item: Item): MenuEntry[] {
       label: 'New',
       icon: 'plus',
       disabled: why,
-      submenu: acceptsOf(item).map(kind => ({
-        label: KINDS[kind].label,
-        icon: KINDS[kind].icon,
-        action: () => void add(item, kind),
-      })),
+      submenu: newEntries(item),
     },
-    { label: 'Open', shortcut: 'Enter', icon: pure ? 'canvas' : 'edit', action: () => openDoc(item) },
+    { label: 'Open', shortcut: KEYS.open, icon: pure ? 'canvas' : 'edit', action: () => openDoc(item) },
     {
       label: pure ? 'Open as Contents List' : 'Show in Canvas',
-      shortcut: 'Alt+C',
+      shortcut: KEYS.flip,
       icon: pure ? 'list' : 'canvas',
       action: () => openDoc(item, pure ? 'editor' : 'canvas'),
     },
     '-',
-    { label: 'Rename…', shortcut: 'F2', disabled: why, action: () => rename(item) },
+    { label: 'Rename…', shortcut: KEYS.rename, disabled: why, action: () => rename(item) },
     {
       label: 'Change Icon…',
       disabled: why,
@@ -374,7 +380,7 @@ export function contextMenu(item: Item): MenuEntry[] {
     },
     {
       label: 'Delete',
-      shortcut: 'Del',
+      shortcut: KEYS.remove,
       disabled: item === ROOT ? 'The project root stays' : why,
       action: () => void remove(item),
     },
@@ -419,7 +425,7 @@ export function contextMenu(item: Item): MenuEntry[] {
       submenu: [
         {
           label: 'Commit…',
-          shortcut: 'Ctrl+K',
+          shortcut: KEYS.commit,
           disabled: changed(item) ? null : 'No local changes',
           action: () => show('commit'),
         },
@@ -441,7 +447,7 @@ export function contextMenu(item: Item): MenuEntry[] {
     },
     box && {
       label: `Find in ${item.name}…`,
-      shortcut: 'Ctrl+Shift+F',
+      shortcut: KEYS.find,
       icon: 'search',
       action: () => {
         show('explorer');
@@ -461,7 +467,7 @@ export function contextMenu(item: Item): MenuEntry[] {
     '-',
     {
       label: 'Properties',
-      shortcut: 'Alt+Enter',
+      shortcut: KEYS.properties,
       icon: 'props',
       action: () => {
         pick(item);
@@ -472,14 +478,7 @@ export function contextMenu(item: Item): MenuEntry[] {
 }
 
 /* the menu File > New Item offers: what the level of the selection takes */
-export function newItemMenu(): MenuEntry[] {
-  const level = levelOf(state.selected);
-  return acceptsOf(level).map(kind => ({
-    label: KINDS[kind].label,
-    icon: KINDS[kind].icon,
-    action: () => void add(level, kind),
-  }));
-}
+export const newItemMenu = (): MenuEntry[] => newEntries(levelOf(state.selected));
 
 /* draws what the Explorer adds to the header of its tool window */
 export function mountExplorer(): void {

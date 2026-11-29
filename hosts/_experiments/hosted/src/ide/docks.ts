@@ -1,10 +1,12 @@
 /* Docks and tool windows: every panel can be shown, hidden and moved to another dock. */
 import { h } from 'preact';
 import { $, $$, clamp, draw, elementOf } from '../common/dom';
+import { follow } from '../common/drag';
 import { menu } from '../common/popups';
 import { Panel, Stripe, type StripeButton } from './docks.tsx';
 import { defaultLayout, keep, state } from './state';
 import type { DockId, PanelId } from './types';
+import { capital } from '../storage/text';
 
 /* the tool windows: title and icon */
 export const PANELS: Record<PanelId, [title: string, icon: string]> = {
@@ -26,7 +28,7 @@ const whereTo = (id: PanelId, button: HTMLElement): void => {
     [
       { heading: 'Move ' + PANELS[id][0] + ' to' },
       ...docks.map(dock => ({
-        label: dock[0].toUpperCase() + dock.slice(1),
+        label: capital(dock),
         checked: state.docks[id] === dock,
         action: () => move(id, dock),
       })),
@@ -107,16 +109,13 @@ export function mountDocks(): void {
       const box = $('#dock-' + dock);
       const width = box.offsetWidth;
       const height = box.offsetHeight;
-      const startX = event.clientX;
-      const startY = event.clientY;
-      split.setPointerCapture(event.pointerId);
-      const resize = (event: PointerEvent) => {
-        if (dock === 'left') box.style.width = clamp(width + event.clientX - startX, 180, 640) + 'px';
-        if (dock === 'right') box.style.width = clamp(width - (event.clientX - startX), 200, 640) + 'px';
-        if (dock === 'bottom') box.style.height = clamp(height - (event.clientY - startY), 110, 620) + 'px';
-      };
-      split.addEventListener('pointermove', resize);
-      split.addEventListener('pointerup', () => split.removeEventListener('pointermove', resize), { once: true });
+      follow(event, split, {
+        move: (dx, dy) => {
+          if (dock === 'left') box.style.width = clamp(width + dx, 180, 640) + 'px';
+          if (dock === 'right') box.style.width = clamp(width - dx, 200, 640) + 'px';
+          if (dock === 'bottom') box.style.height = clamp(height - dy, 110, 620) + 'px';
+        },
+      });
     }),
   );
 }

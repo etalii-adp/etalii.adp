@@ -3,6 +3,7 @@
    WebSocket. */
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+import { errorsTo, expand, row, typed } from './page.mjs';
 import { serve } from './serve.mjs';
 import { startService } from './service.mjs';
 import { compare, normalise, walk } from './walk.mjs';
@@ -18,25 +19,12 @@ const newContext = () => browser.newContext({ viewport: { width: 1440, height: 9
 async function newPage(context, errors) {
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
-  page.on('pageerror', e => errors.push('page error: ' + e.message));
-  page.on('console', m => {
-    if (m.type() === 'error' && !/Failed to load resource|WebSocket connection/.test(m.text()))
-      errors.push('console error: ' + m.text());
-  });
+  errorsTo(page, errors, /Failed to load resource|WebSocket connection/);
   return page;
 }
 const ready = page => page.waitForFunction(() => document.documentElement.classList.contains('ready'));
-const row = (page, name) => page.locator('#tree .row', { has: page.locator(`.nm:text-is("${name}")`) }).first();
-const expand = async (page, name) => {
-  const tw = row(page, name).locator('.tw');
-  if (!(await tw.evaluate(e => e.classList.contains('open')))) await tw.click();
-};
 const menuItem = (page, text) =>
   page.locator('body > .menu > .mi', { has: page.locator(`:scope > span:text-is("${text}")`) }).first();
-const typed = async (page, text) => {
-  await page.waitForFunction(() => document.activeElement?.matches('input:not([type=checkbox]), textarea'));
-  await page.keyboard.type(text);
-};
 const rename = async (page, from, to) => {
   await row(page, from).click();
   await page.keyboard.press('F2');
@@ -1541,6 +1529,23 @@ await test('toolbox: the canvas offers a note and the items its level takes, add
     (await offeredFor(page)) === 'Atlas Platform Canvas' && (await offered(page)) === 'note kind:group',
     `the Toolbox of the root canvas offers: ${await offeredFor(page)}: ${await offered(page)}`,
   );
+  /* the head of the Toolbox reads as the head of the Properties does: a name in bold, and how it shows in grey */
+  const head = await page.evaluate(() => {
+    const look = selector => {
+      const style = getComputedStyle(document.querySelector(selector));
+      return [style.fontWeight, style.color, style.whiteSpace].join(' ');
+    };
+    const muted = document.createElement('i');
+    muted.style.color = 'var(--muted)';
+    document.body.append(muted);
+    const grey = getComputedStyle(muted).color;
+    muted.remove();
+    return { name: look('.tx-for b'), shows: look('.tx-for small'), grey };
+  });
+  assert(
+    head.name.startsWith('600 ') && head.shows.includes(head.grey) && head.shows.endsWith(' nowrap'),
+    `the head of the Toolbox does not read as a head: ${JSON.stringify(head)}`,
+  );
   const was = await cardsAt(page);
   const area = await page.locator('#doc').boundingBox();
   const free = [area.x + 140, area.y + area.height - 60];
@@ -2230,6 +2235,19 @@ await test('components: a component of the project shows the TypeScript files it
     chips[0] === 'Live outage map v0.3.0' && chips.length === 4 && chips[1].startsWith('Design system v'),
     `the linked repositories show as: ${chips.join(', ')}`,
   );
+  /* the icon picker names the kind of an item as it reads inside a sentence: without its capital, unless it starts
+     with a name */
+  const defaultOf = async name => {
+    await row(page, name).click({ button: 'right' });
+    await menuItem(page, 'Change Icon…').click();
+    const text = (await page.locator('.mi[data-ic=""]').innerText()).trim();
+    await page.keyboard.press('Escape');
+    return text;
+  };
+  const ofComponent = await defaultOf('Live outage map');
+  assert(ofComponent === 'Use the default for TypeScript component', `the icon picker of a component: ${ofComponent}`);
+  const ofGroup = await defaultOf('Design system');
+  assert(ofGroup === 'Use the default for group', `the icon picker of a group: ${ofGroup}`);
   await expand(page, 'Live outage map');
   const under = await rows();
   const at = under.indexOf('Live outage map');
