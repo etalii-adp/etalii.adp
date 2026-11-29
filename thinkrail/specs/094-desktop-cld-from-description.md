@@ -15,7 +15,7 @@ tags:
 
 **Created**: 2026-11-29
 
-**Status**: Draft, for Peter's approval. Specification only: plan and tasks follow his approval.
+**Status**: Approved by Peter on 2026-11-29 (decision card "Approve as written"); see [plan.md](../../specs/094-desktop-cld-from-description/plan.md) and [tasks.md](../../specs/094-desktop-cld-from-description/tasks.md)
 
 **Input**: Peter, 2026-11-29, on the decision card "Pilot: a tool run from its description in the app": "Causal loop diagram. But keep the original version intact somehow." The card followed his question of 2026-11-28: "What would now be the next step with the adp tool definition language in place. Can a runtime already be implemented and one of the tools already be ran on it?"
 
