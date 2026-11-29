@@ -8,13 +8,13 @@
 
 ## Phase 1: Two tools for one tool type (pull request A)
 
-- [ ] T001 [US3] Test first, then `DiagramTools` holding a described tool for an origin beside the original: a loader by origin, the origins switched to it, a slot for each tool, `get` giving the described tool for a switched origin and the original otherwise, and a tool already given staying what it was when the switch changes, in `desktop/crates/adp-diagram/src/tool.rs` (R1) [FR-001, FR-004]
-- [ ] T002 [US3] Test first, then the fall-back: a loader that fails gives the original tool and the reason, in `desktop/crates/adp-diagram/src/tool.rs` (R6) [FR-011]
-- [ ] T003 [P] [US1] Test first, then the state folder's `settings.json` with the origins switched to their described tool, absent and unreadable both read as none, in `desktop/crates/adp-core/src/state.rs` (R2) [FR-001]
-- [ ] T004 [US1] Test first, then the loader for `systems/causal-loop-diagram` from the delivered description and `runtime_host()`, registered in `DiagramHost::with_vendor` and `ProjectDiagrams`, the switched origins read from the settings, in `desktop/crates/adp-shell/src/canvas/mod.rs` and `project_diagrams.rs`; a description that loads with a missing capability counts as failing (R1, R6) [FR-002, FR-011]
-- [ ] T005 [US3] Test first: with the choice off, every causal loop example opens with the same tool, scene and bytes as before, and every other tool type's examples open as before whatever the choice is, in `desktop/crates/adp-shell/src/canvas/tests/` (R7) [FR-003, FR-004, SC-003]
-- [ ] T006 [US1] Test first: with the choice on, each causal loop example opens with the described tool and shows the elements and findings the original shows, and opening and closing it leaves its folder byte for byte, in `desktop/crates/adp-shell/src/canvas/tests/` [FR-002, FR-006]
-- [ ] T007 Run fmt, clippy, the tests, `atd record --check` and the sync check; open pull request A naming this folder and the etalii.adp commit; turn on auto-merge
+- [x] T001 [US3] Test first, then `DiagramTools` holding a described tool for an origin beside the original: a loader by origin, the origins switched to it, a slot for each tool, `get` giving the described tool for a switched origin and the original otherwise, and a tool already given staying what it was when the switch changes, in `desktop/crates/adp-diagram/src/tool.rs` (R1) [FR-001, FR-004]
+- [x] T002 [US3] Test first, then the fall-back: a loader that fails gives the original tool and the reason, in `desktop/crates/adp-diagram/src/tool.rs` (R6) [FR-011]
+- [x] T003 [P] [US1] Test first, then the state folder's `settings.json` with the origins switched to their described tool, absent and unreadable both read as none, in `desktop/crates/adp-core/src/state.rs` (R2) [FR-001]
+- [x] T004 [US1] Test first, then the loader for `systems/causal-loop-diagram` from the delivered description and `runtime_host()`, registered in `DiagramHost::with_vendor` and `ProjectDiagrams`, the switched origins read from the settings, in `desktop/crates/adp-shell/src/canvas/mod.rs` and `project_diagrams.rs`; a description that loads with a missing capability counts as failing (R1, R6) [FR-002, FR-011]
+- [x] T005 [US3] Test first: with the choice off, every causal loop example opens with the same tool, scene and bytes as before, and every other tool type's examples open as before whatever the choice is, in `desktop/crates/adp-shell/src/canvas/tests/` (R7) [FR-003, FR-004, SC-003]
+- [x] T006 [US1] Test first: with the choice on, each causal loop example opens with the described tool and shows the elements and findings the original shows, and opening and closing it leaves its folder byte for byte, in `desktop/crates/adp-shell/src/canvas/tests/` [FR-002, FR-006]
+- [x] T007 Run fmt, clippy, the tests, `atd record --check` and the sync check; open pull request A naming this folder and the etalii.adp commit; turn on auto-merge
 
 ## Phase 2: The choice and the mark (pull request B)
 
