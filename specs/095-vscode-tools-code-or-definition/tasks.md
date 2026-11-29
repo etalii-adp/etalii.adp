@@ -8,11 +8,11 @@
 
 ## Phase 1: The settings page (vscode, pull request A)
 
-- [ ] T001 [US1] Test first, then `sync-definitions` writing the Tools configuration of `package.json` from the folders of `definitions/`: one property `adp.tools.<name>` per tool, an enumeration of Code and Definition with a description of each, default Code; a tool not in `definitions/described.json` with Code alone and the sentence that says why; `--check` holding it, in `vscode/scripts/sync-definitions.mjs` and `vscode/test/scripts/` (R6) [FR-001 to FR-005]
-- [ ] T002 [US1] `vscode/definitions/described.json`, empty, and the manifest written by T001: twelve settings, each unchangeable (R7) [FR-003, FR-005]
-- [ ] T003 [US4] Test first, then the setting read for a document as it opens, in its scope, a refused value and Definition for a tool that cannot offer it read as Code, in `vscode/src/extension/toolVersions.ts` (R6) [FR-005, FR-006]
-- [ ] T004 [US1] Test first, in a real Visual Studio Code: the twelve settings are there under ADP, Tools, each at Code, and every existing test passes, in `vscode/test/vscode/` [FR-001, FR-002, SC-002, SC-003]
-- [ ] T005 `README.md`, `docs/tools.md` and `CHANGELOG.md` say where the choice is and what it means; run the checks; open pull request A; turn on auto-merge
+- [x] T001 [US1] Test first, then `sync-definitions` writing the Tools configuration of `package.json` from the folders of `definitions/`: one property `adp.tools.<name>` per tool, an enumeration of Code and Definition with a description of each, default Code; a tool not in `definitions/described.json` with Code alone and the sentence that says why; `--check` holding it, in `vscode/scripts/sync-definitions.mjs` and `vscode/test/scripts/` (R6) [FR-001 to FR-005]
+- [x] T002 [US1] `vscode/definitions/described.json`, empty, and the manifest written by T001: twelve settings, each unchangeable (R7) [FR-003, FR-005]
+- [x] T003 [US4] Test first, then the setting read for a document as it opens, in its scope, a refused value and Definition for a tool that cannot offer it read as Code, in `vscode/src/extension/toolVersions.ts` (R6) [FR-005, FR-006]
+- [x] T004 [US1] Test first, in a real Visual Studio Code: the twelve settings are there under ADP, Tools, each at Code, and every existing test passes, in `vscode/test/vscode/` [FR-001, FR-002, SC-002, SC-003]
+- [x] T005 `README.md`, `docs/tools.md` and `CHANGELOG.md` say where the choice is and what it means; run the checks; open pull request A; turn on auto-merge
 
 ## Phase 2: The runtime's calls (desktop, pull requests B and C)
 
