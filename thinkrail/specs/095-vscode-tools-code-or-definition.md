@@ -15,7 +15,7 @@ tags:
 
 **Created**: 2026-11-29
 
-**Status**: Draft, waiting for Peter's approval; no plan or tasks until then
+**Status**: Approved by Peter on 2026-11-29 (decision card "Approve as written"); see [plan.md](../../specs/095-vscode-tools-code-or-definition/plan.md) and [tasks.md](../../specs/095-vscode-tools-code-or-definition/tasks.md)
 
 **Input**: Peter, 2026-11-29: "in the VSCode host. add a "Adp" settings page with a "Tools" subsection using the usual VS Code mechanism. on it, make a 'Code' or 'Definition' toggle per tool, and then add the definition based versions for all tools that have a definition. Keep the toggle read only for the ones that do not have it yet."
 
