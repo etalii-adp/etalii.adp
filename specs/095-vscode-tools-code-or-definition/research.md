@@ -4,7 +4,7 @@ Read from `etalii.adp.ide.vscode` at `develop` (after its pull request 148) and 
 
 ## R1. How the host runs a description (FR-008, FR-010)
 
-- **Found**: the extension already carries the desktop host's ATD language server as WebAssembly: `vscode/vendor/atd-lsp.lock` names a release of desktop (`atd-v0.1.0`), `vscode/scripts/fetch-atd-lsp.mjs` fetches and checks it, and `vscode/src/extension/atd/` runs it on a worker for `.atd` files.
+- **Found**: the extension already carries the desktop host's ATD language server as WebAssembly: `vscode/vendor/atd-lsp.lock` names a release of desktop (`atd-v0.2.3`), `vscode/scripts/fetch-atd-lsp.mjs` fetches and checks it, and `vscode/src/extension/atd/` runs it on a worker for `.atd` files.
 - **Found**: that WebAssembly is the crate `desktop/crates/adp-atd-lsp`, which depends on `adp-atd-runtime`, `adp-atd-validate` and `adp-diagram`. The whole runtime that runs the causal loop diagram from its description in the desktop host (spec 094) is in the file the extension ships; only nothing asks it to open a person's document.
 - **Found**: the host's own engines (`vscode/src/core/disl`, `desl`, `fbl`, `scene`) run specification and binding files, and the code of one tool type is in fifteen plugins (`vscode/src/core/plugins/`). They know nothing of ATD: no parser, no script functions, no capabilities.
 - **Decision** (Peter, 2026-11-29, decision card "Spec 095: how the VS Code host runs a description", "Reuse the desktop runtime"): a Definition version is run by the desktop runtime in WebAssembly. The runtime gains calls that open a document from its text, say what it shows and offers, and apply an edit; the extension draws what it is told and applies the edits to the text document.
@@ -69,4 +69,4 @@ Read from `etalii.adp.ide.vscode` at `develop` (after its pull request 148) and 
 ## R12. The release of the runtime
 
 - **Found**: the WebAssembly reaches vscode only as a release of desktop (`release-atd.yml`, tags `atd-v…`), and a release tag is Peter's to approve.
-- **Decision**: desktop's part ends in a release `atd-v0.2.0`, asked of Peter when its pull requests have merged. Until then vscode's work is developed against a WebAssembly built from desktop's `develop` (`ATD_RELEASE_DIR`), and no pull request of vscode that needs the new calls merges before the lock names the release.
+- **Decision**: desktop's part ends in a release `atd-v0.3.0`, asked of Peter when its pull requests have merged. Until then vscode's work is developed against a WebAssembly built from desktop's `develop` (`ATD_RELEASE_DIR`), and no pull request of vscode that needs the new calls merges before the lock names the release.

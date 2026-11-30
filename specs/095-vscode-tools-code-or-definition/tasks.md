@@ -16,13 +16,13 @@
 
 ## Phase 2: The runtime's calls (desktop, pull requests B and C)
 
-- [ ] T006 [US2] Test first, then the crate `desktop/crates/adp-atd-host`: a described tool loaded from a description's files with what it is and which capabilities are missing, and a document's findings, toolbox, rows and actions from its text, as the contract's JSON, over the causal loop diagram's examples (R3) [FR-008]
-- [ ] T007 [US3] Test first, then `edit`: every kind of request of the contract answered with splices, a refusal, a confirmation or a question, the same request made again with its answer, and nothing kept between requests, over the causal loop diagram's parity scripts (R3) [FR-008, FR-012]
-- [ ] T008 [US2] Test first, then `view`: the runtime's scene in the shape the webview draws, nodes with their boxes, shapes, parts, labels and what may be done to them, edges with their ends, routes and labels, mapped by owner and role and naming no tool type (R3) [FR-008, FR-012]
-- [ ] T009 [P] The capabilities each of vscode's twelve descriptions requires against what the WebAssembly provides, as a table in `etalii.adp/specs/095-vscode-tools-code-or-definition/record.md`; a test in `desktop/crates/adp-atd-host/tests/` that holds it (R4) [FR-005, FR-010]
-- [ ] T010 [US2] The calls exported from the WebAssembly in `desktop/crates/adp-atd-lsp/src/transport.rs`, and `desktop/crates/adp-atd-lsp/tests/wasm/host.mjs` running them on Node against what the native crate answers, in the Build workflow (R3) [FR-008]
-- [ ] T011 Run the checks; open pull requests B (T006, T007, T009) and C (T008, T010); turn on auto-merge
-- [ ] T012 Ask Peter for the release `atd-v0.2.0` of desktop; once it is made, `vscode/vendor/atd-lsp.lock` names it (R12)
+- [x] T006 [US2] Test first, then the crate `desktop/crates/adp-atd-host`: a described tool loaded from a description's files with what it is and which capabilities are missing, and a document's findings, toolbox, rows and actions from its text, as the contract's JSON, over the causal loop diagram's examples (R3) [FR-008]
+- [x] T007 [US3] Test first, then `edit`: every kind of request of the contract answered with splices, a refusal, a confirmation or a question, the same request made again with its answer, and nothing kept between requests, over the causal loop diagram's parity scripts (R3) [FR-008, FR-012]
+- [x] T008 [US2] Test first, then `view`: the runtime's scene in the shape the webview draws, nodes with their boxes, shapes, parts, labels and what may be done to them, edges with their ends, routes and labels, mapped by owner and role and naming no tool type (R3) [FR-008, FR-012]
+- [x] T009 [P] The capabilities each of vscode's twelve descriptions requires against what the WebAssembly provides, as a table in `etalii.adp/specs/095-vscode-tools-code-or-definition/record.md`; a test in `desktop/crates/adp-atd-host/tests/` that holds it (R4) [FR-005, FR-010]
+- [x] T010 [US2] The calls exported from the WebAssembly in `desktop/crates/adp-atd-lsp/src/transport.rs`, and `desktop/crates/adp-atd-lsp/tests/wasm/host.mjs` running them on Node against what the native crate answers, in the Build workflow (R3) [FR-008]
+- [x] T011 Run the checks; open pull requests B (T006, T007, T009) and C (T008, T010); turn on auto-merge
+- [ ] T012 Ask Peter for the release `atd-v0.3.0` of desktop; once it is made, `vscode/vendor/atd-lsp.lock` names it (R12)
 
 ## Phase 3: The first Definition version (vscode, pull requests D and E)
 
