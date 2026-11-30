@@ -14,7 +14,7 @@ The extension already ships the runtime that runs a tool from its description: t
 - **What changes in desktop**:
   - `crates/adp-atd-host/` (new): a described tool loaded from a description's files, and for a document given as text its findings, scene, toolbox, rows, actions and the outcome of a request, as JSON in the shapes of [contracts/described-tool.md](contracts/described-tool.md) (R3).
   - `crates/adp-atd-lsp/src/transport.rs`: the calls exported from the WebAssembly beside `WasmServer`; `tests/wasm/` runs them on Node.
-  - `.github/workflows/build.yml`, `release-atd.yml`: the new test; the release `atd-v0.2.0` (R12).
+  - `.github/workflows/build.yml`, `release-atd.yml`: the new test; the release `atd-v0.3.0` (R12).
 - **What changes in vscode**:
   - `scripts/sync-definitions.mjs`: copies each tool's description; writes the Tools configuration of `package.json` (R6, R7).
   - `definitions/<tool>/`: the copied descriptions; `definitions/described.json`: the tools delivered as Definition (R7).
