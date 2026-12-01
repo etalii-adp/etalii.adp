@@ -18,7 +18,7 @@ tags:
 
 **Created**: 2026-10-22
 
-**Status**: Draft, clarified 2026-10-22
+**Status**: Completed (2026-10-22). Every task in [tasks.md](../../specs/034-disl-relation-flag-inheritance/tasks.md) is ticked. Clarified 2026-10-22.
 
 **Input**: The maintainer's ruling "Spec first" (2026-10-22) on DISL relation-flag inheritance. DISL 0.5 section 4.7 does not say whether a relation type's `directed`, `allowSelfLoops` and `allowParallel` (section 4.9) are inherited from its supertypes, and the hosts that interpret DISL read it differently. The known case: in `definitions/diagrams/azure-devops-pipeline.dis`, the abstract `Dependency` states `allowParallel: false` and its subtype `DependsOn` does not.
 

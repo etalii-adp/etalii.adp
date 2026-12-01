@@ -4,7 +4,7 @@
   "branch": "088-vscode-dependency-graph",
   "selectedAt": "2026-11-23T15:06:00.000Z",
   "currentStep": "implement",
-  "status": "implementing",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -26,7 +26,14 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-11-23T15:40:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-23T00:00:00.000Z"
     }
   ],
-  "last_action": "Approved by Peter 2026-11-23 (Approve, then build); plan and 35 tasks written"
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-23)"
 }

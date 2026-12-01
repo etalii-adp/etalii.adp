@@ -2,7 +2,7 @@
   "workflow": "speckit",
   "specName": "Wardley maps read from their DISL definition and their FBL binding",
   "branch": "features/wardley-map-disl-fbl in etalii.adp.ide.standalone, one pull request per task into its develop",
-  "status": "implementing",
+  "status": "completed",
   "currentStep": "implement",
   "history": [
     {
@@ -105,9 +105,16 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-10-31T00:30:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-03T00:00:00.000Z"
     }
   ],
   "intent": "Migrated from the spec-workflow specification of etalii.adp.ide.standalone (commit bd7e2ea), which stopped using spec-workflow on 2026-10-31",
-  "last_action": "Migrated to Spec Kit on 2026-10-31 with 10 of 13 tasks done",
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-03)",
   "telemetryInstanceId": "f9f1f0c0-6e07-4742-a571-ecee5c5b7996"
 }

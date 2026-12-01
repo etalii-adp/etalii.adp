@@ -2,7 +2,7 @@
 id: feature-072-standalone-fbl-grammar-family
 type: task-spec
 title: "072 The FBL library reads the grammar family"
-status: active
+status: done
 parent: specs-archive
 references:
   - fbl
@@ -16,7 +16,7 @@ tags:
 
 **Feature Branch**: none of its own here: the code lands in `etalii.adp.ide.standalone`, on a `features/` branch per task, through pull requests into its `develop`
 **Migrated**: 2026-10-31, from standalone commit [`bd7e2ea`](https://github.com/etalii-adp/etalii.adp.ide.standalone/tree/bd7e2ea95b8e4195bf6f8d97f7aede9ab4dc3ad8/.spec-workflow/specs/fbl-grammar-family)
-**Status**: Approved by Peter on 2026-10-31, with FBL 0.13's `split` slot added to its scope as a small amendment (below); planned in [plan.md](../../specs/072-standalone-fbl-grammar-family/plan.md), split into [tasks.md](../../specs/072-standalone-fbl-grammar-family/tasks.md)
+**Status**: Completed (2026-11-01). Every task in [tasks.md](../../specs/072-standalone-fbl-grammar-family/tasks.md) is ticked. Approved by Peter on 2026-10-31, with FBL 0.13's `split` slot added to its scope as a small amendment (below); planned in [plan.md](../../specs/072-standalone-fbl-grammar-family/plan.md), split into [tasks.md](../../specs/072-standalone-fbl-grammar-family/tasks.md).
 **Input**: The spec-workflow specification `fbl-grammar-family` of `etalii.adp.ide.standalone`: [requirements.md](https://github.com/etalii-adp/etalii.adp.ide.standalone/blob/bd7e2ea95b8e4195bf6f8d97f7aede9ab4dc3ad8/.spec-workflow/specs/fbl-grammar-family/requirements.md), read at that repository's commit `bd7e2ea`; no approval of the requirements was recorded. Standalone stopped using spec-workflow on 2026-10-31 (Peter); the text below is the source's, verbatim, and its references to spec-workflow, the dashboard and `.spec-workflow/` describe how it was written then.
 
 ## Amendment of 2026-10-31

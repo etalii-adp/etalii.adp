@@ -2,7 +2,7 @@
 id: feature-068-standalone-c4-disl-fbl
 type: task-spec
 title: "068 C4 diagrams read from their DISL definitions and their FBL binding"
-status: active
+status: done
 parent: specs-archive
 references:
   - disl

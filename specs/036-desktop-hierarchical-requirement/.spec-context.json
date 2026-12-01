@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "The Hierarchical Requirement Designer in the Desktop Host",
   "branch": "features/036-desktop-hierarchical-requirement",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -46,7 +46,15 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-10-25T00:13:45.026Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-10-25T00:00:00.000Z"
     }
   ],
-  "telemetryInstanceId": "f6a3119a-a71b-47e3-9cc4-197dc324790b"
+  "telemetryInstanceId": "f6a3119a-a71b-47e3-9cc4-197dc324790b",
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-10-25)"
 }

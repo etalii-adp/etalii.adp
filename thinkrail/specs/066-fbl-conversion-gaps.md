@@ -2,7 +2,7 @@
 id: feature-066-fbl-conversion-gaps
 type: task-spec
 title: "066 FBL 0.10, What the C4, Databricks and Wardley Map Conversions Wait On"
-status: active
+status: done
 parent: specs-archive
 references:
   - fbl
@@ -18,7 +18,7 @@ tags:
 
 **Created**: 2026-10-27
 
-**Status**: Draft
+**Status**: Completed (2026-10-30). Every task in [tasks.md](../../specs/066-fbl-conversion-gaps/tasks.md) is ticked.
 
 **Input**: The language gaps of three conversion specifications of `etalii.adp.ide.standalone`, which plans with spec-workflow, each read at that repository's commit `6faaeaeb3` under `.spec-workflow/specs/<name>/`: `c4-disl-fbl` (`requirements.md` section C, gaps C1 to C8 and C12; `tasks.md` tasks 13 to 17, which wait on gaps C1 to C7), `databricks-disl-fbl` (`requirements.md` section C, gaps 1 to 7; `tasks.md` tasks 10 to 13, which wait on gaps 1, 2 and 4, task 12 naming stand-ins for gaps 5 to 7) and `wardley-map-disl-fbl` (`requirements.md` section C, gaps 1 to 8; `tasks.md` tasks 11 to 13, which wait on gaps 1 to 4, 7 and 8). The same gaps are recorded, with the fixtures that show them, in this repository's companions `definitions/diagrams/c4-*.md` (*The gaps*, 1 to 8 and 12), `definitions/diagrams/databricks-*.md` (*The gaps*, 1 to 7) and `definitions/diagrams/wardley-map.md` (*Language gaps*, 1 to 8). The maintainer asked that the work those specifications wait on proceed, and ruled on 2026-10-27 that Structurizr DSL and the Wardley map's `.owm` format are bound with FBL's `grammar` family (see Clarifications). The model for this feature is the earlier FBL features [015](../../specs/015-fbl-scalar-as-written), [026](../../specs/026-fbl-insert-empty) and [033](../../specs/033-fbl-insert-constant).
 

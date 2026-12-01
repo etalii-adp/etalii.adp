@@ -33,7 +33,14 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-11-22T16:40:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-22T00:00:00.000Z"
     }
   ],
-  "last_action": "Built on Peter's approval of 2026-11-21: etalii.adp.ide.vscode #53, #55, #56 and #58 (T012's real-IDE Undo/Redo test, seen to fail against a sabotage)"
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-22)"
 }

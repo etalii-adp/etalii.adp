@@ -1,7 +1,7 @@
 # Tasks: The FBL library reads the grammar family
 
 **Input**: [standalone-fbl-grammar-family.spec.md](standalone-fbl-grammar-family.spec.md) (Requirements 1 to 11, the amendment of 2026-10-31 included), [plan.md](plan.md), [research.md](research.md), [data-model.md](data-model.md), [quickstart.md](quickstart.md).
-**Status**: 0 of 8 tasks done. A task is ticked here once its pull request into `etalii.adp.ide.standalone`'s `develop` is merged, and its implementation log is added to [implementation-logs/](implementation-logs/) in the same etalii.adp pull request as the tick.
+**Status**: 8 of 8 tasks done; the specification was completed on 2026-11-01. A task is ticked here once its pull request into `etalii.adp.ide.standalone`'s `develop` is merged, and its implementation log is added to [implementation-logs/](implementation-logs/) in the same etalii.adp pull request as the tick.
 
 One Developer owns this specification and works its tasks in order. **Every task is one pull request into standalone's `develop`**, from its own worktree `.claude/worktrees/072-<task>/` on `features/072-<task>`, whose four gates and `inspect.sh` exit zero in a fresh worktree before it is pushed, judged by captured exit codes. Each pull request's description names `specs/072-standalone-fbl-grammar-family/` in etalii.adp and the etalii.adp commit these tasks were taken from. Each task starts after the one before it has merged, because each builds on the last: the corpus, the loader, the tree, the partial reading, the writing, the split slot, the close.
 

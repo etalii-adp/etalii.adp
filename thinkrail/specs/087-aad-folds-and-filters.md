@@ -2,6 +2,7 @@
 id: feature-087-aad-folds-and-filters
 type: task-spec
 title: "087 Folded Groups, the Archive Switch and Unknown Values in a Description"
+status: done
 parent: specs-archive
 tags:
   - spec-kit
@@ -15,7 +16,7 @@ tags:
 
 **Created**: 2026-11-23
 
-**Status**: Draft
+**Status**: Completed (2026-11-24). Every task in [tasks.md](../../specs/087-aad-folds-and-filters/tasks.md) is ticked.
 
 **Input**: Peter's choice of 2026-11-23 on a decision card of spec 035, T132 ("Agent activity: the gaps DISL and ATD don't cover", the recommended option "Write a spec"): what the agent activity diagram's description cannot say today, so that its case can be held to its module as the other descriptions are. Specification only; the plan and the tasks follow Peter's approval.
 

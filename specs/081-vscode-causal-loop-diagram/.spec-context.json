@@ -4,7 +4,7 @@
   "branch": "081-vscode-causal-loop-diagram",
   "selectedAt": "2026-11-22T16:25:00.000Z",
   "currentStep": "implement",
-  "status": "implementing",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -26,7 +26,14 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-11-22T16:50:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-22T00:00:00.000Z"
     }
   ],
-  "last_action": "Approved by Peter 2026-11-22 (Approve, then build); plan and 52 tasks written, building pull request B"
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-22)"
 }

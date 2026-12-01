@@ -2,6 +2,7 @@
 id: feature-093-standalone-bare-designer-files
 type: task-spec
 title: "093 Designer Files That Open Without a Registration in the Standalone Host"
+status: done
 parent: specs-archive
 tags:
   - spec-kit
@@ -15,7 +16,7 @@ tags:
 
 **Created**: 2026-11-26
 
-**Status**: Approved by Peter on 2026-11-27 (decision card "Approve as written")
+**Status**: Completed (2026-11-27). Every task in [tasks.md](../../specs/093-standalone-bare-designer-files/tasks.md) is ticked. Approved by Peter on 2026-11-27 (decision card "Approve as written").
 
 **Input**: Peter, 2026-11-26: "Write the spec", on the decision card about the one new-user hurdle that spec 092's host test left open (etalii.adp `specs/092-standalone-links/tasks.md`, *Trace*; etalii.adp.ide.standalone `tests.md`, the third run of T035): "a knowledge file copied in without a registration opens as text; it needs a feature of its own."
 

@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "FBL 0.10, What the C4, Databricks and Wardley Map Conversions Wait On",
   "branch": "features/066-fbl-conversion-gaps",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -53,8 +53,16 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-10-29T20:22:00.135Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-10-30T00:00:00.000Z"
     }
   ],
   "workingBranch": "features/066-fbl-conversion-gaps-tasks",
-  "telemetryInstanceId": "bd6e980c-d1db-4ed1-a4fb-19b49d106706"
+  "telemetryInstanceId": "bd6e980c-d1db-4ed1-a4fb-19b49d106706",
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-10-30)"
 }
