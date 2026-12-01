@@ -108,15 +108,20 @@ Signing in is built with the program itself, in step 4, before the program can r
 
 ## What differs in the showcase, and why
 
-FR-002 allows the commits and the branches of the git views to differ. Three more differences follow from Peter's rulings and from making the settings files real, and no other is accepted:
+FR-002 allows the commits and the branches of the git views to differ. These differences follow from Peter's rulings and from making the files real, and no other is accepted. Each one a walk of the pages meets is an entry of `hosted/test/golden/allowed.json`, with the texts that stand in each other's place:
 
 | Difference | Follows from |
 | --- | --- |
-| The four linked components say "this repository", a folder and a branch where they named an invented address | "next to repository name/uri and branch/tag there should also be a root folder … This will allow us to use examples (for the project as well as for the components) from the same git repository the code base lives in." |
-| A link is an item of a kind of its own, with the icon of that kind unless one is chosen | "A new .adp kind is introduced which allows to define the link to the other repository + branch/tag." |
-| The text of an `.adp` and a `.user.adp` file, where the File System view shows one: it is the real file, with each child, place, arrow and note on a line of its own. It differs from step 1 on, when the writer is built | FR-007: today that text is written to be looked at and nothing reads it back |
+| The four linked components say "This repository", a folder and the branch `develop` where they named an invented address and a tag. They offer the project's own branches and tags to follow, are resolved to another commit, and their path is `../components/<name>` where it was `../shared/<name>` | "next to repository name/uri and branch/tag there should also be a root folder … This will allow us to use examples (for the project as well as for the components) from the same git repository the code base lives in." |
+| What the example says of its links names that branch and the project's tag: two problems, two answers of the agent and two commit messages | The same, and FR-002: the branches may differ |
+| The `.adp` of a link, where the File System view shows it, says that it is a link and where it leads. In the hierarchy a link shows as the element it leads to, as before: its kind, its icon, what it takes and what it holds | "A new .adp kind is introduced which allows to define the link to the other repository + branch/tag. From there it takes the content of the other .adp in the root there." |
+| The text of an `.adp` and a `.user.adp` file, where the File System view shows one: it is the real file, with each child, place, arrow and note on a line of its own, and its first line no longer names the folder. It differs from step 1 on, when the writer is built | FR-007: before, that text was written to be looked at and nothing read it back |
+| The file a document is kept in (`pipeline.did`, a `.sql` file), where the File System view shows it: it is the document itself, where a line said that it is the stored form | FR-003: the file is real, and holds what its tool reads |
+| A text that was written from the name of its item, as the heading of a runbook, is the text of its file and no longer follows a rename of the item | FR-004: the example's files are the only copy |
 
-The examples keep the icons the linked items have today as chosen icons, so the Explorer does not differ. Git gains views the showcase did not have (changelists, the shelf, branches, the difference of a file, conflicts); in the showcase they are answered by the storage in the page, as the log is today.
+A link shows with the icon of what it leads to, or with the icon chosen for it, so the Explorer does not differ. The files beside the elements of a folder show in the order they showed in: where that is not the order of their names, the example enters them (project-format.md, section 4). Git gains views the showcase did not have (changelists, the shelf, branches, the difference of a file, conflicts); in the showcase they are answered by the storage in the page, as the log is today.
+
+One check of the pages changed beside the ones that name a branch or a tag: the check of the outage map component read the first line and the kind of its `.adp`, which is now the link's own file.
 
 ## What a person sees
 
