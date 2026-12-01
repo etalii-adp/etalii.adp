@@ -10,7 +10,7 @@ Every change is answered by the storage in the page and by the workspace program
 | --- | --- |
 | `Hello.session`: the token of a sign-in, empty before one | FR-050: nothing of a project without a sign-in |
 | A connection without a good session is answered only by `Identity/Read`, `SignIn`, `CreateAccount` and `ResetPassword`; every other call is refused with code `signed-out` | FR-050 |
-| An event of the solution store goes only to a connection that holds its level open | FR-013 to FR-015 |
+| An event of the solution store goes to every connection, with the items of the levels that connection holds open and no others | FR-013 to FR-015 |
 | An event `Identity` with `signed_out` ends a session on every connection that has it | FR-055 |
 
 ## Identity
@@ -40,14 +40,14 @@ Every change is answered by the storage in the page and by the workspace program
 | --- | --- |
 | `Item` | Adds `child_count` (how many children it has, sent or not), `path` (where it is from the project's root), `entered` (false for a file nobody entered), `from_link` (the link it is read through). `children` holds ids only for a level that was sent |
 | `Read` | Answers the root and its children, never more |
-| `Expand(item_id)` | New. Answers the children of the item as `Level` and starts its events for this connection |
+| `Expand(item_id)` | New. Answers the children of the item as `Children` (the item's id and its children, each as a whole) and starts its events for this connection |
 | `Collapse(item_id)` | New. Ends the events for the item's level and every level below it |
-| `Reveal(item_id)` or `Reveal(path)` | New. Answers the levels from the root down to the item, each as `Level`, and holds none of them open |
-| `Find(kinds)` | New. Answers the items of those kinds, each with the names of the levels above it |
-| `Move(item_id, parent_id, before_id)` | New. Moves an item to another level or to another place in its own |
+| `Reveal(item_ids)` or `Reveal(path)` | New. Answers the levels from the root down to each item that is named, each as `Children` and a level that leads to several of them once, and holds none of them open. With a path it also answers the id of the item that is there |
+| `Find(kinds, links)` | New. Answers the ids of the items of those kinds, or of every kind where none is named, in the order they were made, and the levels from the root down to each as `Children`. With `links` it answers only the items that are links. It holds no level open |
+| `Move(item_id, parent_id, before_id)` | New. Moves an item to another level or to another place in its own, before the child that is named or last. Refused for the root, for a level that does not hold items or does not take the item's kind, for a level inside the item, for an item that is kept inside the item above it, and where the level has an item of that name |
 | `Link` | Takes `root` beside the repository and the ref, and makes an item of the kind `adp/structure-link` |
 | `Link` message | Adds `root`; `repository` is `.` for the project's own repository |
-| `SolutionChanges` | Unchanged in shape: items new or changed as a whole, and the ids that are gone |
+| `SolutionChanges` | Unchanged in shape: items new or changed as a whole, and the ids that are gone, of which only the top of what went is named. It goes to every connection with the items of the levels that connection holds open and no others, so a change that is in none of them arrives without items and the revisions a connection counts have no gap |
 
 ## Content
 
