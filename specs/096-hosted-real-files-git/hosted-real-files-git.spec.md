@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: Draft
+**Status**: Approved by Peter on 2026-12-01 ("specification is approved."). Amended the same day for his choice "Keep the sign-in page locally" on the decision card "Choose how a person signs in to a local workspace", made just before the approval: user story 10, FR-050 to FR-057 and SC-014 to SC-016
 
 **Input**: Peter, 2026-12-01: "Can you make a plan on what is needed to start working with real files in real git repositories? But still keep a setup that can be showcased online, like we are doing now?", and on the plan that followed: "proceed with the plan". His rulings on that plan are quoted where a requirement rests on one.
 
@@ -28,6 +28,7 @@ This specification calls the concept running on example data in the page **the s
 | A8 | Linked repositories as files of the project | FR-038 to FR-041 |
 | A9 | A place for what cannot be in a repository | FR-042 to FR-044 |
 | A10 | Starting a real workspace safely | FR-045 to FR-049 |
+| A11 | Signing in to a real workspace | FR-050 to FR-057 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -182,9 +183,28 @@ Someone who has never used the concept starts it on their own clone with one act
 
 **Acceptance Scenarios**:
 
-1. **Given** a clone and the instructions, **When** a new person follows them, **Then** the project is open in their browser without an error or a step the instructions leave out.
+1. **Given** a clone and the instructions, **When** a new person follows them, **Then** they have made their account, signed in, and have the project open in their browser without an error or a step the instructions leave out.
 2. **Given** a running real workspace, **When** a page of any other origin tries to use it, **Then** it is refused.
 3. **Given** a running real workspace, **When** anything asks it for a file outside the folders it was given, **Then** it is refused.
+
+---
+
+### User Story 10 - Sign in to a real workspace (Priority: P2)
+
+A person who starts a real workspace meets the sign-in page they know from the showcase. The first time, they make their account there. After that they sign in with its email and password, and until they have, nothing of any project is shown.
+
+**Why this priority**: Peter chose it: "Keep the sign-in page locally". An account then is more than a name: a real workspace keeps its password and checks it, and a person who forgot it needs a way back.
+
+**Independent Test**: start a real workspace on a computer that never ran it and make an account. Sign out, try a wrong password, then the right one. Set a new password as someone who forgot theirs, and sign in with it. Look for the password in every file the real workspace wrote.
+
+**Acceptance Scenarios**:
+
+1. **Given** a computer with no account, **When** a real workspace is started, **Then** the person is asked to make the first account and is signed in with it.
+2. **Given** an account, **When** its email and password are given on the sign-in page, **Then** the person is signed in and sees their own projects and settings.
+3. **Given** a wrong email or a wrong password, **When** the person submits, **Then** they are refused with one message that does not say which of the two was wrong, and nothing of a project is shown.
+4. **Given** a person who is not signed in, **When** any page of a real workspace is opened by its address, **Then** the sign-in page is shown instead.
+5. **Given** a person who forgot their password, **When** they follow what the sign-in page says, **Then** they set a new one from that computer and their projects and settings are as they were.
+6. **Given** a signed-in person, **When** they sign out, **Then** every open window of that real workspace shows the sign-in page.
 
 ---
 
@@ -195,7 +215,9 @@ Someone who has never used the concept starts it on their own clone with one act
 - A settings file two people changed merges without a conflict when they added different items; when it does conflict, it is a conflict like any other and an error until resolved.
 - A project opened at a tag, or with a detached HEAD, can be browsed; what cannot be done there says why.
 - A repository with no remote, or a branch with no upstream, can be committed to; update and push say what is missing.
-- A remote that refuses the person's credentials says so in git's own words; the IDE asks for no password and keeps none.
+- A remote that refuses the person's credentials says so in git's own words; the IDE asks for no password or token of a remote and keeps none. The password of an account (FR-050) is never used for a remote.
+- Two accounts on one computer that open the same clone see the same files and the same git state, and each their own list of projects and their own settings.
+- Many wrong passwords in a row are answered ever more slowly; the account is not locked for good.
 - The same project open in two browser windows shows each window the other's changes.
 - The real workspace stops while a page is open: the page says so, keeps unsaved text, and goes on when it is back.
 - A very large folder is not read until it is expanded, and a very long log is read a part at a time.
@@ -285,6 +307,17 @@ Someone who has never used the concept starts it on their own clone with one act
 - **FR-048** (A10): Nothing a page sends **MUST** be able to make the real workspace run a program or a git action other than those this specification names, and no hook of a repository may be run by merely opening or browsing it.
 - **FR-049** (A10): Which of the two a person is in, the showcase or a real workspace, **MUST** follow from how they opened it, and a page **MUST NOT** say of itself that it is a mockup or shows example data.
 
+**Signing in to a real workspace**
+
+- **FR-050** (A11): A real workspace **MUST** show the concept's sign-in page, and **MUST NOT** show or change anything of a project, a file or a person's settings until a person has signed in with an account of that computer.
+- **FR-051** (A11): An account **MUST** have a name, an email and a password. On a computer with no account a real workspace **MUST** have the person make the first one at its first start, and a further account **MUST** be makeable from the sign-in page.
+- **FR-052** (A11): A wrong email or a wrong password **MUST** be refused with one message on the sign-in page that does not say which of the two was wrong. Repeated wrong tries **MUST** be answered more slowly, and **MUST NOT** lock an account for good.
+- **FR-053** (A11): A password **MUST NOT** be kept in a form it can be read back from, and **MUST NOT** be written to a repository, a log, an address or a page's own storage. What a real workspace keeps to check it is kept with the account, in the system folders of FR-043.
+- **FR-054** (A11): A person who forgot their password **MUST** be able to set a new one. Doing so **MUST** need access to the computer itself and not only to a page, **MUST** end every sign-in of that account, and **MUST** leave the account's projects and settings as they were.
+- **FR-055** (A11): "Keep me signed in on this computer" **MUST** hold as it reads: with it, the person is still signed in at the next start in that browser; without it, the sign-in ends with the browser's session. Signing out **MUST** end it at once, in every window.
+- **FR-056** (A11): A way of signing in that a real workspace cannot carry out, as single sign-on and signing in with a git provider are, **MUST NOT** be offered there. The showcase keeps every way it offers today (FR-002).
+- **FR-057** (A11): Signing in to a real workspace and git's credentials (FR-037) **MUST** stay apart: an account's password is never sent to a remote, and signing in gives no access to a remote the person's own git does not have.
+
 ### Key Entities
 
 - **The showcase**: the concept on example data in the page, as it is online.
@@ -295,7 +328,7 @@ Someone who has never used the concept starts it on their own clone with one act
 - **A link**: an item that names another repository, a branch or tag and a root folder, and shows that folder's content read-only.
 - **An error**: something wrong in a project's files, shown in the error panel, that disables the files it touches.
 - **A changelist, the shelf, a branch, a commit**: as a JetBrains IDE has them.
-- **An account, its projects, its settings**: what belongs to a person and to no repository, kept in the system's folders.
+- **An account, its projects, its settings**: what belongs to a person and to no repository, kept in the system's folders. An account has a name, an email and a password, and is what a person signs in to a real workspace with.
 
 ## Success Criteria *(mandatory)*
 
@@ -311,15 +344,21 @@ Someone who has never used the concept starts it on their own clone with one act
 - **SC-008**: After each of twenty git actions of at least eight different kinds, a terminal's git reports the same branch, changes and log the IDE shows.
 - **SC-009**: Every error of FR-026, made on purpose, is in the error panel and disables exactly the files it touches; after the repair it is gone and they are enabled.
 - **SC-010**: A request from a page of another origin, a request for a file outside the given folders, and a request for a git action this specification does not name are each refused, in every case tried.
-- **SC-011**: A person who never used the concept has a project of their own repository open within five minutes of starting the instructions, with no error.
+- **SC-011**: A person who never used the concept has a project of their own repository open within five minutes of starting the instructions, making their account included, with no error.
 - **SC-012**: After a session of opening projects and changing settings, `git status` in every repository shows nothing but what the person changed in its projects.
 - **SC-013**: A repository with ten thousand commits and a folder with ten thousand files open and stay usable: the first screen of the log and of the Explorer shows within two seconds.
+- **SC-014**: A wrong email, a wrong password and a page opened by its address without a sign-in each show the sign-in page and nothing of a project, in every case tried.
+- **SC-015**: After making accounts, signing in and setting a new password, a search of every file a real workspace wrote, its logs and the repositories included, finds none of the passwords used.
+- **SC-016**: A person who forgot their password is signed in again with a new one within two minutes of starting what the sign-in page says, with their projects and settings as they were.
 
 ## Assumptions
 
 - "Proceed with the plan" is read as: carry out the plan as it stands with Peter's rulings on it, starting with this specification. The technical plan and the tasks follow only after Peter approves the specification.
-- The first real workspace runs on the person's own computer. A workspace that is hosted online for others, with sign-in at a git provider and walls between people, is left to a later feature. Peter has a decision card on this; another answer changes FR-045 and FR-046 and is applied as an amendment.
-- On their own computer a person is not asked to sign in to a real workspace: there is one account, the person at that computer, made at first start. The sign-in pages stay in the showcase as they are. Peter has a decision card on this as well.
+- The first real workspace runs on the person's own computer: Peter chose "A local program" on the decision card (2026-12-01). A workspace that is hosted online for others, with sign-in at a git provider and walls between people, is left to a later feature.
+- On their own computer a person signs in to a real workspace with the concept's sign-in page: Peter chose "Keep the sign-in page locally" on the decision card (2026-12-01), over one account per computer user without a sign-in. It is read as the card said it: accounts with a password that the real workspace keeps and checks, which brings keeping a password safely and setting a new one into this feature (FR-050 to FR-057). The showcase's own sign-in stays as it is.
+- A real workspace sends no email, so a new password is set on the computer itself and not through a message to the account's address. The plan says by which action.
+- The Workspace field of the sign-in page names the real workspace of that computer. The plan says what it shows there.
+- Signing in on one's own computer keeps apart the accounts of people who share it and keeps a page from being used unasked; it does not keep the files of a clone from someone who can read the disk.
 - Documents in formats other than text: Peter's ruling is "For now nothing, if it is text it is visualized as text. tools for other formats will become enabled later on." It is read as holding for a real workspace only. The showcase keeps every tool it has (FR-002), working on the example's data as today, so a document of the example can show with its tool in the showcase and as text in a real workspace until its tool is enabled there.
 - "Store the right data in the git repository" is read as: the example's files hold each document in the shape its tool reads in the showcase today. A file of the example may therefore not yet be in the format its ending names; that changes format by format with the later features that enable the tools.
 - The relation between a folder's `.adp` file and FBL's `.adp` registration is not settled here. Peter's ruling is "Not yet." Both stay as they are.
