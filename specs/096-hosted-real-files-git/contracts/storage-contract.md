@@ -66,7 +66,7 @@ Unchanged in its calls. In a real workspace the shared view, layout, flows and n
 
 | Call or message | Change |
 | --- | --- |
-| `Problem` | Adds `paths` (the files it touches), `disables` (true for an error of the project's files, FR-025), `code` (which error of [project-on-disk.md](project-on-disk.md) section 8) and `action` (a label and a call that repairs it, where there is one) |
+| `Problem` | Adds `paths` (the files it touches), `disables` (true for an error of the project's files, FR-025), `code` (which error of [project-on-disk.md](project-on-disk.md) section 9) and `action` (a label and a call that repairs it, where there is one) |
 | `Validate` | In a real workspace: reads the project's files again |
 | `Run` | In a real workspace: refused, with the words that nothing is connected to start it on |
 

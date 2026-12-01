@@ -35,13 +35,13 @@ atlas-platform/                     the root folder
 | File | Holds | In git |
 | --- | --- | --- |
 | `.adp` | The shared settings of the folder's element (section 3) | Committed |
-| `.user.adp` | What one person set for themselves there (section 5) | Ignored |
+| `.user.adp` | What one person set for themselves there (section 6) | Ignored |
 | `preview.cache` | What a tool keeps to show the folder faster | Ignored |
 
 A project's root folder **MUST** also hold:
 
 - `.gitignore`, with the lines `.user.adp` and `preview.cache`. A program that makes a project writes them; a program that opens one without them reports it as a warning and writes nothing (FR-012).
-- `.gitattributes`, with the line `.adp text eol=lf merge=union` (section 6).
+- `.gitattributes`, with the line `.adp text eol=lf merge=union` (section 7).
 
 ## 3. `.adp`: the settings of a folder element
 
@@ -55,14 +55,32 @@ A YAML 1.2 document, in UTF-8 without a byte order mark, with LF line endings, e
 | `icon` | An icon chosen in place of the icon of its kind | When chosen |
 | `view` | `logical` or `files`: how the folder shows to everyone | When not `logical` |
 | `showAllFiles` | Whether the files git ignores show too | When `true` |
-| `accepts` | The kinds the level takes | When the level says so itself |
-| `link` | For a link only: `repository`, `ref`, `root` (section 7) | For a link |
+| `accepts` | The kinds the level takes, as a list on the key's own line | When the level says so itself |
+| `link` | For a link only: `repository`, `ref`, `root` (section 8) | For a link |
 | `children` | The elements of the level (section 4) | When it has any |
-| `canvas` | `layout`, `flows` and `notes` of the level's canvas | When it has any |
+| `canvas` | What is on the level's canvas: places, arrows and notes (section 5) | When it has any |
 
-The JSON Schema of each kind's `.adp` is the `tools-settings-schema.json` in that tool's folder, with what the kinds share in `tools-settings-common-schema.json`; a reader **MUST** check a file against the schema of the kind it names. A key the schema does not know **MUST** be kept as it is when the file is written again.
+The JSON Schema of each kind's `.adp` is the `tools-settings-schema.json` in that tool's folder, with what the kinds share in `tools-settings-common-schema.json`; a reader **MUST** check a file against the schema of the kind it names. A key the schema does not know is an error (section 9): a program does not guess what it means, and does not write a file it cannot read whole.
+
+Lines of comment before the first key are kept when a program writes the file. A comment anywhere else is not.
 
 A writer **MUST** write a key only when the table says so, **MUST** keep the order of the keys, and **MUST NOT** change a file when nothing it holds changed (FR-021).
+
+Every line of the file is whole by itself: a key with its value, a key that starts a list, or one entry of a list between braces. Only `link` has lines below it, and it has no list. A text is written between double quotes on its line, with a line end in it as `\n`. This is what lets git merge the file line by line (section 7): a line that is whole stays readable wherever a merge puts it.
+
+```yaml
+id: 0a1b2c3d4e5f6a7b8c9d0e1f2
+name: "Data"
+kind: adp/structure-area@0.0.1
+accepts: [adp/data-pipeline, adp/analysis-query]
+children:
+  - { id: 0c5f1d3e8a9b47d2a6e0f1b2c, folder: meter-readings }
+  - { id: 0b7e2a4c9d1f43e8b5a6c7d8e, file: outage-report.sql, name: "Outage report", kind: adp/analysis-query@0.0.1 }
+canvas:
+  - { place: 0c5f1d3e8a9b47d2a6e0f1b2c, x: 0, y: 95 }
+  - { from: 0c5f1d3e8a9b47d2a6e0f1b2c, to: 0b7e2a4c9d1f43e8b5a6c7d8e }
+  - { note: 0d4e5f6a7b8c9d0e1f2a3b4c5, by: "Priya Nair", at: "2026-11-30T16:05:00Z", colour: yellow, box: { x: 300, y: -75, width: 250, height: 176 }, text: "**Before the release**\n- [ ] Tariff classes" }
+```
 
 ## 4. `children`: the elements of a level
 
@@ -95,24 +113,43 @@ What is on disk and not in the list:
 
 An element kept inside the file of another, as an entity type in the file of its model, has no entry. It is addressed as `<file>#<name>` and is read from that file by its tool.
 
-## 5. `.user.adp`: what one person set
+## 5. `canvas`: what is on the canvas of a level
 
-A YAML document with the same rules of writing. Its keys: `view` and `showAllFiles`, where the person's differ from the shared ones, and `canvas.layout`, the places the person gave the elements where they differ from the shared layout. Its schema is `#/$defs/userSettings` of the kind's schema. It is never committed (FR-023).
+A YAML list in block style, each entry one line in flow style, in the order the entries were put there. There are three forms of entry:
 
-## 6. Merging
+| Form | For | Keys |
+| --- | --- | --- |
+| A place | Where an element of the level is | `place`: the element's id, `x`, `y` |
+| An arrow | A flow from one element of the level to another | `from` and `to`: the ids of the two |
+| A note | A note for everyone who opens the level | `note`: the note's own id, `by`, `at`, `colour`, `box` with `x`, `y`, `width` and `height`, and `text`: its Markdown |
 
-`.adp` files are merged with git's own `union` merge: where two sides added lines at the same place, both are kept. Two people who each add an element to a level therefore merge without a conflict (FR-021).
+A writer changes the line of the entry that changed, and adds a new entry as the last line of the list.
 
-A union merge can leave what neither side wrote. A reader **MUST** read it as follows, and a writer **MUST** write the file clean at its next change:
+## 6. `.user.adp`: what one person set
+
+A YAML document with the same rules of writing. Its keys: `view` and `showAllFiles`, where the person set them for this level, and `canvas`, with the places the person gave the elements for themselves and no other form of entry. Its schema is `#/$defs/userSettings` of the kind's schema. It is never committed (FR-023).
+
+## 7. Merging
+
+`.adp` files are merged with git's own `union` merge: where two sides changed the same place, the lines of both are kept. Two people who each change a level therefore merge without a conflict (FR-021).
+
+A union merge can leave what neither side wrote: a list twice, an entry under the other list, the lines between two changes twice. Since every line is whole by itself, all of it can be read. A reader **MUST** read it as follows, and a writer **MUST** write the file clean at its next change:
 
 | Found | Read as |
 | --- | --- |
-| The same `children` entry twice, letter for letter | One entry |
-| A key of `canvas.layout` twice | The last one |
-| A note with the same `id` twice | The last one |
-| Any other key twice, two different entries with one `id`, or a document that is not YAML | An error (section 8) |
+| `children` or `canvas` more than once | One list each, in the order of the file |
+| An entry under the other list | What it is by its keys: `folder` or `file` an element, `place` a place, `from` an arrow, `note` a note |
+| The same entry twice | One entry |
+| The place of one element twice | The last one, where the first was |
+| A note with one id twice, with another text, colour or box | Two notes: the later one under an id made from what it holds, so that neither person's words are lost |
+| Two different entries of one element | An error (section 9) |
+| Any other key twice, an entry that is none of the forms, or a document that is not YAML | An error (section 9) |
 
-## 7. A link
+A merge cannot tell a line one person changed from the line as it was, where the other person added a line right beside it: it keeps both. For an element that is the error of two different entries, which a person repairs by taking the old line out; for a place one of the two holds; for a note both show, and a person deletes the old one. Git by itself would have stopped at a conflict in each of these.
+
+`hosted/test/merge/two-clones.mjs` measures this section with git itself (research R6).
+
+## 8. A link
 
 A link is a folder element of the kind `adp/structure-link@0.0.1`. Its `.adp` has no `children` and no `canvas`, and has:
 
@@ -131,7 +168,7 @@ link:
 
 What shows under a link is what the `.adp` in that root folder holds, as a project is read. It is read-only. A link **MUST NOT** lead to a folder that holds, or is held by, the project's own root folder at the same commit, directly or through another link.
 
-## 8. Errors
+## 9. Errors
 
 Each of these is an error of the files it names. A program shows it in the error panel, and changes none of those files until it is gone (FR-024 to FR-026):
 
@@ -149,6 +186,6 @@ Each of these is an error of the files it names. A program shows it in the error
 
 A text file's error is repaired in the text itself: the error panel opens such a file as text, which is how a settings file is repaired too, or resolves it as a conflict where it is one. Nothing else writes it.
 
-## 9. Examples
+## 10. Examples
 
 The projects under `hosts/_experiments/hosted/examples/` are the examples of this form, and the showcase is built from them. A unit test reads each, checks every `.adp` and `.user.adp` against its schema, and holds that a project read and written again is byte for byte the same.

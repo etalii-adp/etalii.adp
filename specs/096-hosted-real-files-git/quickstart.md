@@ -18,11 +18,11 @@ npm run check
 ```powershell
 npm test
 node test/e2e/record.mjs dist test/out/after.json
-node test/e2e/diff.mjs test/golden/stable.json test/out/after.json
+node test/e2e/diff.mjs test/golden/stable.json.br test/out/after.json
 ```
 
 - `npm test` passes: the unit tests and the walk of the pages on every backend.
-- `diff.mjs` reports no difference but the ones the plan lists: the commits and branches of the git views, and what the Properties say of the four linked components' repository.
+- `diff.mjs` reports no difference but the ones the plan lists: the commits and branches of the git views, what the Properties say of the four linked components, and the text of an `.adp` or `.user.adp` file.
 - `git status` shows that the build wrote nothing into `examples/`.
 
 ## 2. The Atlas example opens from a clone (SC-003, SC-011)
@@ -74,7 +74,7 @@ node test/errors/make.mjs C:\temp\adp-errors
 npm run workspace -- C:\temp\adp-errors
 ```
 
-- The script writes a project with one of each error of [contracts/project-on-disk.md](contracts/project-on-disk.md) section 8.
+- The script writes a project with one of each error of [contracts/project-on-disk.md](contracts/project-on-disk.md) section 9.
 - Each is a row in the error panel, with its files. Each of those files is shown and cannot be changed by its tool.
 - Repairing a file in a text editor takes its row away within two seconds, and the file can be changed again.
 
