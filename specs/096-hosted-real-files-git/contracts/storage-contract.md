@@ -10,7 +10,7 @@ Every change is answered by the storage in the page and by the workspace program
 | --- | --- |
 | `Hello.session`: the token of a sign-in, empty before one | FR-050: nothing of a project without a sign-in |
 | A connection without a good session is answered only by `Identity/Read`, `SignIn`, `CreateAccount` and `ResetPassword`; every other call is refused with code `signed-out` | FR-050 |
-| An event of the solution store goes only to a connection that holds its level open | FR-013 to FR-015 |
+| An event of the solution store goes to every connection, with the items of the levels that connection holds open and no others | FR-013 to FR-015 |
 | An event `Identity` with `signed_out` ends a session on every connection that has it | FR-055 |
 
 ## Identity
