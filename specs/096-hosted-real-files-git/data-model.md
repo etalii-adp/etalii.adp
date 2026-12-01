@@ -53,7 +53,8 @@ What the feature keeps, where each thing is kept, and the rules it is held to. T
 
 ### Link
 
-- An item of the kind `adp/structure-link`: a repository (or the project's own), a branch or tag, a root folder (FR-038).
+- An element whose `.adp` is of the kind `adp/structure-link`: a repository (or the project's own), a branch or tag, a root folder (FR-038).
+- **How it shows**: as the element the `.adp` in that root folder is, of that element's kind and with what it takes; its id, its name and an icon chosen for it are the link's own.
 - **What is under it**: the project in that root folder, read-only, each item marked with the link it comes through (FR-039, FR-040).
 - **For git**: a root of its own (FR-041).
 - **States**: followed; cannot be followed (an error, with why); leads back to its own project (an error).
