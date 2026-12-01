@@ -1,7 +1,7 @@
 # Tasks: Wardley maps read from their DISL definition and their FBL binding
 
 **Input**: [plan.md](plan.md), [standalone-wardley-map-disl-fbl.spec.md](standalone-wardley-map-disl-fbl.spec.md) and the spec-workflow [tasks.md](https://github.com/etalii-adp/etalii.adp.ide.standalone/blob/bd7e2ea95b8e4195bf6f8d97f7aede9ab4dc3ad8/.spec-workflow/specs/wardley-map-disl-fbl/tasks.md), read at standalone commit `bd7e2ea`, whose task numbers are kept in brackets.
-**Status**: 10 of 13 tasks done when migrated. A task is ticked here once its standalone pull request is merged. Implementation logs written in spec-workflow are copied to [implementation-logs/](implementation-logs/); a task finished after the migration records its log there as a Markdown file of the same shape.
+**Status**: 13 of 13 tasks done; the specification was completed on 2026-11-03. A task is ticked here once its standalone pull request is merged. Implementation logs written in spec-workflow are copied to [implementation-logs/](implementation-logs/); a task finished after the migration records its log there as a Markdown file of the same shape.
 
 ## Tasks Document
 

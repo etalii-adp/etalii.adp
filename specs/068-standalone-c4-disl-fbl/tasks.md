@@ -1,7 +1,7 @@
 # Tasks: C4 diagrams read from their DISL definitions and their FBL binding
 
 **Input**: [plan.md](plan.md), [standalone-c4-disl-fbl.spec.md](standalone-c4-disl-fbl.spec.md) and the spec-workflow [tasks.md](https://github.com/etalii-adp/etalii.adp.ide.standalone/blob/bd7e2ea95b8e4195bf6f8d97f7aede9ab4dc3ad8/.spec-workflow/specs/c4-disl-fbl/tasks.md), read at standalone commit `bd7e2ea`, whose task numbers are kept in brackets.
-**Status**: 12 of 17 tasks done when migrated. A task is ticked here once its standalone pull request is merged. Implementation logs written in spec-workflow are copied to [implementation-logs/](implementation-logs/); a task finished after the migration records its log there as a Markdown file of the same shape.
+**Status**: 17 of 17 tasks done; the specification was completed on 2026-11-02. A task is ticked here once its standalone pull request is merged. Implementation logs written in spec-workflow are copied to [implementation-logs/](implementation-logs/); a task finished after the migration records its log there as a Markdown file of the same shape.
 
 ## Tasks Document
 

@@ -2,7 +2,7 @@
   "workflow": "speckit",
   "specName": "C4 diagrams read from their DISL definitions and their FBL binding",
   "branch": "features/c4-disl-fbl in etalii.adp.ide.standalone, one pull request per task into its develop",
-  "status": "implementing",
+  "status": "completed",
   "currentStep": "implement",
   "history": [
     {
@@ -121,9 +121,16 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-10-31T00:30:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-02T00:00:00.000Z"
     }
   ],
   "intent": "Migrated from the spec-workflow specification of etalii.adp.ide.standalone (commit bd7e2ea), which stopped using spec-workflow on 2026-10-31",
-  "last_action": "Migrated to Spec Kit on 2026-10-31 with 12 of 17 tasks done",
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-02)",
   "telemetryInstanceId": "12053693-074f-4bdd-a466-da18eda39a02"
 }

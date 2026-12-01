@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-23
 
-**Status**: Implemented (desktop host pull requests 184 and 223, merged 2026-11-29)
+**Status**: Completed (2026-11-29). Every task in [tasks.md](tasks.md) is ticked. Implemented (desktop host pull requests 184 and 223, merged 2026-11-29).
 
 **Input**: Peter's choice of 2026-11-22 on a decision card of spec 035, T132 ("type by type, with a spec of its own for the editors' runtime and DISL 0.9"): the five editors' descriptions are validated against their cases, as the diagrams' are, so that T132 can hold every one of the 36 descriptions to its cases. The second half of that card, the diagram descriptions the desktop runtime cannot lower, turned out to need no specification of its own: the Sankey diagram's `layout.value` is spec 077's item T10, and the agent activity diagram's hooks read `attribute` where DISL §9.2 names it `event.attribute`, a correction of the description that spec 035's T132 makes.
 

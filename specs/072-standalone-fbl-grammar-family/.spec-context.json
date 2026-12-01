@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "The FBL library reads the grammar family",
   "branch": "features/fbl-grammar-family in etalii.adp.ide.standalone, one pull request per task into its develop",
-  "status": "ready-to-implement",
-  "currentStep": "tasks",
+  "status": "completed",
+  "currentStep": "implement",
   "history": [
     {
       "step": "specify",
@@ -39,10 +39,17 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-10-31T11:32:21.310Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-01T00:00:00.000Z"
     }
   ],
   "intent": "Migrated from the spec-workflow specification of etalii.adp.ide.standalone (commit bd7e2ea), which stopped using spec-workflow on 2026-10-31",
-  "last_action": "Amended (split slot, Peter 2026-10-31), planned and split into 8 tasks on 2026-10-31",
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-01)",
   "telemetryInstanceId": "533268b1-01a0-4ecd-aefb-fcf441fa5d07",
   "workingBranch": "features/072-standalone-fbl-grammar-family"
 }

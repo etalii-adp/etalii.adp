@@ -3,8 +3,8 @@
   "specName": "091-vscode-timeline",
   "branch": "091-vscode-timeline",
   "selectedAt": "2026-11-24T23:20:00.000Z",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -40,7 +40,15 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-11-25T00:40:54.386Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-26T00:00:00.000Z"
     }
   ],
-  "workingBranch": "claude/project-thread-bp4mae"
+  "workingBranch": "claude/project-thread-bp4mae",
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-26)"
 }

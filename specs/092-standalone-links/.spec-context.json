@@ -3,8 +3,8 @@
   "specName": "092-standalone-links",
   "branch": "092-standalone-links",
   "selectedAt": "2026-11-25T15:40:00.000Z",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -40,6 +40,14 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-11-25T15:50:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-26T00:00:00.000Z"
     }
-  ]
+  ],
+  "last_action": "Closed on 2026-12-01: every task in tasks.md ticked, its pull requests merged (completed 2026-11-26)"
 }

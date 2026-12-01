@@ -2,7 +2,7 @@
 id: feature-091-vscode-timeline
 type: task-spec
 title: "091 The Timeline in VS Code, as the Standalone One"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-11-24
 
-**Status**: Implemented on 2026-11-25 (approved by Peter the same day; see [plan.md](../../specs/091-vscode-timeline/plan.md) and [tasks.md](../../specs/091-vscode-timeline/tasks.md)). The standalone re-bundle, T003, waits for the standalone links spec
+**Status**: Completed (2026-11-26). Every task in [tasks.md](../../specs/091-vscode-timeline/tasks.md) is ticked. Implemented on 2026-11-25 (approved by Peter the same day; see [plan.md](../../specs/091-vscode-timeline/plan.md) and [tasks.md](../../specs/091-vscode-timeline/tasks.md)). The standalone re-bundle, T003, was ticked with spec 092 on 2026-11-26.
 
 **Input**: Peter, 2026-11-24, asked for spec 089's links in the VS Code host ("implement this also in the VS Code host") and, on a decision card the same day, chose "Bring the timeline too" when told that VS Code has no timeline. The coordinator added that the Marvel examples of the standalone host (#827) come with it. The work follows the causal loop diagram's ([spec 081](../../specs/081-vscode-causal-loop-diagram/vscode-causal-loop-diagram.spec.md)) and the dependency graph's ([spec 088](../../specs/088-vscode-dependency-graph/vscode-dependency-graph.spec.md)): an inventory of the differences, each traced to a requirement, confirmed before anything is built.
 

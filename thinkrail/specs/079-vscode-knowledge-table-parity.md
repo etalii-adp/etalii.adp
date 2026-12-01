@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-11-21
 
-**Status**: Approved 2026-11-21
+**Status**: Completed (2026-11-22). Every task in [tasks.md](../../specs/079-vscode-knowledge-table-parity/tasks.md) is ticked. Approved 2026-11-21.
 
 **Input**: Peter, 2026-11-21: "The implementation of the knowledge designer differs from the VS code one to the standalone one. A lot of aspects are not implemented or wrongly positioned. Make an inventory of the differences (the standalone version is the better one) + a correctly proposal." The inventory found 32 differences; on a decision card the same day Peter chose to close all 32, cross-file relations included. This feature covers the 29 that need no second file; [spec 080](../../specs/080-vscode-knowledge-cross-file-relations/vscode-knowledge-cross-file-relations.spec.md) covers the three that do.
 
