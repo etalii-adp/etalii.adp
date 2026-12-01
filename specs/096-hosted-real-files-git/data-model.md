@@ -41,7 +41,7 @@ What the feature keeps, where each thing is kept, and the rules it is held to. T
 
 ### Level
 
-- An item that holds items. Beside the item's fields: what it takes, the order of its children, and its canvas (layout, flows, notes), shared in `.adp` and a person's own in `.user.adp`.
+- An item that holds items. Beside the item's fields: what it takes, the order of its children, and its canvas (places, arrows, notes), shared in `.adp` and a person's own places in `.user.adp`.
 - **For a connection** a level is either open or not. Open: its children were sent and its events arrive. Not open: the item says how many children it has (FR-013 to FR-015).
 
 ### Document
@@ -62,7 +62,7 @@ What the feature keeps, where each thing is kept, and the rules it is held to. T
 
 - **Fields**: which error it is, its words, the files it touches, the item it is about, whether it disables, and the action that repairs it where there is one.
 - **Life**: found when a level, a file or the repository's state is read; gone when the same read no longer finds it. It is never stored (FR-026: "without a reload").
-- The errors there are: [contracts/project-on-disk.md](contracts/project-on-disk.md) section 8.
+- The errors there are: [contracts/project-on-disk.md](contracts/project-on-disk.md) section 9.
 
 ### Git root
 

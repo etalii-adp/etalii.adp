@@ -28,14 +28,14 @@ The showcase keeps running on the storage in the page through every step, and ea
   - `src/ide/`, `src/login/`, `src/projects/`: the Explorer expands through the store; disabled items and the error panel's files; the Commit and Git parts as [contracts/git-concepts.md](contracts/git-concepts.md) has them; the sign-in page's ways, "Create your account" and "Forgot your password?"; the projects page's "Open folder" and "Clone".
   - `workspace/` (new): the program. `main.ts` (arguments, start, the browser), `http.ts` (the pages, `Host` and `Origin`), `paths.ts` (holding a path inside its folders), `system.ts` (the system's folders), `accounts.ts` (accounts, sign-ins, the start code), `project.ts` (a project read from disk), `watch.ts`, `write.ts` (prepared changes and the journal), `text.ts` (encodings and line endings), `git/` (`run.ts` with the table, one file per group of calls), `links.ts`, and `stores/` with one file per store of the contract.
   - `examples/` (new): `atlas-platform/`, `smart-charging-strategy/`, `components/<name>/`.
-  - `test/`: the contract suite on both backends; `test/git/`, `test/merge/`, `test/errors/`, `test/safety/` with the scripts [quickstart.md](quickstart.md) names; the short walk on the program; `test/golden/stable.json`, the recording of the stable state.
+  - `test/`: the contract suite on both backends; `test/git/`, `test/merge/`, `test/errors/`, `test/safety/` with the scripts [quickstart.md](quickstart.md) names; the short walk on the program; `test/golden/stable.json.br`, the recording of the stable state.
   - `README.md`, `kinds.md`, and a new `project-format.md`, which is [contracts/project-on-disk.md](contracts/project-on-disk.md) moved beside the code once it is implemented.
 - **What changes in etalii.adp outside the concept**: `.github/workflows/build.yml`, where the `hosted-experiment` job installs nothing new (git is on the runner) and a job of its own runs the large-repository checks when the program changes.
 - **What does not change**: the look of any page; the kinds and their tools in the showcase; `specifications/fbl/` and every other specification (FR-008).
 - **Tests**: written first and seen failing (R20). The checks are the concept's own: `npm run check`, `npm test`.
 - **Constraints**: reading writes nothing; the program listens on the computer itself only; no path leaves the folders it was given; no password or token of a remote is asked for; no page says it is a mockup.
 - **Performance**: SC-005 (a change shows within a second in a folder of a thousand files), SC-006 (two seconds for a change from outside), SC-013 (ten thousand commits, ten thousand files, first screen within two seconds).
-- **Unknowns, each closed by a named task**: whether git's union merge holds SC-007 in ten of ten real merges (R6); whether Node's recursive watching holds SC-006 on Windows, macOS and Linux (R11); how each git view reads in a JetBrains IDE where this session's knowledge and the IDE differ (R14); how many places of the pages read the whole hierarchy beyond the nine found (R5).
+- **Unknowns, each closed by a named task**: whether git's union merge holds SC-007 in ten of ten real merges (R6: measured in step 1, and it holds once everything a level lists is one line); whether Node's recursive watching holds SC-006 on Windows, macOS and Linux (R11); how each git view reads in a JetBrains IDE where this session's knowledge and the IDE differ (R14); how many places of the pages read the whole hierarchy beyond the nine found (R5).
 
 ## Constitution Check
 
@@ -108,12 +108,13 @@ Signing in is built with the program itself, in step 4, before the program can r
 
 ## What differs in the showcase, and why
 
-FR-002 allows the commits and the branches of the git views to differ. Two more differences follow from Peter's rulings, and no other is accepted:
+FR-002 allows the commits and the branches of the git views to differ. Three more differences follow from Peter's rulings and from making the settings files real, and no other is accepted:
 
 | Difference | Follows from |
 | --- | --- |
 | The four linked components say "this repository", a folder and a branch where they named an invented address | "next to repository name/uri and branch/tag there should also be a root folder … This will allow us to use examples (for the project as well as for the components) from the same git repository the code base lives in." |
 | A link is an item of a kind of its own, with the icon of that kind unless one is chosen | "A new .adp kind is introduced which allows to define the link to the other repository + branch/tag." |
+| The text of an `.adp` and a `.user.adp` file, where the File System view shows one: it is the real file, with each child, place, arrow and note on a line of its own. It differs from step 1 on, when the writer is built | FR-007: today that text is written to be looked at and nothing reads it back |
 
 The examples keep the icons the linked items have today as chosen icons, so the Explorer does not differ. Git gains views the showcase did not have (changelists, the shelf, branches, the difference of a file, conflicts); in the showcase they are answered by the storage in the page, as the log is today.
 
