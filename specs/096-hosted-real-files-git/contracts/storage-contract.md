@@ -1,0 +1,115 @@
+# Contract: what changes in the storage contract
+
+The storage contract is the Protocol Buffers under `hosts/_experiments/hosted/src/storage/contract/adp/storage/v1/`, one file per store. This page lists what this feature changes in it, store by store. The `.proto` files are the authority once they are written; this page is what they are written from, and a difference found while writing them is corrected here in the same change.
+
+Every change is answered by the storage in the page and by the workspace program alike (research R4). The envelope's `protocol` goes from 1 to 2.
+
+## Envelope
+
+| Change | Why |
+| --- | --- |
+| `Hello.session`: the token of a sign-in, empty before one | FR-050: nothing of a project without a sign-in |
+| A connection without a good session is answered only by `Identity/Read`, `SignIn`, `CreateAccount` and `ResetPassword`; every other call is refused with code `signed-out` | FR-050 |
+| An event of the solution store goes only to a connection that holds its level open | FR-013 to FR-015 |
+| An event `Identity` with `signed_out` ends a session on every connection that has it | FR-055 |
+
+## Identity
+
+| Call or message | Change |
+| --- | --- |
+| `IdentitySnapshot` | Adds `ways`: which of password, single sign-on and git provider the backend offers; `accounts`: whether the computer has an account yet; `fixed_workspace`: whether the Workspace field can be changed; `settings`: the signed-in person's settings that belong to no project |
+| `SignIn` | Answers `SignedIn` with `session` beside the user. A wrong email or password is refused with code `wrong`, one message for both |
+| `CreateAccount(name, email, password, start_code)` | New. Makes an account and signs it in. Refused with code `start-code` without the right code |
+| `ResetPassword(email, start_code, password)` | New. Sets a new password and ends the account's sign-ins |
+| `SetSettings(settings)` | New. Theme, font size, density, animation; told to every connection of the account as an event |
+| `SingleSignOn`, `ProviderSignIn` | Unchanged; a backend that does not offer them refuses them |
+
+## Projects
+
+| Call or message | Change |
+| --- | --- |
+| `Project` | Adds `repository` (the folder of the clone, or its address), `ref` (the branch or tag that is checked out) and `root` (the root folder in it); `path` stays as what the list shows |
+| `Add(folder, root)` | New. Enters a project that is a folder on the computer in the account's list. Refused when the root folder has no `.adp` of a solution |
+| `Clone(address, folder, ref, root)` | New. Clones a repository into a folder and enters the project |
+| `Forget(project_id)` | New. Takes a project off the list; touches no file |
+| `Create` | In a real workspace: writes the hierarchy into the folder `path` names, which must be empty, and runs `git init` when it is in no repository |
+
+## Solution
+
+| Call or message | Change |
+| --- | --- |
+| `Item` | Adds `child_count` (how many children it has, sent or not), `path` (where it is from the project's root), `entered` (false for a file nobody entered), `from_link` (the link it is read through). `children` holds ids only for a level that was sent |
+| `Read` | Answers the root and its children, never more |
+| `Expand(item_id)` | New. Answers the children of the item as `Level` and starts its events for this connection |
+| `Collapse(item_id)` | New. Ends the events for the item's level and every level below it |
+| `Reveal(item_id)` or `Reveal(path)` | New. Answers the levels from the root down to the item, each as `Level`, and holds none of them open |
+| `Find(kinds)` | New. Answers the items of those kinds, each with the names of the levels above it |
+| `Move(item_id, parent_id, before_id)` | New. Moves an item to another level or to another place in its own |
+| `Link` | Takes `root` beside the repository and the ref, and makes an item of the kind `adp/structure-link` |
+| `Link` message | Adds `root`; `repository` is `.` for the project's own repository |
+| `SolutionChanges` | Unchanged in shape: items new or changed as a whole, and the ids that are gone |
+
+## Content
+
+| Call or message | Change |
+| --- | --- |
+| `Document`, `FileText` | Add `version`: a text that changes whenever the content does. `FileText` adds `not_text` with the reason a file is not opened (not text, too large) and `read_only` |
+| `Write` | Takes `base_version`; a write on another version is refused with code `conflict` and answers the version there is |
+| `WriteFile(owner_id, path, base_version, text)` | New. Writes one file of a folder, for a kind kept as several files and for the files beside the items |
+| `Read`, `ReadFile` on a disabled file | Answer the text and `read_only`; a write is refused with code `disabled` and the error's words |
+
+## Levels
+
+Unchanged in its calls. In a real workspace the shared view, layout, flows and notes are written to the level's `.adp` and the person's own to its `.user.adp` (FR-023).
+
+## Status
+
+| Call or message | Change |
+| --- | --- |
+| `Problem` | Adds `paths` (the files it touches), `disables` (true for an error of the project's files, FR-025), `code` (which error of [project-on-disk.md](project-on-disk.md) section 8) and `action` (a label and a call that repairs it, where there is one) |
+| `Validate` | In a real workspace: reads the project's files again |
+| `Run` | In a real workspace: refused, with the words that nothing is connected to start it on |
+
+## History
+
+Unchanged in its calls. In a real workspace a step is the file changes of one command, and taking it back is refused with code `changed` and the file that changed since (FR-022).
+
+## Git
+
+The snapshot becomes one per root, and what was sent whole is read in parts. Dates are timestamps, which the page words.
+
+| Call or message | Change |
+| --- | --- |
+| `GitSnapshot` | Holds `roots`: one `GitRoot` per repository of the project (the project's own, and one per linked repository), each with its branch or detached commit, upstream, ahead and behind, the operation it is in the middle of (merge, rebase, cherry-pick, revert), its changes, and its unversioned and ignored files. The log is no longer in it |
+| `ChangedFile` | Adds `changelist`, `previous_path` for a rename, and the states deleted, renamed, unversioned and conflicted |
+| `GitCommit` | `when` and `days` become `at`, a timestamp; adds `author_email` and `full_hash` |
+| `Log(root, branch, path, author, text, after, limit)` | New. A part of the log, newest first, with what to ask the next part with |
+| `Commit(hash)` | New. A commit's files and full message |
+| `Diff(root, path, from, to)` | New. Both texts of a file between two commits, or between a commit and what is on disk |
+| `Changelists` | New calls `AddChangelist`, `RenameChangelist`, `RemoveChangelist`, `SetActiveChangelist`, `MoveToChangelist(paths, changelist)` |
+| `Commit` | Takes the files, the message, `amend`, `push`, and the root; answers git's own words when a hook refuses |
+| `Shelf` | New calls `Shelve(paths, name)`, `ReadShelf`, `Unshelve(id, paths)`, `DropShelved(id)` |
+| `Update(root, how)` | New. Fetches, then merges or rebases, with local changes set aside and put back. `Fetch` stays |
+| `Outgoing(root)` | New. The commits a push would send |
+| `Push(root, force_with_lease)` | Answers the remote's own words when it refuses |
+| `Branch` | New calls `CreateBranch(name, at, checkout)`, `Checkout(ref)`, `RenameBranch`, `DeleteBranch`, `Merge(ref)`, `Rebase(onto)`, `Compare(ref)` |
+| `CherryPick(hash)`, `Revert(hash)`, `Reset(hash, mode)` | New |
+| `Rollback(paths)` | Takes files, not one item |
+| `FileHistory(path, after, limit)`, `Annotate(path)` | New |
+| `Conflict(path)` | New. Yours, the base, theirs, and the result so far |
+| `Resolve(path, text)`, `AcceptYours(paths)`, `AcceptTheirs(paths)` | New |
+| `Continue(root)`, `Abort(root)` | New. For the operation a root is in the middle of |
+| `SetIgnored` | Unchanged: writes `.gitignore` |
+| `GitChanges` | Told when a root's state changes, by the IDE or outside it |
+
+Every call that changes a repository names its root. A call on the root of a linked repository that would change it is refused with code `read-only`.
+
+## Workbench, Agent, Catalogue
+
+- **Workbench**: unchanged. In a real workspace the window's state is kept per account and project in the system's data folder.
+- **Agent**: unchanged. In a real workspace a prompt is refused with code `not-connected`.
+- **Catalogue**: `Kind` adds `files`: whether its tool is enabled for real files. A real workspace serves every kind that keeps a document and is not enabled with the code editor as its tool (research R8), and adds the kind `adp/structure-link`.
+
+## Codes a call is refused with
+
+Added by this feature: `signed-out`, `wrong`, `start-code`, `conflict` (already there), `disabled`, `read-only`, `changed`, `outside` (a path outside the folders the program was given), `not-connected`, `git` (git refused; the message is git's own words), `busy` (a root is in the middle of an operation that has to be continued or aborted first).
