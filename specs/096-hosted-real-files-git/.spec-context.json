@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "Real Files and Real Git Repositories in the Solution IDE Concept",
+  "branch": "claude/project-thread-ds7a54",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-01T19:54:18.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-01T19:57:10.343Z"
+    }
+  ]
+}
