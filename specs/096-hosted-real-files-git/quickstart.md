@@ -96,10 +96,10 @@ On a clone of a test repository with a remote (`node test/git/make.mjs C:\temp\a
 ## 9. Safety (SC-010)
 
 ```powershell
-node test/safety/probe.mjs http://127.0.0.1:4850
+node test/safety/probe.mjs
 ```
 
-With the program running, the script tries, and each is refused:
+The script starts a program of its own, with accounts and folders of its own, and tries, and each is refused:
 
 - a WebSocket from a page of another origin, and a request with another `Host`;
 - a call of the storage before signing in;
