@@ -10,8 +10,8 @@ The calls are those of [storage-contract.md](storage-contract.md), and the git c
 
 | In a JetBrains IDE | Here | Calls |
 | --- | --- | --- |
-| A tool window "Commit" in the left dock, with the tabs "Commit", "Shelf" and "Stash" | The Commit part the concept has, in its place. The tab "Shelf" comes with the shelf (T065); the stash is not offered | `Git/Read` |
-| A toolbar over the changes: Refresh, Rollback, Show Diff, Shelve, the view options, Expand All and Collapse All | Refresh, Rollback, Expand All and Collapse All. "Show Diff" comes with the difference viewer (T071) and "Shelve" with the shelf (T065); the view options are not offered, as the changes are grouped in one way | `Git/Read`, `Rollback` |
+| A tool window "Commit" in the left dock, with the tabs "Commit", "Shelf" and "Stash" | The Commit part the concept has, in its place, with the tabs "Commit" and "Shelf" over it once something is shelved, and for as long as something is; the stash is not offered | `Git/Read`, `ReadShelf` |
+| A toolbar over the changes: Refresh, Rollback, Show Diff, Shelve Silently (Ctrl+Shift+H), the view options, Expand All and Collapse All | Refresh, Rollback, Shelve Silently, Expand All and Collapse All. "Show Diff" comes with the difference viewer (T071); the view options are not offered, as the changes are grouped in one way | `Git/Read`, `Rollback`, `Shelve` |
 | The changes are a tree: a changelist, the folders in it and their files. A changelist and a folder open and close, and each says how many files it holds ("79 files") | The same, with the item a file is of where a JetBrains IDE has its folder | |
 | Changelists: named groups of changes. One is active, shown in bold, and new changes go to it. It starts as "Changes" | The same; a changelist is the IDE's own and is kept per person and project | `AddChangelist`, `RenameChangelist`, `RemoveChangelist`, `SetActiveChangelist`, `MoveToChangelist` |
 | "Unversioned Files": files git does not track, below the changelists | The same; ticking one adds it with the commit | `Git/Read` |
@@ -44,15 +44,19 @@ The calls are those of [storage-contract.md](storage-contract.md), and the git c
 
 | In a JetBrains IDE | Here | Calls |
 | --- | --- | --- |
-| "Shelve Changes…" opens a dialog with the changes, the asked ones ticked, and a name for the shelf; the ticked changes are set aside under that name and taken out of the files | The same | `Shelve` |
-| A tab "Shelf" beside "Commit", with a toolbar (Unshelve, Expand All, Collapse All) and each shelf as its name followed in grey by how many files it holds and when it was made ("79 files, 12 minutes ago"). An opened shelf lists its files, each as its coloured name followed in grey by its folder | The same | `ReadShelf` |
+| "Shelve Changes…", in the menu of a row of the changes, opens a dialog with the changes, the asked ones ticked, and a name for the shelf, which it asks for as "Commit Message"; the ticked changes are set aside under that name and taken out of the files. A file git does not track can be shelved too, and comes back as an added one | The same; the name starts as the name of the changelist | `Shelve` |
+| "Shelve Silently" (Ctrl+Shift+H, and in the toolbar) sets the selected changes aside without asking, under the name of their changelist | The same; with no row selected, the changes of the active changelist | `Shelve` |
+| A tab "Shelf" beside "Commit", with a toolbar (Unshelve Silently, Expand All, Collapse All) and each shelf as its name followed in grey by how many files it holds and when it was made ("79 files, 12 minutes ago"). An opened shelf lists its files, each as its coloured name followed in grey by its folder | The same | `ReadShelf` |
 | "Unshelve…" (Ctrl+Shift+U) asks which changelist the changes go to, one that is there or a new one, and whether to "Remove successfully applied files from the shelf"; a file that changed meanwhile is merged, with a conflict where it must. "Unshelve Silently" (Ctrl+Alt+U) puts them into the active changelist without asking | The same | `Unshelve` |
-| A shelf that was unshelved or deleted is under "Recently Deleted", from where it is restored or deleted for good | The same | `DropShelved`, `Unshelve` |
+| "Unshelve…" and "Unshelve Silently" on one file of a shelf bring that file back and leave the others on it | The same | `Unshelve(paths)` |
+| A shelf that was unshelved or deleted ("Delete…", Del) is under "Recently Deleted", from where it is restored ("Restore") or deleted for good, which is asked first | The same | `DropShelved`, `RestoreShelved`, `Unshelve` |
 | The IDE shelves by itself before an update, as "Uncommitted changes before Update at <date and time> [<changelist>]" | The same (Update Project, below) | `Shelve` |
 
 The shelf is the IDE's own: git does not know it, and a terminal's `git stash` list does not show it.
 
-**Compared with a JetBrains IDE (T058):** on 2 December 2026, with Peter's screenshot of the Shelf tab and JetBrains' help ("Shelve or stash changes"). Corrected: the tab's toolbar and how a shelf and its files are written, the dialog of "Unshelve…" with "Unshelve Silently" beside it, "Recently Deleted", and the name of a shelf the IDE makes before an update.
+What comes back is brought back by git with what the file is now taken into account (`git apply --3way`), which leaves it in git's index: a terminal's `git status` lists it under the changes to be committed. A file whose shelved change cannot be brought back at all, such as one that is deleted already, stays on the shelf, and git's own words say why.
+
+**Compared with a JetBrains IDE (T058):** on 2 December 2026, with Peter's screenshot of the Shelf tab and JetBrains' help ("Shelve or stash changes"). Corrected: the tab's toolbar and how a shelf and its files are written, the dialog of "Unshelve…" with "Unshelve Silently" beside it, "Recently Deleted", and the name of a shelf the IDE makes before an update. With T065, from the same help page: "Shelve Silently" with its key in the toolbar of the changes, the button of the Shelf tab's toolbar as "Unshelve Silently", and the name of a shelf asked for as "Commit Message".
 
 ## Update Project
 
@@ -133,4 +137,4 @@ The shelf is the IDE's own: git does not know it, and a terminal's `git stash` l
 
 ## What a JetBrains IDE has and this feature does not offer
 
-Interactive rebase, squashing, fixing up and dropping commits, editing a commit's message, patches as files and on the clipboard, creating and pushing tags, the stash as a view, work trees, the pull requests of a git provider, and Local History. Of the Commit tool window: the commit options and checks under its gear, committing some of the changes of a file and not others, choosing another commit than the last to amend, a changelist's comment, the view options, several rows selected at once, and "Add to VCS", "Add to .gitignore" and "Delete…" in the menu of a row. None of them is offered in a form of the concept's own; each is absent until a later feature adds it as a JetBrains IDE has it.
+Interactive rebase, squashing, fixing up and dropping commits, editing a commit's message, patches as files and on the clipboard, creating and pushing tags, the stash as a view, work trees, the pull requests of a git provider, and Local History. Of the Commit tool window: the commit options and checks under its gear, committing some of the changes of a file and not others, choosing another commit than the last to amend, a changelist's comment, the view options, several rows selected at once, and "Add to VCS", "Add to .gitignore" and "Delete…" in the menu of a row. Of the shelf: renaming a shelf, the difference a shelved file holds, deleting one file of a shelf, emptying "Recently Deleted" at once, and importing and creating patches. None of them is offered in a form of the concept's own; each is absent until a later feature adds it as a JetBrains IDE has it.
