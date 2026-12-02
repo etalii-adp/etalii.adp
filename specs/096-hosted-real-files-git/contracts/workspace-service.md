@@ -72,7 +72,7 @@ sessions.yaml                              the kept sign-ins: SHA-256 of the tok
 accounts/<account id>/projects.yaml        the account's projects: the clone's folder, root, name, last opened
 accounts/<account id>/projects/<project id>/
     window.yaml                            the window's state
-    changelists.yaml                       the changelists, the changed files that were put in one, and the messages committed with
+    changelists.yaml                       the changelists, the changed files that were put in one, the messages committed with, and the branches checked out lately
     shelf.yaml                             the shelved changes: id, name, when, whether deleted, and each file with its state and patch
     shelf/<id>/<n>.patch                   the patch of one file of a shelved change
     journal/                               the file changes of this session, for Undo and for repair
@@ -110,7 +110,7 @@ The program runs `git` with these subcommands and no others (FR-048), in one pla
 | Fetch | `fetch --prune [<remote>]` | |
 | Update | `fetch --prune`, then `merge --no-edit <upstream>`, `rebase <upstream>`, or, for "Reset to the Remote Branch", `reset --hard <hash>` with the commit the upstream is at. Before it the rows of Shelving set the changes of the project aside, and after it bring them back. What came in is read with the row of what a push would send, the other way round, before the update, and the files that are another with the row of Difference between the commit before and the commit after. Before a reset the row of the changes is read for the whole repository, and the reset is refused where a changed file was not set aside, or a file git does not track is where the remote has one | |
 | Push | `push [--force-with-lease] <remote> <branch>[:<branch>]`, `push --set-upstream` for a branch with none. What goes out is read before with the row of what a push would send, and for a branch the remote does not have with that row against at most eight branches of the remote, or with the row of the log where the remote has no branch; the files of a commit with the row of Difference between it and its parent. A push that is not forced and that git refuses is followed by the row of Fetch and the row of what an update takes in: where the remote has commits the branch has not, the push was rejected, and otherwise git's words are answered. Nothing is told from git's words, which are in the person's language. A forced push that git refuses is not followed by a fetch, which would make its lease good | |
-| Branches | `branch <name> [<at>]`, `switch <name>`, `switch --detach <tag or hash>`, `branch -m`, `branch -d`, `branch -D` after the person confirmed | |
+| Branches | `branch <name> [<at>]`, `switch <name>`, `switch --detach <tag or hash>`, `branch -m`, `branch -d`, and `branch -D` where the branch has commits no other has, after which the page offers "Restore", as a JetBrains IDE does: `branch <name> <hash>` with the commit it was at | |
 | Merge, rebase | `merge --no-edit <ref>`, `rebase <ref>`, `merge --abort`, `merge --continue`, `rebase --abort`, `rebase --continue` | |
 | From a commit | `cherry-pick <hash>`, `revert --no-edit <hash>`, `reset --soft\|--mixed\|--hard <hash>`, with `--abort` and `--continue` for the first two | |
 | Shelving | `add -- <paths>` for the files git does not track, `diff --binary HEAD -- <paths>` to a patch per file, then the row of Rollback, with an added file deleted; `apply --3way <patch>` to bring a file back, where the patch is a file of the program's own in the data folder | |
@@ -119,7 +119,7 @@ The program runs `git` with these subcommands and no others (FR-048), in one pla
 | A new project | `init --quiet --initial-branch=<name>` | |
 | A project from an address | `clone -- <address> <folder>`, into a folder the person named that is empty or not there | |
 
-The commit message goes to git in a file, never as an argument. `reset --hard`, `branch -D`, `push --force-with-lease` and `clean` are carried out only after the page asked the person, as a JetBrains IDE asks.
+The commit message goes to git in a file, never as an argument. `reset --hard`, `push --force-with-lease` and `clean` are carried out only after the page asked the person, as a JetBrains IDE asks. `branch -D` is not asked for, as a JetBrains IDE does not ask: the page offers to restore the branch at the commit it was at.
 
 Git's own words are what the page shows when git refuses, with any address that holds a name or a password cut to the host. An address a repository is cloned from is one git takes in a terminal, or a folder of the computer; a transport that runs a command (`ext::`, `fd::`) is none.
 
