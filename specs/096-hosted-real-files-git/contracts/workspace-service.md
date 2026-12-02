@@ -72,10 +72,11 @@ sessions.yaml                              the kept sign-ins: SHA-256 of the tok
 accounts/<account id>/projects.yaml        the account's projects: the clone's folder, root, name, last opened
 accounts/<account id>/projects/<project id>/
     window.yaml                            the window's state
-    changelists.yaml                       the changelists and their files
+    changelists.yaml                       the changelists, the changed files that were put in one, and the messages committed with
     shelf/<id>.patch, shelf/<id>.yaml      a shelved change and what it is called
     journal/                               the file changes of this session, for Undo and for repair
 links/<hash of the address>/               the clone of a linked repository, one work tree per ref
+scratch/                                   the message of a commit, for as long as git reads it
 ```
 
 In the settings folder: `accounts/<account id>/settings.yaml`, the settings that belong to no project.
@@ -86,11 +87,12 @@ Every file is written to a temporary file and renamed, and made readable by the 
 
 ## Git: the table
 
-The program runs `git` with these subcommands and no others (FR-048). Every row runs with `-c core.quotepath=false`, `GIT_TERMINAL_PROMPT=0`, in the repository's root, with the page's values only after `--` or as a checked ref, hash or count. A row marked *reads* also runs with `-c core.fsmonitor=false` and `GIT_OPTIONAL_LOCKS=0`, so that opening and browsing run nothing of the repository and take no lock.
+The program runs `git` with these subcommands and no others (FR-048), in one place (`workspace/git/run.ts`), without a shell. Every row runs with `-c core.quotepath=false`, `GIT_TERMINAL_PROMPT=0` and `GIT_LITERAL_PATHSPECS=1`, in the repository's root, with the page's values only after `--` or as a checked ref, hash or count. A path after `--` is a file of that name and no pattern of git's. A row marked *reads* also runs with `-c core.fsmonitor=false` and `GIT_OPTIONAL_LOCKS=0`, so that opening and browsing run nothing of the repository and take no lock. A row that would open an editor runs with `-c core.editor=true`, so that git writes the message it proposes itself. What the program itself was started with of `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`, `GIT_NAMESPACE` and `GIT_PREFIX` is taken out: the repository is the one of the folder git is run in. Git's input is always ended, so that it can never wait for a person, and a git that ended before it read it is no error.
 
 | For | Runs | |
 | --- | --- | --- |
-| Finding the repository | `rev-parse --show-toplevel --git-dir --abbrev-ref HEAD` | reads |
+| Which git this is | `--version`; the program needs git 2.38 or newer, and says so in the git views where it is older or missing | reads |
+| Finding the repository | `rev-parse --show-toplevel --absolute-git-dir --git-common-dir`; the branch is read with the changes, as a repository with no commit yet has one too | reads |
 | Changes | `status --porcelain=v2 -z --branch --untracked-files=all -- <root>` | reads |
 | Ignored files | `status --porcelain=v2 -z --ignored=matching -- <folder>`, `check-ignore -z --stdin` | reads |
 | Branches and tags | `for-each-ref --format=<fixed> refs/heads refs/remotes refs/tags` | reads |
@@ -101,9 +103,9 @@ The program runs `git` with these subcommands and no others (FR-048). Every row 
 | Annotate | `blame --porcelain <ref> -- <path>` | reads |
 | What a push would send | `log -z --format=<fixed> <upstream>..<branch>` | reads |
 | A merge before it is made | `merge-tree --write-tree --name-only <ours> <theirs>` | reads |
-| Checking a name | `check-ref-format --branch <name>` | reads |
+| Checking a name | `check-ref-format --branch <name>`; git says no with code 128 and its own words | reads |
 | Commit | `add -- <paths>`, `commit -F <file> [--amend] --only -- <paths>` | |
-| Rollback | `restore --source=HEAD --staged --worktree -- <paths>`, `clean -f -- <unversioned paths>` | |
+| Rollback | `restore --source=HEAD --staged --worktree -- <paths>`; `rm --cached --quiet -- <paths>` for a file that was added and never committed, which stays as a file git does not track, as in a JetBrains IDE. A file git does not track has nothing to roll back; `clean -f -- <unversioned paths>` is in the table for deleting one | |
 | Fetch | `fetch --prune [<remote>]` | |
 | Update | `fetch`, then `merge --no-edit <upstream>` or `rebase <upstream>` | |
 | Push | `push [--force-with-lease] <remote> <branch>[:<branch>]`, `push --set-upstream` for a branch with none | |
@@ -112,13 +114,15 @@ The program runs `git` with these subcommands and no others (FR-048). Every row 
 | From a commit | `cherry-pick <hash>`, `revert --no-edit <hash>`, `reset --soft\|--mixed\|--hard <hash>`, with `--abort` and `--continue` for the first two | |
 | Shelving | `diff --binary HEAD -- <paths>` to a patch, then the row of Rollback; `apply --3way <patch>` to bring it back | |
 | Conflicts | `show :1:<path>`, `:2:<path>`, `:3:<path>` (reads); `add -- <path>` when resolved; `checkout --ours\|--theirs -- <path>` | |
-| A linked repository | `clone --no-checkout <address> <folder>`, `worktree add <folder> <ref>`, `fetch`, in the system's data folder only | |
-| A new project | `init` | |
-| A project from an address | `clone <address> <folder>`, into a folder the person named that is empty or not there | |
+| A linked repository | `clone --no-checkout -- <address> <folder>`, `worktree add <folder> <ref>`, `fetch`, in the system's data folder only | |
+| A new project | `init --quiet --initial-branch=<name>` | |
+| A project from an address | `clone -- <address> <folder>`, into a folder the person named that is empty or not there | |
 
 The commit message goes to git in a file, never as an argument. `reset --hard`, `branch -D`, `push --force-with-lease` and `clean` are carried out only after the page asked the person, as a JetBrains IDE asks.
 
-Git's own words are what the page shows when git refuses, with any address that holds a name and a password cut to the host.
+Git's own words are what the page shows when git refuses, with any address that holds a name or a password cut to the host. An address a repository is cloned from is one git takes in a terminal, or a folder of the computer; a transport that runs a command (`ext::`, `fd::`) is none.
+
+The state of a repository is read with the rows that read, when a project is opened and again a moment after anything says it may be another: a file of the project that changed, a command of the program, and git's own folder, which is watched (`HEAD`, the index, what an operation leaves, and the folders of the branches and tags), so that what git did in a terminal shows (research R11). What the repository is in the middle of is read from the files git leaves for it (`MERGE_HEAD`, `rebase-merge`, `rebase-apply`, `CHERRY_PICK_HEAD`, `REVERT_HEAD`), and when it was last fetched from the moment `FETCH_HEAD` was written.
 
 ## Signing in
 
