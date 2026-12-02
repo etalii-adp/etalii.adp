@@ -89,6 +89,7 @@ The snapshot becomes one per root, and what was sent whole is read in parts. Dat
 | Call or message | Change |
 | --- | --- |
 | `GitSnapshot` | Holds `roots`: one `GitRoot` per repository of the project (the project's own, and one per linked repository), each with its branch or the tag or commit that is checked out where none is, upstream, ahead and behind, the operation it is in the middle of (merge, rebase, cherry-pick, revert), its changes, and its unversioned and ignored files, the message of the commit that is checked out (`last_message`, which an amended commit starts from), when it was last fetched, and why git cannot be asked where it cannot (`unavailable`). Beside the roots: the changelists and the messages the person committed with (`recent_messages`). The log is no longer in it |
+| `Read` of git | In a real workspace git is asked at the moment of the call, which is what "Refresh" in the Commit tool window does; where that finds another state than was last told, every window that has the project open is told |
 | `ChangedFile` | Adds `changelist`, `previous_path` for a rename, and the states deleted, renamed, unversioned and conflicted |
 | `GitCommit` | `when` and `days` become `at`, a timestamp; adds `author_email` and `full_hash` |
 | `Log(root, branch, path, author, text, after, limit)` | New. A part of the log, newest first, with what to ask the next part with |
@@ -102,7 +103,7 @@ The snapshot becomes one per root, and what was sent whole is read in parts. Dat
 | `Push(root, force_with_lease)` | Answers the remote's own words when it refuses |
 | `Branch` | New calls `CreateBranch(name, at, checkout)`, `Checkout(ref)`, `RenameBranch`, `DeleteBranch`, `Merge(ref)`, `Rebase(onto)`, `Compare(ref)` |
 | `CherryPick(hash)`, `Revert(hash)`, `Reset(hash, mode)` | New |
-| `Rollback(paths)` | Takes files, not one item |
+| `Rollback(files, delete_added)` | Takes files, not one item; `delete_added` says that a file that was added and never committed is deleted, where it otherwise stays as a file git does not track |
 | `FileHistory(path, after, limit)`, `Annotate(path)` | New |
 | `Conflict(path)` | New. Yours, the base, theirs, and the result so far |
 | `Resolve(path, text)`, `AcceptYours(paths)`, `AcceptTheirs(paths)` | New |
