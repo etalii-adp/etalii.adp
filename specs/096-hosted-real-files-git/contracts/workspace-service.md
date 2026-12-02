@@ -80,7 +80,7 @@ links/<hash of the address>/               the clone of a linked repository, one
 scratch/                                   the message of a commit, for as long as git reads it
 ```
 
-In the settings folder: `accounts/<account id>/settings.yaml`, the settings that belong to no project.
+In the settings folder: `accounts/<account id>/settings.yaml`, the settings that belong to no project: theme, font size, density, animation, and how "Update Project" updates where the person said not to be asked again.
 
 Every file is written to a temporary file and renamed, and made readable by the user alone where the system has that right. A project's ref is not kept: it is read from the clone whenever the list is read, so a branch that was checked out in a terminal is the one the list shows.
 
@@ -102,13 +102,13 @@ The program runs `git` with these subcommands and no others (FR-048), in one pla
 | A file at a commit | `cat-file -p <hash>:<path>` | reads |
 | Difference | `diff --no-ext-diff --no-textconv -z --name-status <from> <to> -- <path>` | reads |
 | Annotate | `blame --porcelain <ref> -- <path>` | reads |
-| What a push would send | `log -z --format=<fixed> <upstream>..<branch>` | reads |
+| What a push would send, and what an update takes in | `log -z --format=<fixed> <upstream>..<branch>`, and with the two the other way round | reads |
 | A merge before it is made | `merge-tree --write-tree --name-only <ours> <theirs>` | reads |
 | Checking a name | `check-ref-format --branch <name>`; git says no with code 128 and its own words | reads |
 | Commit | `add -- <paths>`, `commit -F <file> [--amend] --only -- <paths>` | |
 | Rollback | `restore --source=HEAD --staged --worktree -- <paths>`; `rm --cached --quiet -- <paths>` for a file that was added and never committed, which stays as a file git does not track, as in a JetBrains IDE; then `clean -f -- <those paths>` where the person ticked "Delete local copies of added files", which deletes it. A file git does not track has nothing to roll back | |
 | Fetch | `fetch --prune [<remote>]` | |
-| Update | `fetch`, then `merge --no-edit <upstream>` or `rebase <upstream>` | |
+| Update | `fetch --prune`, then `merge --no-edit <upstream>`, `rebase <upstream>`, or, for "Reset to the Remote Branch", `reset --hard <hash>` with the commit the upstream is at. Before it the rows of Shelving set the changes of the project aside, and after it bring them back. What came in is read with the row of what a push would send, the other way round, before the update, and the files that are another with the row of Difference between the commit before and the commit after. Before a reset the row of the changes is read for the whole repository, and the reset is refused where a changed file was not set aside, or a file git does not track is where the remote has one | |
 | Push | `push [--force-with-lease] <remote> <branch>[:<branch>]`, `push --set-upstream` for a branch with none | |
 | Branches | `branch <name> [<at>]`, `switch <name>`, `switch --detach <tag or hash>`, `branch -m`, `branch -d`, `branch -D` after the person confirmed | |
 | Merge, rebase | `merge --no-edit <ref>`, `rebase <ref>`, `merge --abort`, `merge --continue`, `rebase --abort`, `rebase --continue` | |

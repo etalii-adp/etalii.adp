@@ -23,7 +23,7 @@ Every change is answered by the storage in the page and by the workspace program
 | `SignIn` | Answers `SignedIn` with `session` and the account's `settings` beside the user. A wrong email or password is refused with code `wrong`, one message for both |
 | `CreateAccount(name, email, password, start_code, keep)` | New. Makes an account and signs it in, kept on the computer or not as `SignIn`'s `keep` says. Refused with code `start-code` without the right code, `incomplete` without a name, an email or a password, and `taken` where the email has an account |
 | `ResetPassword(email, start_code, password)` | New. Sets a new password and ends the account's sign-ins; it signs nobody in |
-| `SetSettings(settings)` | New. Theme, font size, density, animation; told to every connection of the account as an event |
+| `SetSettings(settings)` | New. Theme, font size, density, animation, and `update`: how "Update Project" updates without asking, `merge` or `rebase`, and empty where it asks every time; told to every connection of the account as an event |
 | `SingleSignOn`, `ProviderSignIn` | Unchanged; a backend that does not offer them refuses them |
 | The storage in the page | Offers the three ways it offered, says `accounts` and leaves `fixed_workspace` and `settings` out: a person's settings stay in the browser there. It refuses `CreateAccount` and `ResetPassword` with code `not-here` and answers `SetSettings` with nothing kept |
 
@@ -98,7 +98,8 @@ The snapshot becomes one per root, and what was sent whole is read in parts. Dat
 | `Changelists` | New calls `AddChangelist`, `RenameChangelist`, `RemoveChangelist`, `SetActiveChangelist`, `MoveToChangelist(paths, changelist)` |
 | `Commit` | Takes the files, the message, `amend`, `push`, and the root; answers git's own words when a hook refuses |
 | `Shelf` | New calls `Shelve(paths, name)`, `ReadShelf`, `Unshelve(id, paths, changelist, remove)`, `DropShelved(id)`, `RestoreShelved(id)`. A shelved change lists its files by their paths from the project's root folder, and says whether it is `deleted`: one that was unshelved with `remove`, or dropped once, is listed so until it is restored or dropped again, which deletes it for good. `Unshelve` brings back the files of the paths that are named, or all of them, into the changelist that is named, or into the active one; what could not be brought back stays, and the words it answers say so |
-| `Update(root, how)` | New, in the place of `Pull`. Fetches, then merges or rebases, with local changes set aside and put back. `Fetch` stays |
+| `Update(root, how)` | New, in the place of `Pull`. Fetches, then takes in what the branch that is followed has: merged, rebased, or, as `UPDATE_HOW_RESET`, with the branch as the remote has it. Local changes are set aside on the shelf and put back. It answers `UpdateInfo`: the words for what came of it, the `commits` that came in, the newest first, and the `files` of the project that are another now, each with the item it is of. An update that stopped at a conflict answers as well, with words that say so; one that git refuses is refused with code `git` and git's words, and leaves everything as it was. Code `no-upstream` where the branch follows none, `no-remote` where the repository has no remote |
+| `Fetch(root)` | Stays. Asks the remotes and takes nothing in; its words say how many commits there are to take in. Code `no-remote` where the repository has none |
 | `Outgoing(root)` | New. The commits a push would send |
 | `Push(root, force_with_lease)` | Answers the remote's own words when it refuses |
 | `Branch` | New calls `CreateBranch(name, at, checkout)`, `Checkout(ref)`, `RenameBranch`, `DeleteBranch`, `Merge(ref)`, `Rebase(onto)`, `Compare(ref)` |
@@ -115,7 +116,7 @@ Every call that changes a repository names its root. A call on the root of a lin
 
 A call names a file as the page knows it: by the item it is of and its path in that item's folder (`FileRef`). The workspace program makes the path of the project's root folder of it, and takes a file for a commit or a rollback only where git says at that moment that it is changed: a file outside the project's root folder, and a path made to read as something else, is no such file (FR-036).
 
-A call whose view is not built yet is refused with code `not-yet`, and the page says that it is not offered yet. In the workspace program these are, until their tasks land: `Log` (answered empty), `ReadCommit`, `Diff`, `FileHistory` and `Annotate` (T070, T071), `Fetch`, `Update`, `Outgoing` and `Push`, also asked for with a commit (T066, T067), the branches, `Merge`, `Rebase`, `Compare`, `CherryPick`, `Revert` and `Reset` (T069, T070), and the conflicts with `Continue` and `Abort` (T072). The storage in the page answers the calls the showcase has from what it draws, and the others with `not-yet` as well.
+A call whose view is not built yet is refused with code `not-yet`, and the page says that it is not offered yet. In the workspace program these are, until their tasks land: `Log` (answered empty), `ReadCommit`, `Diff`, `FileHistory` and `Annotate` (T070, T071), `Outgoing` and `Push`, also asked for with a commit (T067), the branches, `Merge`, `Rebase`, `Compare`, `CherryPick`, `Revert` and `Reset` (T069, T070), and the conflicts with `Continue` and `Abort` (T072). The storage in the page answers the calls the showcase has from what it draws, and the others with `not-yet` as well.
 
 ## Workbench, Agent, Catalogue
 
