@@ -27,7 +27,7 @@ ADP workspace
   Stop with Ctrl+C
 ```
 
-The `Project` line is written once the program opens the project it was started on; a program that only lists projects writes the other lines. The browser is opened on `login/#code=<the start code>`: the sign-in page, which takes the code out of the address at once.
+The `Project` line is written once the program opens the project it was started on; a program that only lists projects writes the other lines. A `--root` that holds no project is said in a line before these, and the projects are listed. The browser is opened on `login/#code=<the start code>`: the sign-in page, which takes the code out of the address at once. Whoever signs in there, or makes an account, has the project the program was started on first in their list and open in the IDE; where it was started on none, or they took that project off their list, the list of projects opens.
 
 A password, a session and a file's content are never written to its output or to a log (FR-053).
 
