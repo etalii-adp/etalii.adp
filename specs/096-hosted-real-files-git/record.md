@@ -8,15 +8,17 @@ The instructions are `README.md`, "Start a real workspace". `test/start/first-ru
 
 What SC-011 times is the first part: a repository of one's own that holds no project, from `git clone` of the instructions to the new project open in the IDE, the account included. The second part starts the program on `examples/atlas-platform` and signs in.
 
-Each run cloned the branch of the pull request from GitHub (`node test/start/first-run.mjs --branch claude/project-thread-ds7a54`).
+Each run cloned the branch of the pull request from GitHub (`node test/start/first-run.mjs --branch claude/project-thread-ds7a54`); the run on macOS cloned it as it was merged, at `a8fe2ea0`.
 
 | System | When | `git clone` | The command, until the program says where it is | The first account and "New Project", until the project is open | In all | The example: the command, then signing in until Atlas Platform is open | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linux: a cloud container with 4 cores, Node.js 22.23.5, git 2.43.0 | 2 December 2026 | 2.1 s | 4.6 s, with the install and the build | 5.6 s | 12.3 s | 0.3 s, then 9.1 s | No error, no row in the Problems, and `git status` in the repository shows the new folder alone |
-| macOS: Peters-Mac-mini | Not run yet | | | | | | |
+| macOS 27.2.1: Peters-Mac-mini, Apple M2, Node.js 26.13.1, npm 11.20.0, git 2.54.0 | 2 December 2026 | 2.8 s | 4.3 s, with the install and the build | 5.6 s | 12.7 s | 0.4 s, then 9.3 s | No error, no row in the Problems, and `git status` in the repository shows the new folder alone |
 | Windows: Fractal | Not run yet | | | | | | |
 
-What a script does not spend is a person's reading and typing: the instructions, a name, an email and a password, and the five steps of the wizard. On Linux that leaves more than four and a half of the five minutes for them.
+What a script does not spend is a person's reading and typing: the instructions, a name, an email and a password, and the five steps of the wizard. On Linux and on macOS that leaves more than four and a half of the five minutes for them.
+
+One hurdle was met on macOS, and it is one of the test and not of the instructions: the browser the script drives has to be there, and `npx playwright install chromium` of Playwright 1.63 timed out on Node.js 26 each time, where the same file came down in seconds otherwise. The browser was fetched another way, and the run passed. A person who follows the instructions needs no such browser: the program opens their own.
 
 ## 2. The quickstart, run once on Windows (T081)
 
