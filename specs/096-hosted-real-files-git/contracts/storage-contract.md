@@ -37,7 +37,7 @@ Every change is answered by the storage in the page and by the workspace program
 | `Clone(address, folder, ref, root)` | New. Clones a repository into a folder and enters the project |
 | `Forget(project_id)` | New. Takes a project off the list and answers the list; touches no file. The storage in the page refuses it with `not-here` |
 | The event `Projects` | In a real workspace it carries the account's list and goes to that account's connections only |
-| `Create` | In a real workspace: writes the hierarchy into the folder `path` names, which must be empty, and runs `git init` when it is in no repository |
+| `Create` | In a real workspace: writes the hierarchy into the folder `path` names, which must be empty or not there yet, with the root's `.gitignore` and `.gitattributes`, runs `git init` with the branch that is named when the folder is in no repository, commits nothing, and enters the project in the account's list. Refused with `not-a-folder` where the path is not a whole path or names a file, `not-empty` where the folder holds something, `taken` where the account has a project of the name, `invalid` for a branch git does not take and for a copy of an example, which is of the showcase alone, and `failed` where it cannot be written, with nothing left behind |
 
 ## Solution
 
@@ -67,7 +67,7 @@ Every change is answered by the storage in the page and by the workspace program
 
 ## Levels
 
-Unchanged in its calls. In a real workspace the shared view, layout, flows and notes are written to the level's `.adp` and the person's own to its `.user.adp` (FR-023). `Read` waits until every level of the project was read.
+Unchanged in its calls. In a real workspace the shared view, layout, flows and notes are in the level's `.adp` and the person's own in its `.user.adp` (FR-023). `SetView`, `SetShowAll`, `SetLayout` and `ResetLayout` write the person's `.user.adp` and are no commands: Undo does not take them back. `AddNote`, `ChangeNote` and `RemoveNote` write the level's `.adp` and are commands. A call on a level whose settings file an error touches is refused with `disabled`. `Read` waits until every level of the project was read.
 
 ## Status
 
@@ -80,7 +80,7 @@ Unchanged in its calls. In a real workspace the shared view, layout, flows and n
 
 ## History
 
-Unchanged in its calls. In a real workspace a step is the file changes of one command, and taking it back is refused with code `changed` and the file that changed since (FR-022).
+Unchanged in its calls. In a real workspace a step is the file changes of one command, and taking it back is refused with code `changed` and the file that changed since (FR-022). The commands are a person's own and of this run of the program; an entry's id is the id of the call that carried the command out.
 
 ## Git
 
