@@ -80,7 +80,7 @@ npm run workspace -- C:\temp\adp-errors
 
 ## 7. Git (SC-008, SC-013)
 
-On a clone of a test repository with a remote (`node test/git/make.mjs C:\temp\adp-git` makes both):
+On a clone of a test repository with a remote (`node test/git/make.mjs C:\temp\adp-git` makes both: the clone is `with-remote\clone`, with somebody else's clone of its remote in `with-remote\other`, and the repository whose branch `features/theirs` conflicts with `main` is `conflicting\clone`):
 
 - Commit with two changelists and an unversioned file ticked; amend; shelve and unshelve; create a branch, check it out, merge it, rebase it, rename it, delete it; update with merge and with rebase; push, and push again after the remote moved; cherry-pick, revert and reset from the log; roll a file back; resolve a conflict in the three panes.
 - After each, `git status`, `git branch -vv` and `git log --oneline -5` in a terminal say what the IDE shows.
