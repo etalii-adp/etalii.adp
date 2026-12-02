@@ -9,29 +9,34 @@ Every change is answered by the storage in the page and by the workspace program
 | Change | Why |
 | --- | --- |
 | `Hello.session`: the token of a sign-in, empty before one | FR-050: nothing of a project without a sign-in |
-| A connection without a good session is answered only by `Identity/Read`, `SignIn`, `CreateAccount` and `ResetPassword`; every other call is refused with code `signed-out` | FR-050 |
+| A connection without a good session is answered only by `Identity/Read`, `SignIn`, `CreateAccount` and `ResetPassword`, and by `SingleSignOn` and `ProviderSignIn`, which a backend that does not offer them refuses with code `not-offered`; every other call is refused with code `signed-out` | FR-050 |
+| An answer is remembered under a call's id for the account it was given to, and the calls of signing in are answered afresh each time they are sent | FR-052, FR-055: an answer that carries a session is never given twice |
+| An event can be for some connections only: what is an account's own is told to the connections that account is signed in over | FR-044 |
 | An event of the solution store goes to every connection, with the items of the levels that connection holds open and no others | FR-013 to FR-015 |
-| An event `Identity` with `signed_out` ends a session on every connection that has it | FR-055 |
+| An event `Identity` carries `IdentityChanges`: `signed_out`, which ends a session on every connection that has it but the one that asked for it, or `settings`, the account's settings as they are now | FR-044, FR-055 |
 
 ## Identity
 
 | Call or message | Change |
 | --- | --- |
 | `IdentitySnapshot` | Adds `ways`: which of password, single sign-on and git provider the backend offers; `accounts`: whether the computer has an account yet; `fixed_workspace`: whether the Workspace field can be changed; `settings`: the signed-in person's settings that belong to no project |
-| `SignIn` | Answers `SignedIn` with `session` beside the user. A wrong email or password is refused with code `wrong`, one message for both |
-| `CreateAccount(name, email, password, start_code)` | New. Makes an account and signs it in. Refused with code `start-code` without the right code |
-| `ResetPassword(email, start_code, password)` | New. Sets a new password and ends the account's sign-ins |
+| `SignIn` | Answers `SignedIn` with `session` and the account's `settings` beside the user. A wrong email or password is refused with code `wrong`, one message for both |
+| `CreateAccount(name, email, password, start_code, keep)` | New. Makes an account and signs it in, kept on the computer or not as `SignIn`'s `keep` says. Refused with code `start-code` without the right code, `incomplete` without a name, an email or a password, and `taken` where the email has an account |
+| `ResetPassword(email, start_code, password)` | New. Sets a new password and ends the account's sign-ins; it signs nobody in |
 | `SetSettings(settings)` | New. Theme, font size, density, animation; told to every connection of the account as an event |
 | `SingleSignOn`, `ProviderSignIn` | Unchanged; a backend that does not offer them refuses them |
+| The storage in the page | Offers the three ways it offered, says `accounts` and leaves `fixed_workspace` and `settings` out: a person's settings stay in the browser there. It refuses `CreateAccount` and `ResetPassword` with code `not-here` and answers `SetSettings` with nothing kept |
 
 ## Projects
 
 | Call or message | Change |
 | --- | --- |
 | `Project` | Adds `repository` (the folder of the clone, or its address), `ref` (the branch or tag that is checked out) and `root` (the root folder in it); `path` stays as what the list shows |
-| `Add(folder, root)` | New. Enters a project that is a folder on the computer in the account's list. Refused when the root folder has no `.adp` of a solution |
+| `ProjectsSnapshot` | Adds `folders`: whether the backend opens folders of the computer it runs on, which is what "Open" on the project overview asks |
+| `Add(folder, root)` | New. Enters a project that is a folder on the computer in the account's list, first in the list, and answers it. Refused with code `incomplete` without a folder, `not-a-folder` when it is not a whole path to a folder that is there, `outside` when the root climbs out of it, and `no-project` when the root folder has no `.adp` of a solution. The storage in the page refuses it with `not-here` |
 | `Clone(address, folder, ref, root)` | New. Clones a repository into a folder and enters the project |
-| `Forget(project_id)` | New. Takes a project off the list; touches no file |
+| `Forget(project_id)` | New. Takes a project off the list and answers the list; touches no file. The storage in the page refuses it with `not-here` |
+| The event `Projects` | In a real workspace it carries the account's list and goes to that account's connections only |
 | `Create` | In a real workspace: writes the hierarchy into the folder `path` names, which must be empty, and runs `git init` when it is in no repository |
 
 ## Solution

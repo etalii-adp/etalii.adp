@@ -167,7 +167,12 @@ jobs:
         run: npm run check
       - name: Check every page and its script are there
         run: for f in index.html login/index.html projects/index.html ide/index.html common/boot.js splash/splash.js login/login.js projects/projects.js ide/main.js; do test -s "dist/$f" || { echo "dist/$f is missing"; exit 1; }; done
+      - name: Check the program is built, as one file
+        run: test -s dist-workspace/adp-workspace.mjs || { echo "dist-workspace/adp-workspace.mjs is missing"; exit 1; }
       - name: Install the browser the tests drive
         run: npx playwright install --with-deps chromium
-      - name: Run the unit tests and walk the pages on every backend
+      # npm test runs the unit tests, the merge of two clones, the tests on the program as a person starts it (the
+      # safety probe, signing in, a person's own settings and projects, and the search for a password anywhere), and
+      # the walks of the pages on every backend.
+      - name: Run the unit tests, the tests on the program, and walk the pages on every backend
         run: npm test

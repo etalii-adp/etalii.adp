@@ -21,11 +21,13 @@ What it writes to its own output, and nothing more unless something fails:
 
 ```text
 ADP workspace
-  Open      http://127.0.0.1:4850/
-  Project   C:\git\adp\etalii.adp · hosts/_experiments/hosted/examples/atlas-platform · develop
+  Open        http://127.0.0.1:4850/
+  Project     C:\git\adp\etalii.adp · hosts/_experiments/hosted/examples/atlas-platform · develop
   Start code  7K4M-2QXD   (asked for when an account is made or a password is set)
   Stop with Ctrl+C
 ```
+
+The `Project` line is written once the program opens the project it was started on; a program that only lists projects writes the other lines. The browser is opened on `login/#code=<the start code>`: the sign-in page, which takes the code out of the address at once.
 
 A password, a session and a file's content are never written to its output or to a log (FR-053).
 
@@ -43,9 +45,11 @@ A page it serves uses the storage at its own address and needs no `?backend=`: t
 
 | Request | Refused when |
 | --- | --- |
-| Any | It did not arrive on `127.0.0.1` or `::1` (it listens nowhere else) |
+| Any | It did not arrive on `127.0.0.1` (it listens nowhere else, research R15) |
 | Any | Its `Host` is not `127.0.0.1:<port>` or `localhost:<port>` |
-| The WebSocket upgrade | Its `Origin` is not the program's own address |
+| Any | It is not a `GET` or a `HEAD` (405), or it asks for what is not a file of the built pages (404) |
+| The WebSocket upgrade | Its `Origin` is not the address its `Host` names, or it has none |
+| The WebSocket upgrade | It is not for `/storage` (404) |
 | A call of the storage | The connection has no good session, and the call is not one of signing in (FR-050) |
 
 ## Paths
@@ -65,7 +69,7 @@ As research R16 has them per system. In the data folder:
 ```text
 accounts.yaml                              the accounts: id, name, email, what scrypt made of the password
 sessions.yaml                              the kept sign-ins: SHA-256 of the token, account, until when
-accounts/<account id>/projects.yaml        the account's projects: folder, root, ref, last opened
+accounts/<account id>/projects.yaml        the account's projects: the clone's folder, root, name, last opened
 accounts/<account id>/projects/<project id>/
     window.yaml                            the window's state
     changelists.yaml                       the changelists and their files
@@ -76,7 +80,9 @@ links/<hash of the address>/               the clone of a linked repository, one
 
 In the settings folder: `accounts/<account id>/settings.yaml`, the settings that belong to no project.
 
-Every file is written to a temporary file and renamed, and made readable by the user alone where the system has that right.
+Every file is written to a temporary file and renamed, and made readable by the user alone where the system has that right. A project's ref is not kept: it is read from the clone whenever the list is read, so a branch that was checked out in a terminal is the one the list shows.
+
+`Projects/Add` is the one call in which a page names a folder of the computer, as the person typed it: it has to be a whole path to a folder that is there, and the root folder below it may not climb out of it. What it enters in the list is the folder as the file system resolves it.
 
 ## Git: the table
 
