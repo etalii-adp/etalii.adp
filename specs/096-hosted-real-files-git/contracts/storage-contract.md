@@ -52,26 +52,29 @@ Every change is answered by the storage in the page and by the workspace program
 | `Move(item_id, parent_id, before_id)` | New. Moves an item to another level or to another place in its own, before the child that is named or last. Refused for the root, for a level that does not hold items or does not take the item's kind, for a level inside the item, for an item that is kept inside the item above it, and where the level has an item of that name |
 | `Link` | Takes `root` beside the repository and the ref, and makes an item of the kind `adp/structure-link` |
 | `Link` message | Adds `root`; `repository` is `.` for the project's own repository |
+| The events of a project | In a real workspace the events of a project (`Solution`, `Content`, `Levels`, `Status`) go to the connections that hold its root level open, which `Read` of the hierarchy does; a connection that was cut off reads again and holds what it shows open again |
 | `SolutionChanges` | Unchanged in shape: items new or changed as a whole, and the ids that are gone, of which only the top of what went is named. It goes to every connection with the items of the levels that connection holds open and no others, so a change that is in none of them arrives without items and the revisions a connection counts have no gap |
 
 ## Content
 
 | Call or message | Change |
 | --- | --- |
-| `Document`, `FileText` | Add `version`: a text that changes whenever the content does. `FileText` adds `not_text` with the reason a file is not opened (not text, too large) and `read_only` |
+| `Document`, `FileText` | Add `version`: a text that changes whenever the content does, `not_text` with the reason it is not opened (not text, too large), whose text is empty then, and `read_only`: an error of the project's files touches it. A document has them as a file does, since a document of a real workspace is a file |
 | `Write` | Takes `base_version`; a write on another version is refused with code `conflict` and answers the version there is |
 | `WriteFile(owner_id, path, base_version, text)` | New. Writes one file of a folder, for a kind kept as several files and for the files beside the items |
-| `Read`, `ReadFile` on a disabled file | Answer the text and `read_only`; a write is refused with code `disabled` and the error's words |
+| `Read`, `ReadFile` on a disabled file | Answer the text and `read_only`; a write is refused with code `disabled` and the error's words. A file whose name [project-on-disk.md](project-on-disk.md) section 4 refuses is not read at all: it is refused with code `outside`, as every path of that name is |
+| `ContentChanges` | In a real workspace: `stale` names the items whose own file changed outside the IDE. A change of a file beside the elements, or of a settings file, is told with no item, and whoever has such a file open reads it again |
 
 ## Levels
 
-Unchanged in its calls. In a real workspace the shared view, layout, flows and notes are written to the level's `.adp` and the person's own to its `.user.adp` (FR-023).
+Unchanged in its calls. In a real workspace the shared view, layout, flows and notes are written to the level's `.adp` and the person's own to its `.user.adp` (FR-023). `Read` waits until every level of the project was read.
 
 ## Status
 
 | Call or message | Change |
 | --- | --- |
-| `Problem` | Adds `paths` (the files it touches), `disables` (true for an error of the project's files, FR-025), `code` (which error of [project-on-disk.md](project-on-disk.md) section 9) and `action` (a label and a call that repairs it, where there is one) |
+| `Problem` | Adds `paths` (the files it touches), `disables` (true for an error of the project's files, FR-025), `code` (which error of [project-on-disk.md](project-on-disk.md) section 9) and `action`: a label with either a `path`, the file the error is repaired in, which the page opens as text, or a `method`, a call that repairs it |
+| `Read` | In a real workspace: the errors of the project's files and what its root folder lacks for git, which is a warning and disables nothing. It waits until the files were looked at, except in a project of more than 2,000 elements, where it answers what the levels say and the event `Status` tells the rest when the files were looked at (SC-013) |
 | `Validate` | In a real workspace: reads the project's files again |
 | `Run` | In a real workspace: refused, with the words that nothing is connected to start it on |
 
@@ -113,7 +116,7 @@ Every call that changes a repository names its root. A call on the root of a lin
 
 - **Workbench**: unchanged. In a real workspace the window's state is kept per account and project in the system's data folder.
 - **Agent**: unchanged. In a real workspace a prompt is refused with code `not-connected`.
-- **Catalogue**: `Kind` adds `files`: whether its tool is enabled for real files. A real workspace serves every kind that keeps a document and is not enabled with the code editor as its tool (research R8), and adds the kind `adp/structure-link`.
+- **Catalogue**: `Kind` adds `files`: whether its tool is enabled for real files. A real workspace serves every kind that keeps a document and is not enabled with the code editor as its tool, the plain file among them, a kind kept as the files of a folder with no tool, which the page shows as the contents of the folder, and no kind that is kept inside another's file (research R8). The kind `adp/structure-link` is in the catalogue of both.
 
 ## Codes a call is refused with
 
