@@ -8,15 +8,17 @@ The instructions are `README.md`, "Start a real workspace". `test/start/first-ru
 
 What SC-011 times is the first part: a repository of one's own that holds no project, from `git clone` of the instructions to the new project open in the IDE, the account included. The second part starts the program on `examples/atlas-platform` and signs in.
 
-Each run cloned the branch of the pull request from GitHub (`node test/start/first-run.mjs --branch claude/project-thread-ds7a54`).
+Each run cloned the branch of the pull request from GitHub (`node test/start/first-run.mjs --branch claude/project-thread-ds7a54`); the run on macOS cloned it as it was merged, at `a8fe2ea0`.
 
 | System | When | `git clone` | The command, until the program says where it is | The first account and "New Project", until the project is open | In all | The example: the command, then signing in until Atlas Platform is open | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linux: a cloud container with 4 cores, Node.js 22.23.5, git 2.43.0 | 2 December 2026 | 2.1 s | 4.6 s, with the install and the build | 5.6 s | 12.3 s | 0.3 s, then 9.1 s | No error, no row in the Problems, and `git status` in the repository shows the new folder alone |
-| macOS: Peters-Mac-mini | Not run yet | | | | | | |
+| macOS 27.2.1: Peters-Mac-mini, Apple M2, Node.js 26.13.1, npm 11.20.0, git 2.54.0 | 2 December 2026 | 2.8 s | 4.3 s, with the install and the build | 5.6 s | 12.7 s | 0.4 s, then 9.3 s | No error, no row in the Problems, and `git status` in the repository shows the new folder alone |
 | Windows: Fractal | Not run yet | | | | | | |
 
-What a script does not spend is a person's reading and typing: the instructions, a name, an email and a password, and the five steps of the wizard. On Linux that leaves more than four and a half of the five minutes for them.
+What a script does not spend is a person's reading and typing: the instructions, a name, an email and a password, and the five steps of the wizard. On Linux and on macOS that leaves more than four and a half of the five minutes for them.
+
+One hurdle was met on macOS, and it is one of the test and not of the instructions: the browser the script drives has to be there, and `npx playwright install chromium` of Playwright 1.63 timed out on Node.js 26 each time, where the same file came down in seconds otherwise. The browser was fetched another way, and the run passed. A person who follows the instructions needs no such browser: the program opens their own.
 
 ## 2. The quickstart, run once on Windows (T081)
 
@@ -132,10 +134,10 @@ A count that comes out even says that every requirement has a row, and not that 
 
 ## 4. Where it differs from what was specified
 
-Each of these is said where a person meets it (`README.md`, "What it is not"), and the first two are with Peter to rule on.
+Each of these is said where a person meets it (`README.md`). Peter ruled on the first two on 2 December 2026.
 
-- **The log of linked repositories** (FR-041, `contracts/git-concepts.md`, "Several repositories"). The contract has the commits of all roots in one list, each marked with its root. As built, the log shows one repository at a time, chosen with the "Repository" filter: the four links of the Atlas example all read the repository the project itself is in, so one list would show each commit up to five times.
-- **"Add to .gitignore"** of the Explorer is answered on a real folder that it is not offered yet. No task of this feature covers it.
+- **The log of linked repositories** (FR-041, `contracts/git-concepts.md`, "Several repositories"). The contract has the commits of all roots in one list, each marked with its root. As built, the log shows one repository at a time, chosen with the "Repository" filter: the four links of the Atlas example all read the repository the project itself is in, so one list would show each commit up to five times. Peter chose "All in one list, as JetBrains": the commits of every root in one log, each marked with its root and filterable by root. That is built next, in a pull request of its own.
+- **"Add to .gitignore"** of the Explorer was answered on a real folder that it is not offered yet, and no task of this feature covers it. Peter chose "Build it after step 8": it is built (`workspace/git/ignore.ts`, `SetIgnored` in `workspace/stores/git.ts`; `test/unit/real-ignore.test.ts`, and the last test of `test/e2e/git.mjs`). One thing differs from the showcase: a file git ignores shows greyed among the files beside the items at all times, as the Project view of a JetBrains IDE shows it, where the showcase shows the ignored files it draws only with "Show All Files".
 - **Git, view by view** (FR-027). What differs from a JetBrains IDE is listed under each view in `contracts/git-concepts.md`, after the two comparisons of T058 and T068.
 - **The probe** (`quickstart.md`, scenario 9). The scenario named the address of a running program; `test/safety/probe.mjs` starts a program of its own, with accounts and folders of its own, so that what it tries touches nothing of the person who runs it. The scenario's command was changed to that.
 - **`--root`** (`contracts/workspace-service.md`, "Starting it"). As the contract says, it is read from the root of the repository the folder is in, and a `--root` that holds no project is said before the program lists the projects; the contract did not say what happens then.
