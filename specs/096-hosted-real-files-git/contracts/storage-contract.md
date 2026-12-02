@@ -97,7 +97,7 @@ The snapshot becomes one per root, and what was sent whole is read in parts. Dat
 | `Diff(root, path, from, to)` | New. Both texts of a file between two commits, or between a commit and what is on disk |
 | `Changelists` | New calls `AddChangelist`, `RenameChangelist`, `RemoveChangelist`, `SetActiveChangelist`, `MoveToChangelist(paths, changelist)` |
 | `Commit` | Takes the files, the message, `amend`, `push`, and the root; answers git's own words when a hook refuses |
-| `Shelf` | New calls `Shelve(paths, name)`, `ReadShelf`, `Unshelve(id, paths)`, `DropShelved(id)` |
+| `Shelf` | New calls `Shelve(paths, name)`, `ReadShelf`, `Unshelve(id, paths, changelist, remove)`, `DropShelved(id)`, `RestoreShelved(id)`. A shelved change lists its files by their paths from the project's root folder, and says whether it is `deleted`: one that was unshelved with `remove`, or dropped once, is listed so until it is restored or dropped again, which deletes it for good. `Unshelve` brings back the files of the paths that are named, or all of them, into the changelist that is named, or into the active one; what could not be brought back stays, and the words it answers say so |
 | `Update(root, how)` | New, in the place of `Pull`. Fetches, then merges or rebases, with local changes set aside and put back. `Fetch` stays |
 | `Outgoing(root)` | New. The commits a push would send |
 | `Push(root, force_with_lease)` | Answers the remote's own words when it refuses |
@@ -115,7 +115,7 @@ Every call that changes a repository names its root. A call on the root of a lin
 
 A call names a file as the page knows it: by the item it is of and its path in that item's folder (`FileRef`). The workspace program makes the path of the project's root folder of it, and takes a file for a commit or a rollback only where git says at that moment that it is changed: a file outside the project's root folder, and a path made to read as something else, is no such file (FR-036).
 
-A call whose view is not built yet is refused with code `not-yet`, and the page says that it is not offered yet. In the workspace program these are, until their tasks land: `Log` (answered empty), `ReadCommit`, `Diff`, `FileHistory` and `Annotate` (T070, T071), the shelf (T065), `Fetch`, `Update`, `Outgoing` and `Push`, also asked for with a commit (T066, T067), the branches, `Merge`, `Rebase`, `Compare`, `CherryPick`, `Revert` and `Reset` (T069, T070), and the conflicts with `Continue` and `Abort` (T072). The storage in the page answers the calls the showcase has from what it draws, and the others with `not-yet` as well.
+A call whose view is not built yet is refused with code `not-yet`, and the page says that it is not offered yet. In the workspace program these are, until their tasks land: `Log` (answered empty), `ReadCommit`, `Diff`, `FileHistory` and `Annotate` (T070, T071), `Fetch`, `Update`, `Outgoing` and `Push`, also asked for with a commit (T066, T067), the branches, `Merge`, `Rebase`, `Compare`, `CherryPick`, `Revert` and `Reset` (T069, T070), and the conflicts with `Continue` and `Abort` (T072). The storage in the page answers the calls the showcase has from what it draws, and the others with `not-yet` as well.
 
 ## Workbench, Agent, Catalogue
 

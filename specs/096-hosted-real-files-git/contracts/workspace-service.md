@@ -73,7 +73,8 @@ accounts/<account id>/projects.yaml        the account's projects: the clone's f
 accounts/<account id>/projects/<project id>/
     window.yaml                            the window's state
     changelists.yaml                       the changelists, the changed files that were put in one, and the messages committed with
-    shelf/<id>.patch, shelf/<id>.yaml      a shelved change and what it is called
+    shelf.yaml                             the shelved changes: id, name, when, whether deleted, and each file with its state and patch
+    shelf/<id>/<n>.patch                   the patch of one file of a shelved change
     journal/                               the file changes of this session, for Undo and for repair
 links/<hash of the address>/               the clone of a linked repository, one work tree per ref
 scratch/                                   the message of a commit, for as long as git reads it
@@ -112,7 +113,7 @@ The program runs `git` with these subcommands and no others (FR-048), in one pla
 | Branches | `branch <name> [<at>]`, `switch <name>`, `switch --detach <tag or hash>`, `branch -m`, `branch -d`, `branch -D` after the person confirmed | |
 | Merge, rebase | `merge --no-edit <ref>`, `rebase <ref>`, `merge --abort`, `merge --continue`, `rebase --abort`, `rebase --continue` | |
 | From a commit | `cherry-pick <hash>`, `revert --no-edit <hash>`, `reset --soft\|--mixed\|--hard <hash>`, with `--abort` and `--continue` for the first two | |
-| Shelving | `diff --binary HEAD -- <paths>` to a patch, then the row of Rollback; `apply --3way <patch>` to bring it back | |
+| Shelving | `add -- <paths>` for the files git does not track, `diff --binary HEAD -- <paths>` to a patch per file, then the row of Rollback, with an added file deleted; `apply --3way <patch>` to bring a file back, where the patch is a file of the program's own in the data folder | |
 | Conflicts | `show :1:<path>`, `:2:<path>`, `:3:<path>` (reads); `add -- <path>` when resolved; `checkout --ours\|--theirs -- <path>` | |
 | A linked repository | `clone --no-checkout -- <address> <folder>`, `worktree add <folder> <ref>`, `fetch`, in the system's data folder only | |
 | A new project | `init --quiet --initial-branch=<name>` | |
