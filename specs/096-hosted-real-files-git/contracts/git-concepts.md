@@ -151,6 +151,19 @@ What comes back is brought back by git with what the file is now taken into acco
 
 **Where this differs from a JetBrains IDE (T072, FR-027):** the three panes are a tab of the document area and not a window of their own, so the IDE stays in reach while a file is merged; each pane is scrolled by itself, and going to a change brings it into view in all three; differences are whole lines, and a change within a line is not marked; a merge whose conflicts are resolved is concluded with "Continue Merge", with git's message for it, where a JetBrains IDE concludes it by a commit from the Commit tool window; "Abort" asks first for each of the four, where a JetBrains IDE asks for a rebase alone; the Branches popup does not repeat the entries of the Git menu; "Merge Conflicts" is a line over the changes and not a node of their tree; a file that one side deleted is taken from a side in "Conflicts", where a JetBrains IDE asks about it in a dialog of its own; changes that were set aside on the shelf for a merge, a rebase, a cherry-pick or a revert that stopped stay there when it is continued or aborted, and come back with "Unshelve…", where a JetBrains IDE puts them back by itself; and the showcase, where nothing is ever in conflict, shows none of this.
 
+## A project from an address
+
+| In a JetBrains IDE | Here | Calls |
+| --- | --- | --- |
+| "Clone Repository" on the Welcome screen, and "Get from Version Control" or "Clone…" in the menu, ask for the URL and the directory, clone, and open the project | "Clone Repository" on the project overview asks for the URL and the directory, and beside them for the branch or tag and for the root folder of the project, which name a project with its repository (FR-006). The directory that shows in the field is the one it is cloned into where none is typed: `~/git/` with the name of the repository. The project that is cloned is the first of the list and opens in the IDE | `Clone` |
+| While it clones, the progress shows, and the clone can go on in the background | While git clones the dialog says so, with its fields out of use. It can be closed: the clone goes on, the project is listed when git is done, and a message says so and offers "Open", or says why it was refused | |
+| What git refuses is said, in git's words | The same, under the fields of the dialog, which stays as it was filled in | |
+| The IDE asks for the password or the token of a remote and keeps it | Nothing is asked or kept (FR-037): git's credential helper and the SSH agent answer, as in a terminal, and an address with a password or a token in it is refused before git is started | |
+
+**Compared with a JetBrains IDE (T073):** on 2 December 2026, with JetBrains' help ("Set up a Git repository"), which was found by a search and not read in full, as the site is not reached from where this was built. No screenshot of the dialog was at hand.
+
+**Where this differs from a JetBrains IDE (T073, FR-027):** the dialog has two fields more, the branch or tag and the root folder, as a project here is named by the three (FR-006), where a JetBrains IDE clones the branch the repository has checked out and opens its root; a commit cannot be named there, only a branch or a tag; the directory is typed, with no folder chooser, as a page of a browser has none for a folder of the computer; there is no "Shallow clone", no list of the repositories of an account at a git provider, and no "Trust project"; no progress of the clone is shown, and a clone that is under way cannot be cancelled: it ends when git ends; "Clone Repository" is on the project overview alone, and the IDE's Git menu has no "Clone…"; and a clone whose root folder holds no project is left where it is, with a message that says so, where a JetBrains IDE opens whatever was cloned.
+
 ## Several repositories
 
 | In a JetBrains IDE | Here |
