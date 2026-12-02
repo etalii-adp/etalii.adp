@@ -2,7 +2,7 @@
 
 Every git concept the solution IDE offers, with the name, the place and the behaviour it has in a JetBrains IDE (FR-027 to FR-037, FR-041). Peter: "Make sure to adhere to the GIT concepts as they are being handled by jetbrains."
 
-**Where this comes from.** The table is written from knowledge of the git integration that IntelliJ IDEA, Rider, WebStorm and the other JetBrains IDEs share. Peter named an application on his computer to look at; the session that wrote this could not open it. Before a view is built, its rows are compared with that IDE, and a row that differs is corrected here first; the tasks name that comparison per view. Where this page and a JetBrains IDE differ, the IDE is right (FR-027).
+**Where this comes from.** The tables were first written from knowledge of the git integration that IntelliJ IDEA, Rider, WebStorm and the other JetBrains IDEs share. Before a view is built, its rows are compared with the JetBrains IDE on Peter's computer, and a row that differs is corrected here first; the tasks name that comparison per view, and each section says below its table whether it was compared, with what, and what was corrected. Where this page and a JetBrains IDE differ, the IDE is right (FR-027).
 
 The calls are those of [storage-contract.md](storage-contract.md), and the git commands those of [workspace-service.md](workspace-service.md).
 
@@ -10,21 +10,33 @@ The calls are those of [storage-contract.md](storage-contract.md), and the git c
 
 | In a JetBrains IDE | Here | Calls |
 | --- | --- | --- |
-| A tool window "Commit" in the left dock | The Commit part the concept has, in its place | `Git/Read` |
+| A tool window "Commit" in the left dock, with the tabs "Commit", "Shelf" and "Stash" | The Commit part the concept has, in its place. The tab "Shelf" comes with the shelf (T065); the stash is not offered | `Git/Read` |
+| A toolbar over the changes: Refresh, Rollback, Show Diff, Shelve, the view options, Expand All and Collapse All | Refresh, Rollback, Expand All and Collapse All. "Show Diff" comes with the difference viewer (T071) and "Shelve" with the shelf (T065); the view options are not offered, as the changes are grouped in one way | `Git/Read`, `Rollback` |
+| The changes are a tree: a changelist, the folders in it and their files. A changelist and a folder open and close, and each says how many files it holds ("79 files") | The same, with the item a file is of where a JetBrains IDE has its folder | |
 | Changelists: named groups of changes. One is active, shown in bold, and new changes go to it. It starts as "Changes" | The same; a changelist is the IDE's own and is kept per person and project | `AddChangelist`, `RenameChangelist`, `RemoveChangelist`, `SetActiveChangelist`, `MoveToChangelist` |
 | "Unversioned Files": files git does not track, below the changelists | The same; ticking one adds it with the commit | `Git/Read` |
-| A tick box per file, per folder and per changelist: what the commit takes | The same | |
+| A click on a row selects it, and what a key or the toolbar does is done with the selected rows. A tick box per file, per folder and per changelist says what the commit takes, and only the box ticks | The same, with one row selected at a time where a JetBrains IDE selects several. The arrow keys go from row to row and open and close one, and the space bar ticks the selected row | |
+| Nothing is ticked until the person ticks it. "Commit…" (Ctrl+K), in the Git menu and on a file or a folder of the project, shows the tool window with the files of the active changelist ticked, or the files it was asked for, and the message ready to be typed. "Commit File…" on a row ticks that file | The same; what was ticked stays so until it is ticked again or the file is no longer changed | |
 | A file's colour says its state: blue changed, green added, grey deleted, red unversioned or in conflict | The same colours, from the concept's tokens | |
-| The commit message, with the recent messages to choose from | The same | |
+| The commit message, in a field that says "Commit Message" while it is empty, with the messages committed with before under a clock | The same | |
 | "Amend": the commit replaces the last one, and its message is filled in | The same; the buttons read "Amend Commit" and "Amend Commit and Push…" then, an amended commit may take no file, and what was typed before comes back when Amend is taken off again | `Commit(amend)` |
 | "Commit" and "Commit and Push…" | The same two buttons. Until the Push dialog is built (T067) the workspace program answers "Commit and Push…" that it does not push yet, and commits nothing | `Commit`, then the Push dialog |
-| "Rollback…" (Ctrl+Alt+Z): a dialog that lists the files and takes their changes back | The same, from the Commit part, from a file, an item or a changelist in it, and from an item in the Explorer. A file that was added and never committed stays as a file git does not track, which is what the dialog of a JetBrains IDE does where "Delete local copies of added files" is not ticked; that tick is not offered | `Rollback(paths)` |
-| A changelist's menu: "New Changelist…", "Rename…", "Set Active Changelist", "Delete Changelist", and on its files "Move to Another Changelist" | The same. The active changelist cannot be deleted; the files of one that is deleted are in the active one | the changelist calls |
-| The files of the active changelist are ticked when the commit is asked for; a file of another changelist and an unversioned file are ticked by hand | The same; what was ticked or taken out stays so until the file is no longer changed | |
-| "Show Diff" (Ctrl+D) on a file | The same | `Diff` |
-| Double click on a file opens its difference | The same | `Diff` |
+| "Rollback…" (Ctrl+Alt+Z) opens "Rollback Changes": the whole tree of the changes, each row with a tick, of which the rows it was asked for are ticked; a line that counts what is ticked ("1 modified"); "Delete local copies of added files", which can be ticked where an added file is; and the buttons "Rollback" and "Close" | The same, from the toolbar of the Commit part, from a row in it, and from an item in the Explorer. A file that was added and never committed stays as a file git does not track, and is deleted where "Delete local copies of added files" is ticked | `Rollback(files, delete_added)` |
+| The menu of a row: "Commit File…", "Rollback…" (Ctrl+Alt+Z), "Move to Another Changelist…" (Alt+Shift+M), "Show Diff" (Ctrl+D), "Jump to Source" (F4), "New Changelist…", "Edit Changelist…" (F2), "Shelve Changes…" and "Refresh"; on a changelist "Set Active Changelist" and "Delete Changelist" as well | The same entries with the same keys, but for "Show Diff", which comes with the difference viewer (T071), and "Shelve Changes…", which comes with the shelf (T065). A file git does not track has "Commit File…", "Jump to Source" and "Refresh" | the changelist calls |
+| "New Changelist…" asks a name, a comment and "Set active" | A name and "Set active" | `AddChangelist` |
+| "Edit Changelist…" changes the name and the comment of the changelist a row is in | The name | `RenameChangelist` |
+| "Move to Another Changelist…" opens a dialog in which a changelist that is there is chosen or the name of a new one is typed, with "Set active" | The same | `MoveToChangelist`, `AddChangelist`, `SetActiveChangelist` |
+| The files of a changelist that is deleted are in the active one | The same; the active changelist cannot be deleted | `RemoveChangelist` |
+| "Show Diff" (Ctrl+D) on a file, and a double click on it, open its difference | The same, with the difference viewer (T071); until then a double click jumps to the source | `Diff` |
 
-**Compared with a JetBrains IDE (T058):** not yet. The rows above are built as this page has them; the comparison with the IDE on Peter's computer waits for his choice of how it is made (he opens it for a session, or sends screenshots), and what differs is corrected here first and then in the code.
+**Compared with a JetBrains IDE (T058):** on 2 December 2026, with seven screenshots Peter made of the JetBrains IDE on his computer (the Commit tool window with the Git tool window under it, the menu of a changed file and of a file git does not track, the Shelf tab, "Rollback Changes", "Push Commits" and "Update Project"), and with JetBrains' help for Rider and IntelliJ IDEA ("Commit and push changes to Git repository", "Group changes into changelists", "Use Git to work on several features simultaneously", "Sync with a remote Git repository"), as a search engine quotes it. What differed, and is corrected in the rows above:
+
+- Nothing is ticked until the person ticks it, where this page had the files of the active changelist ticked from the start; they are ticked when "Commit…" is asked for.
+- The changes are a tree that opens and closes, with a toolbar of icons over it and no sentence; "New Changelist…" is in the menu and not a button.
+- A click on a row selects it and does not tick it.
+- The menu has "Commit File…", "Move to Another Changelist…" as a dialog and not a list, "Jump to Source", "Edit Changelist…" where this page had "Rename…", and "Refresh", each with its key.
+- "Rollback Changes" shows every change with the asked ones ticked, counts them, offers "Delete local copies of added files", and is left with "Close".
+- The field of the message says "Commit Message".
 
 **Here and not in a JetBrains IDE:** the changes are grouped by the item they are of, as the concept's Commit part grouped them, where a JetBrains IDE groups by folder or module. A tick on an item is the tick a JetBrains IDE has on a folder.
 
@@ -32,31 +44,40 @@ The calls are those of [storage-contract.md](storage-contract.md), and the git c
 
 | In a JetBrains IDE | Here | Calls |
 | --- | --- | --- |
-| "Shelve Changes…": the chosen changes are set aside under a name and taken out of the files | The same | `Shelve` |
-| A tab "Shelf" beside the changes, with each shelved change and its files | The same | `ReadShelf` |
-| "Unshelve…": back into a changelist, whole or file by file; a file that changed meanwhile is merged, with a conflict where it must | The same | `Unshelve` |
-| "Delete…" a shelved change | The same | `DropShelved` |
+| "Shelve Changes…" opens a dialog with the changes, the asked ones ticked, and a name for the shelf; the ticked changes are set aside under that name and taken out of the files | The same | `Shelve` |
+| A tab "Shelf" beside "Commit", with a toolbar (Unshelve, Expand All, Collapse All) and each shelf as its name followed in grey by how many files it holds and when it was made ("79 files, 12 minutes ago"). An opened shelf lists its files, each as its coloured name followed in grey by its folder | The same | `ReadShelf` |
+| "Unshelve…" (Ctrl+Shift+U) asks which changelist the changes go to, one that is there or a new one, and whether to "Remove successfully applied files from the shelf"; a file that changed meanwhile is merged, with a conflict where it must. "Unshelve Silently" (Ctrl+Alt+U) puts them into the active changelist without asking | The same | `Unshelve` |
+| A shelf that was unshelved or deleted is under "Recently Deleted", from where it is restored or deleted for good | The same | `DropShelved`, `Unshelve` |
+| The IDE shelves by itself before an update, as "Uncommitted changes before Update at <date and time> [<changelist>]" | The same (Update Project, below) | `Shelve` |
 
 The shelf is the IDE's own: git does not know it, and a terminal's `git stash` list does not show it.
+
+**Compared with a JetBrains IDE (T058):** on 2 December 2026, with Peter's screenshot of the Shelf tab and JetBrains' help ("Shelve or stash changes"). Corrected: the tab's toolbar and how a shelf and its files are written, the dialog of "Unshelve…" with "Unshelve Silently" beside it, "Recently Deleted", and the name of a shelf the IDE makes before an update.
 
 ## Update Project
 
 | In a JetBrains IDE | Here | Calls |
 | --- | --- | --- |
-| "Update Project…" (Ctrl+T) asks once how: "Merge incoming changes into the current branch" or "Rebase the current branch on top of incoming changes", and remembers it | The same, remembered in the person's settings | `Update(how)` |
-| Local changes are set aside before and put back after | The same, with the shelf's own patch | |
-| What came in is shown in a tab "Update Info": the files updated, created and deleted | The same | |
+| "Update Project…" (Ctrl+T, and the arrow in the window's frame) opens "Update Project" with the choice "Merge incoming changes into the current branch" or "Rebase the current branch on top of incoming changes", "Don't show again", and the buttons "Reset to the Remote Branch", "OK" and "Cancel". It asks every time until "Don't show again" is ticked, and updates as the settings say from then on | The same, kept in the person's settings | `Update(how)` |
+| "Reset to the Remote Branch" leaves the branch as the remote has it, and the commits that were not pushed are gone | The same, after it asked once more, with how many commits that are | `Update(how)` |
+| Local changes are set aside before and put back after, on the shelf as "Uncommitted changes before Update at <date and time> [<changelist>]" or in a stash, as the settings say | The same, on the shelf | `Shelve`, `Unshelve` |
+| What came in is shown in a tab "Update Info" of the Git tool window: the commits that came in, each with its files | The same | `Log` |
 | "Fetch" by itself, in the Git menu and in the Branches popup | The same | `Fetch` |
 | A branch with no upstream: Update says so and offers to set one | The same | |
+
+**Compared with a JetBrains IDE (T058):** on 2 December 2026, with Peter's screenshot of "Update Project", the shelf an update left on his computer, and JetBrains' help ("Sync with a remote Git repository"). Corrected: the dialog asks every time until "Don't show again" is ticked, where this page had it ask once; "Reset to the Remote Branch"; the name of the shelf; and "Update Info", which lists commits and not files.
 
 ## Push
 
 | In a JetBrains IDE | Here | Calls |
 | --- | --- | --- |
-| "Push…" (Ctrl+Shift+K) opens "Push Commits": per repository the line `branch → origin : branch`, the commits that go out, and the files of the chosen commit | The same | `Outgoing` |
-| "Push", and under its arrow "Force Push", which is with lease | The same | `Push` |
-| A push the remote rejects opens "Push Rejected" with "Merge", "Rebase" and "Cancel" | The same; any other refusal shows the remote's own words | `Update`, `Push` |
+| "Push…" (Ctrl+Shift+K, and the arrow in the window's frame) opens "Push Commits to <project>": on the left, per repository, the line `branch → origin : branch` with the commits that go out under it, and on the right the files of the chosen commit as a tree, each folder with how many files it holds | The same, with the item a file is of where a JetBrains IDE has its folder | `Outgoing` |
+| "Push", and under its arrow "Force Push", which is with lease and is not offered for a protected branch | The same; `main` and `master` are the protected ones | `Push` |
+| "Push tags", with "All" or "Current Branch" | Not offered: tags are not made here | |
+| A push the remote rejects opens "Push Rejected" with "Merge", "Rebase" and "Cancel", and "Remember the update method choice and silently update in future" | The same; any other refusal shows the remote's own words | `Update`, `Push` |
 | A new branch is pushed with its upstream set | The same | `Push` |
+
+**Compared with a JetBrains IDE (T058):** on 2 December 2026, with Peter's screenshot of "Push Commits" and JetBrains' help ("Commit and push changes to Git repository"). Corrected: the title of the dialog, the files of a commit as a tree, "Push tags" named as not offered, the protected branches, and what "Push Rejected" remembers.
 
 ## Branches
 
@@ -76,10 +97,12 @@ The shelf is the IDE's own: git does not know it, and a terminal's `git stash` l
 | A tool window "Git" in the bottom dock, with the tab "Log" | The Git part the concept has, in its place | |
 | On the left the branches: "HEAD (Current Branch)", "Local", "Remote", and "Tags" | The same | `Git/Read` |
 | In the middle the commits, newest first, with the graph, the labels of the branches and tags at a commit, the author and the date | The same, with real authors and dates, read a part at a time as the list is scrolled | `Log` |
-| Filters above the list: text or hash, branch, user, date, paths | Text or hash, branch, user and paths | `Log` |
+| Filters above the list: text or hash, branch, user, date, paths | The same | `Log` |
 | On the right the files of the chosen commit, and below them its full message, hash, author and the branches that contain it | The same | `Commit(hash)` |
 | On a commit: "Copy Revision Number", "Cherry-Pick", "Checkout Revision '…'", "Compare with Local", "Reset Current Branch to Here…" (Soft, Mixed, Hard), "Revert Commit", "New Branch…" | The same entries | `CherryPick`, `Checkout`, `Diff`, `Reset`, `Revert`, `CreateBranch` |
 | On a file of a commit: "Show Diff", "Compare with Local", "Show History" | The same | `Diff`, `FileHistory` |
+
+**Compared with a JetBrains IDE (T068):** not yet. Peter's screenshot of 2 December 2026 shows the Git tool window with the tabs "Log", "Console" and "Worktrees", the branches of one prefix (`claude/…`) under a folder of that name, and how many commits a branch is behind beside it; the rows above are compared with it, and corrected, before the log is built.
 
 ## A file
 
@@ -110,4 +133,4 @@ The shelf is the IDE's own: git does not know it, and a terminal's `git stash` l
 
 ## What a JetBrains IDE has and this feature does not offer
 
-Interactive rebase, squashing, fixing up and dropping commits, editing a commit's message, patches as files, creating and pushing tags, the stash as a view, work trees, the pull requests of a git provider, and Local History. None of them is offered in a form of the concept's own; each is absent until a later feature adds it as a JetBrains IDE has it.
+Interactive rebase, squashing, fixing up and dropping commits, editing a commit's message, patches as files and on the clipboard, creating and pushing tags, the stash as a view, work trees, the pull requests of a git provider, and Local History. Of the Commit tool window: the commit options and checks under its gear, committing some of the changes of a file and not others, choosing another commit than the last to amend, a changelist's comment, the view options, several rows selected at once, and "Add to VCS", "Add to .gitignore" and "Delete…" in the menu of a row. None of them is offered in a form of the concept's own; each is absent until a later feature adds it as a JetBrains IDE has it.

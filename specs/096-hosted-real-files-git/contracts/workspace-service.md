@@ -105,7 +105,7 @@ The program runs `git` with these subcommands and no others (FR-048), in one pla
 | A merge before it is made | `merge-tree --write-tree --name-only <ours> <theirs>` | reads |
 | Checking a name | `check-ref-format --branch <name>`; git says no with code 128 and its own words | reads |
 | Commit | `add -- <paths>`, `commit -F <file> [--amend] --only -- <paths>` | |
-| Rollback | `restore --source=HEAD --staged --worktree -- <paths>`; `rm --cached --quiet -- <paths>` for a file that was added and never committed, which stays as a file git does not track, as in a JetBrains IDE. A file git does not track has nothing to roll back; `clean -f -- <unversioned paths>` is in the table for deleting one | |
+| Rollback | `restore --source=HEAD --staged --worktree -- <paths>`; `rm --cached --quiet -- <paths>` for a file that was added and never committed, which stays as a file git does not track, as in a JetBrains IDE; then `clean -f -- <those paths>` where the person ticked "Delete local copies of added files", which deletes it. A file git does not track has nothing to roll back | |
 | Fetch | `fetch --prune [<remote>]` | |
 | Update | `fetch`, then `merge --no-edit <upstream>` or `rebase <upstream>` | |
 | Push | `push [--force-with-lease] <remote> <branch>[:<branch>]`, `push --set-upstream` for a branch with none | |
