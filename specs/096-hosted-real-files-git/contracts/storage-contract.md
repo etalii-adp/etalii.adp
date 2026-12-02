@@ -88,16 +88,16 @@ The snapshot becomes one per root, and what was sent whole is read in parts. Dat
 
 | Call or message | Change |
 | --- | --- |
-| `GitSnapshot` | Holds `roots`: one `GitRoot` per repository of the project (the project's own, and one per linked repository), each with its branch or detached commit, upstream, ahead and behind, the operation it is in the middle of (merge, rebase, cherry-pick, revert), its changes, and its unversioned and ignored files. The log is no longer in it |
+| `GitSnapshot` | Holds `roots`: one `GitRoot` per repository of the project (the project's own, and one per linked repository), each with its branch or the tag or commit that is checked out where none is, upstream, ahead and behind, the operation it is in the middle of (merge, rebase, cherry-pick, revert), its changes, and its unversioned and ignored files, the message of the commit that is checked out (`last_message`, which an amended commit starts from), when it was last fetched, and why git cannot be asked where it cannot (`unavailable`). Beside the roots: the changelists and the messages the person committed with (`recent_messages`). The log is no longer in it |
 | `ChangedFile` | Adds `changelist`, `previous_path` for a rename, and the states deleted, renamed, unversioned and conflicted |
 | `GitCommit` | `when` and `days` become `at`, a timestamp; adds `author_email` and `full_hash` |
 | `Log(root, branch, path, author, text, after, limit)` | New. A part of the log, newest first, with what to ask the next part with |
-| `Commit(hash)` | New. A commit's files and full message |
+| `ReadCommit(hash)` | New. A commit's files and full message. It is not called `Commit`, which is the call that commits |
 | `Diff(root, path, from, to)` | New. Both texts of a file between two commits, or between a commit and what is on disk |
 | `Changelists` | New calls `AddChangelist`, `RenameChangelist`, `RemoveChangelist`, `SetActiveChangelist`, `MoveToChangelist(paths, changelist)` |
 | `Commit` | Takes the files, the message, `amend`, `push`, and the root; answers git's own words when a hook refuses |
 | `Shelf` | New calls `Shelve(paths, name)`, `ReadShelf`, `Unshelve(id, paths)`, `DropShelved(id)` |
-| `Update(root, how)` | New. Fetches, then merges or rebases, with local changes set aside and put back. `Fetch` stays |
+| `Update(root, how)` | New, in the place of `Pull`. Fetches, then merges or rebases, with local changes set aside and put back. `Fetch` stays |
 | `Outgoing(root)` | New. The commits a push would send |
 | `Push(root, force_with_lease)` | Answers the remote's own words when it refuses |
 | `Branch` | New calls `CreateBranch(name, at, checkout)`, `Checkout(ref)`, `RenameBranch`, `DeleteBranch`, `Merge(ref)`, `Rebase(onto)`, `Compare(ref)` |
@@ -108,9 +108,13 @@ The snapshot becomes one per root, and what was sent whole is read in parts. Dat
 | `Resolve(path, text)`, `AcceptYours(paths)`, `AcceptTheirs(paths)` | New |
 | `Continue(root)`, `Abort(root)` | New. For the operation a root is in the middle of |
 | `SetIgnored` | Unchanged: writes `.gitignore` |
-| `GitChanges` | Told when a root's state changes, by the IDE or outside it |
+| The `Git` event | Told when a root's state changes, by the IDE or outside it. It carries the snapshot as a whole, as it is for the account of the connection it is told to: the changelists are a person's own |
 
 Every call that changes a repository names its root. A call on the root of a linked repository that would change it is refused with code `read-only`.
+
+A call names a file as the page knows it: by the item it is of and its path in that item's folder (`FileRef`). The workspace program makes the path of the project's root folder of it, and takes a file for a commit or a rollback only where git says at that moment that it is changed: a file outside the project's root folder, and a path made to read as something else, is no such file (FR-036).
+
+A call whose view is not built yet is refused with code `not-yet`, and the page says that it is not offered yet. In the workspace program these are, until their tasks land: `Log` (answered empty), `ReadCommit`, `Diff`, `FileHistory` and `Annotate` (T070, T071), the shelf (T065), `Fetch`, `Update`, `Outgoing` and `Push`, also asked for with a commit (T066, T067), the branches, `Merge`, `Rebase`, `Compare`, `CherryPick`, `Revert` and `Reset` (T069, T070), and the conflicts with `Continue` and `Abort` (T072). The storage in the page answers the calls the showcase has from what it draws, and the others with `not-yet` as well.
 
 ## Workbench, Agent, Catalogue
 
@@ -120,4 +124,4 @@ Every call that changes a repository names its root. A call on the root of a lin
 
 ## Codes a call is refused with
 
-Added by this feature: `signed-out`, `wrong`, `start-code`, `conflict` (already there), `disabled`, `read-only`, `changed`, `outside` (a path outside the folders the program was given), `not-connected`, `git` (git refused; the message is git's own words), `busy` (a root is in the middle of an operation that has to be continued or aborted first).
+Added by this feature: `signed-out`, `wrong`, `start-code`, `conflict` (already there), `disabled`, `read-only`, `changed`, `outside` (a path outside the folders the program was given), `not-connected`, `git` (git refused; the message is git's own words), `unavailable` (git is missing or too old, or the folder is in no repository; the message says which), `not-yet` (a call whose view is not built yet), `busy` (a root is in the middle of an operation that has to be continued or aborted first).

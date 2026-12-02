@@ -16,11 +16,17 @@ The calls are those of [storage-contract.md](storage-contract.md), and the git c
 | A tick box per file, per folder and per changelist: what the commit takes | The same | |
 | A file's colour says its state: blue changed, green added, grey deleted, red unversioned or in conflict | The same colours, from the concept's tokens | |
 | The commit message, with the recent messages to choose from | The same | |
-| "Amend": the commit replaces the last one, and its message is filled in | The same | `Commit(amend)` |
-| "Commit" and "Commit and Push…" | The same two buttons | `Commit`, then the Push dialog |
-| "Rollback…" (Ctrl+Alt+Z): a dialog that lists the files and takes their changes back | The same | `Rollback(paths)` |
+| "Amend": the commit replaces the last one, and its message is filled in | The same; the buttons read "Amend Commit" and "Amend Commit and Push…" then, an amended commit may take no file, and what was typed before comes back when Amend is taken off again | `Commit(amend)` |
+| "Commit" and "Commit and Push…" | The same two buttons. Until the Push dialog is built (T067) the workspace program answers "Commit and Push…" that it does not push yet, and commits nothing | `Commit`, then the Push dialog |
+| "Rollback…" (Ctrl+Alt+Z): a dialog that lists the files and takes their changes back | The same, from the Commit part, from a file, an item or a changelist in it, and from an item in the Explorer. A file that was added and never committed stays as a file git does not track, which is what the dialog of a JetBrains IDE does where "Delete local copies of added files" is not ticked; that tick is not offered | `Rollback(paths)` |
+| A changelist's menu: "New Changelist…", "Rename…", "Set Active Changelist", "Delete Changelist", and on its files "Move to Another Changelist" | The same. The active changelist cannot be deleted; the files of one that is deleted are in the active one | the changelist calls |
+| The files of the active changelist are ticked when the commit is asked for; a file of another changelist and an unversioned file are ticked by hand | The same; what was ticked or taken out stays so until the file is no longer changed | |
 | "Show Diff" (Ctrl+D) on a file | The same | `Diff` |
 | Double click on a file opens its difference | The same | `Diff` |
+
+**Compared with a JetBrains IDE (T058):** not yet. The rows above are built as this page has them; the comparison with the IDE on Peter's computer waits for his choice of how it is made (he opens it for a session, or sends screenshots), and what differs is corrected here first and then in the code.
+
+**Here and not in a JetBrains IDE:** the changes are grouped by the item they are of, as the concept's Commit part grouped them, where a JetBrains IDE groups by folder or module. A tick on an item is the tick a JetBrains IDE has on a folder.
 
 ## The Shelf
 
