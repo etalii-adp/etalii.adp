@@ -27,6 +27,9 @@ import type { Done, ProjectInfo } from './views';
 export { Refused, Unreachable } from './backend';
 export type { BackendState } from './backend';
 export { personal, visit } from './local';
+/* the call a refusal names where it offers "Push…": the page shows what goes out before it pushes */
+export const PUSH_ACTION = methodName(Git.method.push);
+export { CHANGES, FILES_AT_ONCE, IN_THE_WAY, REJECTED } from './changes';
 export type * from './documents';
 export type * from './views';
 export type { Icons } from './stores/catalogue';
@@ -91,8 +94,6 @@ export class ProjectStorage {
 
   /* what a refusal offers to do instead, by the name of its call; null where the page has nothing for it */
   action(method: string): (() => Promise<Done>) | null {
-    if (method === methodName(Git.method.pull)) return () => this.git.pull();
-    if (method === methodName(Git.method.push)) return () => this.git.push();
     if (method === methodName(Git.method.fetch)) return () => this.git.fetch();
     if (method === methodName(History.method.undo)) return () => this.history.undo();
     return null;

@@ -18,6 +18,13 @@ export const KEYS = {
   commit: 'Ctrl+K',
   push: 'Ctrl+Shift+K',
   update: 'Ctrl+T',
+  rollback: 'Ctrl+Alt+Z',
+  moveToChangelist: 'Alt+Shift+M',
+  shelveSilently: 'Ctrl+Shift+H',
+  unshelve: 'Ctrl+Shift+U',
+  unshelveSilently: 'Ctrl+Alt+U',
+  source: 'F4',
+  diff: 'Ctrl+D',
 } as const;
 
 /* the keys a menu names otherwise than the keyboard does */

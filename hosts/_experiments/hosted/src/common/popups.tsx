@@ -6,7 +6,7 @@ import { ico } from './icons.tsx';
 import type { MenuEntry, MenuItem } from './popups';
 
 /* one line of a menu; a line with a submenu shows it while it is open */
-const MenuLine = ({
+export const MenuLine = ({
   item,
   open,
   toggle,
@@ -25,6 +25,8 @@ const MenuLine = ({
       class={'mi' + (disabled ? ' dis' : '') + (open ? ' open' : '')}
       role="menuitem"
       title={why ?? undefined}
+      data-k={item.id}
+      style={item.depth ? { paddingLeft: 8 + item.depth * 16 + 'px' } : undefined}
       onClick={event => {
         /* a click in the submenu is not a click on the line that holds it */
         if (submenu && hit(event, '.menu') !== event.currentTarget.parentElement) return;
@@ -35,7 +37,15 @@ const MenuLine = ({
     >
       <span class="lead">{item.checked ? ico('check') : item.icon ? ico(item.icon) : ''}</span>
       <span>{item.label}</span>
-      {why ? <span class="why">{why}</span> : item.shortcut ? <kbd>{item.shortcut}</kbd> : ''}
+      {why ? (
+        <span class="why">{why}</span>
+      ) : item.shortcut ? (
+        <kbd>{item.shortcut}</kbd>
+      ) : item.hint ? (
+        <span class="mi-hint">{item.hint}</span>
+      ) : (
+        ''
+      )}
       {submenu ? ico('chev', 'more') : ''}
       {submenu ? <Menu items={submenu} choose={choose} /> : ''}
     </button>
@@ -75,31 +85,97 @@ export const Dialog = ({
   title,
   body,
   ok,
+  leave,
   cancel,
   confirm,
+  other,
+  more,
+  disabled,
+  wide,
 }: {
   title: string;
   body: ComponentChild;
   ok: string;
+  /* what the button that leaves it says */
+  leave: string;
   cancel: () => void;
   confirm: () => void;
-}): VNode => (
-  <div class="veil">
-    <form
-      class="dlg"
-      onSubmit={event => {
-        event.preventDefault();
-        confirm();
-      }}
-    >
-      <h2>{title}</h2>
-      {body}
-      <div class="acts">
-        <button type="button" class="btn" data-x="" onClick={cancel}>
-          Cancel
-        </button>
-        <button class="btn pri">{ok}</button>
-      </div>
-    </form>
-  </div>
-);
+  /* another way out of it, where it has one: a button apart from the two */
+  other?: { label: string; act: () => void };
+  /* what is under the arrow beside the button that confirms, where it has more than one way to */
+  more?: readonly { label: string; why?: string; act: () => void }[];
+  /* there is nothing to confirm */
+  disabled?: boolean;
+  /* a dialog with two parts beside each other */
+  wide?: boolean;
+}): VNode => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div class="veil">
+      <form
+        class={'dlg' + (wide ? ' wide' : '')}
+        onSubmit={event => {
+          event.preventDefault();
+          if (!disabled) confirm();
+        }}
+      >
+        <h2>{title}</h2>
+        {body}
+        <div class="acts">
+          {other ? (
+            <button type="button" class="btn oth" data-o="" onClick={other.act}>
+              {other.label}
+            </button>
+          ) : (
+            ''
+          )}
+          <button type="button" class="btn" data-x="" onClick={cancel}>
+            {leave}
+          </button>
+          <button class={'btn pri' + (more ? ' split' : '')} disabled={disabled}>
+            {ok}
+          </button>
+          {more ? (
+            <span class="more">
+              <button
+                type="button"
+                class="btn pri arrow"
+                data-m=""
+                aria-label={`More ways to ${ok.toLowerCase()}`}
+                aria-expanded={open}
+                disabled={disabled}
+                onClick={() => setOpen(!open)}
+              >
+                {ico('chev')}
+              </button>
+              {open ? (
+                <div class="menu" role="menu">
+                  {more.map(one => (
+                    <button
+                      type="button"
+                      class={'mi' + (one.why ? ' dis' : '')}
+                      role="menuitem"
+                      title={one.why}
+                      onClick={() => {
+                        setOpen(false);
+                        if (!one.why) one.act();
+                      }}
+                    >
+                      <span class="lead"></span>
+                      <span>{one.label}</span>
+                      {one.why ? <span class="why">{one.why}</span> : ''}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                ''
+              )}
+            </span>
+          ) : (
+            ''
+          )}
+        </div>
+      </form>
+    </div>
+  );
+};

@@ -11,6 +11,7 @@ import { methodName } from '../src/storage/backend';
 import { Catalogue } from '../src/storage/gen/adp/storage/v1/catalogue_pb';
 import { realCatalogue } from './stores/catalogue';
 import { serveContent } from './stores/content';
+import { serveGit } from './stores/git';
 import { serveHistory } from './stores/history';
 import { OpenProjects } from './stores/opened';
 import { serveLevels } from './stores/levels';
@@ -18,7 +19,9 @@ import { serveOthers } from './stores/others';
 import { serveSolution } from './stores/solution';
 import { serveStatus } from './stores/status';
 import { Identity } from '../src/storage/gen/adp/storage/v1/identity_pb';
+import { join } from 'node:path';
 import { Accounts, StartCode, type Clock } from './accounts';
+import { Links } from './links';
 import { serveIdentity } from './stores/identity';
 import { serveProjects } from './stores/projects';
 import { signedOut, type Workspace } from './stores/shared';
@@ -42,6 +45,7 @@ export async function makeWorkspace(given: {
   clock?: Clock;
   says?: (text: string) => void;
   watching?: Workspace['watching'];
+  started?: Workspace['started'];
 }): Promise<Workspace> {
   const clock = given.clock ?? { now: () => Date.now(), wait: ms => new Promise(done => setTimeout(done, ms)) };
   const workspace: Workspace = {
@@ -52,9 +56,11 @@ export async function makeWorkspace(given: {
     name: given.name,
     clock,
     catalogue: realCatalogue(),
+    links: new Links(join(given.folders.data, 'links')),
     opened: undefined as never,
     listed: () => Promise.resolve(undefined),
     watching: given.watching,
+    started: given.started,
     says:
       given.says ??
       (() => {
@@ -72,6 +78,7 @@ export async function makeWorkspace(given: {
   serveStatus(workspace);
   serveHistory(workspace);
   serveLevels(workspace);
+  serveGit(workspace);
   serveOthers(workspace);
   return workspace;
 }

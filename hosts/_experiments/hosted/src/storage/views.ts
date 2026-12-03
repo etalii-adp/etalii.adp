@@ -45,7 +45,8 @@ export interface KindInfo {
 }
 
 /* modified, or added and not committed */
-export type Vcs = 'M' | 'A';
+/* what git says of a file: modified, added, deleted, renamed, unversioned, or in conflict */
+export type Vcs = 'M' | 'A' | 'D' | 'R' | 'U' | 'C';
 export type ViewMode = 'logical' | 'files';
 export type Severity = 'error' | 'warning' | 'info';
 export interface Point {
@@ -188,25 +189,191 @@ export interface ProjectInfo {
 export interface Commit {
   /* its hash as git abbreviates it, the lane it is drawn in, and its parents by their hashes */
   readonly hash: string;
+  /* its whole hash, where the storage has one */
+  readonly full: string;
+  /* the repository it is of: nothing for the project's own, and a linked one by the id of its link. Two repositories
+     may have a commit by one hash, so a commit of a log is found by both. */
+  readonly root: string;
   readonly lane: number;
+  readonly parents: readonly string[];
+  /* the lane the line to each parent runs in; none where the storage leaves that to whoever draws */
+  readonly parentLanes: readonly number[];
+  readonly message: string;
+  readonly author: string;
+  /* who committed it, where that is somebody else than its author */
+  readonly committer: string;
+  readonly at: Date;
+  readonly touched: readonly { readonly item: Item; readonly vcs: Vcs }[];
+}
+/* What a log is kept to: what a branch or a tag has behind it, the commits of an author, the ones whose message holds
+   a text or whose hash starts with it, and the ones of the last days, today being the first. Nothing and 0 keep it to
+   nothing. */
+export interface LogFilter {
+  /* the repository whose log it is: nothing for the project's own, and a linked one by the id of its link */
+  readonly root?: string;
+  /* the log of every repository in one list, the project's own and the linked ones: root is not read then, and a
+     branch keeps the project's own to it */
+  readonly every?: boolean;
+  readonly branch: string;
+  readonly author: string;
+  readonly text: string;
+  readonly days: number;
+}
+/* A commit as it is read by itself: with its whole message, the first of the files of the project it changed, each
+   with the item it is of where that is here, how many files it changed, and the branches that have it behind them. */
+export interface CommitDetails {
+  readonly hash: string;
   readonly parents: readonly string[];
   readonly message: string;
   readonly author: string;
-  readonly when: string;
-  /* how many days ago */
-  readonly daysAgo: number;
-  readonly touched: readonly { readonly item: Item; readonly vcs: Vcs }[];
+  readonly email: string;
+  readonly committer: string;
+  readonly at: Date;
+  readonly files: readonly (ShelvedFile & { readonly item?: Item; readonly was: string })[];
+  readonly fileCount: number;
+  readonly branches: readonly string[];
 }
+/* A file as the page names one for its difference, its history and the commits of its lines: a file of an item, or a
+   file by its path from the project's root folder, as one of a commit whose item is gone. */
+export type FileNamed = FileOf | { readonly path: string };
+/* Both texts of a file: before and after, each nothing where there is no such file, as before a file was added.
+   notText says why the texts are not shown, where they are not. */
+export interface FileDifference {
+  readonly before: string | null;
+  readonly after: string | null;
+  readonly notText: string;
+}
+/* A file in conflict: the person's side, what both sides started from and the other side, each nothing where it has
+   no such file, and the result so far, which is the file as it is on disk. notText says why the texts are not shown,
+   where they are not. */
+export interface Conflict {
+  readonly yours: string | null;
+  readonly base: string | null;
+  readonly theirs: string | null;
+  readonly result: string;
+  readonly notText: string;
+}
+/* what a difference is between: the commit before, which is the one that is checked out where none is named; the
+   commit after, which is the file as it is on disk where none is named; and the path the file had before, from the
+   project's root folder, where it had another */
+export interface Between {
+  readonly from?: string;
+  readonly to?: string;
+  readonly was?: string;
+  /* the linked repository the commits are of, by the id of its link; none for the project's own */
+  readonly root?: string;
+}
+/* the commit that last changed a line of a file: its hash, who made it when, and the first line of its message */
+export interface LineBy {
+  readonly hash: string;
+  readonly author: string;
+  readonly at: Date;
+  readonly message: string;
+}
+/* how a branch is reset to a commit: soft leaves the files and what is to be committed, mixed leaves the files, and
+   hard leaves neither */
+export type ResetWay = 'soft' | 'mixed' | 'hard';
+/* A branch or a tag. A branch says which one it follows, where it follows one, and how many commits it has that that
+   one has not, and the other way round. */
 export interface GitRef {
   readonly name: string;
   readonly label: string;
   readonly kind: 'local' | 'remote' | 'tag';
   readonly hash: string;
+  readonly upstream: string;
+  readonly ahead: number;
+  readonly behind: number;
+}
+/* A linked repository as git has it beside the project's own: by the id of its link and the name the link shows by,
+   with the branch or the tag the link follows, which is all that is read of it, and the branches and tags it has. It
+   is read-only here. */
+export interface LinkedRepository {
+  readonly id: string;
+  readonly name: string;
+  readonly at: string;
+  /* true where what the link follows is a tag */
+  readonly tag: boolean;
+  readonly refs: readonly GitRef[];
+}
+/* a file that is not committed: its path in the folder of its item, the changelist it is in, and where it was before
+   it was renamed */
+export interface ChangedFile {
+  readonly file: string;
+  readonly vcs: Vcs;
+  readonly changelist: string;
+  readonly was: string;
 }
 export interface Change {
   readonly item: Item;
-  readonly files: readonly { readonly file: string; readonly vcs: Vcs }[];
+  readonly files: readonly ChangedFile[];
 }
+/* a file of a commit or of a rollback, as the page names one: the item it is of, and its path there */
+export interface FileOf {
+  readonly item: Item;
+  readonly file: string;
+}
+export interface Changelist {
+  readonly id: string;
+  readonly name: string;
+  readonly active: boolean;
+}
+/* a file of a shelved change: its path from the project's root folder, and what was done to it */
+export interface ShelvedFile {
+  readonly path: string;
+  readonly vcs: Vcs;
+}
+/* Changes that were set aside under a name. deleted says that it was unshelved or deleted, and is listed as that
+   until it is restored or deleted for good. */
+export interface Shelved {
+  readonly id: string;
+  readonly name: string;
+  readonly at: Date;
+  readonly deleted: boolean;
+  readonly files: readonly ShelvedFile[];
+}
+
+/* how an update takes in what the remote has: merged, rebased, or with the branch reset to it */
+export type UpdateWay = 'merge' | 'rebase' | 'reset';
+/* What an update brought in: when it was, the commits that came in, the newest first, and the files of the project
+   that are another now, each by its path from the project's root folder. */
+export interface UpdateInfo {
+  readonly at: Date;
+  readonly commits: readonly {
+    readonly hash: string;
+    readonly message: string;
+    readonly author: string;
+    readonly at: Date;
+  }[];
+  readonly files: readonly ShelvedFile[];
+}
+
+/* What a push would send: the branch that is checked out, the remote and the branch there it goes to, and the commits
+   that go, the newest first, each with the files of the project it changed. newBranch says that the remote has no such branch yet and the push
+   makes it; protectedBranch that nobody writes over it, so that "Force Push" is not offered. */
+export interface Outgoing {
+  readonly branch: string;
+  readonly remote: string;
+  readonly remoteBranch: string;
+  readonly newBranch: boolean;
+  readonly protectedBranch: boolean;
+  readonly commits: readonly {
+    readonly hash: string;
+    readonly message: string;
+    readonly author: string;
+    readonly at: Date;
+    readonly files: readonly ShelvedFile[];
+  }[];
+}
+
+/* A branch, a tag or a commit beside what is checked out: the commits only it has, the commits only what is checked
+   out has, both the newest first, and the files of the project that are another there. */
+export interface Compared {
+  readonly theirs: Outgoing['commits'];
+  readonly ours: Outgoing['commits'];
+  readonly files: readonly ShelvedFile[];
+}
+/* how a checkout goes on where local changes are in its way: it sets them aside and puts them back, or gives them up */
+export type CheckoutWay = '' | 'smart' | 'force';
 
 /* a file beside the items: its text, what it holds in a few words, and how to colour it where its name does not say */
 export interface FileText extends FileState {

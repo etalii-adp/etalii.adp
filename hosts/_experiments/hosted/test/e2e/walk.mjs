@@ -7,9 +7,13 @@ const read = () => {
   const q = s => document.querySelector(s);
   const html = e => (e ? e.outerHTML : null);
   const name = document.documentElement.dataset.page;
-  const controls = [...document.querySelectorAll('input,select,textarea')].map(
-    e => `${e.id || e.getAttribute('aria-label') || e.className}=${e.type === 'checkbox' ? e.checked : e.value}`,
-  );
+  const named = e =>
+    `${e.id || e.getAttribute('aria-label') || e.className}=${e.type === 'checkbox' ? e.checked : e.value}`;
+  const fields = [...document.querySelectorAll('input,select,textarea')];
+  /* the fields of the Commit part are read with it: what it lists is what git says, which may differ between two
+     builds where nothing else does */
+  const ofCommit = e => !!e.closest('[data-panel="commit"]');
+  const controls = fields.filter(e => !ofCommit(e)).map(named);
   const popups = [...document.querySelectorAll('body > .menu, body > .toast, body > .veil')].map(e => e.outerHTML);
   const a = document.activeElement;
   const focus = a && a !== document.body ? `${a.tagName.toLowerCase()}#${a.id}.${a.className}` : '';
@@ -21,7 +25,12 @@ const read = () => {
   const panels = Object.fromEntries(
     [...document.querySelectorAll('[data-panel]')].map(p => [
       p.dataset.panel,
-      { dock: p.parentElement?.id, hidden: p.hidden, html: p.hidden ? null : p.outerHTML },
+      {
+        dock: p.parentElement?.id,
+        hidden: p.hidden,
+        html: p.hidden ? null : p.outerHTML,
+        ...(p.dataset.panel === 'commit' ? { controls: fields.filter(ofCommit).map(named) } : {}),
+      },
     ]),
   );
   return {
@@ -452,7 +461,11 @@ export async function walk(page, base, { backend } = {}) {
     await page.keyboard.press('Escape');
     await context('Notification service', 'Unlink Repository');
   });
-  await step('git: rollback', () => context('Telemetry feed', 'Git', 'Rollback…'));
+  /* "Rollback…" asks which files in a dialog; the step is over when their changes are taken back */
+  await step('git: rollback', async () => {
+    await context('Telemetry feed', 'Git', 'Rollback…');
+    await page.locator('.dlg .btn.pri').click();
+  });
   await step('copy: id', () => context('Pipelines', 'Copy', 'ID'));
 
   /* the properties */
@@ -484,6 +497,47 @@ export async function walk(page, base, { backend } = {}) {
   await step('problems: no notes', () => panel('problems').locator('[data-s="info"]').click());
   await step('problems: go to one', () => panel('problems').locator('.prb button').nth(1).click());
   await step('commit: show', () => stripe('commit'));
+  await step('commit: a changelist', async () => {
+    await panel('commit').locator('.cm-l').first().click({ button: 'right' });
+    await item('New Changelist…').click();
+    await page.fill('#cl-n', 'Later');
+    await page.locator('.dlg .btn.pri').click();
+  });
+  await step('commit: move a file to it', async () => {
+    await panel('commit').locator('.cm-f').first().click({ button: 'right' });
+    await item('Move to Another Changelist…').click();
+    await page.fill('#mv-n', 'Later');
+    await page.locator('.dlg .btn.pri').click();
+  });
+  await step('commit: delete the changelist', async () => {
+    await panel('commit').locator('.cm-l', { hasText: 'Later' }).click({ button: 'right' });
+    await item('Delete Changelist').click();
+  });
+  /* the shelf: the last change is set aside, comes back and is deleted from the shelf for good, which leaves the
+     changes as they were and the tool window without its tabs again */
+  await step('commit: shelve a file', async () => {
+    await panel('commit').locator('.cm-f').last().click({ button: 'right' });
+    await item('Shelve Changes…').click();
+    await page.locator('.dlg .btn.pri').click();
+  });
+  await step('commit: the shelf', async () => {
+    await page.locator('#cm-tab-shelf').click();
+    await panel('commit').locator('.sf-s .tw').click();
+  });
+  await step('commit: unshelve', async () => {
+    await panel('commit').locator('.sf-s').click();
+    await page.locator('#sf-unshelve').click();
+  });
+  await step('commit: forget what was shelved', async () => {
+    await panel('commit').locator('.sf-d .tw').click();
+    await panel('commit').locator('.sf-s').click({ button: 'right' });
+    await item('Delete…').click();
+    await page.locator('.dlg .btn.pri').click();
+  });
+  await step('commit: amend', () => page.locator('#cm-amend').click());
+  await step('commit: not after all', () => page.locator('#cm-amend').click());
+  /* nothing is ticked until it is asked for: the changes of the active changelist are, as "Commit…" ticks them */
+  await step('commit: tick the changes', () => panel('commit').locator('.cm-l input').first().click());
   await step('commit: leave a file out', () => panel('commit').locator('.cm-f input').nth(1).click());
   await step('commit: leave an item out', () => panel('commit').locator('.cm-g input').nth(3).click());
   await step('commit: no message', async () => {
@@ -520,18 +574,46 @@ export async function walk(page, base, { backend } = {}) {
     await page.locator('#g-fetch').click();
   });
   await step('git: a linked repository', () => panel('git').locator('[data-open]').nth(1).click());
-  await step('title: push with commits to take in', () => page.locator('#w-push').click());
-  await step('title: update from the toast', () => page.locator('.toast button').click());
-  await step('title: push', () => page.locator('#w-push').click());
-  await step('title: nothing to push', () => page.locator('#w-push').click());
-  await step('title: nothing to pull', () => page.locator('#w-pull').click());
+  /* the push shows what goes out before it goes; the remote has more, so the push is rejected, which "Push Rejected"
+     says */
+  await step('title: push with commits to take in', async () => {
+    await page.locator('#w-push').click();
+    await page.locator('.dlg .btn.pri.split').click();
+    await page.locator('.dlg h2', { hasText: 'Push Rejected' }).waitFor();
+  });
+  /* that is left, and the update asked for by its arrow, which asks how; what came in shows in "Update Info", which is
+     closed again */
+  await step('title: update project', async () => {
+    await page.locator('.dlg [data-x]').click();
+    await page.locator('#w-pull').click();
+  });
+  await step('git: update info', async () => {
+    await page.locator('.dlg .btn.pri').click();
+    await page.locator('#g-tab-update.on').waitFor();
+  });
+  await step('title: update from the toast', () => page.locator('#g-tab-close').click());
+  /* "Push Commits" lists what goes out, and then has nothing to list */
+  await step('push: what goes out', () => page.locator('#w-push').click());
+  await step('title: push', async () => {
+    await page.locator('.dlg .btn.pri.split').click();
+    await page.locator('.toast', { hasText: 'Pushed' }).waitFor();
+  });
+  await step('push: nothing goes out', () => page.locator('#w-push').click());
+  await step('title: nothing to push', () => page.locator('.dlg [data-x]').click());
+  await step('title: nothing to pull', async () => {
+    await page.locator('#w-pull').click();
+    await page.locator('.dlg .btn.pri').click();
+  });
   await step('commit: take the rest', async () => {
     const left = panel('commit').locator('.cm-g input:not(:checked)');
     while (await left.count()) await left.first().click();
   });
+  /* the commit is made, and what goes out shows before it goes */
   await step('commit: commit and push', async () => {
     await page.fill('#cm-msg', 'The rest');
     await page.locator('#cm-push').click();
+    await page.locator('.dlg .btn.pri.split').click();
+    await page.locator('.toast', { hasText: 'Pushed' }).waitFor();
   });
   await step('commit: nothing left', () => stripe('explorer'));
 
@@ -641,6 +723,23 @@ export function normalise(trace) {
         }
       : step,
   );
+  /* A trace that was recorded before the fields of the Commit part were read with it has them among the others: the
+     ticks of its list, which the field before them is none of, then its message and whether it amends. */
+  trace = trace.map(step => {
+    const commit = step.panels?.commit;
+    if (!commit || commit.controls) return step;
+    const at = prefix => step.controls.findIndex(field => field.startsWith(prefix));
+    const [message, amends] = [at('cm-msg='), at('cm-amend=')];
+    if (message < 0 || amends < 0) return step;
+    const end = Math.max(message, amends) + 1;
+    let start = Math.min(message, amends);
+    while (start > 0 && /^[^=]*=(true|false)$/.test(step.controls[start - 1])) start--;
+    return {
+      ...step,
+      controls: [...step.controls.slice(0, start), ...step.controls.slice(end)],
+      panels: { ...step.panels, commit: { ...commit, controls: step.controls.slice(start, end) } },
+    };
+  });
   const seen = new Map();
   const name = (kind, v) => {
     if (!seen.has(v)) seen.set(v, `${kind}${seen.size}`);
@@ -653,15 +752,21 @@ export function normalise(trace) {
   const added = /(Added<\/span><\/span><span><span class=\\"v\\" title=\\")[^"\\]*(\\">)[^<]*(<)/g;
   /* a project is found by its id, where it once was by its name; neither says anything about how the page behaves */
   const project = /data-p=\\"[^"\\]*\\"/g;
+  /* a commit that goes out says its hash and its moment where the pointer rests on it, and those of a commit that was
+     made during the visit are the visit's */
+  const going = /(class=\\"push-r[^>]*? title=\\")[^"\\]*/g;
   return JSON.parse(
     JSON.stringify(trace)
       .replace(last, '$1$2$3')
       .replace(moment, '$1>$2')
       .replace(added, '$1$2$3')
       .replace(project, 'data-p')
+      .replace(going, '$1')
       .replace(/ id=\\"pj-(ver|me)\\"/g, '')
       .replace(/(?<![0-9a-z])[0-9a-z]{25}(?![0-9a-z])/g, v => name('ID', v))
-      .replace(/(<span class=\\"mono\\">)([0-9a-f]{7})(<\/span>)/g, (_a, a, v, b) => a + name('HASH', v) + b),
+      .replace(/(<span class=\\"mono\\">)([0-9a-f]{7})(<\/span>)/g, (_a, a, v, b) => a + name('HASH', v) + b)
+      /* a commit of the log is found by its hash, which for a commit that was made during the visit is the visit's */
+      .replace(/( data-h=\\")([0-9a-f]{7})(\\")/g, (_a, a, v, b) => a + name('HASH', v) + b),
   );
 }
 

@@ -3,7 +3,7 @@
    WebSocket. */
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { errorsTo, expand, row, typed } from './page.mjs';
+import { errorsTo, expand, KEYS, row, typed } from './page.mjs';
 import { serve } from './serve.mjs';
 import { startService } from './service.mjs';
 import { compare, normalise, walk } from './walk.mjs';
@@ -116,6 +116,48 @@ await test('walk: the same against a service behind a real WebSocket', async con
   } finally {
     await service.stop();
   }
+});
+
+await test('projects: a project that is double-clicked is gone to once', async (context, errors) => {
+  const page = await newPage(context, errors);
+  await page.goto(site.url + 'projects/index.html');
+  await ready(page);
+  /* every time the page sets off for another one, as the page itself is told */
+  const asked = [];
+  page.on('console', said => {
+    if (said.text().startsWith('sets off for ')) asked.push(said.text().slice(13).replace(site.url, ''));
+  });
+  await page.evaluate(() =>
+    navigation.addEventListener('navigate', event => console.log('sets off for ' + event.destination.url)),
+  );
+  await page.locator('.pj-row').first().dblclick();
+  await page.waitForURL(/ide/);
+  await ready(page);
+  assert(asked.length === 1, 'the page asked for where it goes more than once: ' + asked.join(', '));
+});
+
+await test('a page that is sent elsewhere while it is on its way to the next one has no error', async (context, errors) => {
+  const page = await newPage(context, errors);
+  await page.goto(site.url + 'projects/index.html');
+  await ready(page);
+  /* it is sent elsewhere at the moment the browser swaps the pages, which is when a transition is cut off */
+  const swapped = await page.evaluate(
+    () =>
+      new Promise(done => {
+        addEventListener(
+          'pageswap',
+          event => {
+            done(!!event.viewTransition);
+            location.href = '../login/index.html';
+          },
+          { once: true },
+        );
+        document.querySelector('.pj-row').click();
+      }),
+  );
+  assert(swapped, 'the browser ran no transition between the two pages, so nothing was cut off');
+  await page.waitForURL(/login/);
+  await ready(page);
 });
 
 await test('start page: comes up without loading the storage', async (context, errors) => {
@@ -324,11 +366,16 @@ await test('empty storage: every page draws, and every kind of item opens in its
         .catch(() => {
           throw new Error(`${kind} opens as an empty page`);
         });
-      /* a text nobody wrote yet opens as an editor with its first line, and anything else says something */
-      assert(
-        await page.locator('#doc').evaluate(d => d.textContent.trim().length > 0 || !!d.querySelector('.code > div')),
-        `${kind} opens without a word, and not as an editor with a first line`,
-      );
+      /* a text nobody wrote yet opens as an editor with its first line, and anything else says something: at once,
+         or as soon as what its tool waits for is there, as the language of a query is */
+      await page
+        .waitForFunction(() => {
+          const doc = document.querySelector('#doc');
+          return doc.textContent.trim().length > 0 || !!doc.querySelector('.code > div');
+        })
+        .catch(() => {
+          throw new Error(`${kind} opens without a word, and not as an editor with a first line`);
+        });
       levels.push(name);
     }
   }
@@ -350,6 +397,44 @@ await test('slow storage: the page says that it waits, and shows the answer when
   await page.locator('#status', { hasText: 'Waiting for the storage…' }).waitFor();
   await row(page, 'Customer feed').waitFor();
   await page.locator('#status', { hasText: 'Waiting for the storage…' }).waitFor({ state: 'detached' });
+});
+
+await test('slow storage: an answer that comes after another tab was shown is kept for its own tab, and is not drawn over the one that shows', async (context, errors) => {
+  const page = await newPage(context, errors);
+  page.setDefaultTimeout(15000);
+  await page.goto(site.url + 'ide/index.html?backend=slow:900');
+  await ready(page);
+  if (await page.locator('[data-panel="commit"]').isHidden()) await page.locator('[data-tw="commit"]').first().click();
+  const file = name => page.locator('[data-panel="commit"] .cm-f', { has: page.locator(`.nm:text-is("${name}")`) });
+  const shows = () =>
+    page.evaluate(() => ({
+      tab: document.querySelector('#tabs .on').innerText.trim(),
+      sides: [...document.querySelectorAll('#doc .diff thead th')].map(one => one.textContent),
+      count: document.querySelector('#doc #df-count')?.textContent,
+    }));
+  const ADDED = { tab: 'Diff: tariff-classes.skos.ttl', sides: ['a91f3c2 (no such file)', 'Current version'] };
+
+  /* the difference of one file is there */
+  await file('tariff-classes.skos.ttl').dblclick();
+  await page.locator('#doc .diff thead th', { hasText: ADDED.sides[0] }).waitFor();
+  const { count } = await shows();
+  /* the difference of another is asked for when its tab opens, and the first one is shown again before the answer is
+     there: the document area is one for every tab */
+  await file('transform.sql').dblclick();
+  await page.locator('#tabs .on', { hasText: 'Diff: transform.sql' }).waitFor();
+  assert((await shows()).count === '', `the difference was there before it was asked for: ${(await shows()).count}`);
+  await page.locator('#tabs .tab', { hasText: ADDED.tab }).click();
+  const same = (now, what) =>
+    assert(
+      JSON.stringify(now) === JSON.stringify({ ...ADDED, count }),
+      `${what}: ${JSON.stringify(now)} where ${JSON.stringify({ ...ADDED, count })} was expected`,
+    );
+  same(await shows(), 'the tab that is shown again');
+  await page.waitForTimeout(2500);
+  same(await shows(), 'the tab that shows once the difference of another arrived');
+  /* the answer was kept: the tab it is of has it when it shows again, without asking once more */
+  await page.locator('#tabs .tab', { hasText: 'Diff: transform.sql' }).click();
+  await page.locator('#doc #df-count', { hasText: '1 difference' }).waitFor({ timeout: 300 });
 });
 
 await test('slow storage: a document that arrives leaves a name that is being typed in the Properties alone', async (context, errors) => {
@@ -1551,6 +1636,9 @@ await test('git: the graph keeps its lines when the log is kept to a branch, fro
         ends,
       };
     });
+  /* the storage keeps the log to what is asked, and the log shows once it answered */
+  const rowsAre = count =>
+    page.waitForFunction(n => document.querySelectorAll('#g-rows .g-row').length === n, count).catch(() => undefined);
   const whole = await graph();
   assert(
     whole.rows === 13 && whole.dots === 13 && whole.ends.length === 14 && whole.lanes === 3,
@@ -1558,6 +1646,7 @@ await test('git: the graph keeps its lines when the log is kept to a branch, fro
   );
   /* a branch in the list: the commits it has behind it, each with a line to every parent, which all show */
   await page.locator('#g-br [data-b="features/load-forecast"]').click();
+  await rowsAre(5);
   const one = await graph();
   assert(
     one.rows === 5 && one.dots === 5 && one.lanes === 2,
@@ -1570,6 +1659,7 @@ await test('git: the graph keeps its lines when the log is kept to a branch, fro
   /* a branch from the filter, with a merge behind it: a line starts and ends at a dot, below the one it starts at */
   await page.locator('#g-fb').click();
   await menuItem(page, 'develop').click();
+  await rowsAre(10);
   const merged = await graph();
   assert(
     merged.rows === 10 && merged.ends.length === 10 && merged.ends.every(([from, to]) => from >= 0 && to > from),
@@ -1578,10 +1668,223 @@ await test('git: the graph keeps its lines when the log is kept to a branch, fro
   /* kept to a user as well, a commit shows without its parents: dots in one lane, and no lines */
   await page.locator('#g-fu').click();
   await menuItem(page, 'Me').click();
+  await rowsAre(3);
   const mine = await graph();
   assert(
     mine.dots > 0 && mine.dots < 10 && mine.lanes === 1 && !mine.ends.length,
     `the log of one user on develop shows ${JSON.stringify(mine)}`,
+  );
+  /* and so do the commits of somebody else on every branch, of which one is the parent of another and two are
+     in a lane further out where the log is whole */
+  await page.locator('#g-fb').click();
+  await menuItem(page, 'All branches').click();
+  await page.locator('#g-fu').click();
+  await menuItem(page, 'Priya Nair').click();
+  await page
+    .waitForFunction(() => {
+      const who = [...document.querySelectorAll('#g-rows .g-row .who')].map(one => one.textContent);
+      return who.length === 3 && who.every(name => name === 'Priya Nair');
+    })
+    .catch(() => undefined);
+  const theirs = await graph();
+  assert(
+    theirs.rows === 3 && theirs.dots === 3 && theirs.lanes === 1 && !theirs.ends.length,
+    `the log of another user shows ${JSON.stringify(theirs)}`,
+  );
+});
+
+await test('git: a commit of the log is selected by itself and shows its message, its branches and its files, and is cherry-picked, reverted and reset to', async (context, errors) => {
+  const page = await newPage(context, errors);
+  await page.goto(site.url + 'ide/index.html');
+  await ready(page);
+  if (await page.locator('[data-panel="git"]').isHidden()) await page.locator('[data-tw="git"]').click();
+  const equal = (actual, expected, what) =>
+    assert(
+      JSON.stringify(actual) === JSON.stringify(expected),
+      `${what}: ${JSON.stringify(actual)} where ${JSON.stringify(expected)} was expected`,
+    );
+  const commit = hash => page.locator(`#g-rows .g-row[data-h="${hash}"]`);
+  const rowsAre = count =>
+    page.waitForFunction(n => document.querySelectorAll('#g-rows .g-row').length === n, count).catch(() => undefined);
+  /* the commit that is selected, and what its details say: the first line of its message, the start of the line
+     under it, the branches that have it, the items it changed and their files */
+  const shown = () =>
+    page.evaluate(() => ({
+      on: [...document.querySelectorAll('#g-rows .g-row.on')].map(row => row.dataset.h),
+      subject: document.querySelector('#g-det h6')?.textContent,
+      line: document.querySelector('#g-det p:not(.g-in)')?.textContent.replace(/(.* · .* · ).*/, '$1'),
+      branches: document.querySelector('#g-det .g-in')?.textContent,
+      items: [...document.querySelectorAll('#g-det > div:not(.g-file) .nm')].map(name => name.textContent),
+      files: [...document.querySelectorAll('#g-det .g-file')].map(
+        file => `${file.querySelector('small').textContent}/${file.querySelector('.nm').textContent}`,
+      ),
+    }));
+  const shows = async (expected, what) => {
+    const until = Date.now() + 2000;
+    for (;;) {
+      const now = await shown();
+      if (JSON.stringify(now) === JSON.stringify(expected)) return;
+      if (Date.now() > until) equal(now, expected, what);
+      await page.waitForTimeout(25);
+    }
+  };
+  const said = words => page.locator('body > .toast span', { hasText: words }).first().waitFor();
+  const from = async (hash, name) => {
+    await commit(hash).click({ button: 'right' });
+    await menuItem(page, name).click();
+  };
+  const first = () =>
+    page
+      .locator('#g-rows .g-row')
+      .first()
+      .evaluate(row => [
+        [...row.querySelectorAll('.lbl')].map(label => label.textContent),
+        row.querySelector('.msg').textContent,
+        row.querySelector('.who').textContent,
+        row.querySelector('.who').title,
+      ]);
+  const develop = () => page.locator('#g-br [data-b="develop"] .ref').textContent();
+  const ITEMS = ['Meter readings to Bronze', 'Pipelines', 'Data quality rules'];
+  const FILES = [
+    'ingestion/pipelines/meter-readings-to-bronze/pipeline.did',
+    'ingestion/pipelines/.adp',
+    'quality/validation-procedures/data-quality-rules.procedure.ded',
+  ];
+  const bound = {
+    on: ['d3371f9'],
+    subject: 'Bind outage table to the Grid topology ontology',
+    line: 'd3371f9 · Priya Nair · ',
+    branches: 'In 2 branches: origin/develop, origin/features/outage-map',
+    items: ITEMS,
+    files: FILES,
+  };
+
+  /* the newest commit shows until one is selected, and a commit that is selected is so by itself */
+  await shows(
+    {
+      on: ['a91f3c2'],
+      subject: 'Add dedupe step to the meter readings pipeline',
+      line: 'a91f3c2 · Sam Rivera · ',
+      branches: 'In 1 branch: develop',
+      items: ITEMS,
+      files: FILES,
+    },
+    'the details of the newest commit',
+  );
+  await commit('d3371f9').click();
+  await shows(bound, 'the details of a commit that was selected');
+  /* kept to a branch that has it not, it stays the commit whose details show, and no row is the selected one */
+  await page.locator('#g-br [data-b="features/load-forecast"]').click();
+  await rowsAre(5);
+  await shows({ ...bound, on: [] }, 'the details where the log is kept to a branch that does not have the commit');
+  await page.locator('#g-br [data-b="features/load-forecast"]').click();
+  await rowsAre(13);
+  await shows(bound, 'the details where the log is whole again');
+
+  /* what a commit offers, in a JetBrains IDE's words */
+  await commit('d3371f9').click({ button: 'right' });
+  equal(
+    await page.locator('body > .menu > .mi > span:nth-child(2)').allTextContents(),
+    [
+      'Copy Revision Number',
+      'Cherry-Pick',
+      "Checkout Revision 'd3371f9'",
+      'Compare with Local',
+      'Reset Current Branch to Here…',
+      'Revert Commit',
+      'New Branch…',
+    ],
+    'what a commit offers',
+  );
+  /* "Cherry-Pick": a commit more on what is checked out, by who made the other one; the other one stays selected */
+  await menuItem(page, 'Cherry-Pick').click();
+  await said('Cherry-pick successful: d3371f9 Bind outage table to the Grid topology ontology');
+  await rowsAre(14);
+  equal(
+    [await first(), await develop(), (await shown()).on],
+    [
+      [['HEAD → develop'], 'Bind outage table to the Grid topology ontology', 'Priya Nair*', 'Committed by Sam Rivera'],
+      '↓3 ↑2',
+      ['d3371f9'],
+    ],
+    'the log after a cherry-pick',
+  );
+  /* a commit that is behind what is checked out has nothing to apply, and one that is not has nothing to take back */
+  await from('5c0e8aa', 'Cherry-Pick');
+  await said('5c0e8aa is behind what is checked out already: there is nothing to apply.');
+  await from('d3371f9', 'Revert Commit');
+  await said('d3371f9 is not behind what is checked out: there is nothing to take back.');
+  equal(await page.locator('#g-rows .g-row').count(), 14, 'the commits after two that were refused');
+  /* "Revert Commit": a commit that takes the change back */
+  await from('a91f3c2', 'Revert Commit');
+  await said('Revert successful: a91f3c2 Add dedupe step to the meter readings pipeline');
+  await rowsAre(15);
+  equal(
+    [await first(), await develop()],
+    [[['HEAD → develop'], 'Revert "Add dedupe step to the meter readings pipeline"', 'Sam Rivera', ''], '↓3 ↑3'],
+    'the log after a revert',
+  );
+  /* a branch at the commit the revert made, which is not checked out */
+  await page.locator('#g-rows .g-row').first().click({ button: 'right' });
+  await menuItem(page, 'New Branch…').click();
+  await page.fill('#nb-n', 'spike');
+  await page.locator('#nb-co').uncheck();
+  await page.locator('.dlg .btn.pri').click();
+  await said('Branch spike was created');
+  /* "Reset Current Branch to Here…" asks how, with mixed chosen; the branch is at the commit then, and the commits
+     after it stay in the log as long as another branch has them */
+  await from('a91f3c2', 'Reset Current Branch to Here…');
+  equal(
+    [
+      await page.locator('.dlg h2').textContent(),
+      await page.locator('.dlg p').first().textContent(),
+      await page.locator('.dlg input[name="rs-how"]:checked').getAttribute('id'),
+    ],
+    [
+      'Git Reset',
+      'develop will be at a91f3c2 Add dedupe step to the meter readings pipeline. What becomes of the files and of what is to be committed is as chosen here:',
+      'rs-mixed',
+    ],
+    'what "Reset Current Branch to Here…" asks',
+  );
+  await page.locator('.dlg .btn.pri').click();
+  await said('Reset develop to a91f3c2');
+  await page.locator('#g-rows .g-row[data-h="a91f3c2"] .lbl', { hasText: 'HEAD → develop' }).waitFor();
+  equal(
+    [await page.locator('#g-rows .g-row').count(), await first(), await develop()],
+    [15, [['spike'], 'Revert "Add dedupe step to the meter readings pipeline"', 'Sam Rivera', ''], '↓3 ↑1'],
+    'the log after a reset',
+  );
+  /* a commit that is selected and is gone with its branch is selected no more: the newest one shows */
+  const gone = await page.locator('#g-rows .g-row').first().getAttribute('data-h');
+  await page.locator('#g-rows .g-row').first().click();
+  await shows(
+    {
+      on: [gone],
+      subject: 'Revert "Add dedupe step to the meter readings pipeline"',
+      line: `${gone} · Sam Rivera · `,
+      branches: 'In 1 branch: spike',
+      items: ITEMS,
+      files: FILES,
+    },
+    'the details of the commit a revert made',
+  );
+  const spike = page.locator('.menu.branches > .mi[data-k="local/spike"]');
+  await page.click('#w-branch');
+  await spike.hover();
+  await spike.locator(':scope > .menu > .mi', { has: page.locator(':scope > span:text-is("Delete")') }).click();
+  await said('Deleted branch spike, with 2 commits that were not merged');
+  await rowsAre(13);
+  await shows(
+    {
+      on: ['a91f3c2'],
+      subject: 'Add dedupe step to the meter readings pipeline',
+      line: 'a91f3c2 · Sam Rivera · ',
+      branches: 'In 1 branch: develop',
+      items: ITEMS,
+      files: FILES,
+    },
+    'the details once the selected commit is gone',
   );
 });
 
@@ -1616,6 +1919,96 @@ const fieldOf = page =>
     const a = document.activeElement;
     return a instanceof HTMLTextAreaElement && a.closest('.note') ? a.value : null;
   });
+
+await test('git: the difference of a file is a tab of the editor, its history a tab of the Git tool window, and the editor says of each line which commit wrote it', async (context, errors) => {
+  const page = await newPage(context, errors);
+  await page.goto(site.url + 'ide/index.html');
+  await ready(page);
+  if (await page.locator('[data-panel="commit"]').isHidden()) await page.locator('[data-tw="commit"]').first().click();
+  const equal = (actual, expected, what) =>
+    assert(
+      JSON.stringify(actual) === JSON.stringify(expected),
+      `${what}: ${JSON.stringify(actual)} where ${JSON.stringify(expected)} was expected`,
+    );
+  const file = name => page.locator('[data-panel="commit"] .cm-f', { has: page.locator(`.nm:text-is("${name}")`) });
+  const tab = () => page.locator('#tabs .on').first().innerText();
+  /* what the viewer says: its sides, how many differences, and of each line what it is */
+  const viewer = () =>
+    page.locator('#doc .diff').evaluate(shown => ({
+      sides: [...shown.querySelectorAll('thead th')].map(one => one.textContent),
+      count: shown.querySelector('#df-count').textContent,
+      kinds: [...shown.querySelectorAll('tbody tr')].map(row =>
+        row.lastElementChild.className.replace('tx', '').trim(),
+      ),
+    }));
+  const views = async (expected, what) => {
+    const until = Date.now() + 2000;
+    for (;;) {
+      const now = await viewer().catch(() => null);
+      if (JSON.stringify(now) === JSON.stringify(expected)) return;
+      if (Date.now() > until) equal(now, expected, what);
+      await page.waitForTimeout(25);
+    }
+  };
+  const fromGit = async (name, entry) => {
+    await file(name).click({ button: 'right' });
+    await menuItem(page, 'Git').hover();
+    await page
+      .locator('.menu .menu > .mi', { has: page.locator(`:scope > span:text-is("${entry}")`) })
+      .first()
+      .click();
+  };
+
+  /* a file that is changed: what is checked out is how it starts, and its last line is the change */
+  await file('transform.sql').dblclick();
+  equal(await tab(), 'Diff: transform.sql', 'the tab of a difference');
+  await views(
+    { sides: ['a91f3c2', 'Current version'], count: '1 difference', kinds: ['', '', '', 'added'] },
+    'the difference of a file that is changed',
+  );
+  await page.selectOption('#df-view', 'unified');
+  await views(
+    { sides: ['a91f3c2 → Current version'], count: '1 difference', kinds: ['', '', '', 'added'] },
+    'the same difference as one text',
+  );
+  /* a file that was added has nothing before */
+  await file('tariff-classes.skos.ttl').dblclick();
+  await page.locator('#doc .diff thead th', { hasText: 'a91f3c2 (no such file)' }).waitFor();
+  assert(
+    (await viewer()).kinds.every(kind => kind === 'added'),
+    'every line of a file that was added is added',
+  );
+
+  /* its history: the commits of the branch that touched its item, and what the newest of them did to it */
+  await fromGit('transform.sql', 'Show History');
+  await page.locator('#g-tab-history.on').waitFor();
+  equal(await page.locator('#g-tab-history').textContent(), 'History: transform.sql', 'the tab of a history');
+  await page.locator('#g-hist-rows .g-row').first().waitFor();
+  const hashes = await page.locator('#g-hist-rows .g-row').evaluateAll(rows => rows.map(row => row.dataset.h));
+  assert(hashes.length > 2 && hashes[0] === 'a91f3c2', `the commits of a history: ${hashes}`);
+  await page.locator('#g-hist-rows .g-row').first().dblclick();
+  await views(
+    { sides: [hashes[1], hashes[0]], count: '1 difference', kinds: ['', '', 'added'] },
+    'what the newest commit of a history did',
+  );
+  await page.click('#g-tab-close-history');
+
+  /* the commits of its lines: none beside the line that is not committed, and the newest commit beside the one
+     before it; a click shows that commit in the log */
+  await fromGit('transform.sql', 'Annotate with Git Blame');
+  equal(await tab(), 'transform.sql', 'the tab of a file that is annotated');
+  await page.locator('#doc .code .blame button').first().waitFor();
+  const beside = await page
+    .locator('#doc .code .blame > *')
+    .evaluateAll(lines => lines.map(one => one.dataset.h ?? ''));
+  equal(beside.slice(2), ['a91f3c2', ''], 'the commits of the last lines');
+  assert(beside.slice(0, 2).every(Boolean), `every line that is committed has its commit: ${beside}`);
+  await page.locator('#doc .code .blame button').last().click();
+  await page.locator('#g-rows .g-row.on[data-h="a91f3c2"]').waitFor();
+  await page.locator('#doc .code .blame button').first().click({ button: 'right' });
+  await menuItem(page, 'Close Annotations').click();
+  await page.locator('#doc .code .blame').waitFor({ state: 'detached' });
+});
 
 await test('toolbox: the canvas offers a note and the items its level takes, added by a double click or by dragging, and what was added is selected', async (context, errors) => {
   const page = await newPage(context, errors);
@@ -2044,13 +2437,13 @@ await test('notes: a note says who added it and when, shows its Markdown, and is
   /* the keys: Ctrl+B, I and U set what is selected apart, Enter goes on with a list, Tab moves a line in and Shift+Tab
      out */
   await page.keyboard.type('plan');
-  await page.keyboard.press('Control+a');
-  await page.keyboard.press('Control+b');
+  await page.keyboard.press(KEYS.all);
+  await page.keyboard.press(`${KEYS.mod}+b`);
   assert((await fieldOf(page)) === '**plan**', `Ctrl+B on what is selected gives: ${await fieldOf(page)}`);
-  await page.keyboard.press('Control+b');
+  await page.keyboard.press(`${KEYS.mod}+b`);
   assert((await fieldOf(page)) === 'plan', `Ctrl+B again gives: ${await fieldOf(page)}`);
-  await page.keyboard.press('Control+b');
-  await page.keyboard.press('End');
+  await page.keyboard.press(`${KEYS.mod}+b`);
+  await page.keyboard.press(KEYS.lineEnd);
   await page.keyboard.press('Enter');
   await page.keyboard.type('- [ ] one');
   await page.keyboard.press('Enter');
@@ -2058,7 +2451,7 @@ await test('notes: a note says who added it and when, shows its Markdown, and is
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
   await page.keyboard.type('deep ');
-  await page.keyboard.press('Control+i');
+  await page.keyboard.press(`${KEYS.mod}+i`);
   await page.keyboard.type('it');
   assert(
     (await fieldOf(page)) === '**plan**\n- [ ] one\n- [ ] two\n  - [ ] deep *it*',
@@ -2072,7 +2465,7 @@ await test('notes: a note says who added it and when, shows its Markdown, and is
   await page.keyboard.press('Tab');
   /* a key that is typed in a note is no key of the canvas: Enter did not open the card that is selected, and the page
      stays where it is */
-  await page.keyboard.press('End');
+  await page.keyboard.press(KEYS.lineEnd);
   await page.keyboard.type('x');
   await page.keyboard.press('Backspace');
   assert(
@@ -2083,9 +2476,9 @@ await test('notes: a note says who added it and when, shows its Markdown, and is
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
   await page.keyboard.type('under');
-  await page.keyboard.press('Shift+Home');
+  await page.keyboard.press(KEYS.toLineStart);
   await mine.locator('[data-format="underline"]').click();
-  await page.keyboard.press('End');
+  await page.keyboard.press(KEYS.lineEnd);
   await page.keyboard.press('Enter');
   await page.keyboard.type('a');
   await page.keyboard.press('Enter');
@@ -2108,7 +2501,7 @@ await test('notes: a note says who added it and when, shows its Markdown, and is
   await page.keyboard.type(' ');
   await mine.locator('[data-format="bold"]').click();
   await page.keyboard.type('B');
-  await page.keyboard.press('End');
+  await page.keyboard.press(KEYS.lineEnd);
   await page.keyboard.type(' ');
   await mine.locator('[data-format="italic"]').click();
   await page.keyboard.type('I');
@@ -2280,7 +2673,7 @@ await test('notes: a note is selected, coloured, moved and resized with the poin
     ((await fieldOf(page)) ?? '').startsWith('**Before the 0.9 release**\n- [x] '),
     `two clicks on a note do not type in its Markdown: ${JSON.stringify(await fieldOf(page))}`,
   );
-  await page.keyboard.press('Control+End');
+  await page.keyboard.press(KEYS.textEnd);
   await page.keyboard.type('\nlast line');
   await page.mouse.click(cv.x + cv.width / 2, cv.y + 12);
   await page.waitForFunction(
@@ -2543,12 +2936,16 @@ await test('typing: a field somebody is typing in keeps what was typed and the p
     (await typingIn(one)) === 'cm-msg "Take the feXed" at 12',
     `the commit message, typed on: ${await typingIn(one)}`,
   );
-  /* leaving a file out draws the list again, and the message is still there */
+  /* ticking a file draws the list again, and the message is still there; so it is when a row is selected and when
+     every row is closed and opened */
   await one.locator('.cm-f input').nth(1).click();
+  await one.locator('.cm-f .nm').first().click();
+  await one.locator('#cm-collapse').click();
+  await one.locator('#cm-expand').click();
   assert(
     (await one.locator('#cm-msg').inputValue()) === 'Take the feXed' &&
-      !(await one.locator('.cm-f input').nth(1).isChecked()),
-    'the message is gone with the file that was left out',
+      (await one.locator('.cm-f input').nth(1).isChecked()),
+    'the message is gone with the file that was ticked',
   );
   await one.locator('[data-tw="explorer"]').first().click();
 
@@ -2557,7 +2954,7 @@ await test('typing: a field somebody is typing in keeps what was typed and the p
   const attribute = one.locator('#doc input[data-f="n"]').first();
   const was = await attribute.inputValue();
   await attribute.click();
-  await one.keyboard.press('End');
+  await one.keyboard.press(KEYS.lineEnd);
   await one.keyboard.type('Of');
   await elsewhere();
   assert(

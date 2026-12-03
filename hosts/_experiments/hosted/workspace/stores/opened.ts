@@ -10,6 +10,7 @@ import { ContentChangesSchema } from '../../src/storage/gen/adp/storage/v1/conte
 import { LevelsSnapshotSchema } from '../../src/storage/gen/adp/storage/v1/levels_pb';
 import { SolutionChangesSchema } from '../../src/storage/gen/adp/storage/v1/solution_pb';
 import { StatusSnapshotSchema } from '../../src/storage/gen/adp/storage/v1/status_pb';
+import { WatchedRoot } from '../git/status';
 import { DiskProject, type ItemInit, type Node } from '../project';
 import { watch } from '../watch';
 import { Changes } from '../write';
@@ -17,10 +18,20 @@ import { Commands } from './history';
 import { accountOf, type Workspace } from './shared';
 import { problemsOf } from './status';
 
+/* the repositories the links of a project read from clones the program keeps, as far as git says something of them */
+const linkedOf = (disk: DiskProject): string =>
+  JSON.stringify(
+    disk
+      .linkedRoots()
+      .map(({ link, followed }) => [link.id, link.found.name, followed.ref, followed.commit, followed.heads]),
+  );
+
 export interface Opened {
   disk: DiskProject;
   /* how often each store told of a change; a number only ever goes up */
-  revisions: { solution: number; content: number; levels: number; status: number; history: number };
+  revisions: { solution: number; content: number; levels: number; status: number; history: number; git: number };
+  /* what git says of the repository its root folder is in */
+  git: WatchedRoot;
   /* what changes its files, and the commands that did so in this session */
   changes: Changes;
   commands: Commands;
@@ -28,8 +39,18 @@ export interface Opened {
   turn: Promise<unknown>;
   /* the settings of the levels as they were last told */
   levels: string;
+  /* the files git said are in conflict when it was last told, each from the project's root folder */
+  conflicted: string[];
+  /* the repositories its links read, as git was last told of them */
+  linkedRoots: string;
+  /* the changed files git named that the levels were read again for, each once while it stays changed */
+  asked: Set<string>;
+  /* the last time the levels were made to know the files git names: the next one starts when it is done */
+  knowing: Promise<void>;
   /* ends the watching of its folder */
   stop: () => void;
+  /* what ends the watching of a folder a link leads to, by the link's place and that folder */
+  linked: Map<string, () => void>;
 }
 
 /* what is told that no call caused: a change somebody made in the folder */
@@ -41,6 +62,8 @@ export const sent = (projectId: string, item: ItemInit, connection: Connection |
 
 export class OpenProjects {
   private readonly open = new Map<string, Promise<Opened>>();
+  /* told when what git says of a project is another, and no call of the program made it so */
+  gitChanged: (opened: Opened) => void = () => undefined;
 
   constructor(private readonly workspace: Workspace) {}
 
@@ -60,8 +83,14 @@ export class OpenProjects {
     return opened;
   }
   private async start(projectId: string, folder: string): Promise<Opened> {
-    const disk = await DiskProject.open(projectId, folder, this.workspace.catalogue);
-    const changes = new Changes(join(this.workspace.folders.data, 'journal', projectId), path => disk.absolute(path));
+    const disk = await DiskProject.open(projectId, folder, this.workspace.catalogue, this.workspace.links);
+    const changes = new Changes(
+      join(this.workspace.folders.data, 'journal', projectId),
+      path => disk.absolute(path),
+      undefined,
+      undefined,
+      path => disk.writable(path),
+    );
     /* a command an earlier run of the program stopped in the middle of is taken back before anything is read */
     for (const label of await changes.recover())
       disk.notices.push(
@@ -72,24 +101,36 @@ export class OpenProjects {
       changes,
       commands: new Commands(),
       turn: Promise.resolve(),
-      revisions: { solution: 1, content: 1, levels: 1, status: 1, history: 1 },
+      revisions: { solution: 1, content: 1, levels: 1, status: 1, history: 1, git: 1 },
+      git: new WatchedRoot(
+        disk.where.repository,
+        disk.where.root,
+        () => this.gitChanged(opened),
+        this.workspace.watching?.timing,
+        this.workspace.watching?.watcher,
+      ),
       levels: '',
+      conflicted: [],
+      linkedRoots: linkedOf(disk),
+      asked: new Set(),
+      knowing: Promise.resolve(),
       stop: () => undefined,
+      linked: new Map(),
     };
     /* The whole of it is read beside what is asked for; what goes wrong in it is found by whoever waits for it. A
        large project is shown before its files were looked at: what is wrong in them is told when they were. */
     disk
       .levelsRead()
       .then(async () => {
+        this.watchLinks(opened);
         opened.levels = JSON.stringify(disk.levels());
-        const before = disk.large() ? JSON.stringify(problemsOf(disk)) : '';
+        const before = disk.large() ? JSON.stringify(problemsOf(disk, opened.conflicted)) : '';
         await disk.whole();
-        if (!before || JSON.stringify(problemsOf(disk)) === before) return;
-        const told = { revision: opened.revisions.status + 1, problems: problemsOf(disk) };
-        this.emit(opened, 'Status', StatusSnapshotSchema, () => told);
+        if (!before || JSON.stringify(problemsOf(disk, opened.conflicted)) === before) return;
+        this.tellStatus(opened);
       })
       .catch(() => undefined);
-    opened.stop = watch(
+    const unwatch = watch(
       disk.folder,
       {
         changed: paths => this.changed(projectId, paths),
@@ -100,7 +141,47 @@ export class OpenProjects {
       this.workspace.watching?.timing,
       this.workspace.watching?.watcher,
     );
+    opened.stop = () => {
+      unwatch();
+      for (const stop of opened.linked.values()) stop();
+      opened.linked.clear();
+      opened.git.stop();
+    };
     return opened;
+  }
+  /* Watches the folders the project's links lead to, where such a folder is read as it is checked out: what changes
+     there is a change under the link (research R11). A folder no link leads to any more is let go. */
+  private watchLinks(opened: Opened): void {
+    const { disk } = opened;
+    const wanted = new Map(disk.checkedOut().map(link => [`${link.path}\n${link.folder}`, link]));
+    for (const [key, stop] of opened.linked)
+      if (!wanted.has(key)) {
+        stop();
+        opened.linked.delete(key);
+      }
+    for (const [key, link] of wanted)
+      if (!opened.linked.has(key))
+        opened.linked.set(
+          key,
+          watch(
+            link.folder,
+            {
+              changed: paths =>
+                this.changed(
+                  disk.id,
+                  paths.map(path => `${link.path}/${path}`),
+                ),
+              /* where the system cannot watch it: the levels under the link that somebody holds open */
+              held: () =>
+                this.held(disk.id, disk).flatMap(path =>
+                  path.startsWith(`${link.path}/`) ? [path.slice(link.path.length + 1)] : [],
+                ),
+              says: this.workspace.says,
+            },
+            this.workspace.watching?.timing,
+            this.workspace.watching?.watcher,
+          ),
+        );
   }
   /* the folders of the levels a connection holds open */
   private held(projectId: string, disk: DiskProject): string[] {
@@ -134,13 +215,29 @@ export class OpenProjects {
     );
   }
 
+  /* what is wrong is told as it is now: the errors of the files, and the files git says are in conflict */
+  tellStatus(opened: Opened, call: Call = NOBODY): void {
+    const told = { revision: opened.revisions.status + 1, problems: problemsOf(opened.disk, opened.conflicted) };
+    this.emit(opened, 'Status', StatusSnapshotSchema, () => told, call);
+  }
+
   /* Paths of a project's folder changed, each from its root folder: the folders they are in are read again, and what
-     differs is told. call is the call that changed them, where it was one. */
-  async changed(projectId: string, paths: Iterable<string>, call: Call = NOBODY): Promise<void> {
+     differs is told. call is the call that changed them, where it was one. What git says is told too where the items
+     are other ones. forGit is for the one who tells what git says, who asks before it does: git named the paths, which
+     is not to say that a file changed just now, and what git says is the asker's own to tell. */
+  async changed(projectId: string, paths: Iterable<string>, call: Call = NOBODY, forGit = false): Promise<void> {
     const opened = await this.open.get(projectId)?.catch(() => undefined);
     if (!opened) return;
     const { disk } = opened;
+    /* a file that changed is a change git may say something else of */
+    void opened.git.refresh().catch(() => undefined);
     const differs = await disk.refresh(paths);
+    this.watchLinks(opened);
+    /* a link that is new or gone, or that reads another commit, is another repository in what git says (FR-041) */
+    const linkedRoots = linkedOf(disk);
+    const relinked = linkedRoots !== opened.linkedRoots;
+    let toldGit = false;
+    opened.linkedRoots = linkedRoots;
     if (differs.upserted.length || differs.removed.length) {
       const items = await disk.items(differs.upserted);
       const parentOf = (node: Node): string => node.parent?.id ?? '';
@@ -163,8 +260,16 @@ export class OpenProjects {
         },
         call,
       );
+      /* What git says of a file is told under the item the file is of, and that is another once an item is new or
+         gone: a file that was deleted is of the folder it was in. What git itself says may have been told before the
+         folders were read again, so it is told once more as it is under the items there are now. */
+      if (call === NOBODY && !forGit) {
+        toldGit = true;
+        this.gitChanged(opened);
+      }
     }
-    if (differs.stale.length || differs.files)
+    if (relinked && !toldGit && !forGit) this.gitChanged(opened);
+    if (differs.stale.length || (differs.files && !forGit))
       this.emit(opened, 'Content', ContentChangesSchema, () => ({ stale: differs.stale.map(node => node.id) }), call);
     /* what spans the project is told once the whole of it was read */
     await disk.whole();
@@ -174,9 +279,6 @@ export class OpenProjects {
       const told = { revision: opened.revisions.levels + 1, levels: disk.levels() };
       this.emit(opened, 'Levels', LevelsSnapshotSchema, () => told, call);
     }
-    if (differs.errors) {
-      const told = { revision: opened.revisions.status + 1, problems: problemsOf(disk) };
-      this.emit(opened, 'Status', StatusSnapshotSchema, () => told, call);
-    }
+    if (differs.errors) this.tellStatus(opened, call);
   }
 }

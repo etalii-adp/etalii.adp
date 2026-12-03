@@ -19,7 +19,7 @@ export const PROGRAM = resolve('dist-workspace/adp-workspace.mjs');
 export const newPassword = () => 'pw-' + randomBytes(12).toString('base64url');
 
 /* the folders of the system as the program finds them under a home of the test, on whatever system this is */
-function systemOf(home) {
+export function systemOf(home) {
   const env = {
     HOME: home,
     USERPROFILE: home,
@@ -39,14 +39,18 @@ function systemOf(home) {
   return { env, data: join(env.XDG_DATA_HOME, 'etalii-adp'), settings: join(env.XDG_CONFIG_HOME, 'etalii-adp') };
 }
 
-/* Starts the program and waits until it said where it is. home is given to start it again on what it kept. */
-export async function startProgram({ home, args = [] } = {}) {
+/* a folder of the test that the program takes for the person's own */
+export const newHome = async () => realpath(await mkdtemp(join(tmpdir(), 'adp-program-')));
+
+/* Starts the program and waits until it said where it is. home is given to start it again on what it kept, and env
+   what it finds around it beside what a test's home is. */
+export async function startProgram({ home, args = [], env = {} } = {}) {
   if (!existsSync(PROGRAM)) throw new Error(`${PROGRAM} is not built. Run npm run build first.`);
-  home ??= await realpath(await mkdtemp(join(tmpdir(), 'adp-program-')));
+  home ??= await newHome();
   const system = systemOf(home);
   const child = spawn(process.execPath, [PROGRAM, '--no-open', ...args], {
     cwd: home,
-    env: { ...process.env, ...system.env },
+    env: { ...process.env, ...system.env, ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let output = '';
@@ -202,8 +206,9 @@ export async function openFolder(page, folder, root = '') {
   await page.fill('#of-root', root);
   await page.click('.dlg .btn.pri');
 }
-/* A person who made an account on the program, with a folder open as a project in the IDE. */
-export async function inIde(page, program, folder, person = {}) {
+/* A person who made an account on the program, with a folder open as a project in the IDE: the folder itself, or
+   the root folder that is named in it. */
+export async function inIde(page, program, folder, person = {}, root = '') {
   await open(page, program, 'login/');
   await onPage(page, 'login');
   await createAccount(page, {
@@ -214,7 +219,7 @@ export async function inIde(page, program, folder, person = {}) {
     ...person,
   });
   await onPage(page, 'projects');
-  await openFolder(page, folder);
+  await openFolder(page, folder, root);
   await page.locator('.pj-row').first().dblclick();
   await onPage(page, 'ide');
 }
@@ -237,7 +242,11 @@ export async function connection(program, token = '', origin = undefined) {
         contents: `export { Wire } from './src/storage/backends/common/wire/client';
           export { Refused } from './src/storage/backend';
           export { Identity } from './src/storage/gen/adp/storage/v1/identity_pb';
-          export { Projects } from './src/storage/gen/adp/storage/v1/projects_pb';`,
+          export { Projects } from './src/storage/gen/adp/storage/v1/projects_pb';
+          export { Solution } from './src/storage/gen/adp/storage/v1/solution_pb';
+          export { Content } from './src/storage/gen/adp/storage/v1/content_pb';
+          export { Status } from './src/storage/gen/adp/storage/v1/status_pb';
+          export { Git } from './src/storage/gen/adp/storage/v1/git_pb';`,
         resolveDir: '.',
         loader: 'ts',
       },
@@ -251,7 +260,7 @@ export async function connection(program, token = '', origin = undefined) {
     });
     wire = await import(pathToFileURL(resolve(out)).href);
   }
-  const { Wire, Refused, Identity, Projects } = wire;
+  const { Wire, Refused, Identity, Projects, Solution, Content, Status, Git } = wire;
   const made = new Wire(
     'test',
     () => {
@@ -274,7 +283,7 @@ export async function connection(program, token = '', origin = undefined) {
     },
     { limitMs: 5000, retryMs: [50], pingMs: 0, session: () => token },
   );
-  return { wire: made, Refused, Identity, Projects };
+  return { wire: made, Refused, Identity, Projects, Solution, Content, Status, Git };
 }
 
 /* runs the tests of one file, each on a browser of its own, and says how they went */

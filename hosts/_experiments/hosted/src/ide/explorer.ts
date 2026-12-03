@@ -16,12 +16,18 @@ import {
   type Naming,
   type TreeLine,
 } from './explorer.tsx';
+import { askCommit, rollback } from './commit';
+import { showHistory } from './git';
+import type { Rolled } from './commit.tsx';
 import { KEYS, pressed } from './keys';
 import { acceptsOf, inSentence, KINDS } from './kinds';
 import { holdLevels } from './levels';
 import {
+  AS_CHECKED_OUT,
+  asText,
   byId,
   crumbsOf,
+  disk,
   everyItem,
   fileOf,
   holdsShown,
@@ -34,13 +40,17 @@ import {
   ownerOf,
   path,
   lockedWhy,
+  refsOf,
   ROOT,
   showAll,
+  storedAsFiles,
 } from './model';
 import { levelOf, openDoc, pick, reveal } from './open';
 import { painted, repaint, repaintAll } from './repaint';
 import { settle, state } from './state';
 import { act, project, refused, storage } from './storage';
+import { annotate, gitFile } from './tools/code';
+import { diffLocal, diffWithLocal } from './tools/diff';
 import type { Item, KindName, ViewMode } from './types';
 
 const match = (item: Item): boolean =>
@@ -442,18 +452,31 @@ export function linkRepo(parent: Item): void {
   const offer = project.solution.suggestedLink;
   dialog('Link Repository into ' + parent.name, h(LinkRepository, { offer }), 'Link', form => {
     const value = (id: string) => $<HTMLInputElement | HTMLSelectElement>(id, form).value;
-    void act(project.solution.linkRepository(parent, value('#lr-u'), value('#lr-n').trim(), value('#lr-r'))).then(
-      made => {
-        if (!made) return;
-        state.expanded.add(parent.id);
-        state.expanded.add(made.item.id);
-        openDoc(made.item);
-      },
-    );
+    void act(
+      project.solution.linkRepository(parent, {
+        repository: value('#lr-u').trim(),
+        root: value('#lr-f').trim(),
+        name: value('#lr-n').trim(),
+        ref: value('#lr-r').trim(),
+      }),
+    ).then(made => {
+      if (!made) return;
+      state.expanded.add(parent.id);
+      state.expanded.add(made.item.id);
+      openDoc(made.item);
+    });
   });
 }
 
 const changed = (item: Item): boolean => !!item.vcs || (item.children || []).some(changed);
+/* the changed files of an item and of everything under it that git tracks, as a rollback is told of them; or, of
+   other changes that are handed in, the files git does not track */
+function changedFiles(item: Item, changes = project.git.changes): Rolled[] {
+  const within = (one: Item | null): boolean => !!one && (one === item || within(one.parent));
+  return changes.flatMap(change =>
+    within(change.item) ? change.files.map(file => ({ item: change.item, file: file.file, vcs: file.vcs })) : [],
+  );
+}
 
 /* the kinds of item a level takes, as the entries of a menu, each of which adds one to it */
 const newEntries = (level: Item): MenuEntry[] =>
@@ -463,6 +486,35 @@ const newEntries = (level: Item): MenuEntry[] =>
     action: () => void add(level, kind),
   }));
 
+/* What git shows of an item or a file: its difference where it is one file, beside what is checked out and beside a
+   branch or a tag, its history, and the commits of its lines where it opens as text. An item that holds items, or is kept as a
+   folder of files, has the history of its folder. */
+function gitOfFile(item: Item): MenuEntry[] {
+  const [file, name] = [gitFile(item), item.pseudo ? item.name : disk(item)];
+  const one = item.pseudo ? !item.entries : !item.children && !storedAsFiles(item);
+  /* a branch or a tag the file is compared with: the file as that one has it, beside the file as it is on disk */
+  const beside = (tag: boolean): MenuEntry[] =>
+    project.git.refs
+      .filter(ref => (ref.kind === 'tag') === tag)
+      .map(ref => ({ label: ref.name, action: () => diffWithLocal(file, name, ref.name, ref.name) }));
+  const [branches, tags] = [beside(false), beside(true)];
+  return [
+    one && { label: 'Show Diff', shortcut: KEYS.diff, icon: 'diff', action: () => diffLocal(file, name) },
+    { label: 'Show History', icon: 'clock', action: () => showHistory(file, name) },
+    one && {
+      label: 'Annotate with Git Blame',
+      disabled: asText(item) ? null : 'This file does not open as text',
+      action: () => {
+        openDoc(item, 'editor');
+        annotate(item);
+      },
+    },
+    one && {
+      label: 'Compare with Branch or Tag…',
+      submenu: [branches, tags.length && branches.length ? ('-' as const) : null, tags].flat(),
+    },
+  ];
+}
 /* the context menu of an item: what it offers depends on the item */
 export function contextMenu(item: Item): MenuEntry[] {
   if (item.pseudo)
@@ -473,7 +525,7 @@ export function contextMenu(item: Item): MenuEntry[] {
         label: 'Git',
         icon: 'branch',
         submenu: [
-          { label: 'Show History', action: () => show('git') },
+          ...gitOfFile(item),
           {
             label: item.ignored ? 'Remove from .gitignore' : 'Add to .gitignore',
             disabled: item.name === SETTINGS_FILE ? '.adp files are always committed' : null,
@@ -549,8 +601,8 @@ export function contextMenu(item: Item): MenuEntry[] {
     link && {
       label: 'Switch Branch or Tag',
       icon: 'branch',
-      submenu: link.refs.map(ref => ({
-        label: ref,
+      submenu: refsOf(item).map(ref => ({
+        label: ref || AS_CHECKED_OUT,
         checked: ref === link.ref,
         action: () => {
           void act(project.solution.setRef(item, ref)).then(done => {
@@ -570,22 +622,15 @@ export function contextMenu(item: Item): MenuEntry[] {
         {
           label: 'Commit…',
           shortcut: KEYS.commit,
-          disabled: changed(item) ? null : 'No local changes',
-          action: () => show('commit'),
+          disabled: changed(item) || changedFiles(item).length ? null : 'No local changes',
+          action: () => askCommit([...changedFiles(item), ...changedFiles(item, project.git.unversioned)]),
         },
-        { label: 'Show History', action: () => show('git') },
-        {
-          label: 'Compare with Branch…',
-          action: () => toast('Comparing ' + item.name + ' with ' + project.git.upstream),
-        },
+        ...gitOfFile(item),
         {
           label: 'Rollback…',
-          disabled: changed(item) ? null : 'No local changes',
-          action: () => {
-            void act(project.git.rollback(item)).then(done => {
-              if (done) repaintAll();
-            });
-          },
+          shortcut: KEYS.rollback,
+          disabled: changedFiles(item).length ? null : 'No local changes',
+          action: () => rollback(changedFiles(item)),
         },
       ],
     },

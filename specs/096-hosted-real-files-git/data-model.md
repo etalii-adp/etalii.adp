@@ -75,7 +75,7 @@ What the feature keeps, where each thing is kept, and the rules it is held to. T
 
 - **Change**: a file with its state (modified, added, deleted, renamed, unversioned, conflicted), read from git each time.
 - **Changelist**: a name and the paths in it; one is active; a path is in one changelist. A changed file in none is in the active one. Kept per account and project; git does not know it.
-- **Shelved change**: a name, when it was made, and a patch. Kept per account and project.
+- **Shelved change**: a name, when it was made, whether it is listed as deleted, and its files, each with its state and a patch of its own, so that one file can be brought back by itself. Kept per account and project; git does not know it.
 
 ### Account
 

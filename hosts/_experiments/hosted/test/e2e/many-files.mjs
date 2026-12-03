@@ -1,13 +1,15 @@
-/* A folder with ten thousand files in a browser on the program (SC-013): node test/e2e/many-files.mjs. The project opens
-   and the folder opens with the first screen of the Explorer there within two seconds, the rows are drawn as they are
-   scrolled to, and what is wrong in one of the files is in the Problems once the files were looked at. */
+/* A folder with ten thousand files in a repository with ten thousand commits, in a browser on the program (SC-013): node
+   test/e2e/many-files.mjs. The project opens and the folder opens with the first screen of the Explorer there within two
+   seconds, the rows are drawn as they are scrolled to, what is wrong in one of the files is in the Problems once the
+   files were looked at, and the log shows its first screen within two seconds and is read on from there. */
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { FILES, fileOf, LEVEL, makeLarge, nameOf } from '../git/large.mjs';
+import { COMMITS, FILES, fileOf, LEVEL, makeLarge, nameOf } from '../git/large.mjs';
 import { expand, row } from './page.mjs';
 import {
   assert,
   createAccount,
+  equal,
   newPage,
   newPassword,
   onPage,
@@ -24,10 +26,14 @@ const SOON = 2000;
 /* the file that holds a conflict */
 const CONFLICT = FILES - 1;
 
-await test(`a folder with ${FILES} files opens, and stays usable`, async ({ another, errors }) => {
+await test(`a folder with ${FILES} files in a repository with ${COMMITS} commits opens, and stays usable`, async ({
+  another,
+  errors,
+}) => {
   const program = await startProgram();
   try {
-    const { folder } = await makeLarge(join(program.home, 'large'), FILES, CONFLICT);
+    const { folder, git } = await makeLarge(join(program.home, 'large'), FILES, CONFLICT, COMMITS);
+    equal(Number(git('rev-list', '--count', 'HEAD').trim()), COMMITS, 'the commits of the repository');
     const page = await newPage(await another(), errors);
     const took = {};
     const within = async (what, run) => {
@@ -48,11 +54,23 @@ await test(`a folder with ${FILES} files opens, and stays usable`, async ({ anot
     await openFolder(page, folder);
     await page.locator('.pj-row').first().waitFor();
 
-    /* the project opens: the Explorer shows its first screen */
-    await within('opening the project', async () => {
-      await page.locator('.pj-row').first().dblclick();
-      await row(page, 'Large').waitFor();
+    const log = page.locator('[data-panel="git"]');
+    const subjects = () => page.locator('#g-rows .g-row .msg').allTextContents();
+    const told = (...args) =>
+      git('log', '--format=%s', ...args)
+        .split('\n')
+        .filter(Boolean);
+    /* the project opens: the Explorer shows its first screen, and the log of ten thousand commits shows its own, the
+       newest hundred as git in a terminal orders them, counted from when the project was asked for as well */
+    await within('showing the log of the project that opens', async () => {
+      await within('opening the project', async () => {
+        await page.locator('.pj-row').first().dblclick();
+        await row(page, 'Large').waitFor();
+      });
+      if (!(await log.isVisible())) await page.locator('[data-tw="git"]').first().click();
+      await page.locator('#g-rows .g-row').first().waitFor();
     });
+    equal(await subjects(), told('-n', '100'), 'the first screen of the log');
     await expand(page, 'Large');
     await row(page, LEVEL).waitFor();
     /* the folder opens: its first files show, and of ten thousand rows only the ones near the screen are drawn */
@@ -106,6 +124,30 @@ await test(`a folder with ${FILES} files opens, and stays usable`, async ({ anot
       .locator('[data-panel="problems"] .prb > button', { hasText: `many/${fileOf(CONFLICT)} holds a conflict` })
       .waitFor({ timeout: 20000 });
     await page.locator('#doc-disabled', { hasText: 'holds a conflict' }).waitFor();
+
+    /* scrolled to its end, the log reads the commits that follow */
+    if (!(await log.isVisible())) await page.locator('[data-tw="git"]').first().click();
+    await within('reading on in the log', async () => {
+      await page.locator('#g-rows').evaluate(rows => rows.scrollTo(0, rows.scrollHeight));
+      await page.locator('#g-rows .g-row').nth(199).waitFor();
+    });
+    equal(await subjects(), told('-n', '200'), 'the log after it was scrolled to the end of its first part');
+    await page.locator('#g-rows').evaluate(rows => rows.scrollTo(0, 0));
+    /* the commit that has every file lists the first of them and says how many more it has: the items of ten
+       thousand files are not all asked for because the log shows that commit */
+    const listed = async (files, more) => {
+      await page.locator('#g-more', { hasText: more }).waitFor();
+      const count = await page.locator('#g-det .g-file').count();
+      assert(count === files, `${count} files of the commit are listed where ${files} were expected.`);
+    };
+    await listed(200, `${(FILES + 2 - 200).toLocaleString('en-US')} more files…`);
+    await page.click('#g-more');
+    await listed(400, `${(FILES + 2 - 400).toLocaleString('en-US')} more files…`);
+    /* looked at again after another commit, it lists its first files as before */
+    git('commit', '--quiet', '--allow-empty', '-m', 'Next');
+    await page.locator('#g-det h6', { hasText: 'Next' }).waitFor();
+    await page.locator('#g-rows .g-row', { hasText: `${FILES} files in one folder` }).click();
+    await listed(200, `${(FILES + 2 - 200).toLocaleString('en-US')} more files…`);
     console.log(
       '      ' +
         Object.entries(took)

@@ -10,8 +10,9 @@
 # The file-names job refuses a tracked path that Windows cannot check out.
 # The hosted-experiment job checks the types of the hosted experiment (hosts/_experiments/hosted) and builds its pages, as
 # the deploy workflow of etalii.adp.site does before it publishes them, and then runs its unit tests and its browser tests.
-# The hosted-large job opens a folder with ten thousand files in the hosted experiment's program (spec 096, SC-013); on a
-# pull request it runs when the program, what it reads a project with, the Explorer or the test itself changed.
+# The hosted-large job opens a folder with ten thousand files, in a repository with ten thousand commits, in the hosted
+# experiment's program (spec 096, SC-013); on a pull request it runs when the program, what it reads a project with, the
+# Explorer, the log or the test itself changed.
 name: Build
 
 on:
@@ -179,9 +180,10 @@ jobs:
       - name: Run the unit tests, the tests on the program, and walk the pages on every backend
         run: npm test
 
-  # A folder with ten thousand files opens with the first screen of the Explorer there within two seconds (spec 096,
-  # SC-013). The folder is made by the test and is not in the repository. A job of its own, so that its seconds are
-  # measured on a runner that does nothing else; it is skipped where nothing it measures changed.
+  # A folder with ten thousand files in a repository with ten thousand commits opens with the first screen of the
+  # Explorer and of the log there within two seconds (spec 096, SC-013). The repository is made by the test and is not
+  # in this one. A job of its own, so that its seconds are measured on a runner that does nothing else; it is skipped
+  # where nothing it measures changed.
   hosted-large:
     runs-on: ubuntu-latest
     defaults:
@@ -197,7 +199,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          measured="hosts/_experiments/hosted/workspace hosts/_experiments/hosted/src/storage hosts/_experiments/hosted/src/ide/explorer.ts hosts/_experiments/hosted/src/ide/explorer.tsx hosts/_experiments/hosted/test/git hosts/_experiments/hosted/test/e2e/many-files.mjs hosts/_experiments/hosted/test/e2e/program.mjs hosts/_experiments/hosted/package-lock.json .github/workflows/build.yml"
+          measured="hosts/_experiments/hosted/workspace hosts/_experiments/hosted/src/storage hosts/_experiments/hosted/src/ide/explorer.ts hosts/_experiments/hosted/src/ide/explorer.tsx hosts/_experiments/hosted/src/ide/git.ts hosts/_experiments/hosted/src/ide/git.tsx hosts/_experiments/hosted/test/git hosts/_experiments/hosted/test/e2e/many-files.mjs hosts/_experiments/hosted/test/e2e/program.mjs hosts/_experiments/hosted/package-lock.json .github/workflows/build.yml"
           if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           elif git diff --name-only "$BASE" HEAD -- $measured | grep -q .; then
@@ -218,6 +220,6 @@ jobs:
       - name: Install the browser the test drives
         if: steps.changed.outputs.run == 'true'
         run: npx playwright install --with-deps chromium
-      - name: Open a folder with ten thousand files
+      - name: Open a folder with ten thousand files in a repository with ten thousand commits
         if: steps.changed.outputs.run == 'true'
         run: npm run test:large

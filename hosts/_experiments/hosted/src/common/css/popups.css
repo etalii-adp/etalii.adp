@@ -39,6 +39,7 @@
   background: none;
 }
 .mi kbd,
+.mi .mi-hint,
 .mi .why {
   margin-left: auto;
   padding-left: 18px;
@@ -62,6 +63,9 @@
   margin-left: auto;
   width: 12px;
   height: 12px;
+}
+.mi .mi-hint + .more {
+  margin-left: 0;
 }
 .msep {
   height: 1px;
@@ -97,6 +101,10 @@
   display: flex;
   gap: 12px;
   align-items: center;
+}
+/* what git says in several lines reads as lines */
+.toast span {
+  white-space: pre-line;
 }
 .toast button {
   color: var(--link);
@@ -138,11 +146,55 @@
   font-size: 12px;
   line-height: 1.45;
 }
+/* why what a dialog asked for was refused: the words of whoever refused it, with their lines */
+.dlg .dlg-no {
+  margin: 6px 0 0;
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .dlg .acts {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
   margin-top: 12px;
+}
+/* a dialog there is nothing to confirm in at the moment */
+.dlg .acts .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  filter: none;
+}
+.dlg.wide {
+  width: min(880px, calc(100vw - 48px));
+}
+/* the button that confirms with more under an arrow beside it: the two read as one */
+.dlg .acts .split {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.dlg .acts .more {
+  position: relative;
+  margin-left: -7px;
+}
+.dlg .acts .arrow {
+  padding-inline: 6px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.dlg .acts .arrow .i {
+  transform: rotate(90deg);
+}
+.dlg .acts .more .menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+}
+.dlg .acts .oth {
+  margin-right: auto;
 }
 
 @media (max-width: 700px) {

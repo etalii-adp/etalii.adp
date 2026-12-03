@@ -47,5 +47,148 @@
   {
     "added": "explorer: move( to a level| back)?",
     "why": "the walk moves an item to another level and back, which is new with this feature (spec 096, FR-019); the steps are its last ones in the project"
+  },
+  {
+    "field": "panels\\.git\\.html",
+    "either": " · (?:<time></time>|(?:Just now|Today|Yesterday|\\d+ [A-Z][a-z]{2})[^<·]*)</p>|<span class=\"when\">[^<]*</span>|<time></time>",
+    "why": "a commit of the log has the moment it was made, which the page words as a JetBrains IDE does: the time of today and yesterday, and the day before that (spec 096, FR-027, FR-034); the walk leaves the words out, as they are other words on another day"
+  },
+  {
+    "field": "panels\\.commit\\.(?:html|controls\\.\\d+)",
+    "both": "^(?:<|[^=<]*=|undefined$)",
+    "why": "the Commit part is as a JetBrains IDE has it: the changelists with a tick each, the files git does not track, the recent messages, Amend and Rollback… (spec 096, FR-027, FR-029, FR-035), and it lists the files that are changed at the moment it shows, where it listed those of the last time it was drawn"
+  },
+  {
+    "field": "popups\\.\\d+",
+    "either": "<span>Rollback…</span>(?:<kbd>Ctrl\\+Alt\\+Z</kbd>)?",
+    "why": "Rollback… has the key it has in a JetBrains IDE, and asks which files in a dialog before it takes their changes back (spec 096, FR-035)"
+  },
+  {
+    "added": "commit: (?:shelve a file|the shelf|unshelve|forget what was shelved)",
+    "why": "the walk sets a change aside on the shelf, brings it back and deletes it from the shelf for good, which is new with this feature (spec 096, FR-030) and leaves the changes as they were"
+  },
+  {
+    "added": "commit: (?:a changelist|move a file to it|delete the changelist|amend|not after all|tick the changes)",
+    "why": "the walk makes a changelist, moves a file to it and deletes it again, and asks for an amended commit and not after all, which are new with this feature (spec 096, FR-029), and leave the changes as they were; and it ticks the changes of the active changelist before it leaves one out, as nothing is ticked until a person ticks it (FR-027)"
+  },
+  {
+    "field": "titlebar",
+    "either": "title=\"Update (?:project \\(fetch and merge origin/develop\\)|Project… \\(Ctrl\\+T\\))\"",
+    "why": "the arrow of the update is called what it is called in a JetBrains IDE, with its key, where it said that it merges: \"Update Project\" merges or rebases, as the person chooses (spec 096, FR-031)"
+  },
+  {
+    "added": "title: update project|git: update info",
+    "why": "the update asks whether to merge or to rebase before it updates, and shows what came in as \"Update Info\" in the Git part, which are new with this feature (spec 096, FR-031); the step after them closes \"Update Info\" again"
+  },
+  {
+    "field": "popups\\.0",
+    "both": "^(?:<div class=\"toast\" role=\"status\"><span>Merged 3 incoming commits into |undefined$)",
+    "why": "what an update says is said when it updated, which is a step earlier now: it asks how first (spec 096, FR-031)"
+  },
+  {
+    "field": "popups\\.0",
+    "either": "§ is up to date with origin/§|All files are up to date",
+    "why": "an update that brought nothing in says so in the words a JetBrains IDE has for it (spec 096, FR-027, FR-031)"
+  },
+  {
+    "field": "focus",
+    "both": "^(?:button#w-pull\\.sync)?$",
+    "why": "the update asks how in a dialog, and the arrow that was pressed does not have the focus any more once the dialog is closed (spec 096, FR-031)"
+  },
+  {
+    "field": "popups\\.\\d+",
+    "either": "<span>Fetch</span></button>(?:<button class=\"mi\" role=\"menuitem\"><span class=\"lead\"></span><span>Update Method</span>.*?<span>Update Project With…</span></button></div></button>)?(?:<button class=\"mi\" role=\"menuitem\"><span class=\"lead\"></span><span>On a Rejected Push</span>.*?<span>Rebase and Push Again</span></button></div></button>)?",
+    "why": "the Git menu says how \"Update Project\" updates and lets it ask again, and what is done on a rejected push, which a JetBrains IDE has in its settings (spec 096, FR-031, FR-032)"
+  },
+  {
+    "field": "titlebar",
+    "either": "title=\"Push(?: commits to origin|… \\(Ctrl\\+Shift\\+K\\))\"",
+    "why": "the arrow of the push is called what it is called in a JetBrains IDE, with its key: it shows what goes out before it pushes (spec 096, FR-032)"
+  },
+  {
+    "field": "popups\\.0",
+    "both": "^(?:<div class=\"toast\" role=\"status\"><span>Update the project first: origin/|<div class=\"veil\"><form class=\"dlg\"><h2>Push Rejected</h2>)",
+    "why": "a push the remote rejects asks in \"Push Rejected\" whether to merge or to rebase and push again, as a JetBrains IDE does, where it said to update first (spec 096, FR-027, FR-032)"
+  },
+  {
+    "field": "focus",
+    "both": "^(?:button#w-push\\.sync|input#pr-remember\\.)?$",
+    "why": "the push shows what goes out in a dialog, and the arrow that was pressed does not have the focus any more once a dialog is open or closed (spec 096, FR-032)"
+  },
+  {
+    "field": "controls\\.\\d+",
+    "both": "^(?:undefined|pr-remember=false)$",
+    "why": "\"Push Rejected\" has a tick that remembers the choice, as a JetBrains IDE has (spec 096, FR-027, FR-032)"
+  },
+  {
+    "added": "push: what goes out|push: nothing goes out",
+    "why": "the walk looks at \"Push Commits\" with commits that go out and with none, which is new with this feature (spec 096, FR-032)"
+  },
+  {
+    "field": "popups\\.0",
+    "both": "^(?:<div class=\"toast\" role=\"status\"><span>Nothing to push</span></div>|undefined)$",
+    "why": "where nothing goes out, \"Push Commits\" says so and its Push cannot be pressed, where a toast said so (spec 096, FR-032)"
+  },
+  {
+    "field": "popups\\.0",
+    "both": "^<div class=\"toast\" role=\"status\"><span>(?:Committed \\d+ files? to \\S+ and pushed to origin<|Pushed \\d+ commits? to origin/)",
+    "why": "\"Commit and Push…\" commits and then shows what goes out before it pushes, as a JetBrains IDE does, so the last thing said is what was pushed (spec 096, FR-027, FR-032)"
+  },
+  {
+    "field": "popups\\.0",
+    "either": "(?:<button class=\"mi\" role=\"menuitem\"><span class=\"lead\"></span><span>Branches…</span></button>)?<button class=\"mi\" role=\"menuitem\"><span class=\"lead\"></span><span>New Branch…</span></button>",
+    "why": "the Git menu offers \"Branches…\", which opens the popup of the branch in the title bar (spec 096, FR-033)"
+  },
+  {
+    "field": "popups\\.0",
+    "both": "^<div class=\"menu(?: branches)?\" role=\"menu\"(?: aria-label=\"Git Branches\")? style=\"[^\"]*\">(?:<div class=\"br-find\">.*?</div>)?<button class=\"mi\" role=\"menuitem\"><span class=\"lead\"><svg[^>]*><path d=\"M8 2\\.500v10M4 9l4 4 4-4\"></path></svg></span><span>Update Project…</span>",
+    "why": "the branch in the title bar opens the Branches popup as a JetBrains IDE has it: a field to search with, the commands, and the branches and tags under Recent, Local, Remote and Tags, each with what can be done with it, where it listed the commands and the branches in one menu (spec 096, FR-027, FR-033)"
+  },
+  {
+    "field": "focus",
+    "both": "^(?:button#w-branch\\.tbtn open|input#br-q\\.)$",
+    "why": "the Branches popup has a field to search with, which has the keys once the popup is open, as in a JetBrains IDE (spec 096, FR-033)"
+  },
+  {
+    "field": "controls\\.\\d+",
+    "both": "^(?:undefined|br-q=)$",
+    "why": "the field the Branches popup is searched with is a field more while the popup is open (spec 096, FR-033)"
+  },
+  {
+    "field": "panels\\.git\\.html",
+    "either": "<div class=\"g-br\" id=\"g-br\">.*?<h5>Tags</h5>",
+    "why": "beside the log the branches are under \"HEAD (Current Branch)\", \"Local\" and \"Remote\", each under the folders its name has, as a JetBrains IDE lists them (spec 096, FR-034); the tags and the linked repositories are compared as they were"
+  },
+  {
+    "field": "panels\\.git\\.html",
+    "either": "<div class=\"g-rows\" id=\"g-rows\"(?: style=\"--gw: ?\\d+px;?\")?>|data-c=\"\\d+\"(?: data-h=\"[0-9A-Za-z]+\")?",
+    "why": "the graph of the log is as wide as its lanes, which a real repository may have more of than three, and a commit of the list is found by its hash (spec 096, FR-034)"
+  },
+  {
+    "field": "panels\\.git\\.html",
+    "either": "<button class=\"g-row(?: on)?\"|<div class=\"g-det\" id=\"g-det\">.*",
+    "why": "the commit that is selected is that commit for as long as it is there, as in a JetBrains IDE, where it was whichever commit stood at its place in the list, so a commit that comes on top no longer changes which one is selected; and its details say which branches have it and list its files under the item each is of (spec 096, FR-027, FR-034). The browser test of the log looks at the selected commit and its details"
+  },
+  {
+    "field": "popups\\.\\d+",
+    "either": "<span class=\"lead\">(?:<svg[^>]*>(?:<circle[^>]*></circle>)?<path[^>]*></path></svg>)?</span><span>Show History</span></button>(?:<button class=\"mi\" role=\"menuitem\"><span class=\"lead\"></span><span>Compare with Branch…</span></button>)?",
+    "why": "\"Show History\" of the Explorer's \"Git\" submenu shows the history of a file where it showed the Git tool window, so it has the history's icon, and \"Compare with Branch…\" is \"Compare with Branch or Tag…\", as a JetBrains IDE calls it, on a single file, where it names the branches and the tags, and no longer on a level, where it said that it was not there yet (spec 096, FR-027, FR-035). The browser tests of a file's history and of a file beside a branch look at both"
+  },
+  {
+    "field": "popups\\.\\d+",
+    "either": "<input class=\"in mono\" id=\"lr-u\"(?: placeholder=\"[^\"]*\"><label for=\"lr-f\">Root folder</label><input class=\"in mono\" id=\"lr-f\" placeholder=\"[^\"]*\")?>",
+    "why": "\"Link Repository\" asks for the root folder beside the repository and the branch or tag, as a link names all three (spec 096, FR-038), and says in the empty field how the project's own repository is written. The unit tests of a link in a real workspace make one with a root folder"
+  },
+  {
+    "field": "controls\\.\\d+",
+    "both": "^(?:undefined$|lr-[fnr]=)",
+    "why": "the root folder is a field more in \"Link Repository\", so the fields after it are each one further (spec 096, FR-038)"
+  },
+  {
+    "field": "popups\\.\\d+",
+    "near": "(?<=^<div class=\"menu(?: flip)?\" role=\"menu\" style=\")left: ([\\d.]+)px",
+    "by": 8,
+    "recorded": "linux",
+    "why": "a menu opens under its title in the title bar, and where a title is follows the widths of the system's own fonts: the stable state was recorded on Linux, and on a Mac or on Windows a menu is a few pixels beside where it was there"
   }
 ]

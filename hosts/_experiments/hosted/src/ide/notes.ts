@@ -5,14 +5,14 @@ import { $maybe, clamp, hit } from '../common/dom';
 import { Clicks, follow, still } from '../common/drag';
 import { toast } from '../common/popups';
 import { read, tick } from './markdown';
-import { linkOf } from './model';
+import { fromLink, linkOf } from './model';
 import { enter, indent, list, wrap, type Typed } from './note-text';
 import type { Format, NoteActions, NoteView } from './notes.tsx';
 import { repaint, repaintEverything } from './repaint';
 import { settle, state } from './state';
 import { project, refused, storage } from './storage';
 import type { Item, Note, NoteBox, NoteChange, Point, PropSheet, View } from './types';
-import { capital } from '../storage/text';
+import { capital, inFull, whenOf } from '../storage/text';
 
 /* The canvas the notes are on, as its module hands it over: its level, how far its plane is moved and zoomed, the
    element of the plane's surroundings, where its cards are and how large, and how it is drawn again. */
@@ -45,23 +45,8 @@ const noteOf = (id: string | null): Note | undefined =>
 /* the linked repository that makes the notes of a level read-only: one the level is, or is in */
 const lockOf = (level: Item): Item | null => linkOf(level);
 
-const two = (value: number): string => String(value).padStart(2, '0');
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-/* when a note was added, in a few words: the time of today and yesterday, the day of this year, and the year before
-   that */
-export function whenOf(at: Date, now = new Date()): string {
-  const day = (date: Date): number =>
-    Math.floor(new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime() / 864e5 + 0.5);
-  const ago = day(now) - day(at);
-  const time = `${two(at.getHours())}:${two(at.getMinutes())}`;
-  if (ago === 0) return 'Today ' + time;
-  if (ago === 1) return 'Yesterday ' + time;
-  return (
-    `${at.getDate()} ${MONTHS[at.getMonth()]}` + (at.getFullYear() === now.getFullYear() ? '' : ' ' + at.getFullYear())
-  );
-}
-const inFull = (at: Date): string =>
-  `${at.getDate()} ${MONTHS[at.getMonth()]} ${at.getFullYear()}, ${two(at.getHours())}:${two(at.getMinutes())}`;
+/* when a note was added, in a few words */
+export { whenOf };
 
 /* the sheet of a note, for the Properties */
 function sheetOf(note: Note, level: Item): PropSheet {
@@ -99,7 +84,7 @@ function sheetOf(note: Note, level: Item): PropSheet {
           ['Size', `${Math.round(note.width)} × ${Math.round(note.height)}`],
         ],
       ],
-      !!from?.link && ['Access', [['Read-only', `From ${from.name} @ ${from.link.ref}`]]],
+      !!from?.link && ['Access', [['Read-only', `From ${fromLink(from)}`]]],
     ],
   };
 }

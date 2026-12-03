@@ -36,8 +36,14 @@ export async function openStorage(): Promise<boolean> {
   return false;
 }
 
+/* what the page does itself where a refusal offers a step that asks something first, by the name of its call */
+const asking = new Map<string, () => void>();
+export const onAction = (method: string, ask: () => void): void => void asking.set(method, ask);
+
 /* shows why something was not done; a refusal that offers another step gets a button for it */
 export function refused(error: unknown): void {
+  const ask = error instanceof Refused ? asking.get(error.actionMethod) : undefined;
+  if (ask && error instanceof Refused) return toast(error.message, error.actionLabel, ask);
   const again = error instanceof Refused && error.actionMethod ? project.action(error.actionMethod) : null;
   if (again && error instanceof Refused)
     toast(error.message, error.actionLabel, () => {
@@ -46,9 +52,15 @@ export function refused(error: unknown): void {
   else toast(reason(error));
 }
 
+/* what the page does where a command left files in conflict: it asks what becomes of them */
+let conflicts: (() => void) | null = null;
+export const onConflicts = (ask: () => void): void => void (conflicts = ask);
+
 /* Carries out a command and shows the words it answers with. Gives the answer, or null when it was refused or the
-   storage did not answer; the reason is shown then. */
+   storage did not answer; the reason is shown then. A command that leaves files in conflict where none was, as a
+   merge that stopped, has the page ask about them. */
 export async function act<T extends Done>(command: Promise<T>): Promise<T | null> {
+  const before = project.git.conflicts.length;
   try {
     const done = await command;
     if (done.message) toast(done.message);
@@ -56,5 +68,7 @@ export async function act<T extends Done>(command: Promise<T>): Promise<T | null
   } catch (error) {
     refused(error);
     return null;
+  } finally {
+    if (!before && project.git.conflicts.length) conflicts?.();
   }
 }

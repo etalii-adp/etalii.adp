@@ -351,13 +351,12 @@ test('what a real workspace does not have is refused in the words an IDE has for
   const call = page.wire.call.bind(page.wire);
 
   const read = await call(Git.method.read, { projectId });
-  assert.deepEqual([read.branch, read.people, read.commits, read.changes], ['feature/one', ['Dana Lee'], [], []]);
-  const committed = await refused(call(Git.method.commit, { projectId, message: 'x' }));
   assert.deepEqual(
-    [committed.code, committed.message],
-    ['not-yet', 'This version of the program does not run git yet. Use git in a terminal.'],
+    [read.roots.map(root => root.branch), read.people, read.roots[0].changes, read.changelists.map(list => list.name)],
+    [['feature/one'], ['Dana Lee'], [], ['Changes']],
   );
-  assert.equal((await refused(call(Git.method.pull, { projectId }))).code, 'not-yet');
+  const checked = await refused(call(Git.method.setIgnored, { projectId, ownerId: 'x', path: 'y', ignored: true }));
+  assert.deepEqual([checked.code, checked.message], ['gone', 'That file is of an item that is no longer there.']);
 
   const history = await call(History.method.read, { projectId });
   assert.deepEqual([history.entries, history.undoLabel, history.redoLabel], [[], '', '']);
@@ -368,16 +367,19 @@ test('what a real workspace does not have is refused in the words an IDE has for
   const asked = await refused(call(Agent.method.ask, { projectId, text: 'What is this?' }));
   assert.deepEqual([asked.code, asked.message], ['not-connected', 'No agent is connected to this workspace.']);
 
-  /* a link is made by the step that reads what it leads to */
+  /* a link is made of a repository that can be followed (real-links.test.ts), and of nothing else */
   const linked = await refused(
     call(Solution.method.link, { projectId, parentId: 'root0000', repository: 'x', name: 'X', ref: 'main' }),
   );
   assert.deepEqual(
     [linked.code, linked.message],
-    ['not-yet', 'This version of the program does not link a repository in yet.'],
+    [
+      'invalid',
+      '"x" is not the address of a repository: it is written as git clones it in a terminal, or as "." for the repository the link is in.',
+    ],
   );
   /* none of these words says of the page that it is a mockup or shows example data */
-  for (const said of [committed, asked, linked]) assert.doesNotMatch(said.message, /mock|example|demo|sample|fake/i);
+  for (const said of [checked, asked, linked]) assert.doesNotMatch(said.message, /mock|example|demo|sample|fake/i);
 
   /* the New Project wizard asks what the product asks */
   assert.ok((await call(Catalogue.method.readProjectWizard, {})).questions.length > 0);

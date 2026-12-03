@@ -5,13 +5,16 @@ import { ico } from '../common/icons.tsx';
 import { go } from '../common/nav';
 import { menu, menuAt, type MenuEntry } from '../common/popups';
 import { setTheme, setVar } from '../common/prefs';
-import { visit } from '../storage';
+import { personal, visit } from '../storage';
 import { fullScreen, isFullScreen } from './browser';
 import { PANELS, panelIds, resetLayout, show, toggle } from './docks';
 import { linkRepo, movable, move, newItemMenu, rename } from './explorer';
+import { askNewBranch, openBranches } from './branches';
+import { askCommit, rollbackSelected } from './commit';
+import { askPush, askUpdate, updateProject } from './git';
 import { KEYS, pressed } from './keys';
 import { KINDS } from './kinds';
-import { binary, crumbsOf, linkedRepos, modeOf, ofKind, path, readOfKind, lockedWhy, ROOT } from './model';
+import { binary, crumbsOf, linkedRepos, modeOf, ofKind, path, readOfKind, lockedWhy, ROOT, tabOf } from './model';
 import { flip, levelOf, openDoc, pick } from './open';
 import { repaint, repaintEverything } from './repaint';
 import { Avatar, BranchLabel, CommitCount, Menus, ProjectLabel, RunLabel, Status } from './titlebar.tsx';
@@ -19,6 +22,7 @@ import type { Item } from './types';
 import { keep, settle, state } from './state';
 import { act, project, refused, storage } from './storage';
 import { saveTyped } from './tools/code';
+import { goingEntries } from './tools/merge';
 
 const search = (): void => {
   show('explorer');
@@ -31,9 +35,6 @@ const git = (command: Promise<{ message: string }>): void => {
   });
 };
 const fetched = (): void => git(project.git.fetch());
-/* takes the commits of the upstream branch in */
-const pull = (): void => git(project.git.pull());
-const push = (): void => git(project.git.push());
 /* takes the last change back, or does it again; what was selected or open and is gone gives way to what is there. A
    text that was typed in and not saved yet is saved first, so that it is the last change. */
 const undo = (again = false): void => {
@@ -53,9 +54,9 @@ const signOut = (): void => {
 
 /* the commands of Git that more than one menu has, each written once; a menu adds an icon where it shows one */
 const GIT = {
-  update: { label: 'Update Project…', shortcut: KEYS.update, action: pull },
-  commit: { label: 'Commit…', shortcut: KEYS.commit, action: () => show('commit') },
-  push: { label: 'Push…', shortcut: KEYS.push, action: push },
+  update: { label: 'Update Project…', shortcut: KEYS.update, action: updateProject },
+  commit: { label: 'Commit…', shortcut: KEYS.commit, action: () => askCommit() },
+  push: { label: 'Push…', shortcut: KEYS.push, action: askPush },
   fetch: { label: 'Fetch', action: fetched },
 } satisfies Record<string, MenuEntry>;
 /* the settings as a menu has them, under the name it gives them */
@@ -148,12 +149,52 @@ const menus = (): Record<string, MenuEntry[]> => ({
     { label: 'Generate Documentation' },
   ],
   Git: [
+    ...goingEntries(),
     GIT.commit,
     GIT.push,
     GIT.update,
     GIT.fetch,
+    {
+      label: 'Update Method',
+      submenu: [
+        {
+          label: 'Ask Every Time',
+          checked: !personal.get().update,
+          action: () => personal.set({ update: undefined }),
+        },
+        { label: 'Merge', checked: personal.get().update === 'merge', action: () => personal.set({ update: 'merge' }) },
+        {
+          label: 'Rebase',
+          checked: personal.get().update === 'rebase',
+          action: () => personal.set({ update: 'rebase' }),
+        },
+        '-',
+        { label: 'Update Project With…', action: askUpdate },
+      ],
+    },
+    {
+      label: 'On a Rejected Push',
+      submenu: [
+        {
+          label: 'Ask Every Time',
+          checked: !personal.get().pushRejected,
+          action: () => personal.set({ pushRejected: undefined }),
+        },
+        {
+          label: 'Merge and Push Again',
+          checked: personal.get().pushRejected === 'merge',
+          action: () => personal.set({ pushRejected: 'merge' }),
+        },
+        {
+          label: 'Rebase and Push Again',
+          checked: personal.get().pushRejected === 'rebase',
+          action: () => personal.set({ pushRejected: 'rebase' }),
+        },
+      ],
+    },
     '-',
-    { label: 'New Branch…' },
+    { label: 'Branches…', action: () => $('#w-branch').click() },
+    { label: 'New Branch…', action: () => askNewBranch() },
     { label: 'Show Git Log', action: () => show('git') },
   ],
   Window: [
@@ -176,8 +217,8 @@ const MENU_NAMES = ['File', 'Edit', 'View', 'Navigate', 'Tools', 'Git', 'Window'
 
 /* draws what the title bar says of git: the branch, and how many commits it is behind and ahead */
 export function renderTitle(): void {
-  const { branch, behind, ahead } = project.git;
-  draw($('#w-branch'), h(BranchLabel, { branch }));
+  const { branch, behind, ahead, operation } = project.git;
+  draw($('#w-branch'), h(BranchLabel, { branch, operation }));
   draw($('#w-pull'), h(CommitCount, { icon: 'down', colour: 'c-blue', count: behind }));
   draw($('#w-push'), h(CommitCount, { icon: 'up', colour: 'c-green', count: ahead }));
 }
@@ -200,24 +241,27 @@ export function renderStatus(): void {
   const count = (severity: string) => project.status.problems.filter(problem => problem.severity === severity).length;
   const { branch, behind, ahead, fetched: when } = project.git;
   const note = storageNote();
-  const code = item.pseudo ? !item.entries && !binary(item) : KINDS[item.kind].tool === 'code';
+  const tab = tabOf(item);
+  const code = tab ? false : item.pseudo ? !item.entries && !binary(item) : KINDS[item.kind].tool === 'code';
   draw(
     $('#status'),
     h(Status, {
       trail: crumbsOf(item)
         .map(crumb => crumb.name)
         .join(' › '),
-      path: path(item),
+      path: tab ? '' : path(item),
       id: item.id,
       errors: count('error'),
       warnings: count('warning'),
       view: item.entries
         ? 'Folder'
-        : item.pseudo
-          ? 'File'
-          : modeOf(levelOf(item)) === 'files'
-            ? 'File System'
-            : 'Logical Structure',
+        : tab
+          ? tab
+          : item.pseudo
+            ? 'File'
+            : modeOf(levelOf(item)) === 'files'
+              ? 'File System'
+              : 'Logical Structure',
       code,
       linked: linkedRepos().length,
       environments: project.status.environments.map(environment => environment.note),
@@ -276,27 +320,15 @@ export function mountTitlebar(): void {
       { label: 'All Projects…', action: () => go('projects') },
       { label: 'Close Project', action: () => go('projects') },
     ]);
-  const refs = (kind: string): MenuEntry[] =>
-    project.git.refs
-      .filter(ref => ref.kind === kind)
-      .map(ref => ({ label: ref.name, checked: ref.name === project.git.branch }));
   $('#w-branch').onclick = event =>
-    menuAt(at(event), [
+    openBranches(at(event), [
       { ...GIT.update, icon: 'down' },
       { ...GIT.commit, icon: 'commit' },
       { ...GIT.push, icon: 'up' },
       { ...GIT.fetch, icon: 'fetch' },
-      '-',
-      { label: 'New Branch…', icon: 'plus' },
-      { label: 'Checkout Tag or Revision…' },
-      '-',
-      { heading: 'Local' },
-      ...refs('local'),
-      { heading: 'Remote' },
-      ...refs('remote'),
     ]);
-  $('#w-pull').onclick = pull;
-  $('#w-push').onclick = push;
+  $('#w-pull').onclick = updateProject;
+  $('#w-push').onclick = askPush;
   draw($('#w-fetch'), ico('fetch'));
   $('#w-fetch').onclick = fetched;
 
@@ -404,6 +436,19 @@ export function mountTitlebar(): void {
     if (pressed(event, KEYS.flip)) {
       event.preventDefault();
       flip();
+    } else if (pressed(event, KEYS.push)) {
+      /* before the key of the commit, which it is with one key more held down */
+      event.preventDefault();
+      askPush();
+    } else if (pressed(event, KEYS.commit)) {
+      event.preventDefault();
+      askCommit();
+    } else if (pressed(event, KEYS.rollback)) {
+      event.preventDefault();
+      rollbackSelected();
+    } else if (pressed(event, KEYS.update)) {
+      event.preventDefault();
+      updateProject();
     } else if (!event.altKey && !typing && (redo || pressed(event, KEYS.undo))) {
       event.preventDefault();
       undo(redo || event.shiftKey);

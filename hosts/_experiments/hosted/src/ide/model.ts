@@ -99,6 +99,16 @@ export const disk = (item: Item): string => rules.diskOf(elementOf(item));
 /* the repository of a link in words, and where in it the linked project is */
 export const repositoryOf = (link: NonNullable<Item['link']>): string =>
   link.repo === rules.OWN_REPOSITORY ? 'This repository' : link.repo;
+/* what a link that names no branch or tag reads: the folder as it is checked out */
+export const AS_CHECKED_OUT = 'As it is checked out';
+/* What a link can follow: the branches and the tags of its repository, with the one it follows now where that is
+   none of them, as for a link that cannot be followed. A link that follows none reads the folder as it is. */
+export const refsOf = (item: Item): string[] => {
+  const { ref = '', refs = [] } = item.link ?? {};
+  return refs.includes(ref) ? [...refs] : [ref, ...refs];
+};
+/* a link by its name and the branch or the tag it follows, as what is read through it says where it is from */
+export const fromLink = (link: Item): string => link.name + (link.link?.ref ? ' @ ' + link.link.ref : '');
 /* the linked repository an item is, or is in */
 export const linkOf = (item: Item | null): Item | null => rules.linkOf(item, parentOf, one => !!one.link) ?? null;
 /* the linked repository that makes an item read-only: one it is in, not one it is itself */
@@ -118,6 +128,11 @@ export const pathIn = (item: Item): string => {
   const [whole, root] = [path(item), path(ROOT)];
   return whole === root ? '' : whole.startsWith(root + '/') ? whole.slice(root.length + 1) : whole;
 };
+/* where the folder of a link itself is from the project's root folder: in its level, and not where it leads */
+const linkAt = (item: Item): string => {
+  const above = item.parent ? pathIn(item.parent) : '';
+  return (above ? above + '/' : '') + rules.diskOf({ ...elementOf(item), repository: undefined });
+};
 /* The error of the project's files that disables an item: one that touches its file, the settings of its folder, or a
    file it is kept as. What is disabled stays visible, and is not changed until the error is gone. An element whose
    settings cannot be read is known by its folder alone, so the settings are looked for under every element: a file
@@ -126,13 +141,17 @@ export const disabledBy = (item: Item): Problem | undefined => {
   if (!project.status.problems.some(problem => problem.disables)) return undefined;
   const at = pathIn(item);
   const under = (name: string): string => (at ? at + '/' + name : name);
-  return project.status.disabling(item.pseudo ? [at] : [at, under(rules.SETTINGS_FILE), ...filesOf(item).map(under)]);
+  /* a link is where it leads, and its own file is in the level that holds the link */
+  const own = item.link ? [linkAt(item) + '/' + rules.SETTINGS_FILE] : [];
+  return project.status.disabling(
+    item.pseudo ? [at] : [at, under(rules.SETTINGS_FILE), ...filesOf(item).map(under), ...own],
+  );
 };
 /* why an item is not changed, in words, or nothing when it can be: a linked repository brought it, or an error
    disables it */
 export const lockedWhy = (item: Item): string | null => {
   const linked = readOnlyBy(item);
-  if (linked) return `Read-only, from ${linked.name} @ ${linked.link!.ref}`;
+  if (linked) return `Read-only, from ${fromLink(linked)}`;
   return disabledBy(item) ? 'Disabled by an error' : null;
 };
 export const modeOf = (item: Item): ViewMode =>
@@ -181,6 +200,34 @@ const pseudoFile = (parent: Item, name: string, ignored = false): Item => {
   }
   return file;
 };
+/* A tab of the document area that is no item and no file: what a tool shows of the repository, such as the difference
+   of a file. It is made once per key, and what says what it is, such as "Difference". */
+const tabs = new Map<string, Item>();
+const tabWhat = new WeakMap<Item, string>();
+export function tabItem(key: string, name: string, what: string): Item {
+  let tab = tabs.get(key);
+  if (!tab) {
+    tab = {
+      pseudo: true,
+      name,
+      kind: 'file',
+      parent: ROOT,
+      id: shortGuidOf('tab/' + key),
+      icon: 'diff',
+      ignored: false,
+    };
+    tabs.set(key, tab);
+    filesById.set(tab.id, tab);
+    tabWhat.set(tab, what);
+  }
+  return tab;
+}
+/* what a tab that is no item and no file is, or nothing for an item or a file */
+export const tabOf = (item: Item): string | undefined => tabWhat.get(item);
+/* true for what opens as a text in the editor: a file that is no folder and holds text, and an item of a kind that is
+   edited as text */
+export const asText = (item: Item): boolean =>
+  item.pseudo ? !item.entries && !binary(item) && !tabOf(item) : KINDS[item.kind].tool === 'code';
 /* a file in the folder of an item, as the File System view shows it */
 export const fileUnder = (owner: Item, name: string): Item => pseudoFile(owner, name);
 /* the files of an item that is kept as a folder of files: the ones its kind names, the ones beside them, and its

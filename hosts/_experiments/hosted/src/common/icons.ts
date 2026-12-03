@@ -5,6 +5,7 @@ import { circle } from '../storage/text';
 /* a page that needs more icons adds them with addIcons */
 export const ICONS: Record<string, string> = {
   folder: '<path d="M1.5 3.5h4.5l1.5 2h7v7.5h-13z"/>',
+  rollback: '<path d="M2.5 6h7.5a3.5 3.5 0 010 7H6M2.5 6l3-3M2.5 6l3 3"/>',
   file: '<path d="M4 1.5h5l3 3v10H4zM9 1.5v3h3"/>',
   cube: '<path d="M8 1.5l5.5 3v7L8 14.5l-5.5-3v-7zM2.5 4.5L8 7.5l5.5-3M8 7.5v7"/>',
   inbox: '<path d="M2 9l2-6h8l2 6v4H2zM2 9h3.5l1 2h3l1-2H14"/>',
@@ -73,6 +74,11 @@ export const ICONS: Record<string, string> = {
   edit: '<path d="M3 13l.5-3L11 2.500l2.500 2.500L6 12.500zM9.500 4l2.500 2.500"/>',
   target: circle(8, 8, 5.5) + circle(8, 8, 1.2),
   collapse: '<path d="M4 6l4-3.500L12 6M4 10l4 3.500 4-3.500"/>',
+  /* every row of a tree opened, and every row closed, as a JetBrains IDE draws the two */
+  shelve: '<path d="M2.500 10v3.500h11V10M8 2v7.500M5 6.500l3 3 3-3"/>',
+  unshelve: '<path d="M2.500 10v3.500h11V10M8 9.500V2M5 5l3-3 3 3"/>',
+  unfold: '<path d="M4 6l4-3.500L12 6M4 10l4 3.500 4-3.500"/>',
+  fold: '<path d="M4 2.500L8 6l4-3.500M4 13.500L8 10l4 3.500"/>',
   motion: '<path d="M1.500 5h4M1.500 8h2.500M1.500 11h4"/><rect x="8" y="4.500" width="6" height="7" rx="1.300"/>',
   menu: '<path d="M2 4h12M2 8h12M2 12h12"/>',
   filter: '<path d="M2 3h12l-4.500 5.500V13l-3-1.500V8.500z"/>',
@@ -84,6 +90,7 @@ export const ICONS: Record<string, string> = {
   toolbox: '<path d="M1.500 5.500h13v8h-13zM5.500 5.500v-3h5v3M1.500 9h13M8 8v2"/>',
   checkbox: '<path d="M2.500 2.500h11v11h-11zM5 8l2.200 2.200L11 5.800"/>',
   indent: '<path d="M2 3.500h12M7 6.500h7M7 9.500h7M2 12.500h12M2 6.300l2.500 1.700L2 9.700"/>',
+  diff: '<path d="M2.500 5.500h9M9 3l2.500 2.500L9 8M13.500 10.500h-9M7 8l-2.500 2.500L7 13"/>',
   outdent: '<path d="M2 3.500h12M7 6.500h7M7 9.500h7M2 12.500h12M4.500 6.300L2 8l2.500 1.700"/>',
 };
 
