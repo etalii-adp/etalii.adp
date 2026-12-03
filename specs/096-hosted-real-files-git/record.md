@@ -38,6 +38,34 @@ Not run yet: Fractal was not reachable on the evening of 2 December 2026. On Lin
 | 10. Signing in | `test/e2e/sign-in.mjs`, `test/safety/find-passwords.mjs` | Not run yet |
 | 11. What is the person's own | `test/e2e/own.mjs` | Not run yet |
 
+### The same runs on macOS
+
+Peter asked for them on 2 December 2026, while Windows could not be reached. They ran on Peters-Mac-mini (macOS 27.2.1, Apple M2, Node.js 26.13.1, npm 11.20.0, git 2.54.0) in a work tree of their own, three times: on the evening of 2 December at `b718bf47`, and on 3 December at `dbca2293` and at `dffb5f24`.
+
+| What ran | At `b718bf47` | At `dffb5f24` |
+| --- | --- | --- |
+| `npm run check` | Passed, 11 s | Passed, 7 s |
+| `npm run test:unit` | 368 of 369 | 371 of 371, 38 s |
+| `npm run test:merge` | 10 of 10 merges without a conflict | 10 of 10, 4 s |
+| `npm run test:workspace` | 3 of the 15 tests of `test/e2e/git.mjs` failed; every other file passed | Every file passed, 337 s: the probe 9 of 9, sign-in 7, start 3, own 3, no password found, clone 7, links 4, errors 1, write 5, git 15 |
+| `npm run test:e2e` | 51 of 52 | 53 of 53, 315 s |
+| `npm run test:large` | Passed: the project open in 818 ms, the log in 820 ms, a file in 204 ms, the last row in 120 ms | Passed: 819 ms, 821 ms, 206 ms and 117 ms |
+| `node test/start/first-run.mjs` | 14.0 s in all of the 300 s allowed; the example signed in with Atlas Platform open in 9.5 s | 12.4 s in all (`git clone` 2.5 s, the program up 4.4 s, the first account and "New Project" 5.5 s); the example in 9.3 s |
+| `node test/safety/probe.mjs` | All 9 probes refused | All 9 probes refused |
+| `test/e2e/record.mjs` and `test/e2e/diff.mjs` | 223 steps, 0 problems; 10 differences | 223 steps, 0 problems; 0 differences |
+
+What the first run found, and what became of it:
+
+- **The keys of a system.** The tests in a browser pressed the keys of Linux: on a Mac Home and End scroll and leave the caret where it is, Ctrl+A is the start of the paragraph, and a click with Ctrl is a click with the right button. Three tests failed for it (a note typed in with the keys, the annotations after a line was typed, a file more selected in "Conflicts"). The pages were right: they take Ctrl and Command alike. The tests now press `KEYS` of `test/e2e/page.mjs`, which are the system's own.
+- **`process.env` put back as a whole.** A unit test of `test/unit/git-run.test.ts` set `GIT_DIR`, `GIT_WORK_TREE` and `GIT_INDEX_FILE` and put `process.env` back as one object, which under Node.js 26 left the three set for the test after it. Each variable is put back by itself.
+- **Ten menus a few pixels aside.** A menu of the title bar opens under its title, and where a title is follows the widths of the system's own fonts; the stable state was recorded on Linux. The differences were between 0.3 and 4.6 pixels. An entry of `test/golden/allowed.json` can now say that a number may differ a little (`near`, `by`) and on which system the first walk was recorded (`recorded`): the entry about menus allows 8 pixels on any system but Linux, and on Linux a menu is compared to the pixel as before (`test/unit/allowed.test.ts`). Scenario 1 will need the same entry on Windows.
+- **The Problems after a merge that stops at conflicts**, a fault of the pages. Now and then the Problems named two files in conflict where three were, and went on doing so. What the storage tells of the page's own call is drawn by the one who called, and the commands of a branch, of a commit's menu and of "Update Project" drew the log, the changes and the bars alone. On Linux the next thing the folder tells of draws every part and hides the fault within milliseconds; on a Mac the folder's news tends to come before the call ends, and then nothing drew the Problems. Those commands now draw the Problems, the Explorer and the document area as well (`repaintGit` in `src/ide/repaint.ts`), and the conflicts test of `test/e2e/git.mjs` reads the Problems as soon as the merge answered, which fails on Linux too without the fix.
+- **A difference drawn over another tab**, a fault of the pages. The document area is one for every tab, and the answer to a difference that came after another tab was shown was drawn there all the same: a tab showed the difference of another file. The answer is now kept and drawn when its own tab shows (`src/ide/tools/diff.ts`). The showcase with a slow storage shows it (`test/e2e/run.mjs`, "slow storage: an answer that comes after another tab was shown…"). Reading the code beside it found the same for a text that is saved after its tab was left (`src/ide/tools/code.ts`), which `test/e2e/write.mjs` now watches for.
+
+Each of the three guards for a fault of the pages was seen failing without its fix. At `dffb5f24` the two tests that had failed now and then, and the two new tests of the showcase and of a text that is typed in, passed five times in a row each.
+
+One thing is not explained. Between the first and the third run, at `dbca2293`, the showcase test "knowledge graph: its nodes, relations and types are managed as tables…" failed a few times in some thirty runs on the Mac, with and without the two fixes that were tried there, waiting for the graph a query draws. It passed in the first run, and in the third it passed forty times in a row, also at `dbca2293` again and with the processor kept busy, so no cause was found and nothing was changed for it. It has not failed on Linux.
+
 ## 3. The requirements, each with the files and the tests that show it (T082)
 
 A test in `test/unit/` is named by its file and, where the file holds more, by the name of the test; a test in a browser by its file. `npm test` runs all of them, and the Build workflow's `hosted-experiment` job runs `npm test`.
