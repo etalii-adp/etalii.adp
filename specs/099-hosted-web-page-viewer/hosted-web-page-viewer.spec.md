@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Implemented on 2026-12-04, in etalii.adp #980, #983 and #984. [record.md](record.md) has what was run on Linux and on Windows and what shows each requirement: on Windows every scenario of a page passed, and `npm test` as a whole ran into waits of the unit tests and of the Git tool window on a busy computer, and into one test of this feature that a font from the network misled, which is repaired. Approved: Peter chose its reading on 2026-12-04 (decision card "Choose what the HTML and CSS viewers open in a real workspace", option "Web pages of the project (recommended)") and approved it the same day (decision card "Approve the specification for the read-only web pages (spec 099)?", option "Approve as written (recommended)")
+**Status**: Implemented on 2026-12-04, in etalii.adp #980, #983 and #984. [record.md](record.md) has what was run on Linux and on Windows and what shows each requirement: on Windows every scenario of a page passed, and `npm test` as a whole ran into waits of the unit tests and of the Git tool window on a busy computer, and into one test of this feature that a font from the network misled, which is repaired and passes there. Approved: Peter chose its reading on 2026-12-04 (decision card "Choose what the HTML and CSS viewers open in a real workspace", option "Web pages of the project (recommended)") and approved it the same day (decision card "Approve the specification for the read-only web pages (spec 099)?", option "Approve as written (recommended)")
 
 **Input**: Peter, 2026-12-04: "also implement the viewers for the HTML and CSS documents - as read-only but with a document.adp for the meta data. Make them align with the hosted version"
 
