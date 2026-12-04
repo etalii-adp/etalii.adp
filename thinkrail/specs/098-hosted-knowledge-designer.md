@@ -2,6 +2,7 @@
 id: feature-098-hosted-knowledge-designer
 type: task-spec
 title: "098 The Knowledge Designer of the Solution IDE Concept, Kept in Its `.adp` File"
+status: active
 parent: specs-archive
 tags:
   - spec-kit
@@ -15,7 +16,7 @@ tags:
 
 **Created**: 2026-12-04
 
-**Status**: Approved by Peter on 2026-12-04 (decision card "Approve spec 098 for the knowledge designer kept in its .adp file?", option "One file <name>.adp per table"), and amended by him the same day: showing a relation on the other table is put off (see [Amendments](#amendments))
+**Status**: Approved by Peter on 2026-12-04 (decision card "Approve spec 098 for the knowledge designer kept in its .adp file?", option "One file <name>.adp per table"), and amended by him the same day: showing a relation on the other table is put off (see [Amendments](#amendments)); see [plan.md](../../specs/098-hosted-knowledge-designer/plan.md) and [tasks.md](../../specs/098-hosted-knowledge-designer/tasks.md)
 
 **Input**: Peter, 2026-12-04: "work on the mindmap and knowledge designer instead. For the last one store the data in the document .adp file, in yaml format, and take the functionalities from the VS Code host but keep the styling as is from the experimental hosting."
 
