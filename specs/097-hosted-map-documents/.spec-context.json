@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "Map Documents in a Real Workspace of the Solution IDE Concept",
+  "branch": "features/097-hosted-map-documents",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T02:05:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-04T02:07:06.499Z"
+    }
+  ]
+}
