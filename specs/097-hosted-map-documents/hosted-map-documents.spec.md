@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Draft, for Peter's approval. The plan and the tasks are made only after it.
+**Status**: Approved by Peter on 2026-12-04 (decision card "Approve as written"); see [plan.md](plan.md) and [tasks.md](tasks.md)
 
 **Input**: Peter, 2026-12-04: "After this could you start making the map content documents work realistically? I.e. that the local hosted pages look like the posted ones, but with real data persisted in the document .adp file? No need to make it more realistic, just the minimum needed to facilitate the current map functionalities from the hosted instance."
 
