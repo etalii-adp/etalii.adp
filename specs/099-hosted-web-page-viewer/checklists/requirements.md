@@ -32,6 +32,6 @@
 ## Notes
 
 - `page.html`, `page.css` and the `.adp` are named because they are what a person meets on disk and what Peter named; how they are read and shown is left to the plan.
-- The specification is written on the reading recommended on the decision card of 2026-12-04; Peter's choice on that card replaces the reading where it differs.
+- "The HTML and CSS documents" was put in front of Peter as a choice on a decision card on 2026-12-04, and he chose the web pages of the project, over a viewer for any `.html` and `.css` file and over both.
 - That nothing of a page runs, sends or loads is a requirement (FR-016) because a page's HTML comes from a repository; how that is held is left to the plan.
 - The theme of the portal and loose `.html` and `.css` files are out of scope, and said so.

@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-04
 
-**Status**: Draft. Written on the reading recommended on the decision card of 2026-12-04, "Choose what the HTML and CSS viewers open in a real workspace" (option "Web pages of the project"); it waits for Peter's choice on that card and for his approval
+**Status**: Draft. Peter chose its reading on 2026-12-04 (decision card "Choose what the HTML and CSS viewers open in a real workspace", option "Web pages of the project (recommended)"); it waits for his approval
 
 **Input**: Peter, 2026-12-04: "also implement the viewers for the HTML and CSS documents - as read-only but with a document.adp for the meta data. Make them align with the hosted version"
 
@@ -186,7 +186,7 @@ A colleague's merge left `page.html` cut short. The page's row is in the error p
 
 ## Assumptions
 
-- "The HTML and CSS documents" are read as the two documents a web page of the concept is made of, `page.html` and `page.css`, which are the only HTML and CSS documents the hosted version has a tool for. This is the reading recommended on the card; Peter's choice there replaces it.
+- "The HTML and CSS documents" are read as the two documents a web page of the concept is made of, `page.html` and `page.css`, which are the only HTML and CSS documents the hosted version has a tool for. Peter chose this reading on the card, over a viewer for any `.html` and `.css` file and over both.
 - "A document.adp for the meta data" is read as the `.adp` of the page's folder, which identifies the page today and gets what the page tool shows of each section beside the HTML. A page stays a folder, as a page has more than one file.
 - "As read-only" is read of what the page shows: nothing of `page.html`, `page.css` and the sections is changed in a real workspace. The page as an element is renamed, moved and deleted as every element.
 - "Make them align with the hosted version" is read both ways: a page of a real workspace looks as it looks in the showcase, and the showcase shows its pages from the same files.
