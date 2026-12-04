@@ -24,7 +24,7 @@ The functions are built as plain functions on the table, one per gesture of the 
   - `project-format.md`: a document can be a file `<name>.adp`; the third form of an entry of `children`; a section for what a table's file holds; `*.adp` in `.gitattributes`; the rows of the errors.
   - `src/storage/disk/table.ts` (new): reads the text of a table's file into the table and what is wrong with it, and writes a table in the one form of the contract, so that a change differs in the lines of what changed alone. `src/storage/disk/level.ts`, `root-files.ts`, `errors.ts`: the entry `{ id, file }` of a document that is an `.adp`, the pattern `*.adp`, the errors.
   - `src/tools/adp/knowledge-designer/`: `tools-kind.ts` (`stored: '.adp'`, `files: true`), `tools-document.ts` (the table as the definition has it), `tools-starter.ts`, `tools-operations.ts` (new: one function per gesture), `tools-query.ts` (new: what a view shows), `tools-view.ts`, `tools-view.tsx`, `tools-view.css`, and templates for the parts the table gets.
-  - `src/storage/contract/`: `Content.WriteSeveral`, several documents written as one command. `src/storage/stores/content.ts`, `src/storage/local.ts`, `src/storage/backends/`: a kind kept as an `.adp` is read and written through `table.ts`; `WriteSeveral` in both backends.
+  - `src/storage/contract/`: `Content.WriteSeveral`, several documents written as one command. `src/storage/stores/content.ts`, `src/storage/backends/`: a kind kept as an `.adp` is read and written through `table.ts`; `WriteSeveral` in both backends.
   - `workspace/hierarchy.ts`, `workspace/project.ts`, `workspace/stores/content.ts`, `workspace/write.ts`: an element that is an `.adp` file is added, renamed, given an icon, moved and deleted in its own file and its level's; its errors; a write of several files as one command.
   - `examples/smart-charging-strategy/knowledge/`: the four tables as `<name>.adp`, the level's entries, and `.gitattributes` of every example; the generated example data of the showcase (`npm run generate`).
   - `test/unit/` (`table-file`, `table-operations`, `table-query`, `real-table`), `test/merge/two-clones.mjs`, `test/e2e/tables.mjs` (new, on a clone) and the showcase's tests in `test/e2e/run.mjs`, `test/golden/allowed.json` for the table alone.
@@ -70,7 +70,7 @@ hosts/_experiments/hosted/
 ├── src/storage/disk/table.ts                           reads and writes a table's file (new)
 ├── src/storage/disk/{level,root-files,errors}.ts       the entry { id, file }, *.adp, the errors
 ├── src/storage/contract/                               Content.WriteSeveral
-├── src/storage/stores/content.ts, src/storage/local.ts a kind kept as an .adp; several documents as one command
+├── src/storage/stores/content.ts, src/storage/backends/ a kind kept as an .adp; several documents as one command
 ├── src/tools/adp/knowledge-designer/
 │   ├── tools-kind.ts                                   stored: '.adp', files: true
 │   ├── tools-document.ts                               the table as the definition has it
