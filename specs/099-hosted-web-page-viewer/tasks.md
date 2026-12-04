@@ -37,7 +37,7 @@
 ## Phase 3: The record (pull request C)
 
 - [x] T021 `hosted/test/e2e/page-look.mjs` on a clone: the six pages of a real workspace have the look of the record of T001, in both themes and at the three widths [FR-013, SC-001]
-- [ ] T022 `specs/099-hosted-web-page-viewer/record.md`: every requirement and success criterion traced to the files and the tests that show it, with two traces read back to their files; the scenarios of [quickstart.md](quickstart.md) run on Linux and once on Windows on Peter's computer, with the results as they were; and how a person who is new comes to a page of a clone, from opening the project to a section in the Properties, with every hurdle that was met [SC-007]
+- [x] T022 `specs/099-hosted-web-page-viewer/record.md`: every requirement and success criterion traced to the files and the tests that show it, with two traces read back to their files; the scenarios of [quickstart.md](quickstart.md) run on Linux and once on Windows on Peter's computer, with the results as they were; and how a person who is new comes to a page of a clone, from opening the project to a section in the Properties, with every hurdle that was met [SC-007]
 - [x] T023 `hosted/README.md` and `hosted/kinds.md`: the page tool on real files and its limits (a selector over two sections, what is of `body`); the status of the specification; `python .github/scripts/thinkrail-specs.py`; run the checks; open pull request C and ask Peter to try a page on his clone [FR-020, SC-007]
 
 ## The user stories and their tasks
