@@ -53,7 +53,7 @@ What had to be found out before the plan could be written, each with what was de
 
 ## R7. Where the form is read and written
 
-- **Decision**: `src/storage/disk/table.ts` reads the text of a table's file into what it holds and what is wrong with it, and writes what a table holds in the one form of the contract, as `settings.ts` writes a folder's `.adp`: a file in that form that is read and written again is the same text, so a change differs in the lines of what changed and in no other. It knows neither Node nor a page, as the other modules of that folder, and the storage in the page and the program both use it. The kind says how it is kept (`stored: '.adp'`) and names the module that reads it in a new member of its `tools-kind.ts`, so that the storage does not name the folder of one tool.
+- **Decision**: `src/storage/disk/table.ts` reads the text of a table's file into what it holds and what is wrong with it, and writes what a table holds in the one form of the contract, as `settings.ts` writes a folder's `.adp`: a file in that form that is read and written again is the same text, so a change differs in the lines of what changed and in no other. It knows neither Node nor a page, as the other modules of that folder, and the storage in the page and the program both use it. The kind says how it is kept (`stored: '.adp'`), and the storage reads every kind that is kept so through `table.ts`, so that it does not name the folder of one tool.
 - **The page's content store** (`src/storage/stores/content.ts`) holds a document as what its tool reads, and today that is always JSON. It asks the catalogue whether the kind is kept as an `.adp` and reads and writes such a text with `table.ts`. What the tool is handed is the table without the keys that identify it; what the tool writes back is put under those keys as they are in the file.
 - **Why**: the tools are built on one function, `editor<T>()`, that reads a document and writes it whole; keeping that is what keeps the tool small. The lines that changed are found when the text is written, not by the tool.
 - **Weighed**: the tool writing lines itself. Every operation would then know the file.
@@ -61,7 +61,7 @@ What had to be found out before the plan could be written, each with what was de
 ## R8. A table's name, kind and icon are in its own file
 
 - **Found**: the commands of the hierarchy (`workspace/hierarchy.ts`: add, rename, move, delete, icon) write the level's `.adp` for a file element and the folder's own `.adp` for a folder element.
-- **Decision**: for an element that is an `.adp` file they write that file, as for a folder: a rename changes its `name` line and the file's name with the entry's `file`, an icon its `icon` line, and a new table is a new file with the starter and one new line in the level. The showcase's storage does the same in `src/storage/local.ts`.
+- **Decision**: for an element that is an `.adp` file they write that file, as for a folder: a rename changes its `name` line and the file's name with the entry's `file`, an icon its `icon` line, and a new table is a new file with the starter and one new line in the level. The showcase's storage does the same in `src/storage/backends/common/server/`.
 - **Why**: FR-001 and FR-009.
 
 ## R9. One step over two tables, and the other side of a relation

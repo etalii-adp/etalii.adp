@@ -64,6 +64,13 @@
       "replanned": false,
       "by": "ai",
       "at": "2026-12-04T08:44:58.452Z"
+    },
+    {
+      "what": "The plan documents say what phase 1 built: a new table starts with the small table the showcase gives a new one; the storage reads a kind kept as an .adp through table.ts without a new member of the kind; the storage in the page is src/storage/backends/common/server; an unknown key of the document is named by its name, without a line.",
+      "why": "Small corrections found while building phase 1 (pull request A); no requirement changes.",
+      "replanned": false,
+      "by": "ai",
+      "at": "2026-12-04T10:16:02.190Z"
     }
   ]
 }
