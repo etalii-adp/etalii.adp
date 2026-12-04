@@ -19,5 +19,13 @@
       "by": "extension",
       "at": "2026-12-04T07:48:05.621Z"
     }
+  ],
+  "decisions": [
+    {
+      "decision": "A knowledge table is one file named <name>.adp beside the other documents of its level (Peter, approval card, 2026-12-04)",
+      "id": "table-file-form",
+      "by": "you",
+      "at": "2026-12-04T08:04:17.148Z"
+    }
   ]
 }

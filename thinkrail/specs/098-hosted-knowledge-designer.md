@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-04
 
-**Status**: Draft, awaiting Peter's approval
+**Status**: Approved by Peter on 2026-12-04 (decision card "Approve spec 098 for the knowledge designer kept in its .adp file?", option "One file <name>.adp per table")
 
 **Input**: Peter, 2026-12-04: "work on the mindmap and knowledge designer instead. For the last one store the data in the document .adp file, in yaml format, and take the functionalities from the VS Code host but keep the styling as is from the experimental hosting."
 
@@ -150,12 +150,12 @@ The person adds a relation to the table "Risks": they choose the table it names 
 
 **The table in its `.adp` file**
 
-- **FR-001** (C1): A knowledge table **MUST** be kept whole in one `.adp` file of its own: what identifies it (its id, name, kind and icon) and its content (its properties with their options, its views and its rows with their values). No second file **MUST** hold any of it, in the showcase and in a real workspace alike.
+- **FR-001** (C1): A knowledge table **MUST** be kept whole in one file of its own, named for the table and ending in `.adp` (`risks.adp`), beside the other documents of its level: what identifies it (its id, name, kind and icon) and its content (its properties with their options, its views and its rows with their values). No second file **MUST** hold any of it, in the showcase and in a real workspace alike.
 - **FR-002** (C1): That file **MUST** be YAML as `project-format.md` has every `.adp`: readable and repairable as text, with every property, every view and every row on a line of its own.
 - **FR-003** (C1): A change to one property, view or row **MUST** change only its line, an added one **MUST** be one added line, and a table that was not changed **MUST** leave its file as it is.
 - **FR-004** (C1): Two people who each add to or change different lines of one table **MUST** be able to merge with git itself without a conflict, as spec 096 holds for every `.adp` (its FR-021).
 - **FR-005** (C1): What the file holds **MUST** be named and mean what the Knowledge designer's definition says of a table, its values and its views (`definitions/designers/knowledge.md`), wherever the definition has it, so that a table means the same in the concept as in the other hosts. What the concept has beside the definition, a property that links to an item of the project and a relation that names its table by the id of that item, is kept.
-- **FR-006** (C1): The knowledge tables of the examples **MUST** be kept in this form, with the rows, properties and views they have today, and the form of a project on disk (`project-format.md`) **MUST** say what a table's `.adp` holds.
+- **FR-006** (C1): The knowledge tables of the examples **MUST** be kept in this form, with the rows, properties and views they have today, and the form of a project on disk (`project-format.md`) **MUST** say that a document can be a file `<name>.adp`, how a level names it, and what a table's `.adp` holds.
 
 **In a real workspace**
 
@@ -194,7 +194,7 @@ The person adds a relation to the table "Risks": they choose the table it names 
 
 ### Key Entities
 
-- **Knowledge table**: a document of the kind `adp/knowledge-designer`. An element of a level whose `.adp` file holds what identifies it and its whole content.
+- **Knowledge table**: a document of the kind `adp/knowledge-designer`. An element of a level that is one file, `<name>.adp`, which holds what identifies it and its whole content.
 - **Property**: a column of a table, with an id, a name and a type; a selection has options, each with an id, a name and a colour; a relation names a table, a limit and its name on the other side. One property is the title.
 - **Row**: an id and a value for each property that has one. A row is named, wherever it shows outside its table, by its value for the title property.
 - **View**: a way of showing the table that is kept with it: which columns show, how wide, wrapped and in which order, the sorts, the filter, the grouping with what is folded and hidden, the frozen column and the calculations.
@@ -221,7 +221,7 @@ The person adds a relation to the table "Risks": they choose the table it names 
 
 ## Assumptions
 
-- "The document .adp file" is read as: an `.adp` file that is the table's own, as every element of the concept that has settings of its own has one. On disk the table is then a folder of its name that holds that `.adp` and nothing else, where a file `<name>.knowledge.yaml` is today. A file named `<name>.adp` beside the other documents would meet Peter's words too, and would be a second kind of `.adp` in the form of a project; it is the other choice on the card that asks for this specification's approval.
+- "The document .adp file" is one file named for the table, `<name>.adp`, beside the other documents of its level, where a file `<name>.knowledge.yaml` is today. Peter chose this on the approval card, over a folder of the table's name with an `.adp` in it. The form of a project on disk then has two kinds of `.adp`: the settings of a folder (`.adp`), and a document that is an `.adp` file of its own name. FR-002 and FR-004 ask of the second what holds for the first: YAML, a line a thing, and merged by git line by line.
 - "In yaml format" is read as the YAML every `.adp` of the concept is written in, one line a thing, which is what lets git merge it.
 - "The functionalities from the VS Code host" are what its Knowledge designer does at version 0.2.5 of the extension: the definition, and specs 079 and 080. What that host has of the links of specs 089 and 092 is left out, as said above.
 - "Keep the styling as is from the experimental hosting" is read as: the look stays the concept's and only the functions are taken. Where a function needs a control the concept does not have, it is drawn in the concept's look.

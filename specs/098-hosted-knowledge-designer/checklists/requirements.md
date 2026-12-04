@@ -32,7 +32,7 @@
 ## Notes
 
 - The `.adp` file, YAML, one line a thing and git are named because they are what a person meets on disk and what Peter named; how the file is read and written is left to the plan.
-- One reading is in front of Peter as a choice on the approval card rather than a marker in the text: "the document .adp file" is read as the table's own `.adp`, in a folder of the table's name; the other choice is one file named `<name>.adp`.
+- "The document .adp file" was put in front of Peter as a choice on the approval card, and he chose one file named `<name>.adp` per table, over a folder of the table's name with an `.adp` in it.
 - The functions are those of the VS Code host's Knowledge designer (the definition, specs 079 and 080). The cross-tool links of specs 089 and 092 are out of scope, and said so.
 - The sentence about the VS Code host's functions is read as said of the knowledge designer alone, not of the mind map, which is spec 097.
 - The one and two second numbers follow spec 096; nothing has been measured for a table.
