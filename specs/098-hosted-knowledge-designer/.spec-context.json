@@ -1,0 +1,31 @@
+{
+  "workflow": "speckit",
+  "specName": "The Knowledge Designer of the Solution IDE Concept, Kept in Its `.adp` File",
+  "branch": "claude/project-thread-ds7a54",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T07:48:05.539Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-04T07:48:05.621Z"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "A knowledge table is one file named <name>.adp beside the other documents of its level (Peter, approval card, 2026-12-04)",
+      "id": "table-file-form",
+      "by": "you",
+      "at": "2026-12-04T08:04:17.148Z"
+    }
+  ]
+}
