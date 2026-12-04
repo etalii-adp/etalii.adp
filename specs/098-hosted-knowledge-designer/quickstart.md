@@ -49,7 +49,7 @@ git diff
 npm run test:merge
 ```
 
-- Beside the levels of spec 096 it makes two clones that each add a row and a property to one table, merges one into the other with git itself ten times, and reads the table: no conflict, and both rows and both properties are there.
+- Beside the levels of spec 096 it makes two clones that each change one table, ten times, and then two clones that each add a row and a property to it, merges one into the other with git itself ten times, and reads the table: no conflict, and both rows and both properties are there.
 
 ## 4. Every function, in the showcase and on a clone (SC-004)
 
@@ -76,7 +76,7 @@ node test/e2e/tables.mjs "cannot be read"
 ## 6. The look is the concept's (SC-005)
 
 ```powershell
-node test/e2e/tables.mjs "look"
+node test/e2e/table-look.mjs
 node test/unit/run.mjs tools
 ```
 
