@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Approved. Peter chose its reading on 2026-12-04 (decision card "Choose what the HTML and CSS viewers open in a real workspace", option "Web pages of the project (recommended)") and approved it the same day (decision card "Approve the specification for the read-only web pages (spec 099)?", option "Approve as written (recommended)")
+**Status**: Implemented on 2026-12-04, in etalii.adp #980 and #983 and in the pull request that brings [record.md](record.md), where what was run on Linux and what shows each requirement are written down. The run on Windows (T022) is not made yet, and the tasks of that last pull request are ticked in [tasks.md](tasks.md) once it has merged and the run is in the record. Approved: Peter chose its reading on 2026-12-04 (decision card "Choose what the HTML and CSS viewers open in a real workspace", option "Web pages of the project (recommended)") and approved it the same day (decision card "Approve the specification for the read-only web pages (spec 099)?", option "Approve as written (recommended)")
 
 **Input**: Peter, 2026-12-04: "also implement the viewers for the HTML and CSS documents - as read-only but with a document.adp for the meta data. Make them align with the hosted version"
 
