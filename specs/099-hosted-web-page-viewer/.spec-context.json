@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "Web Pages in a Real Workspace of the Solution IDE Concept, Shown Read-Only From Their HTML and CSS",
+  "branch": "local/098-plan",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T09:18:54.730Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-04T09:18:54.832Z"
+    }
+  ]
+}
