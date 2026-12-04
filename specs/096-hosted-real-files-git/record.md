@@ -8,35 +8,73 @@ The instructions are `README.md`, "Start a real workspace". `test/start/first-ru
 
 What SC-011 times is the first part: a repository of one's own that holds no project, from `git clone` of the instructions to the new project open in the IDE, the account included. The second part starts the program on `examples/atlas-platform` and signs in.
 
-Each run cloned the branch of the pull request from GitHub (`node test/start/first-run.mjs --branch claude/project-thread-ds7a54`); the run on macOS cloned it as it was merged, at `a8fe2ea0`.
+Each run cloned the branch of the pull request from GitHub (`node test/start/first-run.mjs --branch claude/project-thread-ds7a54`); the run on macOS cloned it as it was merged, at `a8fe2ea0`, and the run on Windows cloned `develop` at `9a0121af`.
 
 | System | When | `git clone` | The command, until the program says where it is | The first account and "New Project", until the project is open | In all | The example: the command, then signing in until Atlas Platform is open | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Linux: a cloud container with 4 cores, Node.js 22.23.5, git 2.43.0 | 2 December 2026 | 2.1 s | 4.6 s, with the install and the build | 5.6 s | 12.3 s | 0.3 s, then 9.1 s | No error, no row in the Problems, and `git status` in the repository shows the new folder alone |
 | macOS 27.2.1: Peters-Mac-mini, Apple M2, Node.js 26.13.1, npm 11.20.0, git 2.54.0 | 2 December 2026 | 2.8 s | 4.3 s, with the install and the build | 5.6 s | 12.7 s | 0.4 s, then 9.3 s | No error, no row in the Problems, and `git status` in the repository shows the new folder alone |
-| Windows: Fractal | Not run yet | | | | | | |
+| Windows 11 Pro 10.0.26300: Fractal, Node.js 26.3.0, npm 11.16.0, git 2.54.0.windows.1, PowerShell 7.7.0 | 3 December 2026 | 5.2 s | 15.6 s, with the install and the build | 8.9 s | 29.7 s | 0.7 s, then 12.0 s | No error, no row in the Problems, and `git status` in the repository shows the new folder alone |
 
-What a script does not spend is a person's reading and typing: the instructions, a name, an email and a password, and the five steps of the wizard. On Linux and on macOS that leaves more than four and a half of the five minutes for them.
+What a script does not spend is a person's reading and typing: the instructions, a name, an email and a password, and the five steps of the wizard. On Linux and on macOS that leaves more than four and a half of the five minutes for them, and on Windows four and a half. Run again on Windows on 4 December at `ab40a0aa`, after the computer was started anew, it took 17.4 s, 15.8 s and 16.0 s in all (`git clone` 4.8 s, the program up 5.4 s, the first account and "New Project" 5.8 s; the example signed in with Atlas Platform open in 11.3 s).
 
 One hurdle was met on macOS, and it is one of the test and not of the instructions: the browser the script drives has to be there, and `npx playwright install chromium` of Playwright 1.63 timed out on Node.js 26 each time, where the same file came down in seconds otherwise. The browser was fetched another way, and the run passed. A person who follows the instructions needs no such browser: the program opens their own.
 
+Three hurdles were met on Windows, and each is one a person would meet:
+
+- **PowerShell that runs no scripts.** A Windows 11 as it is installed answers `npm` in PowerShell with "running scripts is disabled on this system"; Fractal was set otherwise, so the run did not meet it. The instructions now say to type `npm.cmd`, or to allow scripts for the account once.
+- **An editor that builds beside the example.** With the repository open in Visual Studio Code, its C# extension restores `Atlas.ConsoleClient.csproj` of the example and writes `obj/` and `bin/` beside it, which the program then listed as files of the project. `.gitignore` names both now, and the build and the tests read the files git knows or would add (`own-files.mjs`).
+- **`npm run check` on a fresh clone.** Git for Windows checks text out with CRLF for the whole computer (`core.autocrlf=true` in its own settings), and the formatter then found every file changed. `.gitattributes` of the experiment keeps its files at LF on every system.
+
 ## 2. The quickstart, run once on Windows (T081)
 
-Not run yet: Fractal was not reachable on the evening of 2 December 2026. On Linux every scenario is what the Build workflow's `hosted-experiment` and `hosted-large` jobs run on each pull request (`npm test`, `npm run test:large`), with the walk compared by hand (`test/e2e/diff.mjs`: 0 differences).
+Run on Fractal (Windows 11 Pro 10.0.26300, Node.js 26.3.0, npm 11.16.0, git 2.54.0.windows.1) in a work tree of its own, twice in full: on 3 December 2026 at `9a0121af`, and on 4 December at `ab40a0aa`, after what the first run found was repaired (pull request 967) and the computer was started anew. On Linux every scenario is what the Build workflow's `hosted-experiment` and `hosted-large` jobs run on each pull request (`npm test`, `npm run test:large`), with the walk compared by hand (`test/e2e/diff.mjs`: 0 differences).
 
-| Scenario | What runs it | On Windows |
+| Scenario | What runs it | On Windows, at `ab40a0aa` |
 | --- | --- | --- |
-| 1. The showcase is what it was | `npm test`, `test/e2e/record.mjs`, `test/e2e/diff.mjs` | Not run yet |
-| 2. The Atlas example opens from a clone | `test/start/first-run.mjs`, `test/e2e/start.mjs`, `test/e2e/clone.mjs` | Not run yet |
-| 3. A change outside the IDE shows | `test/e2e/clone.mjs` | Not run yet |
-| 4. A change in the IDE is a clean change on disk | `test/e2e/write.mjs` | Not run yet |
-| 5. Two people add to one folder | `test/merge/two-clones.mjs` | Not run yet |
-| 6. Errors | `test/errors/make.mjs`, `test/e2e/errors.mjs` | Not run yet |
-| 7. Git | `test/git/make.mjs`, `test/e2e/git.mjs`, `test/git/large.mjs`, `test/e2e/many-files.mjs` | Not run yet |
-| 8. A link | `test/e2e/links.mjs` | Not run yet |
-| 9. Safety | `test/safety/probe.mjs`; that no other computer is answered follows from the address the program listens on, `127.0.0.1` alone | Not run yet |
-| 10. Signing in | `test/e2e/sign-in.mjs`, `test/safety/find-passwords.mjs` | Not run yet |
-| 11. What is the person's own | `test/e2e/own.mjs` | Not run yet |
+| 1. The showcase is what it was | `npm test`, `test/e2e/record.mjs`, `test/e2e/diff.mjs` | `test/e2e/run.mjs` 54 of 54 in 316 s; the walk 223 steps, 0 problems; 0 differences |
+| 2. The Atlas example opens from a clone | `test/start/first-run.mjs`, `test/e2e/start.mjs`, `test/e2e/clone.mjs` | The first run 16.0 s in all, the example open 11.3 s after signing in; `start.mjs` 3 of 3; `clone.mjs` 7 of 7 |
+| 3. A change outside the IDE shows | `test/e2e/clone.mjs` | 7 of 7 in 80 s. The unit test of a change in a terminal failed, and passes since every level is read again: see below |
+| 4. A change in the IDE is a clean change on disk | `test/e2e/write.mjs` | 4 of 5 in the run; run six times it failed three, and passes since a rename is tried again: see below |
+| 5. Two people add to one folder | `test/merge/two-clones.mjs` | 10 of 10 merges without a conflict, 13 s (at `9a0121af` and at `1cb2e39a`) |
+| 6. Errors | `test/errors/make.mjs`, `test/e2e/errors.mjs` | 1 of 1 |
+| 7. Git | `test/git/make.mjs`, `test/e2e/git.mjs`, `test/git/large.mjs`, `test/e2e/many-files.mjs` | `git.mjs` 16 of 16 in 212 s; `npm run test:large` passed: the project open in 1374 ms, the log in 1377 ms, a file in 327 ms, the last row in 100 ms |
+| 8. A link | `test/e2e/links.mjs` | 4 of 4 in 65 s |
+| 9. Safety | `test/safety/probe.mjs`; that no other computer is answered follows from the address the program listens on, `127.0.0.1` alone | All 9 probes refused |
+| 10. Signing in | `test/e2e/sign-in.mjs`, `test/safety/find-passwords.mjs` | 7 of 7; no password found |
+| 11. What is the person's own | `test/e2e/own.mjs` | 3 of 3 |
+
+### The runs on Windows, and what they found
+
+| What ran | At `9a0121af` | At `ab40a0aa` |
+| --- | --- | --- |
+| `npm run check` | Failed: the formatter found 563 files changed | Passed, 9 s |
+| `npm run test:unit` | 340 of 371 | 368 of 371, 80 s: one failed, and two do not run on Windows |
+| `npm run test:merge` | 10 of 10 merges without a conflict, 13 s | Not run again |
+| `npm run test:workspace` | The probe 8 of 9, clone 5 of 7, links 0 of 4, git 7 of 15; sign-in 7, start 3, own 3, errors 1 and write 5 passed, and no password was found | The probe 9 of 9, sign-in 7, start 3, own 3, no password found, clone 7, links 4, errors 1, git 16; write 4 of 5 |
+| `npm run test:e2e` | 53 of 53, 314 s | 54 of 54, 316 s |
+| `npm run test:large` | Failed before it measured | Passed: 1374 ms, 1377 ms, 327 ms and 100 ms |
+| `node test/start/first-run.mjs` | 29.7 s in all of the 300 s allowed | 17.4 s, 15.8 s and 16.0 s |
+| `test/e2e/record.mjs` and `test/e2e/diff.mjs` | 223 steps, 0 problems; 21 differences | 223 steps, 0 problems; 0 differences |
+
+What the first run found, and what became of it:
+
+- **The line endings of the computer.** Git for Windows has `core.autocrlf=true` in its own settings, so what the program's git checks out, merges, rolls back or unshelves has CRLF where the tests expected the bytes that went in: 17 unit tests, 8 tests of `test/e2e/git.mjs`, and the formatter over every file. The program is right to leave git as the person has it. The tests turn `core.autocrlf` off for the git they run and the programs they start (`test/git-settings.mjs`), the experiment's own files are LF on every system (`.gitattributes`), and the first run keeps git as a person has it. Committing ten thousand files printed a warning for each, more than the test of the large repository took in, which the same setting ended.
+- **A whole path that was not refused**, a fault of the program. The probe asked for the difference of `C:/Users/…/secret.md` and was answered that there is none, where it has to be refused. Nothing was read: the path was put behind the project's root folder, and the check for a drive letter looked at the start alone. `path()` of `workspace/git/run.ts` refuses a drive letter at the start of any part (`test/unit/git-run.test.ts`).
+- **Paths longer than Windows takes**, a fault of the program. The work tree of a link lies deep in the folder the system has for the program, and git could not write a file there: no link opened, with the reason in the Problems. On Windows the program runs git with `core.longpaths=true`.
+- **What an editor builds beside the example**: under section 1. It was six unit tests, the files of an `.adp` that held a `/` in their name, and twelve steps of the walk.
+- **What the tests took for granted**: a file named `*`, which Windows has not (the test names `--all` alone there); git's words for a remote that is not there, which differ by system; the right to execute a file, which Windows does not keep (the test now compares with what the system kept); and the test of watching folder by folder, which is how the program watches on Linux alone and does not run on Windows.
+- **A page that counted as ready before it was drawn**, a fault of the tests' waiting. The first click on the gear of the title bar did nothing, because the page says `ready` a moment after it loaded, also where its scripts have not drawn yet. A page now says `drawn` when it is, and the tests on the program wait for that.
+- **Menus up to 22 pixels aside.** The fonts of Windows are narrower than those of Linux, where the stable state was recorded: the branch's menu opened 22.4 pixels to the left. The entry of `test/golden/allowed.json` about menus allows 24 pixels, which is less than the width of the narrowest title.
+- **A computer that was slow.** At `9a0121af` the Explorer showed a file as ignored after 1040 and 1403 ms, where SC-005 allows a second, and later that evening tests failed on waiting for the program. Starting a process took 87 ms then, with the virus scanner busy; after the computer was started anew it took 22 ms, and all of these pass, the test of SC-005 in `git.mjs` among them.
+
+What the second run found:
+
+- **A checkout in a terminal that was told in part**, a fault of the program. Windows names no file where more changed at once than it keeps, as when git checks another branch out, and the program then read again the levels a window holds open. A level nobody holds open shows in the level above it, which counts what is in it, and that count stayed what it was. Where the system says that something changed and not what, every level that was read is read again now (`workspace/watch.ts`, `read`); `test/unit/watch.test.ts` hands the program a watcher that names nothing, which fails without the change on Linux as the test of the terminal did on Windows.
+- **The stop of the first run.** Two of eight runs ended with an error after everything had passed: `taskkill` says it failed where a process under the shell ended by itself before it came to it. The stop passes over that.
+- **A save that Windows refused for a moment**, a fault of the program. `test/e2e/write.mjs` failed three of six runs: a text that was typed was not in its file within 400 ms of leaving its tab, and once Undo of a move was left half done. Measured over twenty saves, fourteen took 26 to 40 ms and six about 650 ms, and none in between: the save on leaving the tab was refused, and the save after the pause of typing landed. The program writes a file beside itself and renames it over what was there, and Windows refuses such a rename with "operation not permitted" while another program holds the file open, which a virus scanner does for a moment with a file that was written just before. A rename that is refused so is tried again for up to 1.3 seconds (`workspace/rename.ts`), in a save, in a command of the hierarchy and in Undo alike; `test/unit/write.test.ts` hands the program a system that refuses every rename twice.
+
+The third run, on 4 December at `52c0801c`, was of what the second found. The unit tests passed, 370 of 372 with the two that do not run on Windows, and the two tests of watching passed five times in a row. The first run passed five times in a row, in 15.5 to 18.5 s. `git.mjs` 16 of 16, `clone.mjs` 7 of 7, `links.mjs` 4 of 4, `errors.mjs` and `own.mjs` passed, and so did `npm run test:large` (the project open in 1365 ms, the log in 1368 ms, a file in 60 ms, the last row in 437 ms and in 139 ms a run later), so reading every level again made nothing slower. `write.mjs` passed ten times in a row as it was, and with the rename tried again every save landed within 58 ms in five runs more, sixteen saves after leaving a tab among them; the system refused six renames in those, each of which landed 10 to 20 ms later.
 
 ### The same runs on macOS
 
@@ -58,7 +96,7 @@ What the first run found, and what became of it:
 
 - **The keys of a system.** The tests in a browser pressed the keys of Linux: on a Mac Home and End scroll and leave the caret where it is, Ctrl+A is the start of the paragraph, and a click with Ctrl is a click with the right button. Three tests failed for it (a note typed in with the keys, the annotations after a line was typed, a file more selected in "Conflicts"). The pages were right: they take Ctrl and Command alike. The tests now press `KEYS` of `test/e2e/page.mjs`, which are the system's own.
 - **`process.env` put back as a whole.** A unit test of `test/unit/git-run.test.ts` set `GIT_DIR`, `GIT_WORK_TREE` and `GIT_INDEX_FILE` and put `process.env` back as one object, which under Node.js 26 left the three set for the test after it. Each variable is put back by itself.
-- **Ten menus a few pixels aside.** A menu of the title bar opens under its title, and where a title is follows the widths of the system's own fonts; the stable state was recorded on Linux. The differences were between 0.3 and 4.6 pixels. An entry of `test/golden/allowed.json` can now say that a number may differ a little (`near`, `by`) and on which system the first walk was recorded (`recorded`): the entry about menus allows 8 pixels on any system but Linux, and on Linux a menu is compared to the pixel as before (`test/unit/allowed.test.ts`). Scenario 1 will need the same entry on Windows.
+- **Ten menus a few pixels aside.** A menu of the title bar opens under its title, and where a title is follows the widths of the system's own fonts; the stable state was recorded on Linux. The differences were between 0.3 and 4.6 pixels. An entry of `test/golden/allowed.json` can now say that a number may differ a little (`near`, `by`) and on which system the first walk was recorded (`recorded`): the entry about menus allowed 8 pixels on any system but Linux, and on Linux a menu is compared to the pixel as before (`test/unit/allowed.test.ts`). Scenario 1 needed the same entry on Windows, with more room: it allows 24 pixels since.
 - **The Problems after a merge that stops at conflicts**, a fault of the pages. Now and then the Problems named two files in conflict where three were, and went on doing so. What the storage tells of the page's own call is drawn by the one who called, and the commands of a branch, of a commit's menu and of "Update Project" drew the log, the changes and the bars alone. On Linux the next thing the folder tells of draws every part and hides the fault within milliseconds; on a Mac the folder's news tends to come before the call ends, and then nothing drew the Problems. Those commands now draw the Problems, the Explorer and the document area as well (`repaintGit` in `src/ide/repaint.ts`), and the conflicts test of `test/e2e/git.mjs` reads the Problems as soon as the merge answered, which fails on Linux too without the fix.
 - **A difference drawn over another tab**, a fault of the pages. The document area is one for every tab, and the answer to a difference that came after another tab was shown was drawn there all the same: a tab showed the difference of another file. The answer is now kept and drawn when its own tab shows (`src/ide/tools/diff.ts`). The showcase with a slow storage shows it (`test/e2e/run.mjs`, "slow storage: an answer that comes after another tab was shown…"). Reading the code beside it found the same for a text that is saved after its tab was left (`src/ide/tools/code.ts`), which `test/e2e/write.mjs` now watches for.
 
@@ -87,7 +125,7 @@ A test in `test/unit/` is named by its file and, where the file holds more, by t
 | FR-011 what is not text is listed and not opened | `workspace/text.ts`, `workspace/stores/content.ts` | `test/unit/real-files.test.ts`, "a file is answered with its text and its version, or with why it is not opened and nothing of it"; `test/unit/real-write.test.ts`, "what is no text is not saved as one…" |
 | FR-012 opening and browsing write nothing | `workspace/project.ts`, `workspace/git/run.ts` (the rows that read take no lock) | `test/unit/project.test.ts`, "opening and browsing a project leave every file and what git says as they were"; `test/safety/probe.mjs` (the index as it was after browsing); `test/e2e/clone.mjs` |
 | FR-013 children when an item is expanded | `src/storage/stores/` (the levels), `workspace/stores/levels.ts`, `workspace/stores/solution.ts` | `test/unit/levels.test.ts`; `test/unit/project.test.ts`, "a level is read from disk when it is asked for…" |
-| FR-014 a change arrives as an event | `workspace/watch.ts`, `workspace/stores/opened.ts` | `test/unit/watch.test.ts`, "a change somebody makes in a terminal is told once and within two seconds, where its level is open"; `test/e2e/clone.mjs`, "what is changed in a terminal shows without a reload…" |
+| FR-014 a change arrives as an event | `workspace/watch.ts`, `workspace/stores/opened.ts` | `test/unit/watch.test.ts`, "a change somebody makes in a terminal is told once and within two seconds, where its level is open" and "where the system says that something changed and not what, every level that was read is read again"; `test/e2e/clone.mjs`, "what is changed in a terminal shows without a reload…" |
 | FR-015 collapsing ends the events | `workspace/stores/levels.ts` | `test/unit/levels.test.ts`, "who holds a level open is counted, and the storage is told when nobody holds it or a level below it" and "a level that is gone is no longer held open when it is back" |
 | FR-016 within two seconds, and current after being cut off | `workspace/watch.ts`, `src/storage/backends/common/wire/` | `test/e2e/clone.mjs` (ten of ten of each, also after the program was stopped and started); `test/unit/levels.test.ts`, "a page that missed a change reads the levels it holds open again" |
 | FR-017 every change is a change of files | `workspace/write.ts`, `workspace/hierarchy.ts`, `workspace/create.ts` | `test/e2e/write.mjs`; `test/unit/real-stores.test.ts`, "the window's state is a person's own, kept per project in the data folder of the system and never in the project" |
