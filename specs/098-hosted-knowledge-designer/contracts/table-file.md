@@ -110,7 +110,8 @@ A value that no longer fits its property's type, as after a change of type that 
 
 ## 6. Writing
 
-- A writer **MUST** write the text it read back with only the lines of what changed: a changed property, view or row is its line written anew in its place, an added one is one line added at its place in its list, a deleted one is its line taken out. A table that was not changed **MUST** leave the file byte for byte as it is (FR-003).
+- A writer writes a table in one form, the form of this contract, as the writer of a folder's `.adp` does. A file in that form that is read and written again **MUST** be the same text, byte for byte, and a table that was not changed **MUST NOT** be written at all (FR-003). A change then differs from the file before in the lines of what changed alone: a changed property, view or row is its line written anew in its place, an added one is one line added at its place in its list, a deleted one is its line taken out.
+- A file that is read in another layout of YAML, as one written by hand, or with what a merge left in it, is written in this form at its next change.
 - A key is written only when the tables above say so, in their order. A list key (`properties:`, `views:`, `rows:`) is written once.
 - A program that makes a table writes the starter: the title property `Name`, one view `Table`, and no rows.
 - Renaming a table changes its `name` line, the name of its file and the `file` of its entry in the level. Giving it an icon changes its `icon` line. Moving it moves its file and its entry. Deleting it deletes both.
