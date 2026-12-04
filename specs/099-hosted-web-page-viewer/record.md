@@ -45,6 +45,10 @@ Seven clicks from the open project to a section in the Properties, no error of t
 - **A value of the Properties is cut** where it is longer than the column: "Design system @ dev…" for where the hero's component is from. The whole value shows under the pointer, and when the Properties are made wider.
 - **A page that a link brings says another reason.** For "Sign-in page" under "Components", "Identity and access", the Toolbox says "Read-only, from Identity and access @ develop" where the pages of the project say "A web page is shown here, and not changed.": see section 4.
 
+On Peter's own clone, on Fractal, the same day at 18:40: "Home" of the Atlas Platform example shows with the page tool at the width of a phone, as it does in the showcase. One hurdle was met there on the way, and it does stop a person:
+
+- **A clone that was pulled started the pages of before the pull.** `npm run workspace` built only where no program was built, and `npm run build` built on the example data that an earlier state had generated, which is not in the repository. The pages of that build stopped while they loaded, so the sign-in page was a bare form without "Create your account" and "Forgot your password?". Since the pull request that brings this paragraph, the start builds again where a file it is built from was written after the program and says so, and the build writes what is generated again before it builds; `test/unit/fresh.test.ts` and a test of `test/e2e/start.mjs` hold both.
+
 ## 3. The requirements, each with the files and the tests that show it
 
 A test in `test/unit/` is named by its file and, where the file holds more, by the name of the test; a test in a browser by its file and its name. `npm test` runs all of them, and the Build workflow's `hosted-experiment` job runs `npm test` on every pull request.
