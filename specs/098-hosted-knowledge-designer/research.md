@@ -86,7 +86,7 @@ What had to be found out before the plan could be written, each with what was de
 
 ## R12. Two thousand rows
 
-- **Decision**: the table draws the rows in sight and a margin, as the Explorer does for a long level, and the writer of `table.ts` compares lines, so a change to one row writes one line whatever the size. Measured in a test with a table of two thousand rows (SC-006).
+- **Decision**: the table draws the rows in sight and a margin, as the Explorer does for a long level, and a change to one row differs in one line of the file whatever its size; the file is written whole, as every `.adp` is. Measured in a test with a table of two thousand rows (SC-006).
 
 ## R13. The file `<name>.knowledge.yaml`
 
