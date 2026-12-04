@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Draft. Peter chose its reading on 2026-12-04 (decision card "Choose what the HTML and CSS viewers open in a real workspace", option "Web pages of the project (recommended)"); it waits for his approval
+**Status**: Approved. Peter chose its reading on 2026-12-04 (decision card "Choose what the HTML and CSS viewers open in a real workspace", option "Web pages of the project (recommended)") and approved it the same day (decision card "Approve the specification for the read-only web pages (spec 099)?", option "Approve as written (recommended)")
 
 **Input**: Peter, 2026-12-04: "also implement the viewers for the HTML and CSS documents - as read-only but with a document.adp for the meta data. Make them align with the hosted version"
 

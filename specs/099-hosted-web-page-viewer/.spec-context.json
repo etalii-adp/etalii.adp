@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "Web Pages in a Real Workspace of the Solution IDE Concept, Shown Read-Only From Their HTML and CSS",
   "branch": "claude/project-thread-ds7a54",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     {
       "step": "specify",
@@ -18,6 +18,34 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-04T09:18:54.832Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T10:20:04.369Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-04T10:32:24.379Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T10:32:24.477Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-04T10:34:17.457Z"
     }
   ],
   "decisions": [
