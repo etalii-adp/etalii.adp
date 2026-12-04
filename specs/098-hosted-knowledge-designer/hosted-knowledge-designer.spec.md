@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Approved by Peter on 2026-12-04 (decision card "Approve spec 098 for the knowledge designer kept in its .adp file?", option "One file <name>.adp per table")
+**Status**: Approved by Peter on 2026-12-04 (decision card "Approve spec 098 for the knowledge designer kept in its .adp file?", option "One file <name>.adp per table"), and amended by him the same day: showing a relation on the other table is put off (see [Amendments](#amendments)); see [plan.md](plan.md) and [tasks.md](tasks.md)
 
 **Input**: Peter, 2026-12-04: "work on the mindmap and knowledge designer instead. For the last one store the data in the document .adp file, in yaml format, and take the functionalities from the VS Code host but keep the styling as is from the experimental hosting."
 
@@ -105,16 +105,16 @@ The person clicks a cell and types in it, over the cell. A date cell offers a da
 
 ### User Story 5 - Relations between tables (Priority: P2)
 
-The person adds a relation to the table "Risks": they choose the table it names rows of, this table first among the knowledge tables of the project, whether a cell holds one row or any number, and whether the other table shows it too and under which name. In a cell of the relation they search the other table's rows by their title, pick two, and make a third by typing a name that is no row. Each related row shows by its title; pressing it opens its table with that row selected. Grouped by a relation to the table itself that is its parent relation, the rows nest under their parents.
+The person adds a relation to the table "Risks": they choose the table it names rows of, this table first among the knowledge tables of the project, and whether a cell holds one row or any number. In a cell of the relation they search the other table's rows by their title, pick two, and make a third by typing a name that is no row. Each related row shows by its title; pressing it opens its table with that row selected. Grouped by a relation to the table itself that is its parent relation, the rows nest under their parents.
 
 **Why this priority**: the four tables of the Smart Charging Strategy example relate to each other, and that is what they are for; it comes after the table surface because it builds on it.
 
-**Independent Test**: make a relation between two example tables, fill it, show it on the other side, and delete rows the other table relates to.
+**Independent Test**: make a relation between two example tables, fill it, and delete rows the other table relates to.
 
 **Acceptance Scenarios**:
 
-1. **Given** a new relation, **When** the person confirms its table, its limit and its name on the other side, **Then** the property is added, and nothing was written before it was confirmed.
-2. **Given** a relation that the other table shows too, **When** it is made or deleted, **Then** both tables change in one step that one Undo takes back in both files.
+1. **Given** a new relation, **When** the person confirms its table and its limit, **Then** the property is added, and nothing was written before it was confirmed.
+2. Put off by the amendment of 2026-12-04: a relation that the other table shows too.
 3. **Given** a relation cell, **When** the person types a title that is no row of the other table and confirms, **Then** the row is made there and related here, in one step.
 4. **Given** rows that rows of another table relate to, **When** the person deletes them, **Then** they are told first how many relate to them.
 5. **Given** a related row that is gone, **When** the cell is shown, **Then** it shows what it names with a mark that it is not found, and the value is not removed.
@@ -170,7 +170,7 @@ The person adds a relation to the table "Risks": they choose the table it names 
 - **FR-024** (C3): A group's heading **MUST** carry a fold, its label, as a tag where the group is an option, its count, and controls that move it up, move it down and hide it. A view grouped by the parent relation **MUST** nest the rows under their parents to any depth, each parent with a fold in its title cell. What is folded and hidden **MUST** be kept with the view.
 - **FR-025** (C3): Under the rows, and under every group, a line **MUST** show for each column its calculation and value, or offer to choose one from the calculations the definition gives its type.
 - **FR-026** (C3): The keyboard **MUST** work as the definition says: the arrow keys move between cells, Enter starts and keeps an edit, Escape leaves it, Tab moves to the next cell, Shift+Enter adds a row under the cell's row, and Delete deletes the selected rows. Every drag **MUST** have a menu or a keyboard way to the same change.
-- **FR-027** (C3): A relation **MUST** be made by choosing the knowledge table of the project whose rows it names, this table first, whether a cell holds one row or any number, and whether the other table shows it too and under which name, with nothing written before it is confirmed. Its cells **MUST** show each related row by its title, open that row's table with the row selected when it is pressed, and be edited in a list of the other table's rows that is searched by title and makes a row of a title that is not there. Making or deleting a relation that shows on both sides, and making a row from a cell, **MUST** be one step over both tables that one Undo takes back. Deleting rows that rows of other tables relate to **MUST** first say how many do.
+- **FR-027** (C3): A relation **MUST** be made by choosing the knowledge table of the project whose rows it names, this table first, and whether a cell holds one row or any number, with nothing written before it is confirmed. Its cells **MUST** show each related row by its title, open that row's table with the row selected when it is pressed, and be edited in a list of the other table's rows that is searched by title and makes a row of a title that is not there. Making a row from a cell **MUST** be one step over both tables that one Undo takes back. Showing a relation on the other table, and the name it has there, are put off by the amendment of 2026-12-04; a file that holds that name (`backlinkName`) **MUST** keep it as written. Deleting rows that rows of other tables relate to **MUST** first say how many do.
 
 **The look, and the rest**
 
@@ -183,7 +183,7 @@ The person adds a relation to the table "Risks": they choose the table it names 
 ### Key Entities
 
 - **Knowledge table**: a document of the kind `adp/knowledge-designer`. An element of a level that is one file, `<name>.adp`, which holds what identifies it and its whole content.
-- **Property**: a column of a table, with an id, a name and a type; a selection has options, each with an id, a name and a colour; a relation names a table, a limit and its name on the other side. One property is the title.
+- **Property**: a column of a table, with an id, a name and a type; a selection has options, each with an id, a name and a colour; a relation names a table and a limit. One property is the title.
 - **Row**: an id and a value for each property that has one. A row is named, wherever it shows outside its table, by its value for the title property.
 - **View**: a way of showing the table that is kept with it: which columns show, how wide, wrapped and in which order, the sorts, the filter, the grouping with what is folded and hidden, the frozen column and the calculations.
 - **Relation**: a property whose values are rows of a knowledge table of the project, the same one or another.
@@ -203,6 +203,7 @@ The person adds a relation to the table "Risks": they choose the table it names 
 ## Out of Scope
 
 - The JSON and XML forms of a knowledge file, DED's envelope, the registration FBL calls an `.adp`, and opening the same file in the VS Code host and in the concept. FR-005 keeps the names and their meaning the same so that a later feature can.
+- Showing a relation on the other table: the choice in a new relation whether the other table shows it too and under which name, and the column the other table then shows. Put off by the amendment of 2026-12-04. A relation shows in its own table, to the same table or to another.
 - Relations to a diagram, the "Linked from" list of a row and the links of spec 089 and spec 092. A link to an item of the project stays what the concept has today.
 - The conversion of a file made before links, and the findings that only that form has.
 - Any other tool of the concept. The mind map is spec 097.
@@ -215,3 +216,7 @@ The person adds a relation to the table "Risks": they choose the table it names 
 - "Keep the styling as is from the experimental hosting" is read as: the look stays the concept's and only the functions are taken. Where a function needs a control the concept does not have, it is drawn in the concept's look.
 - The one-second and two-second numbers follow spec 096's; nothing has been measured for a table yet.
 - The sentence about the VS Code host's functions is read as said of the knowledge designer alone, "the last one", and not of the mind map.
+
+## Amendments
+
+- **2026-12-04, Peter, in the project thread**, in answer to the card that asked "Show a relation on the other knowledge table the way the VS Code host does?" (he chose "Other"): "skip that for now." For this feature that is read as: a relation is built in its own table, to the same table or to another, with its cells, its picker, a row made from a cell and the parent relation; that the other table shows the relation too, and the name it has there, is put off until he asks for it. Changed by it: user story 5 and its independent test no longer name the other side, its acceptance scenario 2 is put off and scenario 1 confirms a table and a limit, FR-027 asks the choice of a table and a limit and one step over both tables for a row made from a cell alone, the key entity Property names a table and a limit, and Out of Scope names what is put off. No requirement is added or removed. A table's file that holds `backlinkName` keeps it as written, so that nothing is lost when the other side is built.

@@ -1,0 +1,31 @@
+{
+  "workflow": "speckit",
+  "specName": "Web Pages in a Real Workspace of the Solution IDE Concept, Shown Read-Only From Their HTML and CSS",
+  "branch": "claude/project-thread-ds7a54",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T09:18:54.730Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-04T09:18:54.832Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "what-the-viewers-open",
+      "decision": "The HTML and CSS viewers open the web pages of the project, from page.html and page.css, with the page folder .adp for the metadata (Peter, decision card, 2026-12-04)",
+      "by": "agent",
+      "at": "2026-12-04T09:21:23.036Z"
+    }
+  ]
+}
