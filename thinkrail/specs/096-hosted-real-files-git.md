@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-01
 
-**Status**: Approved by Peter on 2026-12-01 ("specification is approved."). Amended the same day for his choice "Keep the sign-in page locally" on the decision card "Choose how a person signs in to a local workspace", made just before the approval: user story 10, FR-050 to FR-057 and SC-014 to SC-016; see [plan.md](../../specs/096-hosted-real-files-git/plan.md) and [tasks.md](../../specs/096-hosted-real-files-git/tasks.md)
+**Status**: Completed (2026-12-04). Every task in [tasks.md](../../specs/096-hosted-real-files-git/tasks.md) is ticked, and what was run, on Linux, macOS and Windows, is in [record.md](../../specs/096-hosted-real-files-git/record.md). Implemented from 2026-12-01 to 2026-12-04 in etalii.adp #942, #943, #945 to #965, #967, #968 and #970. Approved by Peter on 2026-12-01 ("specification is approved."). Amended the same day for his choice "Keep the sign-in page locally" on the decision card "Choose how a person signs in to a local workspace", made just before the approval: user story 10, FR-050 to FR-057 and SC-014 to SC-016; see [plan.md](../../specs/096-hosted-real-files-git/plan.md) and [tasks.md](../../specs/096-hosted-real-files-git/tasks.md)
 
 **Input**: Peter, 2026-12-01: "Can you make a plan on what is needed to start working with real files in real git repositories? But still keep a setup that can be showcased online, like we are doing now?", and on the plan that followed: "proceed with the plan". His rulings on that plan are quoted where a requirement rests on one.
 
