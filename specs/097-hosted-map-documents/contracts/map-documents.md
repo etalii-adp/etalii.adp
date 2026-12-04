@@ -1,12 +1,12 @@
 # Contract: the files of the map documents
 
-What the file of a mind map, a Wardley map, a map view and GeoJSON data holds in a project on disk, how the solution IDE concept writes it, and when it is an error. It adds to `hosts/_experiments/hosted/project-format.md`, which says how a level lists such a file and what an error of a project's files is; nothing of that changes.
+What the file of a mind map, a map view and GeoJSON data holds in a project on disk, how the solution IDE concept writes it, and when it is an error. It adds to `hosts/_experiments/hosted/project-format.md`, which says how a level lists such a file and what an error of a project's files is; nothing of that changes.
 
 The key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are to be read as in RFC 2119 and RFC 8174.
 
-The shapes are the ones the showcase reads today. They are not the formats their endings name elsewhere: an `.mm` here is not FreeMind's XML and an `.owm` is not the text of OnlineWardleyMaps. Reading and writing those is a later feature.
+The shapes are the ones the showcase reads today. They are not the formats their endings name elsewhere: an `.mm` here is not FreeMind's XML. Reading and writing that is a later feature.
 
-## 1. What every one of the four files is
+## 1. What every one of the three files is
 
 1. The file **MUST** be text as `project-format.md` has it, and its text **MUST** be one JSON value, an object.
 2. A file the concept writes **MUST** be that object as `JSON.stringify(value, null, 2)` writes it, followed by one line end: two spaces a level, every member of an object and every entry of a list on a line of its own, and an empty object or list as `{}` or `[]`. The members **MUST** be written in the order the tool holds them, which is the order they were read in, with a new member last.
@@ -29,23 +29,9 @@ A node:
 | `link` | A string, the id of an item of the project | **MAY** be there |
 | `children` | A list of nodes | **MAY** be there |
 
-## 3. A Wardley map, `.owm`
+## 3. The Wardley map
 
-| Member | Is | Rule |
-| --- | --- | --- |
-| `components` | A list of components | **MUST** be there |
-| `needs` | A list of pairs of numbers | **MUST** be there. Each number **MUST** be the place of a component in `components`, counted from 0 |
-
-A component:
-
-| Member | Is | Rule |
-| --- | --- | --- |
-| `name` | A string | **MUST** be there |
-| `visibility` | A number from 0 to 1 | **MUST** be there |
-| `evolution` | A number from 0 to 1 | **MUST** be there |
-| `user` | `true` or `false` | **MAY** be there |
-| `evolving` | A number from 0 to 1 | **MAY** be there |
-| `link` | A string, the id of an item of the project | **MAY** be there |
+Not part of this feature since the amendment of 2026-12-04: an `.owm` stays text in a real workspace, and this contract says nothing of what it holds. The section keeps its number so that the others keep theirs.
 
 ## 4. A map view, `.gmap`
 
@@ -86,11 +72,11 @@ A feature:
 
 ## 6. When a file is an error
 
-A file of one of the four kinds is the error "A file its tool cannot read" of `project-format.md`, section 9, when it
+A file of one of the three kinds is the error "A file its tool cannot read" of `project-format.md`, section 9, when it
 
 1. is empty, or holds white space alone;
 2. is not JSON;
-3. is JSON and breaks a **MUST** of sections 2 to 5.
+3. is JSON and breaks a **MUST** of sections 2, 4 and 5.
 
 The error **MUST** name the file from the project's root folder and say which of the three it is: for the second what the reader of JSON said, and for the third the first member that is wrong, by its path in the document.
 
@@ -100,4 +86,4 @@ A file with conflict markers is the conflict `project-format.md` has, and is res
 
 ## 7. A new document
 
-A document that is added in the IDE **MUST** get a file that holds what the showcase gives a new document of its kind, laid out as section 1 says: for a mind map a central topic with the name of the document and its first branches, for a Wardley map and GeoJSON data their first entries, for a map view no layers.
+A document that is added in the IDE **MUST** get a file that holds what the showcase gives a new document of its kind, laid out as section 1 says: for a mind map a central topic with the name of the document and its first branches, for GeoJSON data its first entries, for a map view no layers.

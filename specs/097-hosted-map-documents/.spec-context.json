@@ -48,5 +48,14 @@
       "at": "2026-12-04T07:33:16.119Z"
     }
   ],
-  "workingBranch": "claude/project-thread-ds7a54"
+  "workingBranch": "claude/project-thread-ds7a54",
+  "amendments": [
+    {
+      "what": "The Wardley map is taken out; the mind map, the map view and the GeoJSON data stay.",
+      "why": "Peter, 2026-12-04, in answer to the plan card: work on the mind map and the knowledge designer instead.",
+      "by": "you",
+      "replanned": true,
+      "at": "2026-12-04T07:44:59.784Z"
+    }
+  ]
 }

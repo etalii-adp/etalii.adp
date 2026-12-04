@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-04
 
-**Status**: Approved by Peter on 2026-12-04 (decision card "Approve as written"); see [plan.md](../../specs/097-hosted-map-documents/plan.md) and [tasks.md](../../specs/097-hosted-map-documents/tasks.md)
+**Status**: Approved by Peter on 2026-12-04 (decision card "Approve as written"), and amended by him the same day: the Wardley map is taken out (see [Amendments](#amendments)); see [plan.md](../../specs/097-hosted-map-documents/plan.md) and [tasks.md](../../specs/097-hosted-map-documents/tasks.md)
 
 **Input**: Peter, 2026-12-04: "After this could you start making the map content documents work realistically? I.e. that the local hosted pages look like the posted ones, but with real data persisted in the document .adp file? No need to make it more realistic, just the minimum needed to facilitate the current map functionalities from the hosted instance."
 
@@ -24,7 +24,7 @@ tags:
 
 Spec 096 made the solution IDE concept (`hosts/_experiments/hosted/`) work on real files in real git repositories, and kept the online showcase as it was. It calls the concept on the example data in the page **the showcase**, and the concept on a project in a repository on the person's computer **a real workspace**. Its FR-010 holds Peter's ruling that a real workspace shows every document as text, and that the tools for other formats are enabled later, format by format.
 
-This feature is the first of those later features. It enables the map documents: a person who opens a mind map, a Wardley map or a map view in a real workspace sees and uses it as the showcase shows it, and what they change is kept in the project's files. A map view draws its layers from GeoJSON documents of the project, so those are enabled with it.
+This feature is the first of those later features. It enables the map documents: a person who opens a mind map or a map view in a real workspace sees and uses it as the showcase shows it, and what they change is kept in the project's files. A map view draws its layers from GeoJSON documents of the project, so those are enabled with it. The Wardley map was part of this feature as it was approved, and was taken out by the amendment of 2026-12-04: it stays text in a real workspace until a feature of its own.
 
 Nothing new is added to what a map can do. What the showcase offers today for these documents is the whole scope.
 
@@ -40,7 +40,7 @@ Nothing new is added to what a map can do. What the showcase offers today for th
 
 ### User Story 1 - A map looks as it does in the showcase (Priority: P1)
 
-A person has a clone with the examples open in a real workspace. They open the mind map "Charging options", the Wardley map "Charging value chain" and the map view "Grid map". Each opens with its own tool and shows what the showcase shows for the same document: the branches of the mind map, the components and their needs on the Wardley map, and the layers of the map view on the map.
+A person has a clone with the examples open in a real workspace. They open the mind map "Charging options" and the map view "Grid map". Each opens with its own tool and shows what the showcase shows for the same document: the branches of the mind map, and the layers of the map view on the map.
 
 **Why this priority**: today each of these opens as a page of text in a real workspace, which is the gap Peter named.
 
@@ -48,7 +48,7 @@ A person has a clone with the examples open in a real workspace. They open the m
 
 **Acceptance Scenarios**:
 
-1. **Given** a real workspace on a clone of the repository, **When** the person opens a mind map, a Wardley map or a map view, **Then** it opens with the tool the showcase opens it with, and not as text.
+1. **Given** a real workspace on a clone of the repository, **When** the person opens a mind map or a map view, **Then** it opens with the tool the showcase opens it with, and not as text.
 2. **Given** the same document open in the showcase and in a real workspace, **When** both are compared, **Then** they show the same elements in the same places, with the same names, colours and toolbars.
 3. **Given** a map document, **When** the person opens it as text from its context menu, if the showcase offers that, **Then** they see the file as it is on disk.
 
@@ -56,7 +56,7 @@ A person has a clone with the examples open in a real workspace. They open the m
 
 ### User Story 2 - What is changed in a map is kept in its file (Priority: P1)
 
-The person adds a branch to the mind map and renames another, moves a component on the Wardley map and adds a need, and adds a layer to the map view and hides another. They close the program and start it again. The map shows every change. Git shows that only the map documents' files changed, and the difference is in the lines of what was changed.
+The person adds a branch to the mind map and renames another, and adds a layer to the map view and hides another. They close the program and start it again. The map shows every change. Git shows that only the map documents' files changed, and the difference is in the lines of what was changed.
 
 **Why this priority**: a map that forgets what was done to it is not real. Peter asked for "real data persisted".
 
@@ -67,7 +67,7 @@ The person adds a branch to the mind map and renames another, moves a component 
 1. **Given** an open map, **When** the person makes a change the showcase offers for it, **Then** that change is in the map's file within a second, and it shows when the map is opened again, also after the program was restarted.
 2. **Given** a change to one element of a map, **When** git is asked what changed, **Then** only the map's file is named, and only the lines of that element differ.
 3. **Given** a map that was changed, **When** the person chooses Undo, **Then** the change is taken back in the file, as for any other change in a real workspace.
-4. **Given** a level, **When** the person adds a new mind map, Wardley map or map view to it, **Then** its file is made with what the showcase gives a new one, and the level's settings file names it.
+4. **Given** a level, **When** the person adds a new mind map or map view to it, **Then** its file is made with what the showcase gives a new one, and the level's settings file names it.
 5. **Given** a map that was changed in a second window or by a second person, **When** the first saves a change over it, **Then** the save is refused with a reason and neither version is lost.
 
 ---
@@ -117,7 +117,7 @@ Someone changes a map's file in a terminal, with git or with another editor. The
 
 ### Functional Requirements
 
-- **FR-001** (B1): In a real workspace, a mind map (`.mm`), a Wardley map (`.owm`), a map view (`.gmap`) and a GeoJSON document (`.geojson`) **MUST** open with the tool the showcase opens them with. For these four formats this amends spec 096's FR-010.
+- **FR-001** (B1): In a real workspace, a mind map (`.mm`), a map view (`.gmap`) and a GeoJSON document (`.geojson`) **MUST** open with the tool the showcase opens them with. For these three formats this amends spec 096's FR-010.
 - **FR-002** (B1): For the same data, such a document **MUST** look in a real workspace as it looks in the showcase: the same elements, places, names, colours, toolbars and panels.
 - **FR-003** (B1): Every gesture and command the showcase offers on these documents today **MUST** be offered in a real workspace and do the same. No gesture or command is added.
 - **FR-004** (B2): What a person changes in such a document **MUST** be kept in the document's own file, the file the level's settings file names for it. Nothing of the document may be kept anywhere else.
@@ -135,7 +135,7 @@ Someone changes a map's file in a terminal, with git or with another editor. The
 
 ### Key Entities
 
-- **Map document**: a mind map, a Wardley map or a map view. An item of a level, named by an entry in the level's settings file, whose content is its own file.
+- **Map document**: a mind map or a map view. An item of a level, named by an entry in the level's settings file, whose content is its own file.
 - **GeoJSON document**: an item whose file holds geographic data that a map view's layers draw.
 - **Layer**: a part of a map view that draws one GeoJSON document, with its name, colour, filter and whether it shows.
 
@@ -143,8 +143,8 @@ Someone changes a map's file in a terminal, with git or with another editor. The
 
 ### Measurable Outcomes
 
-- **SC-001**: Each of the eleven map and GeoJSON documents of the examples (two in Smart Charging Strategy, nine in Atlas Platform) opens with its tool in a real workspace, and a comparison of what is drawn with the showcase finds no difference.
-- **SC-002**: Each kind of change the showcase offers on the three map kinds, made in a real workspace, is in the file within one second, is still there after a restart, and git names only that file.
+- **SC-001**: Each of the ten map and GeoJSON documents of the examples (one in Smart Charging Strategy, nine in Atlas Platform) opens with its tool in a real workspace, and a comparison of what is drawn with the showcase finds no difference.
+- **SC-002**: Each kind of change the showcase offers on the mind map, the map view and the GeoJSON data, made in a real workspace, is in the file within one second, is still there after a restart, and git names only that file.
 - **SC-003**: A change to one element of a map changes no more lines of its file than that element takes.
 - **SC-004**: A change to a map's file made outside the IDE shows in the open map within two seconds in 9 of 10 tries, and always within five.
 - **SC-005**: A map file broken on disk is in the error panel within two seconds, and is not written until it is repaired.
@@ -152,9 +152,13 @@ Someone changes a map's file in a terminal, with git or with another editor. The
 
 ## Assumptions
 
-- "Persisted in the document .adp file" is read as: in the document's own file, which the level's `.adp` names. The showcase keeps each map in its own file (`.mm`, `.owm`, `.gmap`), the level's `.adp` keeps only its entry, and keeping it so is the minimum Peter asked for. Keeping a map's data inside the level's `.adp` would be a new format; if that is what Peter meant, this is changed by an amendment.
-- "No need to make it more realistic" is read as: the files keep the shape the showcase reads today (spec 096's assumption on the examples), and not the formats their endings name elsewhere (FreeMind's XML for `.mm`, the text of OnlineWardleyMaps for `.owm`). Reading and writing those is a later feature.
-- "The map content documents" are the three kinds whose name says map: mind map, Wardley map and map view. GeoJSON is included only because a map view cannot be shown without it. Other diagrams and designers stay as text until a feature of their own.
+- "Persisted in the document .adp file" is read as: in the document's own file, which the level's `.adp` names. The showcase keeps each map in its own file (`.mm`, `.gmap`), the level's `.adp` keeps only its entry, and keeping it so is the minimum Peter asked for. Keeping a map's data inside the level's `.adp` would be a new format; if that is what Peter meant, this is changed by an amendment.
+- "No need to make it more realistic" is read as: the files keep the shape the showcase reads today (spec 096's assumption on the examples), and not the formats their endings name elsewhere (FreeMind's XML for `.mm`). Reading and writing that is a later feature.
+- "The map content documents" were read as the three kinds whose name says map: mind map, Wardley map and map view. Since the amendment of 2026-12-04 they are the mind map and the map view. GeoJSON is included only because a map view cannot be shown without it. The Wardley map and the other diagrams and designers stay as text until a feature of their own; the knowledge designer is [spec 098](../../specs/098-hosted-knowledge-designer).
 - "The current map functionalities from the hosted instance" are what the showcase offers today on these documents; nothing is added to them.
 - "Local hosted pages" are the pages of a real workspace as spec 096 made it, on the person's own computer.
 - The one-second and two-second numbers follow spec 096's; nothing has been measured for maps yet.
+
+## Amendments
+
+- **2026-12-04, Peter, in the project thread**, in answer to the card that asked his approval of the plan and the tasks: "work on the mindmap and knowledge designer instead. For the last one store the data in the document .adp file, in yaml format, and take the functionalities from the VS Code host but keep the styling as is from the experimental hosting." For this feature that is read as: the mind map is built as specified here, and the Wardley map is taken out of the feature and stays text in a real workspace. The map view and the GeoJSON data were merged before (etalii.adp #973) and stay. No requirement is added or removed: FR-001, the user stories, the key entities, SC-001 and SC-002 name one kind fewer, and SC-001 counts ten documents in place of eleven. The mind map keeps what the showcase does today and its `.mm` file; the functions of the VS Code host and the data in an `.adp` file are asked of the knowledge designer, which is a feature of its own, [spec 098](../../specs/098-hosted-knowledge-designer).

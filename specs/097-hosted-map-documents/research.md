@@ -10,9 +10,9 @@ Decisions the plan rests on. Each says what was chosen, why, and what else was w
 
 ## R2. The files keep the shape the showcase reads
 
-- **Decision**: the four files hold JSON, in the shape their tool's `tools-document.ts` describes, as the examples hold them.
-- **Why**: Peter asked for the minimum ("No need to make it more realistic"), and FR-005 holds it. Measured: each of the eleven example files parses, and written again as below is the same bytes.
-- **Weighed**: FreeMind's XML for `.mm`, the text of OnlineWardleyMaps for `.owm`. Both are a later feature; the endings were chosen with them in mind.
+- **Decision**: the three files hold JSON, in the shape their tool's `tools-document.ts` describes, as the examples hold them.
+- **Why**: Peter asked for the minimum ("No need to make it more realistic"), and FR-005 holds it. Measured: each of the ten example files parses, and written again as below is the same bytes.
+- **Weighed**: FreeMind's XML for `.mm`. It is a later feature; the ending was chosen with it in mind.
 
 ## R3. A file a tool writes is laid out one thing to a line
 
@@ -23,7 +23,7 @@ Decisions the plan rests on. Each says what was chosen, why, and what else was w
 ## R4. A kind is enabled by the switch spec 096 left for it
 
 - **Decision**: `files: true` in the kind's `tools-kind.ts`. The catalogue of a real workspace (`realCatalogue`) keeps the tool of a kind that says so, and gives every other kind that keeps a document the text editor.
-- **Why**: spec 096 built it for this (its storage contract: "`Kind` adds `files`: whether its tool is enabled for real files"). The four tools read and write through the content store alone, by one function (`editor()` in `src/ide/tools/shared.ts`), so nothing in a tool has to change.
+- **Why**: spec 096 built it for this (its storage contract: "`Kind` adds `files`: whether its tool is enabled for real files"). The three tools read and write through the content store alone, by one function (`editor()` in `src/ide/tools/shared.ts`), so nothing in a tool has to change.
 - **Weighed**: nothing else.
 
 ## R5. A change of a tool is a command of its own
@@ -46,7 +46,7 @@ Decisions the plan rests on. Each says what was chosen, why, and what else was w
 
 ## R8. What a tool reads is said in the tool's folder
 
-- **Decision**: a file `tools-reads.ts` beside each of the four tools, with one function that takes what was parsed and answers what keeps the tool from reading it, in words, or nothing. It checks what the tool would fail on, and no more: for a mind map a central topic with a text, and branches that are lists of the same; for a Wardley map components with a name, a visibility and an evolution that are numbers, and needs that are pairs of places that exist; for a map view a list of layers with a name and a colour; for GeoJSON data a `FeatureCollection` with a list of features, each with a geometry of a known type and its coordinates.
+- **Decision**: a file `tools-reads.ts` beside each of the three tools, with one function that takes what was parsed and answers what keeps the tool from reading it, in words, or nothing. It checks what the tool would fail on, and no more: for a mind map a central topic with a text, and branches that are lists of the same; for a map view a list of layers with a name and a colour; for GeoJSON data a `FeatureCollection` with a list of features, each with a geometry of a known type and its coordinates.
 - **Why**: the concept's rule that what one tool is, is in that tool's folder, and the constitution's that a thing is said once. The program and a unit test over the examples use the same function.
 - **Weighed**: JSON Schema, as the settings of a kind have (`tools-settings-schema.json`). The program would need a validator, which is a dependency, and the words of an error would be a schema's. A schema per document is worth having once a tool engineer specifies a tool type; this concept's tools are code.
 
@@ -64,7 +64,7 @@ Decisions the plan rests on. Each says what was chosen, why, and what else was w
 
 ## R11. The showcase is compared document by document
 
-- **Decision**: a test opens each of the eleven documents in the showcase and in a real workspace on a clone of the examples, and compares what the document area draws, element for element, with what differs by nature left out (the tiles of the map, which the test answers itself in both).
+- **Decision**: a test opens each of the ten documents in the showcase and in a real workspace on a clone of the examples, and compares what the document area draws, element for element, with what differs by nature left out (the tiles of the map, which the test answers itself in both).
 - **Why**: SC-001 asks for a comparison that finds no difference, and the showcase is built from the same example files with the same ids, so the two can be compared as they are drawn.
 - **Weighed**: comparing pictures. A picture differs by a pixel of a font; what is drawn does not.
 

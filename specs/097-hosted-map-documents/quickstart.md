@@ -19,7 +19,7 @@ npm run check
 node test/e2e/maps-same.mjs
 ```
 
-- It starts the program on a clone of each example, opens each of the eleven map and GeoJSON documents there and in the showcase, and compares what the document area draws.
+- It starts the program on a clone of each example, opens each of the ten map and GeoJSON documents there and in the showcase, and compares what the document area draws.
 - It names each document it compared and reports no difference.
 
 By hand: `npm run workspace -- examples/smart-charging-strategy`, sign in, and open "Charging options" and "Charging value chain"; then the same on `examples/atlas-platform` with "Grid map" and "Transformers". Each opens in its tool, and none as text.
@@ -30,7 +30,7 @@ By hand: `npm run workspace -- examples/smart-charging-strategy`, sign in, and o
 node test/e2e/maps.mjs
 ```
 
-- For each of the four kinds it makes the changes the showcase offers, and after each reads the file and asks git: the file holds the change within a second, `git status` names that file alone, and `git diff` shows the lines of the element that changed.
+- For each of the three kinds it makes the changes the showcase offers, and after each reads the file and asks git: the file holds the change within a second, `git status` names that file alone, and `git diff` shows the lines of the element that changed.
 - It stops the program, starts it again, and finds the changes in the documents.
 - Undo takes each change back, and the clone is as it was.
 
