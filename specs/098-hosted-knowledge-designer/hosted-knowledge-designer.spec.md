@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Implemented on 2026-12-04, in etalii.adp #978, #979 and #987 to #990, and the pull request that brings [record.md](record.md), which has what was run on Linux and on Windows, how a person who is new starts with a table, and what shows each requirement. Approved by Peter on 2026-12-04 (decision card "Approve spec 098 for the knowledge designer kept in its .adp file?", option "One file <name>.adp per table"), and amended by him the same day: showing a relation on the other table is put off (see [Amendments](#amendments)); see [plan.md](plan.md) and [tasks.md](tasks.md)
+**Status**: Implemented on 2026-12-04, in etalii.adp #978, #979 and #987 to #990, and the pull request that brings [record.md](record.md), which has what was run on Linux and on Windows, how a person who is new starts with a table, and what shows each requirement: on Windows every scenario of the table passed, and `npm test` as a whole ran into waits of the unit tests on a busy computer. Approved by Peter on 2026-12-04 (decision card "Approve spec 098 for the knowledge designer kept in its .adp file?", option "One file <name>.adp per table"), and amended by him the same day: showing a relation on the other table is put off (see [Amendments](#amendments)); see [plan.md](plan.md) and [tasks.md](tasks.md)
 
 **Input**: Peter, 2026-12-04: "work on the mindmap and knowledge designer instead. For the last one store the data in the document .adp file, in yaml format, and take the functionalities from the VS Code host but keep the styling as is from the experimental hosting."
 
