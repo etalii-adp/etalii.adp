@@ -19,7 +19,7 @@ node adp-workspace.mjs [folder] [--root <folder>] [--port <number>] [--admin-por
     Stop with Ctrl+C
   ```
 
-  and opens `admin/#code=<start code>`.
+  and opens `admin/#code=<start code>`. Started on a project, it says that project in a `Project` line under `Set up`, as it does under `Open` once set up.
 - Set up, it writes `Open` with the user portal's address, `Admin` with the administration portal's, the project and the start code, and opens the user portal as today.
 - A password, a sign-in and a file's content are never written to its output.
 
