@@ -53,6 +53,21 @@ An object whose line did not change is the same object after a read, which the t
 
 **A stroke follows the pointer on the large document**, because the line that is being drawn is one path the gesture writes to and nothing else is drawn again meanwhile (research R18); the five thousand strokes are drawn again only where their object is another one.
 
+### 1.4 A selection of a hundred objects, in a browser on a clone (T031)
+
+`node test/e2e/scribbles.mjs "large selection"`. The same document, opened with Select chosen: a frame is drawn with Shift held over the middle of what is in sight, which selects 137 of the five thousand strokes, and the selection is dragged over forty places with a mouse.
+
+| What | Measured | The limit the test holds |
+| --- | --- | --- |
+| The frame selects what it touches, from the moment it was let go | 99 ms | none |
+| The selection shows where the pointer came to (the slowest of forty) | 95 ms | 250 ms |
+| The longest time the page drew no frame while the selection moved | 67 ms | 400 ms |
+| The move is the changed lines of the file, from the moment it was let go | 200 ms | 2,000 ms |
+| The document holds the move and the layer of the selection is gone | 348 ms | none |
+| The longest time the page drew no frame after it was let go | 83 ms | none |
+
+**A selection of a hundred objects moves with the pointer on the large document** (SC-005), because what is moved is drawn on a layer of its own that the gesture places with one transform, and nothing else is drawn again meanwhile; when it is let go the 137 objects are drawn anew and no other, and their 137 lines are the lines of the file that changed. Undo makes the file the one it was, byte for byte.
+
 ## 2. What the measurements and the tests on disk found
 
 Each was found by a test that was written first and seen failing, and each is held by that test now.
@@ -151,3 +166,50 @@ The tasks are corrected in the pull request of phase 2; none of this changes wha
 | T020, T022 | The look of a stroke changed afterwards, with selecting in phase 3 | A click with Select marks one stroke, with a frame around it, and its sheet changes its look. Phase 3 adds the frame with handles, several at once, moving and erasing |
 | T021 | In `real-scribbles.test.ts` | There for the program's history, a second window and a line a terminal adds; by their keys, in the Edit menu, in the showcase's history and for a stroke that is left while it is drawn, in the walk (`scribbles-walk.mjs`, steps "draw" and "unfinished"), where a browser is |
 | T022 | "names it and drags" | "opens it and drags" (section 7) |
+
+## 9. What the tests of phase 3 found
+
+| Found | Where | What was done |
+| --- | --- | --- |
+| An object that was removed left the ends of connection lines pointing at it: a file with a line to a shape that is not there, which the reader refuses | `src/tools/adp/knowledge-scribbles/tools-operations.ts` | `remove` loosens every end that was attached to what goes, where the end was. `test/unit/scribbles-operations.test.ts`, written for the round trip through the file, which failed first |
+| The operations read and wrote the lines of the file themselves, which a page may not (`checks.mjs`): the build failed, and the showcase's tests then passed on the pages of the build before it | `src/tools/adp/knowledge-scribbles/tools-operations.ts`, `src/storage/index.ts` | What copies and pastes is handed the form of a line (`AsLines`), and the tool takes it from the storage's own entry. A build that fails leaves the pages that were there: `npm run check` says so, and a browser run is trusted only after a build that ended well |
+| The check of an empty surface counted the frame that is drawn with Shift, which is there with no size until it is drawn | `test/e2e/scribbles-walk.mjs` | The check leaves the frame out and holds that it has no width |
+| The second half of SC-005, "a selection of a hundred objects moves with it", was claimed by no task: the tasks that claim SC-005 draw a stroke | `specs/100-hosted-scribbles/tasks.md` | T031 claims it, with the measurement of section 1.4 |
+
+The walk of selecting was written after the code and passed on it, in the showcase and on a clone, once its own places were right: a click it meant for the marker fell on the copy that lay over it, and a click it meant for the empty surface fell beside the surface of the smaller window of a clone. So it was seen failing on each change taken out, for the reason it names: the layer of what is moved not placed; a move not written, in the showcase and on a clone; a frame that replaces what is selected; a turn with Shift that is not in steps; no "Differs"; a second paste on the first; a paste into another document at the place of the original; another key for "to the front"; the commands of a drawing left in the Edit menu of a level; Shift and an arrow moving by one; a cut that does not copy; a paste that is not selected; the right button that does not select; Copy offered with nothing selected; and handles on a document that cannot be changed.
+
+## 10. How a person who is new starts, after phase 3
+
+Walked in a browser, in the showcase and on a clone (`test/e2e/scribbles-select-walk.mjs`, steps "select").
+
+| Step | What a person meets |
+| --- | --- |
+| Selecting | Select is the first way in the Toolbox, and `V` chooses it. A click on a stroke shows a frame with handles around it, and the Properties show its look; a click beside everything takes the frame away |
+| Several | Shift or Ctrl and a click add one or take it out, a drag with Shift held draws a frame, and Select All is in the Edit menu with `Ctrl+A`. The Properties say "2 objects", and "Differs" where they differ |
+| Moving, scaling, turning | A drag moves, a handle scales and the round handle over the frame turns; the selection follows the pointer, and the history names each: "Undid: Move 2 objects" |
+| Copying | Cut, Copy, Paste and Duplicate are in the Edit menu and in the menu of the right button, with the keys every program has for them. A copy lies a step beside the original, over everything, and is selected, so the next drag moves it |
+| The order | The menu of the right button has Bring to Front, Bring Forward, Send to Back and Send Backward, each with its key |
+| Deleting | Delete, and Delete in the menu of the right button |
+| A document that cannot be changed | Select All and Copy work, the frame has no handles, and nothing changes it |
+
+No error, question or setting is on the way. Three things a person has to know, of which the page says two:
+
+- **A drag on the empty surface moves the surface, and a frame needs Shift**, as the specification has it (a whiteboard that pans by dragging). Nothing on the surface says so, so Select says it where the pointer rests on it in the Toolbox: "Click an object to select it, drag it to move it, and drag with Shift held to select with a frame".
+- **The order is in the menu of the right button and by its keys**, and not in the Edit menu: the menu names the keys.
+- **Select cannot be chosen on a document that cannot be changed**, because the Toolbox offers no way there. Select All chooses it, and a window that had Select chosen keeps it. Nobody is told so.
+
+The hurdle of section 7 is as it was, and a selection meets it too: while the Toolbox shows, a click on a stroke selects it and the Toolbox stays, so the look of what is selected is in the Properties behind it until they are brought up; and with the Properties up the pens are behind them until the Toolbox is brought up or `P` is pressed. It waits for Peter's choice.
+
+## 11. Where phase 3 differs from its tasks as they were written
+
+The tasks are corrected in the pull request of phase 3; none of this changes what the specification asks for.
+
+| Task | As written | As built, and why |
+| --- | --- | --- |
+| T026 | `remove` | And it loosens the ends of connection lines that were attached to what is removed (section 9) |
+| T027 | `copied` and `paste` read and write the lines as the file holds them | They are handed the form of a line (`AsLines`: the lines of objects, and the objects of lines), so that the operations import nothing of the storage; the tool hands them the storage's own (`scribblesLines`, `scribblesObjects`) |
+| T028 | Delete removes it, among the keys of the surface | Delete is a command of the Edit menu's kind (`ide/edits.ts`), answered where its keys are, and it is in the menu of a selection. While a selection is scaled it is drawn through one transform, so an object that is turned and scaled more one way than the other shows sheared until it is let go, when it is scaled in its own directions (research R4) |
+| T029 | In `hosted/src/ide/properties.ts` | The Properties get "differs" on a control (`ide/properties.tsx`, `ide/types.ts`); the tool says the sheet of a selection as it says every sheet (`tools-view.ts`), from what the selected objects have in common (`sharedLook` in `tools-operations.ts`) |
+| T030 | In `titlebar.ts` and `keys.ts` | And `ide/edits.ts` (new): what the document that shows takes of the commands, which the tool says while it is drawn and the document area clears with every other document. What was copied is `copied` in `src/storage/local.ts`. The keys of the order are `Ctrl+Shift+Up`, `Ctrl+Up`, `Ctrl+Down` and `Ctrl+Shift+Down` |
+| T031 | "still so after a restart" | On a clone the program is stopped and started again; in the showcase the page is loaded again. It also moves a selection of a hundred objects on the large drawing (section 1.4, SC-005) and selects in a document that cannot be changed |
+| T032 | The README | And the Toolbox says how Select is worked with (section 10) |
