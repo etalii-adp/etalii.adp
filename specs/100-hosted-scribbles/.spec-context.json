@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "Scribbles, a Drawing Canvas of the Solution IDE Concept, Kept in Its `.adp` File",
   "branch": "claude/project-thread-ds7a54",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     {
       "step": "specify",
@@ -18,6 +18,41 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-04T23:29:13.063Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T23:45:19.485Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-04T23:55:45.830Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-04T23:55:53.047Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-05T00:00:08.282Z"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "{\"what\":\"Approved with copy, paste, duplicate and the order of objects\",\"why\":\"Peter, 2026-12-05, decision card \\\"Approve the Scribbles specification, so that I plan and build it?\\\", option \\\"Approve, plus copy, paste and order\\\"\",\"by\":\"user\"}",
+      "by": "agent",
+      "at": "2026-12-04T23:44:14.877Z"
     }
   ]
 }
