@@ -601,3 +601,11 @@ Run once on 2026-12-05 on Peter's computer (Windows NT 10.0.26300, Node 26.3.0, 
 | 9 (SC-009) | `node test/e2e/diff.mjs test/golden/stable.json.br test/out/after.json 20` | "0 differences" |
 
 The commit that was run is the one before the test helper of the knowledge tables was changed (section 24, the scan of the journal); that change is to one function of `test/e2e/tables.mjs` and was run on Linux alone.
+
+## 30. What the Build workflow found after the feature was merged
+
+The walk of the texts in the showcase, "scribbles: text", failed now and then on the build machine, on pull requests that touch nothing of Scribbles (#1007, #1011) and on `develop`, each time with the same words: "the text of the shape that was moved has its middle at -340,-112 and the shape at 460,270". It never failed in a cloud session.
+
+| Found | Where | What was done |
+| --- | --- | --- |
+| The two places differ by exactly what the walk makes of a box of nothing but zeros: the text was read as an element that has no box. An element in the page has one, so the element was in the page no longer. A shape that is let go is drawn on the layer of the move until the document holds the move, and in its place from then on: the page draws it anew, in one go, and the text is in sight all the time. The walk read the text with a locator's `evaluateAll`, which takes two steps, finding the elements and then asking them. Where the page drew between the two, the element that was found was the one of the layer, which was gone by then. It is a read of the walk, and no defect of the tool | `test/e2e/scribbles-texts-walk.mjs`, `texts` and `shapeBox` | Made on purpose first: the element of the text held while the layer is up and measured once it is gone is not connected, its box is 0, 0, 0, 0, and the walk's arithmetic makes -340,-112 of it. Then counted, with reads started every 2 ms while a move ends: in two steps 22 of 1,600 reads were of an element without a box, in one step none of 1,600. What a walk measures of a drawing is asked in one step now, `allOf` of `test/e2e/scribbles-walk.mjs`, which finds and asks in one evaluation of the page: the texts and the box of a shape, and the same reads of the other walks of Scribbles (the strokes, the shapes, the lines, what the erasers took, the file written by hand) |
