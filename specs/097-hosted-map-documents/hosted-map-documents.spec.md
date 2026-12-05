@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Approved by Peter on 2026-12-04 (decision card "Approve as written"), and amended by him the same day: the Wardley map is taken out (see [Amendments](#amendments)); see [plan.md](plan.md) and [tasks.md](tasks.md)
+**Status**: Implemented on 2026-12-05, in etalii.adp #973, #976 and #1005. [record.md](record.md) has what was measured and what the tests found, how a person who is new starts, what shows each requirement, and what was run on Linux and on Windows: on Linux every scenario of the quickstart and `npm test` passed; on Windows every scenario passed by its own command, and `npm test` as one command stopped in unit tests that start git, of every tool alike (section 7 of the record). Approved by Peter on 2026-12-04 (decision card "Approve as written"), and amended by him the same day: the Wardley map is taken out (see [Amendments](#amendments)); see [plan.md](plan.md) and [tasks.md](tasks.md)
 
 **Input**: Peter, 2026-12-04: "After this could you start making the map content documents work realistically? I.e. that the local hosted pages look like the posted ones, but with real data persisted in the document .adp file? No need to make it more realistic, just the minimum needed to facilitate the current map functionalities from the hosted instance."
 

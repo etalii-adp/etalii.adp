@@ -105,7 +105,7 @@ Scenario 3 is part of `maps.mjs`. `npm test` was run as its four parts, one afte
 
 ## 7. The same commands on Windows
 
-Run once on 2026-12-05 on Peter's computer (Windows NT 10.0.26300, Node 26.3.0, git 2.54.0), in a worktree of its own of the clone at `C:\git\adp`, on the commit 3282fbeb of the pull request of phase 3, after `npm ci` and `npm run check`, which passed. The computer did other work meanwhile: a game ran throughout, at about a third of the processor. Every command of the scenarios ended with the exit code 0 at its first run, and `npm test` as one command did not.
+Run on 2026-12-05 on Peter's computer (Windows NT 10.0.26300, Node 26.3.0, git 2.54.0, 32 logical processors), in a worktree of its own of the clone at `C:\git\adp`, on the commit 3282fbeb of the pull request of phase 3, after `npm ci` and `npm run check`, which passed. Every command of the scenarios ended with the exit code 0 at its first run. `npm test` as one command did not, in four runs.
 
 | Scenario | Command | What it printed last |
 | --- | --- | --- |
@@ -116,8 +116,20 @@ Run once on 2026-12-05 on Peter's computer (Windows NT 10.0.26300, Node 26.3.0, 
 | 2 (FR-007) | `node test/unit/run.mjs real-tools` | 11 tests, 11 pass; the times of the mind map of three thousand branches are in section 1 |
 | 5 (SC-006) | `node test/e2e/record.mjs dist test/out/after.json` | "223 steps, 0 problems" |
 | 5 (SC-006) | `node test/e2e/diff.mjs test/golden/stable.json.br test/out/after.json` | "0 differences" |
-| 5 (SC-006) | `npm test`, as one command | Exit code 1, twice, in the unit tests, so the merges, the tests on the program and the showcase's tests did not run. Of 762 unit tests 24 failed and one was cancelled in the first run, and 33 failed and two were cancelled in the second |
+| 5 (SC-006) | `npm test`, as one command | Exit code 1, four times, each time in the unit tests, so the merges, the tests on the program and the showcase's tests did not run. Of 762 unit tests 24 failed and one was cancelled in the first run and 33 and two in the second, on 3282fbeb; 42 failed and six were cancelled in the third and 52 and six in the fourth, on e76c2c7a, which differs by this record alone |
 
-What failed in `npm test` are tests that start git or a program on a clone, and not the same ones in each run. All but three say "Unreachable: The storage does not answer."; two ran into the 30 seconds a test has, and one says "Nothing was told within 2000 ms." None is a test of this phase: the tests of the maps on real files passed as part of the commands above, in the same hour on the same computer. Starting a git process took 726 ms during these runs, where it took between 22 and 119 ms in the runs of specification 100 on this computer earlier the same day, in which `npm test` passed as one command with the same unit tests but the one this phase adds.
+What failed in `npm test` are unit tests that start git or the program on a clone or a real folder, of every tool alike, and not the same ones in each run. They say "Unreachable: The storage does not answer.", which is a call that got no answer within its limit, or ran into the 30 seconds a test has. None is a test of this phase: the tests of the maps on real files passed by the commands above, in the same hours on the same computer.
 
-So on Windows every scenario of the quickstart passed by its own command, and `npm test` as a whole was not seen passing on the commit of this phase: it stopped in the unit tests on a computer that was busy. Said, and not changed: the unit tests that start git hold limits of two seconds, which a computer that is busy with other work did not keep here. The Build workflow runs `npm test` whole on Linux for the pull request.
+What was measured, to find why:
+
+| Measured | Found |
+| --- | --- |
+| A game ran on the computer during the first three runs, and starting a git process took 726 ms during the first two | Not the cause: the fourth run was with the game closed, with a git process starting in 71 to 82 ms and the processor at 5 to 8 percent before and after, and it failed the most |
+| How many test files run at once | Node's test runner runs one file less than the computer has logical processors: 31 here, and three in the cloud container of section 6, which has four |
+| One test file alone, `node test/unit/run.mjs contract` | 13 tests, 13 pass, in 39 seconds. The tests of the program on a clone take about four seconds each; within the whole suite the same tests took 9 to 12 seconds and stopped |
+| The whole suite with three files at once (`--test-concurrency=3`) | 743 of 762 pass, 12 fail and five are cancelled: the tests that run many git commands, as a merge, a rebase, a push, a cherry-pick and the history of a file |
+| The whole suite as it is, once more | 689 pass, 62 fail, nine are cancelled |
+| What the runs leave behind | 10,345 empty folders named `adp-` in the temporary folder of the computer, some 400 to 800 from each run of the unit tests, the oldest of September. The antivirus of Windows is on, with its protection of files as they are written |
+| The same unit tests, but the one this phase adds, earlier the same day | `npm test` passed as one command at 16:55 on the commit fb6b095e of specification 100 (its record, section 29), with no change since to what these tests run. In that run a test of the program on a clone took 9.7 seconds |
+
+So on Windows every scenario of the quickstart passed by its own command, and `npm test` as a whole was not seen passing on the commit of this phase. Said, and not changed in this phase: on this computer the unit tests that start git have little room, most of all with 31 files at once, and how much room they have varied within the day; what took the last of it that evening was not found. It is so for the tests of every tool on real files and for `develop` alike, and it is no finding about the map documents. The Build workflow runs `npm test` whole on Linux for the pull request.
