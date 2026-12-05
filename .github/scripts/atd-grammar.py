@@ -355,14 +355,16 @@ def mode_probe(parser):
                 key = (state, following.type)
                 if name_like and key not in checked:
                     checked.add(key)
-                    reference = interactive.copy()
+                    # Only the state stacks are compared, so the parse trees are shared, not copied: a deep copy of them
+                    # for each of the hundred thousand tries took nine tenths of the job's time.
+                    reference = interactive.copy(deepcopy_values=False)
                     reference.feed_token(Token("NAME", "x"))
                     _feed(reference, following)
                     for keyword, spelling in sorted(keywords.items()):
                         kind = lexed_type(parser, state, spelling, by_text)
                         if kind == "NAME":
                             continue
-                        attempt = interactive.copy()
+                        attempt = interactive.copy(deepcopy_values=False)
                         try:
                             attempt.feed_token(Token(kind, spelling))
                             _feed(attempt, following)
@@ -392,7 +394,7 @@ def _feed(interactive, token):
 
 def _reads_as_name(interactive, token, following, table):
     """Whether the parser reduces this keyword token to a name before it reads the next token."""
-    attempt = interactive.copy()
+    attempt = interactive.copy(deepcopy_values=False)
     attempt.feed_token(token)
     depth = len(attempt.parser_state.value_stack)
     values = attempt.parser_state.value_stack
@@ -661,7 +663,7 @@ def mode_bindings(parser, write, tables):
             continue
         built += 1
         if tables and grammar["tables"]:
-            built_parser = build_binding(grammar, where)
+            built_parser = grammar.get("parser") or build_binding(grammar, where)
             if grammar["label"] in labels:
                 fail(f"{relative}: a second binding grammar named `{grammar['label']}`")
             labels.add(grammar["label"])
@@ -696,6 +698,8 @@ def binding_problems(grammar, relative, line):
         del failures[before:]
     try:
         built_parser = build_binding(grammar, grammar["where"][0])
+        # kept for its tables: a strict build compares every pair of terminals, and was most of what a second one cost
+        grammar["parser"] = built_parser
     except GrammarError as error:
         return problems + [f"{relative}:{line}: the grammar of binding `{grammar['label']}` does not build as strict "
                            f"LALR(1) from `{grammar['start']}`: {str(error).splitlines()[0]}"]
