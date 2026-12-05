@@ -309,3 +309,50 @@ The tasks are corrected in the pull request of phase 5; none of this changes wha
 | T043 | Not named | The ways of the Toolbox are two beside each other (`src/ide/css/notes.css`), for what section 15 found. Only a Scribbles document has ways |
 | T044 | "a line of every route between two shapes" | Three shapes, so that an angled and a rounded line have corners; and two lines changed at once, the look a line way draws with next, and on a clone a line written by hand. The walk of the lines is a file of its own, `test/e2e/scribbles-lines-walk.mjs` |
 | T044 | "one clone moves a shape and the other recolours a line attached to it, and the merge reads without an error" | And the merged document has both: the shape where it was moved to and the line in its colour, on that shape |
+
+## 18. What the tests of phase 6 found
+
+| Found | Where | What was done |
+| --- | --- | --- |
+| A path that comes back over what it took gave two stretches of a stroke that lie over each other, and so a part that is none | `src/tools/adp/knowledge-scribbles/tools-geometry.ts` | The stretches under the circle are joined before the stroke is cut. `test/unit/scribbles-geometry.test.ts`, which failed first |
+| A circle that only touches a stroke, in its middle, cut it in two parts that meet | `src/tools/adp/knowledge-scribbles/tools-geometry.ts` | A stretch of no length is no stretch: a stroke that is only touched is as it was |
+| A drag that is no path, or a circle of no size, was not held for the stroke eraser | `test/unit/scribbles-operations.test.ts` | Held: the drawing is the one it was |
+| The walk read which strokes show faint from the text of the rule that makes them so, where an id that starts with a digit is written otherwise | `test/e2e/scribbles-erasers-walk.mjs` | The walk reads how each object shows, which is what a person sees. The page is right |
+| The walk expected the further parts of a stroke over everything, and in the order they lie along the stroke | `test/e2e/scribbles-erasers-walk.mjs` | The tool is right: a part has the place in the order of its stroke, so it lies where its stroke lay among the others, and the lines the file gains are in the order the parts were cut off, which is what one drag changes least |
+| With the erasers the group Draw is four rows of ways, and in a window of 1280 by 800 with a tool window open at the bottom the Toolbox shows the title of Connect and none of its ways | `README.md`, section 19 | Said, and not changed: the ways keep their names. What section 15 says of both groups in sight together holds for a Toolbox that is higher than 250 pixels |
+
+Every rule was seen failing with its change taken out, for the reason it names. In Node: a stroke that counts as a line of no width, for what the circle touches and for where it is cut; a circle that counts only where a stretch of its way begins and ends, and not between; a stroke that is turned and is measured as if it were not; stretches that are not joined; a leftover shorter than a tenth that is kept; a cut of a brush with the width of the point before it, and a part of a turned stroke that lies where it lay before the turn; the stroke eraser taking a shape; a drag that is no path erasing, and a drag over nothing giving another drawing; every part with a new id, and a new id that another part has; a part without the turn or without the look of its stroke; and further parts that are not after the other objects. In a browser: strokes the eraser came over that do not show faint; what an eraser took so far not shown until it is let go; another size in the middle of a drag that is not written as it was dragged; Escape that does not give a drag up; and a circle that does not follow the pointer.
+
+## 19. How a person who is new starts, after phase 6
+
+Walked in a browser, in the showcase and on a clone, the clone in a window of 1280 by 800 (`test/e2e/scribbles-erasers-walk.mjs`, steps "eraser").
+
+| Step | What a person meets |
+| --- | --- |
+| Finding an eraser | The group Draw of the Toolbox ends with two ways, each with a drawing of an eraser: Stroke eraser and Area eraser. `E` chooses the stroke eraser, and resting on either says what a drag does, and for the area eraser that `[` and `]` change its circle |
+| What it will take | The pointer is a circle, as large as what the eraser reaches. With the stroke eraser every stroke the circle came over shows faint while the button is down; with the area eraser what is under the circle is gone as it is dragged |
+| How large | The Properties are titled "Area eraser", say "Erases next" and have one row, Size, from 8 px to 96 px. The stroke eraser has nothing to choose, and the Properties show the document with it |
+| What stays | A shape, a connection line and, once there are texts, a text: an eraser goes over them and they are as they were. Select and Delete take them out |
+| A mistake | Undo takes back "Erase", one drag at a time, and Escape gives up a drag that is not let go yet |
+| A document that cannot be changed | The Toolbox says why and none of the ways can be chosen, the erasers as the pens (section 7) |
+
+No error, question or setting is on the way. Three things a person has to know:
+
+- **An eraser takes strokes alone.** A person who drags the area eraser over a rectangle sees nothing happen, and nothing says why. The names of the ways and what they say where the pointer rests are the only hint.
+- **The eraser stays chosen**, as a pen and a line do: after erasing, a drag erases again. The circle in place of the pointer says so.
+- **In a low window the ways of Connect are under the fold.** With the erasers the group Draw is four rows, and a Toolbox of about 250 pixels shows it and the title of Connect; the lines are one scroll away, or the key `L`.
+
+## 20. Where phase 6 differs from its tasks as they were written
+
+The tasks are corrected in the pull request of phase 6; none of this changes what the specification asks for.
+
+| Task | As written | As built, and why |
+| --- | --- | --- |
+| T046 | "whether the path of a stroke, at its width and turned as it is, comes under a circle"; "the parts of a stroke that are left" | `rubbed` and `left` in `tools-geometry.ts`. A stroke counts as wide as it is drawn for both: the circle takes what is within its radius and half the width of the stroke, a brush as wide as at the wider end of a stretch, so that what a person sees under the circle is what goes. Research R12 says "where its path enters and leaves the circle" for the cut, which reads as the line through the points; with a wide marker that would leave a rim of the stroke under the circle. A leftover shorter than a tenth of a unit is no part, and a part of a turned stroke is turned about its own middle, so its box is placed anew |
+| T046 | Not named | The cut is measured on the straight line between the points of a stroke, and a part is drawn as the smooth curve through its own points: beside a cut the curve of a part may differ a little from the stroke it was |
+| T047 | "the first keeps the id of the stroke and the others get new ones" | And where they are: the first part is the stroke on its line of the file, and each further part is a line added at the end of the file, with the place in the order of its stroke. A stroke that is cut in its middle is so one changed line and one added line, and it lies where it lay among the other objects |
+| T048 | "in `scribbles/tools-view.ts`" | The ways and how large the circle is are in `tools-ways.ts`, the gesture and the circle in `tools-view.tsx`, the sheet of the Properties in `tools-view.ts`, and the two drawings of the ways in `src/common/icons.ts` |
+| T048 | "the area eraser shows as a circle of its size under the pointer" | Both erasers do: the stroke eraser as the smallest circle, 8 pixels, which is what it reaches. The pointer itself is not shown over the surface with an eraser |
+| T048 | "what one drag removed is one command" | A drag is kept as the stretches it was dragged at each size, and the document is written once from them when it is let go; meanwhile the page shows what is left, worked out for the newest stretch alone. A drag that took nothing is no command, and Escape gives a drag up |
+| T049 | "both over a shape, a line and a text, which stay" | In a browser over a shape and a line: a text cannot be made in the page before phase 7, and a document with one is not drawn until then. That a label and a memo stay is held in Node (`test/unit/scribbles-operations.test.ts`), and the walk of phase 7 goes over one |
+| T049 | "through its middle, which leaves two, at the smallest and the largest size" | And one drag that cuts one stroke in two places with another size in between, which leaves three; a stroke that is wholly under the circle; a click and a drag beside every stroke; and a drag given up with Escape. The walk of the erasers is a file of its own, `test/e2e/scribbles-erasers-walk.mjs` |
