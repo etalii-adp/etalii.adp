@@ -78,12 +78,14 @@ node test/e2e/scribbles.mjs "text"
 ## 5. A large document (SC-005)
 
 ```powershell
+node test/unit/run.mjs scribbles-large
 node test/unit/run.mjs real-scribbles
 node test/e2e/scribbles.mjs "large"
 ```
 
 - The first makes a document of five thousand objects with two hundred thousand points, reads it, changes one object, reads it again and writes it, and holds each to its limit; it prints the times.
-- The second opens that document on a clone, draws a stroke and moves a selection of a hundred objects, and holds that the stroke follows the pointer, that the page goes on answering while it does, and that the stroke is in the file within a second.
+- The second does the same through the program on a real folder: one added stroke is in the file within a second.
+- The third opens that document on a clone, draws a stroke and moves a selection of a hundred objects, and holds that the stroke follows the pointer, that the page goes on answering while it does, and that the stroke is in the file within a second.
 
 ## 6. A primitive by its description alone (SC-006)
 

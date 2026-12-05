@@ -41,7 +41,7 @@ objects:
   - { id: 8hd2nq0c5t, type: shape, order: 2, x: 360, y: 52, width: 96, height: 112, primitive: flowchart/database, size: 3, dash: dashed, colour: teal }
   - { id: w4r7j1zb9e, type: line, order: 3, route: rounded, from: { object: k3x9p2aq7m, anchor: right, x: 240, y: 100 }, to: { object: 8hd2nq0c5t, anchor: left, x: 360, y: 108 }, begin: dot, end: arrow, colour: green }
   - { id: p0f6y3ua2s, type: stroke, order: 4, x: 92, y: 150, width: 131.5, height: 9.2, pen: marker, colour: yellow, points: [0, 4.1, 22.5, 0, 61, 9.2, 98.4, 2, 131.5, 5.5] }
-  - { id: c5m8v1xk4g, type: text, order: 5, x: 300, y: 190, form: label, text: "every 15 minutes", font: hand, textSize: 20 }
+  - { id: c5m8v1xk4g, type: text, order: 5, x: 300, y: 190, text: "every 15 minutes", font: hand, textSize: 20 }
 ```
 
 ## 3. What every object has
