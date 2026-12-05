@@ -57,7 +57,7 @@ children:
 | `account.email` | What the user signs in with. **MUST** be an email address, and **MUST** differ from that of every other user under `users/`, whatever its case |
 | `account.state` | `active` or `locked` |
 | `account.created` | When the account was made, as a time in UTC |
-| `settings` | The user's settings that belong to no project, by the names the Identity service has for them; written when one is set |
+| `settings` | The user's settings that belong to no project, by the names the Identity service has for them; written when one is set, with the settings that say something and no other |
 
 The `id` is the account's id. The file **MUST NOT** hold a password, anything made of one, a sign-in, a token or a key; a key the schema does not know is an error, as in every `.adp`.
 
@@ -113,6 +113,7 @@ Each is a row of the Problems that names the file, and the element cannot be cha
 | A repository file with both or neither of `folder` and `outside` | "A repository is in a folder of its workspace, or outside the data folder." |
 | A repository file whose folder is gone | "The folder … of this repository is gone." |
 | A user under `users/` whose id no account has | A warning: "… cannot sign in until a password is set." |
+| An account whose user folder is gone | "The folder of the user … (…) is gone.", said of `users/.adp` |
 
 ## 8. Merging
 
