@@ -213,3 +213,47 @@ The tasks are corrected in the pull request of phase 3; none of this changes wha
 | T030 | In `titlebar.ts` and `keys.ts` | And `ide/edits.ts` (new): what the document that shows takes of the commands, which the tool says while it is drawn and the document area clears with every other document. What was copied is `copied` in `src/storage/local.ts`. The keys of the order are `Ctrl+Shift+Up`, `Ctrl+Up`, `Ctrl+Down` and `Ctrl+Shift+Down` |
 | T031 | "still so after a restart" | On a clone the program is stopped and started again; in the showcase the page is loaded again. It also moves a selection of a hundred objects on the large drawing (section 1.4, SC-005) and selects in a document that cannot be changed |
 | T032 | The README | And the Toolbox says how Select is worked with (section 10) |
+
+## 12. What the tests of phase 4 found
+
+| Found | Where | What was done |
+| --- | --- | --- |
+| The lines of an arc, which a click on a shape with no fill is measured to, ended at a place with its two numbers taken for each other in a box that is not square | `src/tools/adp/knowledge-scribbles/tools-primitive.ts` | The numbers of an arc are scaled each by its own side. `test/unit/scribbles-primitives.test.ts`, on a box of 60 by 200, which failed first |
+| The first object of a document that has none adds two lines to its file: the heading `objects:` and the object | `test/e2e/scribbles-shapes-walk.mjs` | The check of "one added line" on a clone allows the heading with the first object, and holds every later one to one line |
+| The test that holds which files a tool's folder has named none of the eight of the primitives | `test/unit/tools.test.ts` | They are named there, with what they are |
+| The tests that used a shape as "what the tool does not draw yet" no longer had one | `test/unit/reads.test.ts`, `test/unit/real-scribbles.test.ts`, `test/e2e/scribbles.mjs` | They use a connection line, which waits for phase 5, and a shape of a primitive nobody has is a case of its own |
+
+Every rule was seen failing with its change taken out, for the reason it names. In Node: a shape that is not divided by the zoom; one placed by its corner; a fill that `setLook` does not take, and "none" that it does not; a shape that is not over all others; a shape with no fill that is clicked within its box, and a form filled with its line that is not; a form that takes the fill whatever its primitive says; a line that is scaled with the shape; and a shape of a primitive nobody has that is read. In a browser: a search that finds everything; a shape dropped beside where it was let go, and one that is larger at another zoom; a shape that is not selected afterwards; an entry without its drawing; a click within a shape with no fill that selects it; the row "Fill" and the field "Fill value" that change nothing; and a sheet that does not name the primitive.
+
+## 13. How a person who is new starts, after phase 4
+
+Walked in a browser, in the showcase and on a clone (`test/e2e/scribbles-shapes-walk.mjs`, steps "primitive").
+
+| Step | What a person meets |
+| --- | --- |
+| Finding a shape | Under the pens the Toolbox shows six groups with 48 primitives, each with a small drawing of itself and its name, and over them a field "Search shapes". Typing "arrow" leaves the arrows; a word nothing is called says so: Nothing here is called "zzz" |
+| Adding one | Dragging an entry shows it under the pointer, and the shape is where it is let go; a double click puts it in the middle of what is in sight. It is the same size on the screen at every zoom, so it is never a dot or larger than the window |
+| What happens next | The shape is selected and Select is chosen, so a drag within its frame moves it, a handle scales it and the round handle turns it, as section 10 has it |
+| Its look | The Properties are titled "Shape" with the name of the primitive, and have the stroke type, the size and the colour of its line, and "Fill": "No fill", the twelve of the palette, and a field for any other colour |
+| A mistake | Undo takes back "Add shape", and each change of the shape |
+| A document that cannot be changed | The primitives are shown and none can be dragged or added |
+
+No error, question or setting is on the way. Three things a person has to know:
+
+- **A shape with no fill is clicked on its line.** A shape that was just dropped is selected, so its frame is there to drag by; once something else is selected, a click within an unfilled shape reaches what lies in it, or the surface, as the research decided. A person who expects to pick a rectangle up by its middle finds nothing happening. Nothing on the page says so.
+- **How an entry is added is said at the end of the list and where the pointer rests on an entry**, and the list of a Scribbles document is long. The drawing and the drag are what a person tries first, and both work.
+- **The fill and the line are in the Properties, behind the Toolbox.** It is the hurdle of sections 7 and 10, and with shapes it is met at once: a shape is dropped from the Toolbox and filled in the Properties, and the next shape is in the Toolbox again. Peter answered the choice of 5 December 2026 with "Other" and asked what it is needed for; it is put to him again with that, and nothing of the layout changes until he says which.
+
+## 14. Where phase 4 differs from its tasks as they were written
+
+The tasks are corrected in the pull request of phase 4; none of this changes what the specification asks for.
+
+| Task | As written | As built, and why |
+| --- | --- | --- |
+| T033 | `tools-primitives.ts` says what a primitive is and joins the groups | What a primitive is, is `tools-primitive.ts` (new): the list imports the file of every group, and the file of a group needs what a primitive is, so the two would import each other. `tools-primitives.ts` joins the groups and gives everything of `tools-primitive.ts` on. A group of its own is its id and name there and one line in the list |
+| T034 | "with its line kept at the shape's width at every size" (research R10: `vector-effect: non-scaling-stroke`) | The forms are stretched to the box of the shape by their numbers (`stretched`), and no transform scales them: the line is the width of the shape at every size, and it scales with the zoom as every line of the drawing does, which `non-scaling-stroke` would not. While a selection is scaled it is drawn through one transform (research R4), so the line of a shape shows scaled until it is let go |
+| T034 | "a shape is hit by its box, with its forms where it has no fill" | With no fill a shape is under a place where a line of its forms is, as wide as it is drawn, or within a form that is filled with the line colour (`outlined`, `onForms`); curves are measured as short lines |
+| T035 | `addShape` adds a shape "and selected" | The operation answers the ids it added (`Added`), and the tool selects them, as it does for what is pasted: what is selected is of the window. A shape that is dropped says nothing of its look, so it is in ink with no fill until it is given one, and the history calls it "Add shape" |
+| T036 | "the Toolbox's search finds one by its name" | The Toolbox had no search. Whatever draws the document area asks for one with what it offers (`search` of an offer), and Scribbles does; no other tool does, so the Toolbox of every other document is as it was. An entry brings its drawing the same way (`drawing`) |
+| T037 | "connected at its anchor points once phase 5 has them" | The test holds that the primitive has an anchor on each side; that a line attaches to them is held in phase 5 |
+| T038 | "a primitive of every group dragged" | And one added while the surface shows at another zoom, a click within and on the line of a shape with no fill, a fill by its value and a value that is no colour, a document that cannot be changed, and on a clone a shape written by hand |
