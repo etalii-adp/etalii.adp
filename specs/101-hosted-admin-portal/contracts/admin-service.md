@@ -19,7 +19,7 @@ node adp-workspace.mjs [folder] [--root <folder>] [--port <number>] [--admin-por
     Stop with Ctrl+C
   ```
 
-  and opens `admin/#code=<start code>`.
+  and opens `admin/#code=<start code>`. Started on a project, it says that project in a `Project` line under `Set up`, as it does under `Open` once set up.
 - Set up, it writes `Open` with the user portal's address, `Admin` with the administration portal's, the project and the start code, and opens the user portal as today.
 - A password, a sign-in and a file's content are never written to its output.
 
@@ -36,16 +36,13 @@ Both listen on `127.0.0.1` alone, answer a request only for their own host, and 
 
 ## 3. The Admin service
 
-A call before the administrator signed in is answered only for `Read`, `SetUp`, `SignIn` and `SetPassword`.
+The administrator signs in, signs out and sets a new password through the Identity service of the storage contract, as a user does at the user portal, answered here by the administrator's own account and by nothing of a user's: `Identity.SignIn` takes the administrator's name where a user's takes an email, `Identity.ResetPassword` takes the start code, and `Identity.CreateAccount` is refused with `not-offered`. A call before the administrator signed in is answered only for `Admin.Read`, `Admin.SetUp`, `Identity.Read`, `Identity.SignIn` and `Identity.ResetPassword`.
 
 | Call | Asks | Answers | Refused |
 | --- | --- | --- | --- |
-| `Read` | | `state` (`set-up`, `folder`, `signed-out` or `signed-in`), the folder that is offered, the administrator's name and the data folder once signed in, the user portal's address | |
+| `Read` | | `state` (`set-up`, `folder` or `ready`), the user portal's address, and, to the administrator once signed in or while the portal is not set up, the folder that is offered; signed in, the data folder and why a chosen folder cannot be used | |
 | `SetUp` | name, password, start code, folder | a sign-in | `code` (wrong or no start code), `incomplete`, `folder` with why in words, `done` where it is set up already |
 | `ChooseFolder` | start code, folder | | as `SetUp`; only in the state `folder` |
-| `SignIn` | name, password, keep | a sign-in | `wrong`, after the waits of a user's sign-in |
-| `SignOut` | | | |
-| `SetPassword` | name, password, start code | | `code`, `wrong`, `incomplete` |
 | `ReadUsers` | | per user id: last sign-in, open sign-ins, workspaces, repositories | |
 | `AddUser` | name, email, password | the new item's id | `incomplete`, `taken` |
 | `SetAccount` | user id, and any of name, email, state | | `taken`, `unknown` |
