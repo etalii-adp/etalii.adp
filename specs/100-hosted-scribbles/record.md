@@ -38,6 +38,21 @@ An object whose line did not change is the same object after a read, which the t
 
 **The history keeps the document once in memory and once on disk for every step**, as it does for every file: 144 MB each for fifty strokes on this document, and in proportion for a smaller one (a drawing of two hundred objects is about 100 kB, and fifty steps of it 5 MB). That is the program's history as spec 096 built it, and nothing of it was changed here.
 
+### 1.3 In a browser, on a clone (T023)
+
+`node test/e2e/scribbles.mjs "large:"`. The same document is a file of a clone that the program has open, and a stroke of sixty places is drawn on it with a mouse in a browser.
+
+| What | Measured | The limit the test holds |
+| --- | --- | --- |
+| The drawing opened and drawn, from the double click | 750 ms | none |
+| A place the pointer came to shows in the line that is being drawn (the slowest of sixty) | 41 ms | 250 ms |
+| The longest time the page drew no frame while the stroke was drawn | 17 ms | 400 ms |
+| The stroke is one added line of the file, from the moment it was let go | 193 ms | 1,000 ms |
+| The document holds the stroke and nothing waits to be written | 330 ms | none |
+| The longest time the page drew no frame after the stroke was let go | 100 ms | none |
+
+**A stroke follows the pointer on the large document**, because the line that is being drawn is one path the gesture writes to and nothing else is drawn again meanwhile (research R18); the five thousand strokes are drawn again only where their object is another one.
+
 ## 2. What the measurements and the tests on disk found
 
 Each was found by a test that was written first and seen failing, and each is held by that test now.
@@ -73,7 +88,7 @@ Walked in a browser, in the showcase and on a clone (`test/e2e/run.mjs`, `test/e
 | Looking around | The wheel, the bar, a drag and two fingers do what they do on the canvas of a level, and the surface is where it was left when the person comes back |
 | A drawing somebody else made | A file of a clone opens as its drawing, with everything in sight. One that cannot be read says why in the Problems, in words, and opens as text from its row |
 
-**One hurdle, which is the plan's and ends with phase 2**: after phase 1 a person can add a Scribbles document and cannot draw on it yet. A drag on the empty surface moves it, which shows nothing, and no pen is offered. Nothing says so on the page. Phase 2 (pull request B) brings the pens, and with them the first thing a person does on a new document works.
+**One hurdle, which is the plan's and ended with phase 2** (section 7): after phase 1 a person can add a Scribbles document and cannot draw on it yet. A drag on the empty surface moves it, which shows nothing, and no pen is offered. Nothing says so on the page. Phase 2 (pull request B) brings the pens, and with them the first thing a person does on a new document works.
 
 ## 5. Where phase 1 differs from its tasks as they were written
 
@@ -90,3 +105,48 @@ The tasks are corrected in the pull request of phase 1; none of this changes wha
 | T012 | Space held pans | With the pen of T019: only a way that draws needs it, and in phase 1 every drag on the surface pans |
 | T013 | "A file written by hand" in the showcase's walk | On a clone. In the showcase the text of a tool's document is not typed in, so a hand-written drawing is seen there with the examples of T056 |
 | T013, T017 | `tools-geometry.ts` new in phase 2 | New in phase 1, with what drawing a stroke needs; phase 2 adds to it |
+
+## 6. What the tests of phase 2 found
+
+Each was found by a test that was written first and seen failing, and each is held by that test now.
+
+| Found | Where | What was done |
+| --- | --- | --- |
+| The curve through the places that Ramer, Douglas and Peucker keep cuts every corner: a stroke that turned sharply was drawn rounder than the pointer went, by more than the tolerance it was simplified with, so it did not stay as it was drawn (FR-011) | `src/tools/adp/knowledge-scribbles/tools-geometry.ts` | `traced` keeps, beside those places, one before and one after each turn the curve would leave by more than the tolerance, near enough to it that the curve passes within the tolerance. A line that turns gently keeps no more places than before. `test/unit/scribbles-geometry.test.ts` holds the curve to twice the tolerance of the pointer's line, and a gentle line to the places it had |
+| The box of a brush stroke reckoned with its size, and not with the widest it is drawn: a click on the edge of a wide part of it marked nothing | `src/tools/adp/knowledge-scribbles/tools-geometry.ts` | The reach of a brush is its size times its widest width. `test/unit/scribbles-geometry.test.ts`, the stroke under a place |
+| A highlighter drawn after strokes at 1 and 2 was put at -1 and not at 0: the place in the order was reckoned from 0 and not from the lowest there is | `src/tools/adp/knowledge-scribbles/tools-operations.ts` | The lowest there is and one less, the highest and one more, and 1 or -1 in a drawing without objects. `test/unit/scribbles-operations.test.ts` |
+| A drawing that was opened brought the Properties up, with the sheet of the pen, in the place of whatever showed there: the Problems went out of sight the moment a drawing that had been repaired from them was a drawing again | `src/ide/open.ts`, `src/tools/adp/knowledge-scribbles/tools-view.ts` | A sheet nobody clicked for leaves the tool windows as they are (`inspect`, `asked`). `test/e2e/scribbles.mjs`, "cannot be read", which failed at its second file |
+| A page that was opened after the program was started again, or as a second window, stood at the sign-in in the tests: the person of a test is signed in for the tab alone | `test/e2e/scribbles.mjs` | The tests that open a second page sign the person in for the browser (`keep`). Nothing of the concept changed |
+
+Seen failing on the change taken out, each for the reason it names: the line that is being drawn not written (`large`), the stroke not written (`first stroke`), the chosen way not marked (`ways`), another name for the command (`draw`, by what the history says), a stroke not ended when the window loses the focus and when the document is left (`unfinished`), and a highlighter put over everything (`real-scribbles.test.ts`).
+
+## 7. How a person who is new starts, after phase 2
+
+Walked in a browser, in the showcase and on a clone (`test/e2e/run.mjs`, `test/e2e/scribbles.mjs`, steps "first stroke", "ways" and "draw").
+
+| Step | What a person meets |
+| --- | --- |
+| The first stroke | Three actions, which the walk counts: a double click on "Scribbles" in the Toolbox, a double click on the new document, a drag. The document opens with the pen chosen and the pointer as a cross, so the drag draws. No error, no question, no setting; on a clone the stroke is one line of the new file within a second |
+| Another pen | The Toolbox names Select and the five pens with their icons, and marks the one that is chosen. A click chooses, as do Enter and Space, and `V` and `P` on the surface |
+| What a pen draws with | The Properties show the chosen pen with its stroke type, its size and its colour, the twelve of the palette as swatches and a field for any other colour. A value that is no colour says how one is written |
+| Changing a stroke afterwards | With Select a click marks a stroke, and the Properties change its pen type, stroke type, size and colour |
+| Moving about while drawing | The wheel and the bar zoom as before; Space held, or the middle button, moves the surface; two fingers zoom and move it and draw nothing |
+| A mistake | Undo takes back one stroke or one changed look, and the history says which: "Undid: Draw stroke" |
+| A document that cannot be changed | No way to work is offered, the Toolbox says why ("Read-only on disk"), and a drag moves the surface |
+
+**SC-001 is met with three actions**: add, open, drag. The quickstart and the task named "gives it a name" as the second; a new document is not opened by adding it, so the second action is the double click that opens it, and a name is not needed to draw. Both are corrected.
+
+**One hurdle is left, and it is put to Peter as a choice** (5 December 2026): the Toolbox and the Properties are tool windows of one dock, so one of them shows at a time. A person who adds the document from the Toolbox draws at once and sees the pens, and has to bring the Properties up to choose a colour; a person who has the Properties up sees what the pen draws with, and has to bring the Toolbox up to choose a marker. The keys cover Select, the pen and the size. It is the concept's layout and not this tool's, and every tool that uses both tool windows has it.
+
+## 8. Where phase 2 differs from its tasks as they were written
+
+The tasks are corrected in the pull request of phase 2; none of this changes what the specification asks for.
+
+| Task | As written | As built, and why |
+| --- | --- | --- |
+| T017 | The points simplified, the box, the width of a brush | And `traced`, which keeps a stroke as it was drawn (section 6), and `under`, the stroke that lies under a place, which the click of T020 needs |
+| T019 | The gesture in `tools-view.ts`; a read-only document says why in the status bar | The gesture is in `tools-view.tsx`, where the surface is, and `tools-view.ts` writes the document. A read-only document says why in the Toolbox, as every tool does, and offers no way to work there; the status bar says nothing of a tool |
+| T020 | The sheet in `hosted/src/ide/properties.ts` | The Properties get one control, a palette of swatches, and the tool says its sheet as every tool does (`tools-view.ts`). The ways and what a window has chosen are `tools-ways.ts`, a file of their own, so that they are tested without a page |
+| T020, T022 | The look of a stroke changed afterwards, with selecting in phase 3 | A click with Select marks one stroke, with a frame around it, and its sheet changes its look. Phase 3 adds the frame with handles, several at once, moving and erasing |
+| T021 | In `real-scribbles.test.ts` | There for the program's history, a second window and a line a terminal adds; by their keys, in the Edit menu, in the showcase's history and for a stroke that is left while it is drawn, in the walk (`scribbles-walk.mjs`, steps "draw" and "unfinished"), where a browser is |
+| T022 | "names it and drags" | "opens it and drags" (section 7) |

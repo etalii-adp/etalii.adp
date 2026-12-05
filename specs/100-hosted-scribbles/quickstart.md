@@ -20,7 +20,7 @@ node test/e2e/run.mjs "scribbles: first stroke"
 node test/e2e/scribbles.mjs "first stroke"
 ```
 
-- Each opens a level, adds "Scribbles" from the Toolbox, gives it a name and drags once over the surface: three actions, counted by the test, with no error in the page, no question and no setting on the way. The first does it in the showcase, the second in a real workspace on a clone.
+- Each opens a level, adds "Scribbles" from the Toolbox, opens it and drags once over the surface: three actions, counted by the test, with no error in the page, no question and no setting on the way. The first does it in the showcase, the second in a real workspace on a clone.
 
 By hand: `npm run workspace -- examples/atlas-platform`, sign in as the readme's "Login" row says, open the Toolbox on a level, double-click "Scribbles", type a name and drag over the surface.
 
