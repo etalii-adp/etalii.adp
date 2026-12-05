@@ -59,11 +59,11 @@
 
 ## Phase 3: Beside the showcase, and the record (pull request C)
 
-- [ ] T025 [US1] `hosted/test/e2e/maps-same.mjs` (new, in `npm run test:workspace`): each of the ten map and GeoJSON documents of the examples (one in Smart Charging Strategy, nine in Atlas Platform) is opened in the showcase and in a real workspace on a clone, with the tiles of the map answered by the test in both, and what the document area draws is compared element for element; it names each document and fails on a difference [FR-002, FR-013, SC-001]
-- [ ] T026 [US4] `hosted/test/e2e/maps.mjs`, "from outside": a map's file is changed ten times as a terminal changes it and the open map is timed, within two seconds in at least nine and never more than five; a file broken on disk is in the Problems within two seconds [FR-010, SC-004, SC-005]
-- [ ] T027 [P] [US2] `hosted/test/unit/real-tools.test.ts`: a mind map of three thousand branches is read, changed and written, and a call that reads the hierarchy is answered while it is; the times are written into the record [FR-007]
-- [ ] T028 `specs/097-hosted-map-documents/record.md`: every requirement and success criterion traced to the files and the tests that show it, with two traces read back to their files; the scenarios of [quickstart.md](quickstart.md) run on Linux and once on Windows on Peter's computer, with the results as they were [SC-006]
-- [ ] T029 `hosted/README.md`: the new test and the timings; the status of the specification; `python .github/scripts/thinkrail-specs.py`; run the checks; open pull request C and ask Peter to try the three kinds of document on his clone [FR-013, SC-006]
+- [x] T025 [US1] `hosted/test/e2e/maps-same.mjs` (new, in `npm run test:workspace`): each of the ten map and GeoJSON documents of the examples (one in Smart Charging Strategy, nine in Atlas Platform) is opened in the showcase and in a real workspace on a clone, with the tiles of the map answered by the test in both, and what the document area draws is compared element for element; it names each document and fails on a difference [FR-002, FR-013, SC-001]
+- [x] T026 [US4] `hosted/test/e2e/maps.mjs`, "from outside": a map's file is changed ten times as a terminal changes it and the open map is timed, within two seconds in at least nine and never more than five; a file broken on disk is in the Problems within two seconds [FR-010, SC-004, SC-005]
+- [x] T027 [P] [US2] `hosted/test/unit/real-tools.test.ts`: a mind map of three thousand branches is read, changed and written, and a call that reads the hierarchy is answered while it is; the times are written into the record [FR-007]
+- [x] T028 `specs/097-hosted-map-documents/record.md`: every requirement and success criterion traced to the files and the tests that show it, with two traces read back to their files; the scenarios of [quickstart.md](quickstart.md) run on Linux and once on Windows on Peter's computer, with the results as they were [SC-006]
+- [x] T029 `hosted/README.md`: the new test and the timings; the status of the specification; `python .github/scripts/thinkrail-specs.py`; run the checks; open pull request C and ask Peter to try the three kinds of document on his clone [FR-013, SC-006]
 
 ## The user stories and their tasks
 
