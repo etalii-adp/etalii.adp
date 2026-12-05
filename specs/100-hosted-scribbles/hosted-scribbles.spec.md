@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-04
 
-**Status**: Draft, for Peter's approval. No plan and no tasks are written before he approves it
+**Status**: Approved by Peter on 2026-12-05 (decision card "Approve the Scribbles specification, so that I plan and build it?", option "Approve, plus copy, paste and order"), and amended by that choice: copying, pasting and duplicating objects and which object lies over which are part of it (see [Amendments](#amendments)); see [plan.md](plan.md) and [tasks.md](tasks.md)
 
 **Input**: Peter, 2026-12-04: "create a new tool for a new .adp file document. The tool should be technically named "knowledge-scribbles", and mentioned to the user as "Scribbles". It should facilitate the following: It's a canvas, but people can draw on it. Use the default zoom/pan controls. All information is stored in the yaml file. The user should be able to draw with different pen type, stroke types and markers, be able to add a wide range of SVG based, grouped primitives from the toolbox (using drag and drop), be able to change the colors (also afterwards). Implement a wide range and make sure that you can easily extend it in the future. There are also a lot of connection lines like bezier curves, rectangular, rounded. And of course with controllable begin/end types, thickness color etc. Of course the primitives should have anchor points for the connection lines to attach to. The users should also have access to two types of eraser: stroke based and 'area' based (i.e. with an increasing size. Everything is stored as typed objects in in the yaml + as streams of vector coordinates. The user can also select, deselect of one and multiple items, and then move, rotate and/or scale them. Of course undo and redo using the existing patterns are also implemented as how users expect it. People should also be able to add texts in any form: labels, memos, font selection, size, thickness etc. Of course also editable. Create a few example files in the atlas project and atlas/smart meter examples for this that showcase all different tool capabilities, including scribbles."
 
@@ -27,6 +27,7 @@ Peter asks for a new tool that is such a surface, and this feature is that tool.
 | C9 | Undo and Redo as the concept has them | FR-036 |
 | C10 | Examples in the Atlas Platform and the Smart Charging Strategy projects that show everything the tool can do | FR-037 |
 | C11 | It works in the showcase and in a real workspace, and everything else stays as it is | FR-038 to FR-041 |
+| C12 | Copying, pasting and duplicating objects, and bringing them to the front or the back (added with the approval) | FR-042, FR-043 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -70,11 +71,11 @@ The Toolbox of a Scribbles document lists primitives in groups: basic shapes, ar
 
 ### User Story 3 - Select one or several objects, and move, rotate, scale and recolour them (Priority: P1)
 
-The person chooses Select in the Toolbox and clicks a stroke: it shows a frame with handles. They click two shapes with Shift held, and the frame is around all three. They drag the frame to move them, drag a corner to make them larger, and drag the handle above the frame to turn them. In the Properties they give all three another colour. They press Escape and nothing is selected. Holding Shift they drag a frame over half of the drawing, which selects everything it touches, and press Delete.
+The person chooses Select in the Toolbox and clicks a stroke: it shows a frame with handles. They click two shapes with Shift held, and the frame is around all three. They drag the frame to move them, drag a corner to make them larger, and drag the handle above the frame to turn them. In the Properties they give all three another colour. They press Escape and nothing is selected. They select a shape with its text, copy it and paste it twice, and send one of the copies behind a stroke. Holding Shift they drag a frame over half of the drawing, which selects everything it touches, and press Delete.
 
 **Why this priority**: a drawing that cannot be rearranged is thrown away at its first mistake. This is also where colours are changed afterwards.
 
-**Independent Test**: select one object of every type and a mix of them, by click, by Shift and click, by a frame and by Select All, and move, rotate, scale, recolour and delete each selection.
+**Independent Test**: select one object of every type and a mix of them, by click, by Shift and click, by a frame and by Select All, and move, rotate, scale, recolour, copy, paste, duplicate, reorder and delete each selection.
 
 **Acceptance Scenarios**:
 
@@ -84,6 +85,8 @@ The person chooses Select in the Toolbox and clicks a stroke: it shows a frame w
 4. **Given** a selection of one or several objects, **When** the person drags it, drags a handle of its frame, or drags its rotation handle, **Then** all of them move, scale or turn together, about the middle of the frame, and stay as they are let go.
 5. **Given** a selection, **When** the person changes a colour, a width, a stroke type or a pen type in the Properties, **Then** every selected object that has that property takes it.
 6. **Given** a selection, **When** the person presses Delete, **Then** the selected objects are removed, and a line that was attached to a removed shape keeps that end where it was, loose.
+7. **Given** a selection, **When** the person copies or cuts it and pastes, in the same document or in another Scribbles document, or duplicates it, **Then** copies of the objects are added a little beside where they were, or in the middle of what is in sight in another document, and the copies are what is selected.
+8. **Given** a selection, **When** the person brings it to the front, sends it to the back, or moves it one step forward or backward, **Then** it lies over or under the other objects accordingly, and still does after a restart.
 
 ---
 
@@ -153,6 +156,8 @@ A person who opens the Atlas Platform example or the Smart Charging Strategy exa
 - Two windows with the same document open: a change in one shows in the other, as spec 096 holds for every file.
 - A touch screen and a pen: one finger or the pen draws while a pen is chosen, and two fingers zoom and pan.
 - The light and the dark theme: a colour of the palette reads in both, and a drawing made in one is readable in the other.
+- Paste with nothing copied from a Scribbles document does nothing. A connection line that is copied without the shape an end is attached to gets that end loose, where it was; one that is copied with its shapes is attached to the copies.
+- An object that is already at the front or at the back: bringing it there again changes nothing and is no step of Undo.
 
 ## Requirements *(mandatory)*
 
@@ -217,9 +222,14 @@ A person who opens the Atlas Platform example or the Smart Charging Strategy exa
 - **FR-034** (C8): A text **MUST** be edited again in place by a double click, or by Enter while it is selected. Escape and a click elsewhere **MUST** end the editing and keep the text. A label or a memo that is left empty **MUST** be removed.
 - **FR-035** (C8): A shape and a connection line **MUST** be able to carry a text of their own, typed after a double click, that is kept with the object and moves, turns and scales with it.
 
+**Copying, and the order of objects**
+
+- **FR-042** (C12): A selection **MUST** be copied, cut and pasted by the keys a person knows for it and from the Edit menu, and duplicated in one step. What is pasted **MUST** be copies with ids of their own, of every type of object, with everything the objects have: their look, their texts, and the attachments of lines to shapes that were copied with them. Pasting **MUST** work within one document and from one Scribbles document to another, **MUST** put the copies a little beside what they are copies of, or in the middle of what is in sight where that is another document, and **MUST** leave the copies selected. Pasting again **MUST** add another set of copies, a step further.
+- **FR-043** (C12): The objects **MUST** lie over each other in an order that is kept in the file. A new object **MUST** come to the front, except a highlighter stroke, which comes behind what is there. A selection **MUST** be brought to the front, sent to the back, and moved one step forward and one step backward, from the menu of the selection and by keys, and the objects of a selection **MUST** keep their order among themselves.
+
 **Undo and Redo**
 
-- **FR-036** (C9): Every gesture **MUST** be one command and one step of Undo, as every change in the concept is: a stroke, one drag of an eraser, a primitive that is dropped, a line that is drawn, a move, a turn, a scaling, a change of look for everything that is selected, a text that was typed or edited, and a deletion. Undo and Redo **MUST** be the ones the concept has, by their keys and in the Edit menu, in the showcase and in a real workspace, and a gesture that is refused **MUST** change nothing and say why.
+- **FR-036** (C9): Every gesture **MUST** be one command and one step of Undo, as every change in the concept is: a stroke, one drag of an eraser, a primitive that is dropped, a line that is drawn, a move, a turn, a scaling, a change of look for everything that is selected, a text that was typed or edited, a paste, a cut, a duplication, a change of order, and a deletion. Undo and Redo **MUST** be the ones the concept has, by their keys and in the Edit menu, in the showcase and in a real workspace, and a gesture that is refused **MUST** change nothing and say why.
 
 **Examples**
 
@@ -235,7 +245,7 @@ A person who opens the Atlas Platform example or the Smart Charging Strategy exa
 ### Key Entities
 
 - **Scribbles document**: a document of the kind `adp/knowledge-scribbles`. An element of a level that is one file, `<name>.adp`, which holds what identifies it and every object on its surface.
-- **Object**: one thing on the surface, with an id, a type, a place, a size and a rotation. It is a stroke, a shape, a connection line or a text.
+- **Object**: one thing on the surface, with an id, a type, a place, a size, a rotation and a place in the order in which the objects lie over each other. It is a stroke, a shape, a connection line or a text.
 - **Stroke**: an object drawn by hand: a pen type, a stroke type, a width, a colour, and its path as a stream of coordinates.
 - **Primitive**: a described drawing a shape is made of: a name, a group, SVG forms and anchor points.
 - **Shape**: an object that is one primitive, with a fill, a line and, where the person typed one, a text.
@@ -250,7 +260,7 @@ A person who opens the Atlas Platform example or the Smart Charging Strategy exa
 - **SC-001**: A person who is new adds a Scribbles document from the Toolbox and has drawn a first stroke with no more than three actions, without an error, a question or a setting on the way.
 - **SC-002**: A stroke, a shape, a line and a text are each in the document's file within one second, as one added line, are still there after a restart, and git names only that file.
 - **SC-003**: Two clones that each add a stroke and a shape to one document merge with git itself without a conflict, and the document holds both, in ten of ten tries.
-- **SC-004**: Every function of FR-008 to FR-036 is made by a test in a browser, in the showcase and in a real workspace, and after each the file holds what the gesture did.
+- **SC-004**: Every function of FR-008 to FR-036, FR-042 and FR-043 is made by a test in a browser, in the showcase and in a real workspace, and after each the file holds what the gesture did.
 - **SC-005**: In a document of five thousand objects with two hundred thousand points, a stroke follows the pointer, and a selection of a hundred objects moves with it, while the IDE goes on answering.
 - **SC-006**: A primitive that is added by its description alone shows in the Toolbox, is dropped, coloured, connected at its anchor points, kept and read back, with no other change.
 - **SC-007**: A check that lists what the tool offers (every pen type, stroke type, group of primitives, route, type of end, kind of text and font) finds each in the example documents.
@@ -261,7 +271,8 @@ A person who opens the Atlas Platform example or the Smart Charging Strategy exa
 
 - Pictures on the surface, and saving a drawing as an SVG, PNG or PDF file.
 - The pressure and the tilt of a pen. A stroke is the places the pen was at; the brush takes its width from how fast it was drawn.
-- Copy, cut, paste and duplicate; groups a person makes of objects; aligning and spreading objects; a grid and snapping to it; locking an object; which object lies over which, beyond the order they were added in and the highlighter lying behind.
+- Groups a person makes of objects; aligning and spreading objects; a grid and snapping to it; locking an object.
+- Pasting what was copied outside a Scribbles document, such as a text or a picture from another program, and pasting objects into another program.
 - Different looks inside one text, such as one bold word.
 - Turning a stroke drawn by hand into a shape, and reading handwriting.
 - Two people drawing in one document at the same moment. Each sees what the other drew once it is saved, as spec 096 holds for every file.
@@ -281,3 +292,7 @@ A person who opens the Atlas Platform example or the Smart Charging Strategy exa
 - "Labels, memos, font selection, size, thickness": a label is a text that grows with what it says, a memo a text in a box, and thickness the weight of the letters.
 - "The atlas project and atlas/smart meter examples" is read as the two example projects of the concept, Atlas Platform and Smart Charging Strategy, with one of the Atlas documents about its smart meter data.
 - The numbers in the requirements (five pen types, forty primitives in six groups, twelve colours, seven types of end, five fonts, one second, five thousand objects) are proposals that say what "a wide range" and "a lot" are held to; nothing has been measured yet.
+
+## Amendments
+
+- **2026-12-05, Peter, on the approval card** ("Approve the Scribbles specification, so that I plan and build it?"): he chose "Approve, plus copy, paste and order", whose text was "As written, and also copy, paste, duplicate and bringing objects to the front or back, which I left out because you did not name them." Changed by it: C12 with FR-042 and FR-043 is added; user story 3 copies, pastes, duplicates and reorders, with its acceptance scenarios 7 and 8; two edge cases say what a paste with nothing copied and a line copied without its shape do; FR-036 names a paste, a cut, a duplication and a change of order as steps of Undo; SC-004 covers the two new requirements; an object has a place in the order; and "Out of Scope" no longer lists copying and the order of objects. Cut is read as part of copy and paste, since it is a copy and a deletion. Pasting what was copied outside a Scribbles document stays out of scope, and is said so.
