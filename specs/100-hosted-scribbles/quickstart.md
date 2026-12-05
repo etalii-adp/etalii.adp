@@ -48,7 +48,7 @@ git diff
 npm run test:merge
 ```
 
-- Beside the levels and the table of the specs before it, it makes two clones that each add a stroke and a shape to one Scribbles document, merges one into the other with git itself ten times, and reads the document: no conflict, and all four objects are there. Two clones that each move the same shape give the error that names the object.
+- Beside the levels and the table of the specs before it, it makes two clones that each add a stroke and a shape to one Scribbles document, merges one into the other with git itself ten times, and reads the document: no conflict, and all four objects are there. Two clones that each move the same object give the error that names the object and both lines.
 
 ## 4. Every function, in the showcase and on a clone (SC-004)
 
