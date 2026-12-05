@@ -84,9 +84,9 @@
 
 ## Phase 7: The record (pull request G)
 
-- [ ] T055 `hosted/test/e2e/table-look.mjs` on the finished table, on the same data and view as its record: the fonts, colours, spacing, tags and tabs are unchanged, and the unit test of T026 finds no colour value and no font name in the table's styles [FR-028, SC-005]
-- [ ] T056 `specs/098-hosted-knowledge-designer/record.md`: every requirement and success criterion traced to the files and the tests that show it, with two traces read back to their files; the scenarios of [quickstart.md](quickstart.md) run on Linux and once on Windows on Peter's computer, with the results as they were; and how a person who is new starts with a table, from a new table in the Toolbox to its first property, row and view, with every error or hurdle met written down and none left [SC-004, SC-007]
-- [ ] T057 `hosted/README.md` and `hosted/kinds.md`: the table's functions and the tests; the status of the specification; `python .github/scripts/thinkrail-specs.py`; run the checks; open pull request G and ask Peter to try the table on his clone [FR-031, SC-007]
+- [x] T055 `hosted/test/e2e/table-look.mjs` on the finished table, on the same data and view as its record: the fonts, colours, spacing, tags and tabs are unchanged, and the unit test of T026 finds no colour value and no font name in the table's styles [FR-028, SC-005]
+- [x] T056 `specs/098-hosted-knowledge-designer/record.md`: every requirement and success criterion traced to the files and the tests that show it, with two traces read back to their files; the scenarios of [quickstart.md](quickstart.md) run on Linux and once on Windows on Peter's computer, with the results as they were; and how a person who is new starts with a table, from a new table in the Toolbox to its first property, row and view, with every error or hurdle met written down and none left [SC-004, SC-007]
+- [x] T057 `hosted/README.md` and `hosted/kinds.md`: the table's functions and the tests; the status of the specification; `python .github/scripts/thinkrail-specs.py`; run the checks; open pull request G and ask Peter to try the table on his clone [FR-031, SC-007]
 
 ## The user stories and their tasks
 
