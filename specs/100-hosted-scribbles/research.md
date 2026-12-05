@@ -148,5 +148,5 @@ What had to be found out before the plan could be written, each with what was de
 ## R22. How it is tested
 
 - **Decision**: tests first, each seen failing before what it tests is built, and a test written for a bug seen failing against that bug. In Node: the file against its contract (byte for byte, every refused file with its error, what a merge leaves), the geometry, the routes, the operations and the primitives. In a browser: one walk of gestures, `test/e2e/scribbles-walk.mjs`, that the showcase's test and the clone's test both run, so that every function is made in both (SC-004) by the same steps; after each gesture on a clone the file is read and git is asked. The merge test of spec 096 gets a drawing that two clones each add to, ten times.
-- **A new person** (SC-001): the walk begins as one would: the Toolbox, "Scribbles", a name, a drag. It counts the actions and holds that no error, question or setting is met on the way.
+- **A new person** (SC-001): the walk begins as one would: the Toolbox, "Scribbles", a double click that opens it, a drag. It counts the actions and holds that no error, question or setting is met on the way.
 - **On Windows**: the quickstart's commands are run once on Peter's computer in step 8 and written into the record (SC-009).
