@@ -22,6 +22,7 @@ node adp-workspace.mjs [folder] [--root <folder>] [--port <number>] [--admin-por
   and opens `admin/#code=<start code>`. Started on a project, it says that project in a `Project` line under `Set up`, as it does under `Open` once set up.
 - Set up, it writes `Open` with the user portal's address, `Admin` with the administration portal's, the project and the start code, and opens the user portal as today.
 - A password, a sign-in and a file's content are never written to its output.
+- The one commit the program makes by itself is "Set up the data folder", of the files it wrote when the data folder was made and of what the computer had before, in the administrator's name: `git -c user.name=<name> -c user.email=<name>@administration.invalid -c commit.gpgsign=false commit --quiet -F <file> --only -- <paths>`, a row of the program's table of git like every other. Every later change of the data folder is committed by the administrator in the administration portal.
 
 ## 2. Listening
 
