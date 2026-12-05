@@ -8,8 +8,9 @@
 # The grammar job builds ATD's grammar in strict LALR(1) mode, lints it, runs the keyword probe and compares the files it
 # generates; the descriptions job checks every tool description with the desktop host's `atd` (spec 035, FR-100).
 # The file-names job refuses a tracked path that Windows cannot check out.
-# The hosted-experiment job checks the types of the hosted experiment (hosts/_experiments/hosted) and builds its pages, as
-# the deploy workflow of etalii.adp.site does before it publishes them, and then runs its unit tests and its browser tests.
+# The hosted-experiment jobs check the types of the hosted experiment (hosts/_experiments/hosted) and build its pages, as
+# the deploy workflow of etalii.adp.site does before it publishes them, and then run its unit tests and its browser tests,
+# in five parts at once.
 # The hosted-large job opens a folder with ten thousand files, in a repository with ten thousand commits, in the hosted
 # experiment's program (spec 096, SC-013); on a pull request it runs when the program, what it reads a project with, the
 # Explorer, the log or the test itself changed.
@@ -154,9 +155,29 @@ jobs:
         run: python .github/scripts/file-names-check.py
 
   # The hosted experiment is published by etalii.adp.site's deploy workflow, which runs this same check and build; a
-  # type error or a circle of imports is refused here, before develop has it.
+  # type error or a circle of imports is refused here, before develop has it. Its tests are what npm test runs, cut
+  # into five parts that run at once, each on a runner of its own: one after the other they took sixteen minutes.
   hosted-experiment:
+    name: hosted-experiment (${{ matrix.part }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # the unit tests, the merge of two clones, and the looks of the table and the web pages against their record
+          - part: unit
+            tests: npm run test:unit && npm run test:merge && npm run test:looks
+          # the tests on the program as a person starts it: the safety probe, signing in, a person's own settings and
+          # projects, the search for a password anywhere, and the first tools on a clone
+          - part: program 1
+            tests: npm run test:workspace:1
+          - part: program 2
+            tests: npm run test:workspace:2
+          # the walks of the pages on every backend, and the rest of test/e2e/run.mjs, in two halves
+          - part: pages 1
+            tests: E2E_SHARD=1/2 node test/e2e/run.mjs
+          - part: pages 2
+            tests: E2E_SHARD=2/2 node test/e2e/run.mjs
     defaults:
       run:
         working-directory: hosts/_experiments/hosted
@@ -174,11 +195,8 @@ jobs:
         run: test -s dist-workspace/adp-workspace.mjs || { echo "dist-workspace/adp-workspace.mjs is missing"; exit 1; }
       - name: Install the browser the tests drive
         run: npx playwright install --with-deps chromium
-      # npm test runs the unit tests, the merge of two clones, the tests on the program as a person starts it (the
-      # safety probe, signing in, a person's own settings and projects, and the search for a password anywhere), and
-      # the walks of the pages on every backend.
-      - name: Run the unit tests, the tests on the program, and walk the pages on every backend
-        run: npm test
+      - name: Run the tests of this part
+        run: ${{ matrix.tests }}
 
   # A folder with ten thousand files in a repository with ten thousand commits opens with the first screen of the
   # Explorer and of the log there within two seconds (spec 096, SC-013). The repository is made by the test and is not
