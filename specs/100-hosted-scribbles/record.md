@@ -257,3 +257,55 @@ The tasks are corrected in the pull request of phase 4; none of this changes wha
 | T036 | "the Toolbox's search finds one by its name" | The Toolbox had no search. Whatever draws the document area asks for one with what it offers (`search` of an offer), and Scribbles does; no other tool does, so the Toolbox of every other document is as it was. An entry brings its drawing the same way (`drawing`) |
 | T037 | "connected at its anchor points once phase 5 has them" | The test holds that the primitive has an anchor on each side; that a line attaches to them is held in phase 5 |
 | T038 | "a primitive of every group dragged" | And one added while the surface shows at another zoom, a click within and on the line of a shape with no fill, a fill by its value and a value that is no colour, a document that cannot be changed, and on a clone a shape written by hand |
+
+## 15. What the tests of phase 5 found
+
+| Found | Where | What was done |
+| --- | --- | --- |
+| After a line was drawn the anchor points of the shape it started on stayed shown, with the pointer over the shape it ended on | `src/tools/adp/knowledge-scribbles/tools-view.tsx` | What shows after a line is let go is of the shape the pointer is over. `test/e2e/scribbles-lines-walk.mjs`, which failed first |
+| Where a selection was let go, the lines that follow it were drawn where they had been until the document said the change | `src/tools/adp/knowledge-scribbles/tools-view.tsx` | What is lifted keeps the lines that are drawn anew for as long as it is lifted. Found reading the change: the moment is one drawing of the page long, and no walk holds it |
+| With the tool windows where pull request 999 put them, the Toolbox over the Properties, a window of 1280 by 800 showed the group Draw and nothing of Connect | `src/ide/css/notes.css` | The ways are two beside each other in a Toolbox that is 240 wide or more, so both groups are in sight together, and one a row in a narrower one |
+| The walk pressed on the middle of the upper side of a selected shape to drag it, which is where the handle that scales it is | `test/e2e/scribbles-lines-walk.mjs` | The walk takes a shape beside its handles. The tool is right: a selected shape is moved by anywhere in its frame but its handles |
+| An angled line between two anchor points that face each other at one height is one straight segment | `test/e2e/scribbles-lines-walk.mjs` | The route is right: research R11 asks for at most three segments. That an angled line has corners is held between shapes that are not beside each other |
+| A line whose end or bend is dragged is not among the objects of the drawing until its file says the change: it shows as it would be, apart from them | `test/e2e/scribbles-lines-walk.mjs` | The walk reads the lines of the drawing by their id, and a line that is being changed where it shows meanwhile |
+| The tests that used a connection line as "what the tool does not draw yet" no longer had one | `test/unit/reads.test.ts`, `test/unit/real-scribbles.test.ts`, `test/e2e/scribbles.mjs` | They use a text, which waits for phase 7 |
+| The test that holds which files a tool's folder has did not name the routes | `test/unit/tools.test.ts` | `tools-routes.ts` is named there, with what it is |
+
+Every rule was seen failing with its change taken out, for the reason it names. In Node: a shape that lies under another and takes the end; a removed shape that leaves its lines attached, and a loosened end that is where it was written and not where its anchor point was; a bend on a line that is no curve; two ends at one place that are a line; an attached end that is where it was written, which also fails the primitive that no file of the tool names; and a line that is drawn up to its end whatever is at it. In a browser: lines that do not follow a shape while it is dragged; anchor points that stay shown after a line; a bend counted from the first end; ends that are never on a shape; and a line that is selected once it is drawn.
+
+## 16. How a person who is new starts, after phase 5
+
+Walked in a browser, in the showcase and on a clone, the clone in a window of 1280 by 800 (`test/e2e/scribbles-lines-walk.mjs`, steps "line").
+
+| Step | What a person meets |
+| --- | --- |
+| Finding a line | Under the group Draw the Toolbox has a group Connect with four ways, each with a small drawing of its route: Line, Curved line, Angled line and Rounded line. `L` chooses Line, and resting on it says what a drag does |
+| Drawing one | With a line chosen the anchor points of the shape under the pointer show, and the one the end would be on is filled. A drag shows the line as it would be, and letting go anywhere on a shape puts the end on its nearest anchor point; beside every shape the end is loose. Nothing is to be aimed at |
+| What happens next | The line stays chosen and nothing is selected, so the next line is drawn at once. Select, or `V`, is what a person chooses to change a line |
+| Its look | With a line chosen the Properties are titled with the way, say "Draws next", and have what is at the begin and at the end, the stroke type, the size and the colour. A line that is drawn with a line way has an arrow at its end. A selected line has the same, its route, and whether it is between two anchor points, on a shape at one end or loose at both |
+| Changing where it ends | A line that is selected alone has a handle at each end, and a curve one on its line. Dragging an end shows the anchor points again |
+| Moving a shape | Its lines follow while it is dragged, turned and scaled |
+| A mistake | Undo takes back "Draw line", "Reconnect line", "Bend line" and each change of a look |
+| A document that cannot be changed | The Toolbox says why and none of the ways can be chosen, the lines as the pens (section 7); the lines it holds are drawn |
+
+No error, question or setting is on the way. The hurdle of sections 7, 10 and 13, the Properties behind the Toolbox, is gone: Peter chose on 5 December 2026 that both show, laid out as a JetBrains IDE has its tool windows, and since pull request 999 the Toolbox is over the Properties on the right. Three things a person has to know:
+
+- **A line way stays chosen.** After a line a click on a shape starts another line and does not select the shape. The pointer is a cross and the way is marked in the Toolbox, and nothing else says so.
+- **An end on a shape is always on an anchor point.** A person who wants a line to end in the middle of a rectangle, or on a corner, gets the nearest of its four sides. A line that ends at any place ends beside every shape.
+- **A shape with no fill is clicked on its line**, as section 13 has it, and a connection line as well: on its route, with a little room beside it.
+
+## 17. Where phase 5 differs from its tasks as they were written
+
+The tasks are corrected in the pull request of phase 5; none of this changes what the specification asks for.
+
+| Task | As written | As built, and why |
+| --- | --- | --- |
+| T037 | "connected at its anchor points once phase 5 has them" | Held now, in the test of the primitive that no file of the tool names: an end let go on it is on its nearest anchor point, a line from there says so, and its route begins there after the shape is moved |
+| T041 | The anchor points, `addLine`, `setEnd`, `setRoute`, `setEnds`, `setBend`, `remove` and `paste` | And two plain functions the gesture needed, in `tools-geometry.ts`: the end a place of the surface makes (`endOn`, with `shapeAt`), and the lines that are drawn anew while a selection is moved (`drawnAnew`). The whole box of a shape takes an end, also of a shape with no fill, where a click reaches through it: a line is let go on a shape, not on its outline |
+| T042 | A line drawn "from where its ends are now" | The objects an end may be on are handed to what draws (`Among`), so the same code draws a line in the drawing, a line that shows as it would be, and a line that follows a shape that is dragged, each over the objects as they are meanwhile (`overlaid`) |
+| T043 | "the four routes as ways of the Toolbox" | In a group of their own, "Connect", under "Draw". A line that is drawn has an arrow at its end, as the look a line way starts with; the default of the file's form stays none, so a line that says nothing of its end has none |
+| T043 | "a selected line has a handle at each end" | A line that is selected alone has those, and no handles to scale or turn it: its frame would be two more handles on each end. Several lines, or a line with other objects, are framed, scaled and turned as every selection |
+| T043 | Not named | The lines on a shape follow it while it is dragged, scaled or turned, not once it is let go: they are drawn anew over the selection as it is meanwhile. The history calls the gestures "Draw line", "Reconnect line" and "Bend line" |
+| T043 | Not named | The ways of the Toolbox are two beside each other (`src/ide/css/notes.css`), for what section 15 found. Only a Scribbles document has ways |
+| T044 | "a line of every route between two shapes" | Three shapes, so that an angled and a rounded line have corners; and two lines changed at once, the look a line way draws with next, and on a clone a line written by hand. The walk of the lines is a file of its own, `test/e2e/scribbles-lines-walk.mjs` |
+| T044 | "one clone moves a shape and the other recolours a line attached to it, and the merge reads without an error" | And the merged document has both: the shape where it was moved to and the line in its colour, on that shape |
