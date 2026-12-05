@@ -574,4 +574,30 @@ The by-hand part of scenario 1 and of scenario 7 was done through a browser that
 
 ## 29. The same commands on Windows
 
-The commands of section 28 are run once on Windows on Peter's computer, in a clone at `C:\git\adp`, on the branch of the pull request of phase 8. What they printed is written here before that pull request is merged.
+Run once on 2026-12-05 on Peter's computer (Windows NT 10.0.26300, Node 26.3.0, git 2.54.0), in a worktree of its own of the clone at `C:\git\adp`, on the commit fb6b095e of the pull request of phase 8, after `npm ci` and `npm run check`, which passed. No other test or build ran meanwhile; the programs a person has open were open. Every command ended with the exit code 0, at its first run.
+
+| Scenario | Command | What it printed last |
+| --- | --- | --- |
+| 1 (SC-001) | `node test/e2e/run.mjs "scribbles: first stroke"` | "1 of 1 passed" |
+| 1 (SC-001) | `node test/e2e/scribbles.mjs "first stroke"` | "All 1 tests of the Scribbles documents of a clone in a browser passed." |
+| 2 (SC-002) | `node test/e2e/scribbles.mjs "one line"` | All 4 tests passed |
+| 3 (SC-003) | `npm run test:merge` | "10 of 10 merges of a stroke and a shape each ended without a conflict, and the drawing holds all four.", in 36 seconds |
+| 4 (SC-004) | `node test/unit/run.mjs scribbles-file` | 13 tests, 13 pass |
+| 4 (SC-004) | `node test/unit/run.mjs scribbles-geometry` | 40 tests, 40 pass |
+| 4 (SC-004) | `node test/unit/run.mjs scribbles-routes` | 10 tests, 10 pass |
+| 4 (SC-004) | `node test/unit/run.mjs scribbles-operations` | 55 tests, 55 pass |
+| 4 (SC-004) | `node test/e2e/run.mjs "scribbles"` | "13 of 13 passed", in 52 seconds |
+| 4 (SC-004) | `node test/e2e/scribbles.mjs` | All 18 tests passed, in 88 seconds |
+| 5 (SC-005) | `node test/unit/run.mjs scribbles-large` | 1 test, 1 pass |
+| 5 (SC-005) | `node test/unit/run.mjs real-scribbles` | 15 tests, 15 pass |
+| 5 (SC-005) | `node test/e2e/scribbles.mjs "large"` | All 2 tests passed |
+| 6 (SC-006) | `node test/unit/run.mjs scribbles-primitives` | 16 tests, 16 pass |
+| 7 (SC-007) | `node test/unit/run.mjs scribbles-examples` | 11 tests, 11 pass |
+| 7 (SC-007) | `node test/e2e/run.mjs "scribbles: examples"` | "1 of 1 passed" |
+| 8 (SC-008) | `node test/unit/run.mjs scribbles-colours` | 5 tests, 5 pass |
+| 8 (SC-008) | `node test/e2e/run.mjs "scribbles: themes"` | "1 of 1 passed" |
+| 9 (SC-009) | `npm test`, as one command | Exit code 0 after 24 minutes. The unit tests: 761 tests, 759 pass, none failed, and 2 are skipped on Windows by what they say themselves ("a script cannot stand in for git here" and "Windows is not watched folder by folder"). The merges: 10 of 10 for the table and for the drawing. Every file of the tests on the program ended with all of its tests passed, the 18 of Scribbles among them. The showcase: 76 of 76, and the look of the tables and of the pages |
+| 9 (SC-009) | `node test/e2e/record.mjs dist test/out/after.json` | "223 steps, 0 problems" |
+| 9 (SC-009) | `node test/e2e/diff.mjs test/golden/stable.json.br test/out/after.json 20` | "0 differences" |
+
+The commit that was run is the one before the test helper of the knowledge tables was changed (section 24, the scan of the journal); that change is to one function of `test/e2e/tables.mjs` and was run on Linux alone.
