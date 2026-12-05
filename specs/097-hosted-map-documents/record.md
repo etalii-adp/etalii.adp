@@ -6,13 +6,13 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `host
 
 `test/unit/real-tools.test.ts`, "a mind map of three thousand branches in a real folder is written, read and changed, each within its limit, a changed branch is its line of the file, and a call that reads the hierarchy is answered meanwhile". The map has thirty branches under its topic, nine under each of those and ten under each of those, and is a file of 220 kB. It is handed to the storage whole, read by a second window that did not have it, and changed in one branch twenty times, each time another branch; a call that reads the hierarchy is made beside the write of the whole map, beside the read of the second window and beside the first change.
 
-| What | Linux, a cloud container | Limit of the test |
-| --- | --- | --- |
-| Written whole | 60 ms | 2000 ms |
-| Read by a second window | 6 ms | 2000 ms |
-| One renamed branch written, the median of twenty | 49 ms | 500 ms |
-| The slowest of the twenty | 68 ms | 1000 ms |
-| A call that reads the hierarchy meanwhile, the slowest of three | 2 ms | 1000 ms |
+| What | Linux, a cloud container | Windows, Peter's computer | Limit of the test |
+| --- | --- | --- | --- |
+| Written whole | 60 ms | 27 ms | 2000 ms |
+| Read by a second window | 6 ms | 20 ms | 2000 ms |
+| One renamed branch written, the median of twenty | 49 ms | 20 ms | 500 ms |
+| The slowest of the twenty | 68 ms | 27 ms | 1000 ms |
+| A call that reads the hierarchy meanwhile, the slowest of three | 2 ms | 1 ms | 1000 ms |
 
 After each of the twenty changes the file has as many lines as before and one other line, the line of the branch. `git status` names the file of the map alone. The test was seen failing with a second branch renamed in the same change, which is a second line of the file.
 
@@ -105,4 +105,19 @@ Scenario 3 is part of `maps.mjs`. `npm test` was run as its four parts, one afte
 
 ## 7. The same commands on Windows
 
-The commands of section 6 are run once on Windows on Peter's computer, in a clone at `C:\git\adp`, on the branch of the pull request of phase 3. What they printed is written here before that pull request is merged.
+Run once on 2026-12-05 on Peter's computer (Windows NT 10.0.26300, Node 26.3.0, git 2.54.0), in a worktree of its own of the clone at `C:\git\adp`, on the commit 3282fbeb of the pull request of phase 3, after `npm ci` and `npm run check`, which passed. The computer did other work meanwhile: a game ran throughout, at about a third of the processor. Every command of the scenarios ended with the exit code 0 at its first run, and `npm test` as one command did not.
+
+| Scenario | Command | What it printed last |
+| --- | --- | --- |
+| 1 (SC-001) | `node test/e2e/maps-same.mjs` | "All 2 tests of the maps of the examples beside the showcase passed.", in 14 seconds |
+| 2 (SC-002, SC-003) | `node test/e2e/maps.mjs` | "All 10 tests of the maps of a clone in a browser passed.", in 72 seconds |
+| 4 (SC-004) | `node test/e2e/maps.mjs "from outside"` | All 2 tests passed. A map view: 155, 150, 150, 160, 141, 150, 151, 148, 150 and 150 ms; GeoJSON data: 116, 149, 152, 118, 148, 151, 150, 150, 115 and 152 ms; a mind map: 128, 126, 148, 126, 126, 128, 131, 152, 149 and 151 ms. Broken on disk, a map view is in the Problems after 201 ms, GeoJSON data after 202 ms and a mind map after 195 ms |
+| 4 (SC-005) | `node test/e2e/maps.mjs "cannot read"` | All 3 tests passed |
+| 2 (FR-007) | `node test/unit/run.mjs real-tools` | 11 tests, 11 pass; the times of the mind map of three thousand branches are in section 1 |
+| 5 (SC-006) | `node test/e2e/record.mjs dist test/out/after.json` | "223 steps, 0 problems" |
+| 5 (SC-006) | `node test/e2e/diff.mjs test/golden/stable.json.br test/out/after.json` | "0 differences" |
+| 5 (SC-006) | `npm test`, as one command | Exit code 1, twice, in the unit tests, so the merges, the tests on the program and the showcase's tests did not run. Of 762 unit tests 24 failed and one was cancelled in the first run, and 33 failed and two were cancelled in the second |
+
+What failed in `npm test` are tests that start git or a program on a clone, and not the same ones in each run. All but three say "Unreachable: The storage does not answer."; two ran into the 30 seconds a test has, and one says "Nothing was told within 2000 ms." None is a test of this phase: the tests of the maps on real files passed as part of the commands above, in the same hour on the same computer. Starting a git process took 726 ms during these runs, where it took between 22 and 119 ms in the runs of specification 100 on this computer earlier the same day, in which `npm test` passed as one command with the same unit tests but the one this phase adds.
+
+So on Windows every scenario of the quickstart passed by its own command, and `npm test` as a whole was not seen passing on the commit of this phase: it stopped in the unit tests on a computer that was busy. Said, and not changed: the unit tests that start git hold limits of two seconds, which a computer that is busy with other work did not keep here. The Build workflow runs `npm test` whole on Linux for the pull request.
