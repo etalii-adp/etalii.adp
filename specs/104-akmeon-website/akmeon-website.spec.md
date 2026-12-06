@@ -58,7 +58,7 @@ A visitor follows a bookmark, a search result or a link in a README to a page of
 
 1. **Given** the move is done, **When** a visitor opens an address of a moved page under `https://etalii.net/adp/`, **Then** the browser ends on the same page at akmeon.net, with its query kept.
 2. **Given** the move is done, **When** a program fetches a schema at its old address under `https://etalii.net/adp/`, **Then** it gets that schema itself, not a redirect page.
-3. **Given** the move is done, **When** a visitor opens `https://etalii.net/adp/experiment/hosting/` or `https://etalii.net/adp-notion/`, **Then** they get what they get today: Plicea's showcase and the Notion add-ons; `https://etalii.net/adp/` itself shows the principles page (User Story 5).
+3. **Given** the move is done, **When** a visitor opens `https://etalii.net/adp-notion/`, **Then** they get the Notion add-ons as today; **When** they open `https://etalii.net/adp/experiment/hosting/` or a page below it, **Then** they arrive at the same page of Plicea at `https://plicea.net/`; `https://etalii.net/adp/` itself shows the principles page (User Story 5).
 
 ---
 
@@ -154,7 +154,7 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 
 - **FR-022** *(card 2)*: Every address under `https://etalii.net/adp/` of a page that moved **MUST** end on the same page at akmeon.net (FR-010), with its query kept, including the addresses the site already redirects today.
 - **FR-023**: Every JSON Schema the site serves today under `https://etalii.net/adp/` **MUST** stay served at that address as the schema itself, not a redirect page, so a document or program that names the old address keeps working (FR-036).
-- **FR-024**: `https://etalii.net/adp/experiment/hosting/` (Plicea's showcase), `https://etalii.net/adp-notion/` (the Notion add-ons) **MUST** keep working as they do today, published by `etalii.adp.site`; the root of `https://etalii.net/` **MUST** lead to the principles page (FR-027).
+- **FR-024**: `https://etalii.net/adp-notion/` (the Notion add-ons) **MUST** keep working as it does today, published by `etalii.adp.site`; `https://etalii.net/adp/experiment/hosting/` and every page below it (Plicea's former showcase) **MUST** lead to the same page at `https://plicea.net/`, with its query and fragment; the root of `https://etalii.net/` **MUST** lead to the principles page (FR-027).
 - **FR-025**: A change that reaches the Notion add-ons or Plicea **MUST** still reach etalii.net as it does today.
 - **FR-026**: Links to pages of the documentation in the `README.md`, `CLAUDE.md` and documentation of the organization's repositories **MUST** name the akmeon.net address; a schema address is changed as FR-034 says.
 
@@ -165,7 +165,7 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 - **FR-029**: The page **MUST** say that the specialized tools (diagrams, designers and editors) are developed on `https://akmeon.net`, that they are tied together on `https://plicea.net` so that structural complexity is reduced, and that the thinking behind both is kept on `https://etalii.net/adp`; it **MUST** link both sites.
 - **FR-030**: The page **MUST** use ADP's words as the terminology defines them, **MUST NOT** refer to commits, and **MUST** read well in both colour themes and at phone width.
 - **FR-031**: The page **MUST** have one source, kept in `etalii.adp.site`, and changing its text **MUST** be a change to that one file.
-- **FR-032**: Plicea's start page **MUST** stay reachable at its own addresses (`https://plicea.net/` and `https://etalii.net/adp/experiment/hosting/`); a link that pointed to `https://etalii.net/adp/` for Plicea **MUST** be changed to one of them.
+- **FR-032**: Plicea's start page **MUST** be reached at `https://plicea.net/` (and through the forward of FR-024); a link that pointed to `https://etalii.net/adp/` or `https://etalii.net/adp/experiment/hosting/` for Plicea **MUST** be changed to `https://plicea.net/`.
 
 **The JSON Schemas**
 
@@ -200,6 +200,7 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 ## Assumptions
 
 - Card 1 (Peter, 2026-12-06): the start page, the documentation with the research articles, the catalogue and the reference move together, because they are one site with one sidebar and shared procedures.
+- Peter, 2026-12-06 22:38 UTC ("The old experimental website is still active on: https://etalii.net/adp/experiment/hosting/"): Plicea's former showcase at etalii.net is retired and forwards to plicea.net (FR-024, FR-032, amended).
 - Card 2 (Peter, 2026-12-06, "Other" and his message): the address `https://etalii.net/adp/` becomes the principles page. Read with it: the other addresses of moved pages still lead to their page on akmeon.net, so links into the documentation keep working, and the schemas, Plicea's showcase and the Notion add-ons stay at etalii.net; no full copy of the site is kept there.
 - Card 3 (Peter, 2026-12-06): "Akmeon, documenting ADP".
 - The text of the principles page is written from Peter's guidance and in his order; its wording is settled with him in the pull request that builds it.

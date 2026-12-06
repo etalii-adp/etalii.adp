@@ -160,7 +160,7 @@ A thread merges a change to Plicea into `develop` of `etalii.adp.ide.plicea`. Wi
 - The hosted experiment's source moves to `etalii.adp.ide.plicea` (Peter's card, 2026-12-06); its folder in that repository is the repository's root, unless the plan finds a reason for a subfolder.
 - The threads working on the hosted experiment when the move happens are told beforehand, so their work lands before the move or is carried over.
 - The published website runs, like the current publication, with the experiment's in-browser example data (the showcase); it has no program or accounts behind it.
-- The current publication at `https://etalii.net/adp/experiment/hosting/` and the experiment's start page at `https://etalii.net/adp/` keep their addresses; whether they later point to plicea.net is a separate decision.
+- The current publication at `https://etalii.net/adp/experiment/hosting/` and the experiment's start page at `https://etalii.net/adp/` keep their addresses; whether they later point to plicea.net is a separate decision. Decided since by spec 104 (Peter, 2026-12-06): `https://etalii.net/adp/` is ADP's principles page, and `https://etalii.net/adp/experiment/hosting/` forwards to plicea.net.
 - The rename of what the pages show to Plicea is done by its own change (thread "Create a user interface mockup") and is not part of this feature; this feature relies on it.
 - Peter does the steps only an owner can do: the DNS records at the registrar, the domain verification for the organization, and any setting a repository owner must change by hand. The plan lists them for him.
 - The repository is public, as every repository of the organization is, so GitHub Pages and its build minutes are free.
