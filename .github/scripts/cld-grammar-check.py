@@ -7,10 +7,7 @@ Usage: cld-grammar-check.py
 guide beside it, `README.md`, carries the same grammar in its `lark` block so that the guide can be handed to a model on
 its own. This checks that the two are identical, that the grammar builds with Lark's `parser="lalr"` and `strict=True`,
 and that it accepts the guide's example and every `.cld` example and fixture meant to be valid. The fixtures that hold
-deliberate mistakes for the readers to report (`findings`, `flow-unknown`) are left out, and so are the examples of the
-hosted concept (`hosts/_experiments/hosted/examples`), whose causal loop diagrams hold what the concept's own tool reads,
-which is JSON with the places of what it draws, under the same file ending (spec 096, research R18). Every failure is
-reported.
+deliberate mistakes for the readers to report (`findings`, `flow-unknown`) are left out. Every failure is reported.
 Exit code: 0 when every check holds, 1 otherwise.
 """
 
@@ -23,7 +20,6 @@ from lark import Lark
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "definitions" / "diagrams" / "causal-loop-diagram"
 REFUSED = {"findings", "flow-unknown"}
-NOT_TEXT = ROOT / "hosts" / "_experiments" / "hosted" / "examples"
 
 
 def blocks(text: str, language: str) -> list[str]:
@@ -44,8 +40,6 @@ def main() -> int:
         return 1
     samples = [(f"README.md example {i + 1}", text) for i, text in enumerate(blocks(guide, "text"))]
     for path in sorted(ROOT.glob("**/*.cld")):
-        if NOT_TEXT in path.parents:
-            continue
         if REFUSED.isdisjoint(path.relative_to(ROOT).parts) and path.stem not in REFUSED:
             samples.append((str(path.relative_to(ROOT)), path.read_text(encoding="utf-8-sig")))
     for name, text in samples:

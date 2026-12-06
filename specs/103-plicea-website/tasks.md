@@ -12,11 +12,11 @@
 
 ## Phase 1: Setup (principles and records)
 
-- [ ] T001 [P] Write the principles of the code repository in `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` at 1.0.0, from the rules in the experiment's README ("How the code is written", the storage boundary of spec 096, the tool contract of the architecture review: tool folders import only host, kit, contract), and that its specifications live in etalii.adp
-- [ ] T002 [P] Write the principles of the website repository in `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.site.md` at 1.0.0: it holds no Plicea code, builds Plicea from `etalii.adp.ide.plicea`'s `develop`, its documentation follows ADP's web documentation rules (no commits, screenshots only as illustration)
-- [ ] T003 Amend `etalii.adp/.specify/memory/constitution.md` through `/speckit-constitution` (MINOR): the preamble names Plicea, the hosted host, with its two repositories; Structure and Naming lists both principles files; Sync Impact Report updated (depends on T001, T002)
-- [ ] T004 [P] Update `etalii.adp/docs/new-repository.md`: `etalii.adp.ide.plicea.site` serves GitHub Pages with the `plicea.net` domain, so two repositories now have a Pages site
-- [ ] T005 [P] Write the standard files of `etalii.adp.ide.plicea.site/` per `etalii.adp/docs/new-repository.md`: `README.md` with the Build badge (spec 001 contract badge.md), `CLAUDE.md` (copy of eclipse's shape, website-only rule, PR-only delivery), `LICENSE` (Apache-2.0, `Copyright © Peter Vrenken 2026`), `.gitattributes` (`*.sh` LF), `.gitignore` (`.claude/settings.local.json`, `plicea/`, `site/`, `node_modules/`)
+- [x] T001 [P] Write the principles of the code repository in `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` at 1.0.0, from the rules in the experiment's README ("How the code is written", the storage boundary of spec 096, the tool contract of the architecture review: tool folders import only host, kit, contract), and that its specifications live in etalii.adp
+- [x] T002 [P] Write the principles of the website repository in `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.site.md` at 1.0.0: it holds no Plicea code, builds Plicea from `etalii.adp.ide.plicea`'s `develop`, its documentation follows ADP's web documentation rules (no commits, screenshots only as illustration)
+- [x] T003 Amend `etalii.adp/.specify/memory/constitution.md` through `/speckit-constitution` (MINOR): the preamble names Plicea, the hosted host, with its two repositories; Structure and Naming lists both principles files; Sync Impact Report updated (depends on T001, T002)
+- [x] T004 [P] Update `etalii.adp/docs/new-repository.md`: `etalii.adp.ide.plicea.site` serves GitHub Pages with the `plicea.net` domain, so two repositories now have a Pages site
+- [x] T005 [P] Write the standard files of `etalii.adp.ide.plicea.site/` per `etalii.adp/docs/new-repository.md`: `README.md` with the Build badge (spec 001 contract badge.md), `CLAUDE.md` (copy of eclipse's shape, website-only rule, PR-only delivery), `LICENSE` (Apache-2.0, `Copyright © Peter Vrenken 2026`), `.gitattributes` (`*.sh` LF), `.gitignore` (`.claude/settings.local.json`, `plicea/`, `site/`, `node_modules/`)
 
 ---
 
@@ -24,12 +24,12 @@
 
 **Purpose**: one cut-over per contracts/cut-over.md; nothing in Phase 3 on can publish before T010 has merged.
 
-- [ ] T006 Tell every thread with work on `etalii.adp/hosts/_experiments/hosted/` the cut-over time through the coordinator, and list each open PR touching that folder (cut-over steps 1 and 2)
-- [ ] T007 Wait until every listed PR has merged, or record it in `etalii.adp/specs/103-plicea-website/record.md` as "to carry", with its number and head SHA (FR-023)
-- [ ] T008 Name the cut-over commit (etalii.adp `develop` head) in `etalii.adp/specs/103-plicea-website/record.md` (data model: "Cut-over commit: SHA, time")
-- [ ] T009 Produce the moved history: fresh clone of etalii.adp at the cut-over SHA, `git filter-repo --subdirectory-filter hosts/_experiments/hosted`, check `git log --follow src/splash/splash.ts` reaches commits before the cut-over date (SC-006)
+- [x] T006 Tell every thread with work on `etalii.adp/hosts/_experiments/hosted/` the cut-over time through the coordinator, and list each open PR touching that folder (cut-over steps 1 and 2)
+- [x] T007 Wait until every listed PR has merged, or record it in `etalii.adp/specs/103-plicea-website/record.md` as "to carry", with its number and head SHA (FR-023)
+- [x] T008 Name the cut-over commit (etalii.adp `develop` head) in `etalii.adp/specs/103-plicea-website/record.md` (data model: "Cut-over commit: SHA, time")
+- [x] T009 Produce the moved history: fresh clone of etalii.adp at the cut-over SHA, `git filter-repo --subdirectory-filter hosts/_experiments/hosted`, check `git log --follow src/splash/splash.ts` reaches commits before the cut-over date (SC-006)
 - [ ] T010 Merge that history into a branch of `etalii.adp.ide.plicea/` (`--allow-unrelated-histories` if the repository has a first commit) and add in the same PR: `CLAUDE.md`, `LICENSE`, `.gitattributes` (`*.sh` LF, the experiment's own `.gitattributes` rules kept), `.gitignore`, the Build badge at the top of `README.md`, and a README note that PR numbers in older commit messages refer to etalii.adp (depends on T009)
-- [ ] T011 Write `etalii.adp.ide.plicea/.github/workflows/build.yml` per contracts/publish-workflow.md: `terminology`, the `hosted-experiment` matrix (unit, program 1, program 2, pages 1, pages 2) and `hosted-large` copied from `etalii.adp/.github/workflows/build.yml` with `working-directory` removed and `measured` paths without the `hosts/_experiments/hosted/` prefix; open the PR with T010 and merge only when every job is green (FR-019, SC-006)
+- [x] T011 Write `etalii.adp.ide.plicea/.github/workflows/build.yml` per contracts/publish-workflow.md: `terminology`, the `hosted-experiment` matrix (unit, program 1, program 2, pages 1, pages 2) and `hosted-large` copied from `etalii.adp/.github/workflows/build.yml` with `working-directory` removed and `measured` paths without the `hosts/_experiments/hosted/` prefix; open the PR with T010 and merge only when every job is green (FR-019, SC-006)
 - [ ] T012 In `etalii.adp/`, one removal PR: `hosts/_experiments/hosted/` reduced to a `README.md` naming `etalii-adp/etalii.adp.ide.plicea`; the `hosted-experiment` and `hosted-large` jobs and their comments removed from `.github/workflows/build.yml`; `NOT_TEXT` removed from `.github/scripts/cld-grammar-check.py`; links into the folder in `docs/` and `README.md` pointed at the new repository; the PR description shows `git log <cut-over SHA>..origin/develop -- hosts/_experiments/hosted` empty (FR-020, depends on T011 merged)
 - [ ] T013 In `etalii.adp.site/.github/workflows/deploy.yml`, check out `etalii-adp/etalii.adp.ide.plicea` (its `develop`, whole repository) in place of the sparse checkout of etalii.adp, with the build and copy steps' paths adjusted; after merge, start `deploy` and check `https://etalii.net/adp/experiment/hosting/` and `https://etalii.net/adp/` load (FR-022, depends on T011 merged)
 - [ ] T014 Carry each PR recorded as "to carry" in T007 into `etalii.adp.ide.plicea/` (its diff with the folder prefix removed), and tell its thread (FR-023)
@@ -44,11 +44,11 @@
 
 **Independent Test**: open `https://plicea.net/` and `http://plicea.net/` in a fresh browser; both end on the splash page over HTTPS.
 
-- [ ] T015 [US1] Write `etalii.adp.ide.plicea.site/assemble.mjs`: copies `plicea/dist/` to `site/`, adds `docs/` and `404.html`, refuses when a website file would overwrite one of Plicea's, writes `site/version.json` with both commit SHAs and the time (data model: Publication)
-- [ ] T016 [US1] Write `etalii.adp.ide.plicea.site/404.html` (Plicea's name and tagline, link to `/`, Plicea's colour tokens from `/common/css/tokens.css`, both themes) and a placeholder `etalii.adp.ide.plicea.site/docs/index.html` so the address check passes before Phase 5
-- [ ] T017 [US1] Write `etalii.adp.ide.plicea.site/.github/workflows/publish.yml` per contracts/publish-workflow.md (push to `develop`, `workflow_dispatch`; checkout of both repositories, `npm ci` and `npm run check` in `plicea/`, `node assemble.mjs`, the address check of contracts/site-layout.md on `site/`, `upload-pages-artifact`, `deploy-pages`; permissions, `concurrency: pages`) (FR-005, FR-007, FR-008)
-- [ ] T018 [US1] Write `etalii.adp.ide.plicea.site/.github/workflows/build.yml`: `terminology` and `website` (the publish steps up to the address check, no upload) on pull requests, `develop` and dispatch (FR-009)
-- [ ] T019 [US1] Ask Peter, as a card, for the owner steps of research R6 on `etalii.adp.ide.plicea.site`: Pages source "GitHub Actions", custom domain `plicea.net`, the A, AAAA and `www` CNAME records at the registrar, the domain verified for etalii-adp, then "Enforce HTTPS" (FR-001 to FR-003)
+- [x] T015 [US1] Write `etalii.adp.ide.plicea.site/assemble.mjs`: copies `plicea/dist/` to `site/`, adds `docs/` and `404.html`, refuses when a website file would overwrite one of Plicea's, writes `site/version.json` with both commit SHAs and the time (data model: Publication)
+- [x] T016 [US1] Write `etalii.adp.ide.plicea.site/404.html` (Plicea's name and tagline, link to `/`, Plicea's colour tokens from `/common/css/tokens.css`, both themes) and a placeholder `etalii.adp.ide.plicea.site/docs/index.html` so the address check passes before Phase 5
+- [x] T017 [US1] Write `etalii.adp.ide.plicea.site/.github/workflows/publish.yml` per contracts/publish-workflow.md (push to `develop`, `workflow_dispatch`; checkout of both repositories, `npm ci` and `npm run check` in `plicea/`, `node assemble.mjs`, the address check of contracts/site-layout.md on `site/`, `upload-pages-artifact`, `deploy-pages`; permissions, `concurrency: pages`) (FR-005, FR-007, FR-008)
+- [x] T018 [US1] Write `etalii.adp.ide.plicea.site/.github/workflows/build.yml`: `terminology` and `website` (the publish steps up to the address check, no upload) on pull requests, `develop` and dispatch (FR-009)
+- [x] T019 [US1] Ask Peter, as a card, for the owner steps of research R6 on `etalii.adp.ide.plicea.site`: Pages source "GitHub Actions", custom domain `plicea.net`, the A, AAAA and `www` CNAME records at the registrar, the domain verified for etalii-adp, then "Enforce HTTPS" (FR-001 to FR-003)
 - [ ] T020 [US1] In `etalii.adp.ide.plicea/src/index.html` (and `src/splash/` if the link is drawn there), add a "Docs" link to `docs/index.html` beside Sign In (FR-010)
 - [ ] T021 [US1] Run quickstart.md steps 4 and 5 for `/`, `http://` and `www.`; record the result in `etalii.adp/specs/103-plicea-website/record.md`
 
@@ -78,7 +78,7 @@
 - [ ] T026 [P] [US3] Write `etalii.adp.ide.plicea.site/docs/getting-started/index.html`: what Plicea is, splash, sign-in, opening the example project, that the website's data lives in the browser (FR-015)
 - [ ] T027 [P] [US3] Write `etalii.adp.ide.plicea.site/docs/tools/index.html`: the tools Plicea offers, by kind (diagram, designer, editor) as ADP's terminology defines them (FR-015, FR-016)
 - [ ] T028 [P] [US3] Write `etalii.adp.ide.plicea.site/docs/ide/index.html` (Explorer, levels, document area, toolbox, Settings) and `etalii.adp.ide.plicea.site/docs/admin/index.html` (the administration portal as the showcase shows it) (FR-015)
-- [ ] T029 [US3] Add a link checker to the `website` job of `etalii.adp.ide.plicea.site/.github/workflows/build.yml` and to `publish.yml`: every `href` in `site/docs/` resolves inside `site/` or is an absolute https link (FR-014, edge cases)
+- [x] T029 [US3] Add a link checker to the `website` job of `etalii.adp.ide.plicea.site/.github/workflows/build.yml` and to `publish.yml`: every `href` in `site/docs/` resolves inside `site/` or is an absolute https link (FR-014, edge cases)
 - [ ] T030 [US3] Check the docs against ADP's web documentation rules (no commits, screenshots only as illustration, terminology job green) and run SC-005's onboarding check; record it in `etalii.adp/specs/103-plicea-website/record.md`
 
 ---
@@ -89,7 +89,7 @@
 
 **Independent Test**: merge a visible change into `etalii.adp.ide.plicea`, wait, check plicea.net shows it.
 
-- [ ] T031 [US4] Add to `etalii.adp.ide.plicea.site/.github/workflows/publish.yml` a `schedule` every 15 minutes whose first step reads `https://plicea.net/version.json` and `etalii.adp.ide.plicea`'s `develop` head and ends the run with success when the Plicea commit is unchanged (FR-006, research R5)
+- [x] T031 [US4] Add to `etalii.adp.ide.plicea.site/.github/workflows/publish.yml` a `schedule` every 15 minutes whose first step reads `https://plicea.net/version.json` and `etalii.adp.ide.plicea`'s `develop` head and ends the run with success when the Plicea commit is unchanged (FR-006, research R5)
 - [ ] T032 [US4] Check a failed build publishes nothing: a manual run on a branch of `etalii.adp.ide.plicea.site` without `docs/index.html` stops before `deploy-pages`, and plicea.net keeps its `version.json` (FR-007, SC-004)
 - [ ] T033 [US4] Merge a visible text change into `etalii.adp.ide.plicea` and time its arrival on plicea.net (SC-003); record it in `etalii.adp/specs/103-plicea-website/record.md`
 

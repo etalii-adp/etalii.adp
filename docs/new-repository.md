@@ -4,9 +4,9 @@ The rules every repository in the `etalii-adp` GitHub organization follows. Work
 
 ## Name
 
-- All lowercase, dot-separated, starting with `etalii.adp`: `etalii.adp` for the specifications, `etalii.adp.ide.<host>` for a host: the six IDE hosts (`standalone`, `desktop`, `intellij`, `vscode`, `eclipse`, `thinkrail`) and the two hosts that are not IDEs, Notion (`notion`) and Claude (`claude`), which keep the `ide` segment although they are not IDE hosts.
+- All lowercase, dot-separated, starting with `etalii.adp`: `etalii.adp` for the specifications, `etalii.adp.ide.<host>` for a host: the six IDE hosts (`standalone`, `desktop`, `intellij`, `vscode`, `eclipse`, `thinkrail`) and the two hosts that are not IDEs, Notion (`notion`) and Claude (`claude`), which keep the `ide` segment although they are not IDE hosts. The hosted experiment, Plicea, is `etalii.adp.ide.plicea` (since 2026-12-06, etalii.adp spec 103), and a repository that only publishes another's website takes that repository's name with `.site` (`etalii.adp.ide.plicea.site`).
 - Public, in the `etalii-adp` organization, not under a personal account (every repository was made public on 2026-09-27, so its build badge shows to every visitor and its workflows run on GitHub's hosted runners for free).
-- `etalii.adp.site`, the website, serves GitHub Pages with the `etalii.net` domain, under `/adp`, and redirects the root there. It is the only repository with a Pages site: `etalii.adp.ide.notion` has none of its own, and its Notion add-ons are published by the site's `deploy` under `/adp-notion`.
+- Two repositories serve GitHub Pages. `etalii.adp.site`, the website, serves the `etalii.net` domain, under `/adp`, and redirects the root there. `etalii.adp.ide.plicea.site` serves `plicea.net`, Plicea's website, built from `etalii.adp.ide.plicea`'s `develop` (spec 103). No other repository has a Pages site: `etalii.adp.ide.notion` has none of its own, and its Notion add-ons are published by the site's `deploy` under `/adp-notion`; `etalii.adp.ide.plicea` publishes nothing itself. A repository with a Pages site deploys it from an Actions workflow on `develop`, and its custom domain is set in its Pages settings and verified for the organization, with HTTPS enforced.
 
 ## Branches
 
