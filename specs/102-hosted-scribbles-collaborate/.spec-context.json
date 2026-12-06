@@ -1,0 +1,24 @@
+{
+  "workflow": "speckit",
+  "specName": "Collaborate, Drawing Together on One Scribbles Canvas of the Solution IDE Concept",
+  "branch": "claude/project-thread-s77y6w",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-06T02:40:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-06T03:05:00.000Z"
+    }
+  ],
+  "decisions": []
+}
