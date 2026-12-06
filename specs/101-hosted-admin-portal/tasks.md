@@ -85,7 +85,7 @@
 - [x] T055 `hosted/README.md`, `hosted/architecture.md` and `hosted/kinds.md`: the administration portal among the pages, its tools, the second `Workspace` of the program, the data folder, and the tests [FR-053]
 - [x] T056 `hosted/test/e2e/first-run.mjs`, to its end: from an empty computer through the set-up, an account, a clone and an open project, by what the console and the pages say alone, under three minutes, with no error of a page or the console [FR-052, SC-001]
 - [x] T057 `specs/101-hosted-admin-portal/record.md` (new): for every requirement and success criterion the test or the run that shows it, how a new person starts at each step, and where a phase differs from its tasks
-- [ ] T058 The run on Windows, on Peter's computer: `npm run check` and `npm test` there, and the quickstart by hand; what it found goes into the record
+- [x] T058 The run on Windows, on Peter's computer: `npm run check` and `npm test` there, and the quickstart by hand; what it found goes into the record
 
 ## Dependencies
 

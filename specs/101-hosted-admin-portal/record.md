@@ -29,7 +29,7 @@ Three rows were read back to what they name, to see that the string is this requ
 | Requirement | Held by |
 | --- | --- |
 | FR-001 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other` |
-| FR-002 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other` |
+| FR-002 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other`, and `started, it says where it is…` (the administration portal is of another origin by default; amended 2026-12-06, PR 1048) |
 | FR-003 | `test/e2e/set-up.mjs`: `on two ports each portal answers its own alone, and a sign-in of one is refused at the other` |
 | FR-004 | `test/unit/program.test.ts`: `a host and an origin are its own only when they name its address and its port` |
 | FR-005 | `test/unit/admin-service.test.ts`: `before the set-up the administration portal answers the set-up alone, and it needs the start code` |
@@ -144,3 +144,30 @@ A full run of every command, made for spec 102 at develop `ab3a55d2` and written
 | `test/e2e/git.mjs`: 10 of 16 fail on waits of one second for what `git status` says | Not the administration portal's: the waits are spec 096's (a change in a terminal shows within a second), on a computer where git starts three times slower than on Linux | Nothing here. Whether the second holds on Windows is a question of spec 096 for the owner |
 
 None of the three repairs could be seen failing first in the cloud, where the tests passed before and pass after: they are held by the next run on Windows. T058 stays open until that run.
+
+A confirming run at develop `a4eb0a5` (after pull request 1040): 904 unit tests pass and 3 fail, `test/e2e/set-up.mjs` passes, and `test/e2e/admin.mjs` fails five times of five at "the change of the other window in Commit, within 2000 ms", measured at 2.1 to 2.3 seconds each time. Two of the three unit tests were connections of three more test files with a wait of five seconds of their own (pull request 1041); the third, of the watcher of git's own folder, passes alone.
+
+The 2.1 seconds are SC-005 not met on Windows, and the cause is the program's, not the test's: for one change in another window git was started about thirty times, one after the other, and a start of git takes about 70 ms there (22 ms on Linux). Every read of the state of a repository started git five times (where the repository is, the changes, what is ignored, the branches and tags, the last commit's message), and one change was followed by four such reads (the command, the paths git named, each window's own calls, the watcher of git's own folder) and by each window reading the commit it shows again. The same is behind the ten failures of `test/e2e/git.mjs`. The owner chose to have the program start git less, as an IDE does (6 December 2026), over longer waits in the tests. What was changed, in `workspace/git/status.ts`, `run.ts` and `log.ts` and held by `test/unit/real-git-starts.test.ts`, which counts the starts:
+
+- A read of a repository in which git did nothing starts git once: one `status` says the changes and what is ignored, where the repository is is asked once, the branches and tags are asked again only when the files git keeps them in say something else, and the message of the commit that is checked out only when another commit is.
+- The watcher of git's own folder, and the calls that only read (a commit, a difference, a file's history, the lines' commits, a comparison, what a push would send), ask git only where git's own files (HEAD, the index, the branches and tags, what an operation leaves) say that git did something since the last read began. The paths git named are not a reason to ask git again.
+- A commit that is read by its whole hash is read once; the branches that have it are asked every time.
+
+What the program shows is the same; `test/e2e/git.mjs`, `admin.mjs`, `clone.mjs` and `set-up.mjs` pass on Linux before and after.
+
+Two runs on the owner's computer followed, of pull request 1044. That afternoon a start of git took 200 to 460 ms there, as the trace says (`ADP_GIT_TRACE` names a file every start of git and what the watcher heard is written to), not the 70 ms measured earlier.
+
+| Run | Unit tests | `test/e2e/admin.mjs` | `test/e2e/git.mjs` |
+| --- | --- | --- | --- |
+| At `80fa4af` | With real git 116 of 117: the new test of the starts counted one `status` too many, because a read takes longer there than the watcher settles and the second hint asked for another. The others 794 pass, none fails | Five runs: "a name changed in the Properties…", which failed five times of five before, passes five times of five. "a workspace is the table of its repositories…" fails five of five at "the last commit, with who made it and when, within 2000 ms": ten starts of git one after the other for each repository | 12 of 16 pass, where 6 did |
+| At `82e0742` | The tests of the starts pass, 4 of 4 | Three runs, all five tests pass each time | The four that failed, each alone: "what git did in a terminal shows…" passes; three fail |
+
+What the first run found was repaired before the second: who asks for the state while it is read waits for that read and then looks at git's files, and the administration portal asks git for a repository's details at the same time where one answer does not wait for another (`workspace/admin/repository.ts`). From the traces of the second run, a command of the program now reads the state once after what it did, where the files it touched and the command each asked for a read one after the other (`WatchedRoot.settled`).
+
+SC-005 and SC-002 hold on Windows in these runs: every wait of two seconds of `test/e2e/admin.mjs` is met, three times of three. That is the run T058 asks for, and T058 is ticked with it: pull request 1044 merged as `2e951da`. `npm test` as a whole is not green on Windows while the three waits of spec 096 below are not met.
+
+Three waits of `test/e2e/git.mjs` are still not met there, and they are spec 096's, not this specification's: "the Commit part after the added file was rolled back, within 1000 ms" and "A file that was added to .gitignore shows as ignored, within 1000 ms", where a command is a read before it, one or two starts of git of its own and a read after it, at a quarter of a second each; and "Pushed 2 commits to origin/main" within eight seconds, after an update whose fetches took half a second to a second each. The read before a command stays: a command acts on the files as they are at that moment, also where nobody said yet that one changed, and three unit tests hold that.
+
+## 7. Changes after the record
+
+- **FR-002, 2026-12-06** (PR 1048, the second architecture review's recommendation 2, chosen by Peter on a decision card): the administration portal listens on a port of its own by default, the first free one after the user portal's, so that a script of a page of the user portal can neither read the administrator's sign-in nor call the administration portal as the administrator. `--admin-on-user-port` puts both on one port, as before.
