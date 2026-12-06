@@ -181,7 +181,7 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 
 **The JSON Schemas**
 
-- **FR-033** *(Peter, 19:49 UTC)*: Every JSON Schema of ADP's languages (ATD, DISL, DID, DESL, DED, EDSL, EDD, FBL and the retired DEDL) **MUST** be published at akmeon.net, at the address of FR-010 (`https://akmeon.net/<language>/schema/<version>/<file>`), and each schema's `$id` **MUST** name that address.
+- **FR-033** *(Peter, 19:49 UTC)*: Every JSON Schema of ADP's languages (ATD, DISL, DID, DESL, DED, EDSL, EDD, and FBL, and the retired format that moved into DISL and DID) **MUST** be published at akmeon.net, at the address of FR-010 (`https://akmeon.net/<language>/schema/<version>/<file>`), and each schema's `$id` **MUST** name that address.
 - **FR-034**: Every reference to a schema's etalii.net address in the organization's repositories (the specifications, their examples and fixtures, the definitions, the copies the hosts keep of them, and the documentation) **MUST** name the akmeon.net address after the move, so a new document names akmeon.net. A copy a host keeps of etalii.adp's files **MUST** change by refreshing it from etalii.adp, not by hand.
 - **FR-035**: Moving a schema's address **MUST NOT** change what the schema accepts or refuses: apart from its own address and the addresses of the schemas it refers to, each schema **MUST** be the same as before, and its version **MUST** stay the same.
 - **FR-036**: A document that names a schema by its old etalii.net address **MUST** stay valid and **MUST** open, validate and save in every host exactly as a document that names the akmeon.net address; a host **MUST NOT** rewrite that address when it saves a document the user did not change there.
