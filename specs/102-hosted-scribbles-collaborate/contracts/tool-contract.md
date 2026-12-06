@@ -11,6 +11,7 @@ export interface Collaborator {
   readonly colour: string;   // a colour of the palette, as a class name
   readonly me: boolean;
   readonly away: boolean;
+  readonly looks: boolean;                // may only look
   readonly pointer?: Point;              // in the drawing's units
   readonly selection: readonly string[]; // object ids
   readonly live?: unknown;               // a document object under way, of the tool's own form
@@ -23,9 +24,17 @@ export interface Presence {
   readonly others: readonly Collaborator[];
   readonly me: Collaborator;
   /* whom this page follows, and the view it is to take */
-  readonly following?: { id: string; view: { x: number; y: number; zoom: number } };
+  readonly following?: { id: string; view?: { x: number; y: number; zoom: number } };
   /* true where this page may only look */
   readonly looks: boolean;
+}
+
+/* what a tool reports of what this page is doing; null takes a thing away */
+export interface Doing {
+  pointer?: Point | null;
+  selection?: readonly string[];
+  view?: { x: number; y: number; zoom: number };
+  live?: unknown | null;
 }
 
 export interface HostCollaborate {
@@ -34,13 +43,10 @@ export interface HostCollaborate {
   /* what the others are doing; null where the document is not shared */
   presence(item: Item): Presence | null;
   /* what this page is doing; sent where the document is shared, and nothing otherwise */
-  report(
-    item: Item,
-    what: { pointer?: Point | null; selection?: readonly string[]; view?: View; live?: unknown | null },
-  ): void;
+  report(item: Item, what: Doing): void;
   /* follows a participant, or stops following */
   follow(item: Item, id: string | null): void;
-  /* calls back whenever the presence of an item changes; answers how to stop */
+  /* calls back whenever the presence of an item changes, and when it starts or stops being shared; answers how to stop */
   watch(item: Item, changed: () => void): () => void;
 }
 ```
