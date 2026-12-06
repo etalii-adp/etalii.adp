@@ -2,7 +2,7 @@
 id: feature-104-akmeon-website
 type: task-spec
 title: "104 Akmeon, the ADP Documentation as Its Own Website at akmeon.net"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-06
 
-**Status**: Draft, awaiting Peter's approval. Peter answered the three decision cards of the thread "Move ADP documentation to akmeon.net" on 2026-12-06: card 1 "The whole documentation site" (19:16 UTC), card 3 "Akmeon, documenting ADP" (19:16 UTC), and card 2 "Other", followed by his message of 19:39 UTC: the address `https://etalii.net/adp` becomes a new page with the basic thinking of ADP (FR-027 to FR-032).
+**Status**: Draft, awaiting Peter's approval. Peter answered the three decision cards of the thread "Move ADP documentation to akmeon.net" on 2026-12-06: card 1 "The whole documentation site" (19:16 UTC), card 3 "Akmeon, documenting ADP" (19:16 UTC), and card 2 "Other", followed by his message of 19:39 UTC: the address `https://etalii.net/adp` becomes a new page with the basic thinking of ADP (FR-027 to FR-032). Amended the same day (Peter, 19:49 UTC: "json schemas also need to be moved."): the JSON Schemas move to akmeon.net too (FR-033 to FR-038). Approved by Peter on 2026-12-06 (decision card "Approve spec 104", 19:49 UTC) before that amendment.
 
 **Input**: Peter, 2026-12-06 19:11 UTC: "now also move the documentation that lives in https://etalii.net/adp/about/ and the corresponding git repositories to akmeon.net and the etalii.adp.ide.akmeon repo. with a github page publish in etalii.adp.ide.akmeon.site. Same publish as with the plicea."
 
@@ -37,6 +37,7 @@ What Peter asks, and where it is required:
 | C3 | A GitHub Pages publication from `etalii.adp.ide.akmeon.site`, the same as Plicea's | FR-001 to FR-009 |
 | C4 | What the old addresses at etalii.net do (card 2 and Peter's message: the start address shows ADP's thinking, a moved page's address leads to its page) | FR-022 to FR-026 |
 | C5 | What the site is called (card 3: Akmeon, documenting ADP) | FR-012, FR-013 |
+| C7 | The JSON Schemas move to akmeon.net as well (Peter, 2026-12-06 19:49 UTC) | FR-033 to FR-038 |
 | C6 | etalii.net/adp becomes a new page with the basic thinking of ADP, pointing to akmeon.net for the specialized tools and plicea.net for tying them together (Peter, 2026-12-06 19:39 UTC) | FR-027 to FR-032 |
 
 ## User Scenarios & Testing *(mandatory)*
@@ -59,16 +60,16 @@ A visitor types `akmeon.net` in a browser. The page that opens is the start page
 
 ### User Story 2 - A visitor follows an old link (Priority: P1)
 
-A visitor follows a bookmark, a search result or a link in a README to a page of the old site, such as `https://etalii.net/adp/docs/terminology/` or `https://etalii.net/adp/tools/`. They end on the same page at akmeon.net. A program that reads a JSON Schema by its `$id` still gets the schema.
+A visitor follows a bookmark, a search result or a link in a README to a page of the old site, such as `https://etalii.net/adp/docs/terminology/` or `https://etalii.net/adp/tools/`. They end on the same page at akmeon.net. A program that reads a JSON Schema by an old etalii.net address still gets the schema.
 
 **Why this priority**: Every repository of the organization, the extension listings and the published articles link to etalii.net/adp; breaking those links breaks the way people find ADP, and breaking the schemas breaks the tools.
 
-**Independent Test**: Open ten old addresses of different kinds (start page, a documentation page, a research article, the catalogue with a filter, a tool's page, a reference page) and check each ends on the matching akmeon.net page; fetch three schema `$id` addresses and compare them with their source in etalii.adp.
+**Independent Test**: Open ten old addresses of different kinds (start page, a documentation page, a research article, the catalogue with a filter, a tool's page, a reference page) and check each ends on the matching akmeon.net page; fetch three schemas at their old etalii.net addresses and check each is the schema itself.
 
 **Acceptance Scenarios**:
 
 1. **Given** the move is done, **When** a visitor opens an address of a moved page under `https://etalii.net/adp/`, **Then** the browser ends on the same page at akmeon.net, with its query kept.
-2. **Given** the move is done, **When** a program fetches a schema at its `$id` address under `https://etalii.net/adp/`, **Then** it gets that schema itself, not a redirect page.
+2. **Given** the move is done, **When** a program fetches a schema at its old address under `https://etalii.net/adp/`, **Then** it gets that schema itself, not a redirect page.
 3. **Given** the move is done, **When** a visitor opens `https://etalii.net/adp/experiment/hosting/` or `https://etalii.net/adp-notion/`, **Then** they get what they get today: Plicea's showcase and the Notion add-ons; `https://etalii.net/adp/` itself shows the principles page (User Story 5).
 
 ---
@@ -164,10 +165,10 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 **The old addresses at etalii.net**
 
 - **FR-022** *(card 2)*: Every address under `https://etalii.net/adp/` of a page that moved **MUST** end on the same page at akmeon.net (FR-010), with its query kept, including the addresses the site already redirects today.
-- **FR-023**: Every JSON Schema the site serves today under `https://etalii.net/adp/` **MUST** stay served there, byte for byte the file it serves today, so every `$id` keeps resolving; this feature **MUST NOT** change a `$id`.
+- **FR-023**: Every JSON Schema the site serves today under `https://etalii.net/adp/` **MUST** stay served at that address as the schema itself, not a redirect page, so a document or program that names the old address keeps working (FR-036).
 - **FR-024**: `https://etalii.net/adp/experiment/hosting/` (Plicea's showcase), `https://etalii.net/adp-notion/` (the Notion add-ons) **MUST** keep working as they do today, published by `etalii.adp.site`; the root of `https://etalii.net/` **MUST** lead to the principles page (FR-027).
-- **FR-025**: A change that reaches the schemas, the Notion add-ons or Plicea **MUST** still reach etalii.net as it does today.
-- **FR-026**: Links to pages of the documentation in the `README.md`, `CLAUDE.md` and documentation of the organization's repositories **MUST** name the akmeon.net address; a link that names a schema `$id` is left as it is.
+- **FR-025**: A change that reaches the Notion add-ons or Plicea **MUST** still reach etalii.net as it does today.
+- **FR-026**: Links to pages of the documentation in the `README.md`, `CLAUDE.md` and documentation of the organization's repositories **MUST** name the akmeon.net address; a schema address is changed as FR-034 says.
 
 **The principles page at etalii.net/adp**
 
@@ -178,13 +179,22 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 - **FR-031**: The page **MUST** have one source, kept in `etalii.adp.site`, and changing its text **MUST** be a change to that one file.
 - **FR-032**: Plicea's start page **MUST** stay reachable at its own addresses (`https://plicea.net/` and `https://etalii.net/adp/experiment/hosting/`); a link that pointed to `https://etalii.net/adp/` for Plicea **MUST** be changed to one of them.
 
+**The JSON Schemas**
+
+- **FR-033** *(Peter, 19:49 UTC)*: Every JSON Schema of ADP's languages (ATD, DISL, DID, DESL, DED, EDSL, EDD, and FBL, and the retired format that moved into DISL and DID) **MUST** be published at akmeon.net, at the address of FR-010 (`https://akmeon.net/<language>/schema/<version>/<file>`), and each schema's `$id` **MUST** name that address.
+- **FR-034**: Every reference to a schema's etalii.net address in the organization's repositories (the specifications, their examples and fixtures, the definitions, the copies the hosts keep of them, and the documentation) **MUST** name the akmeon.net address after the move, so a new document names akmeon.net. A copy a host keeps of etalii.adp's files **MUST** change by refreshing it from etalii.adp, not by hand.
+- **FR-035**: Moving a schema's address **MUST NOT** change what the schema accepts or refuses: apart from its own address and the addresses of the schemas it refers to, each schema **MUST** be the same as before, and its version **MUST** stay the same.
+- **FR-036**: A document that names a schema by its old etalii.net address **MUST** stay valid and **MUST** open, validate and save in every host exactly as a document that names the akmeon.net address; a host **MUST NOT** rewrite that address when it saves a document the user did not change there.
+- **FR-037**: Each language's specification **MUST** state that its schemas are published at akmeon.net and that the etalii.net address is an older name of the same schema.
+- **FR-038**: Every check that validates examples, fixtures or definitions against the schemas **MUST** pass after the move in every repository, as it passes before.
+
 ### Key Entities
 
 - **The site**: what is published at akmeon.net: the start page, the documentation with its research articles, the tool catalogue and the language reference, built by one run of the publish workflow from named commits of `etalii.adp.ide.akmeon` and of `etalii.adp.ide.akmeon.site`.
 - **A publication**: one successful run of the publish workflow; akmeon.net always shows the last one.
 - **An old address**: an address under `https://etalii.net/adp/` that served a page of the site before the move, and now ends on its page at akmeon.net.
 - **The principles page**: the one page at `https://etalii.net/adp/` that keeps the thinking behind ADP and points to akmeon.net and plicea.net.
-- **A schema address**: an address under `https://etalii.net/adp/` that a language's `$id` names, which keeps serving the schema itself.
+- **A schema address**: the address a schema's `$id` names, at akmeon.net after the move; its former address under `https://etalii.net/adp/` keeps serving the same schema.
 
 ## Success Criteria *(mandatory)*
 
@@ -192,12 +202,13 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 
 - **SC-001**: A visitor who opens akmeon.net sees the start page over HTTPS within 3 seconds on an ordinary connection.
 - **SC-002**: Every page published at etalii.net/adp before the move, apart from Plicea's, is reachable at akmeon.net, and no link on a published page of akmeon.net leads to an etalii.net/adp page of the site.
-- **SC-003**: 100% of a sample of 50 old addresses, drawn from the site's page list before the move, end on their page at akmeon.net; 100% of the schema `$id` addresses return the schema itself.
+- **SC-003**: 100% of a sample of 50 old addresses, drawn from the site's page list before the move, end on their page at akmeon.net; 100% of the schemas answer at their akmeon.net address and at their old etalii.net address with the schema itself.
 - **SC-004**: A change merged into `etalii.adp.ide.akmeon` is visible on akmeon.net within 30 minutes, with no step done by hand, and a failed build leaves akmeon.net unchanged in 100% of cases.
 - **SC-005**: Each refresh procedure runs once from `etalii.adp.ide.akmeon` and its pull request merges by itself; every moved file shows its earlier commits in its history.
 - **SC-006**: A new visitor arriving from an old ADP link understands within 10 seconds that they are on ADP's documentation (the project's onboarding check).
 - **SC-007**: A visitor who opens `https://etalii.net/adp/` can say after one read why ADP exists, name its principles, and reach akmeon.net and plicea.net in one click each.
 
+- **SC-008**: After the move no file in the organization's repositories names a schema by its etalii.net address, apart from documents kept on purpose to show that the old address still works, and every validation check passes.
 ## Assumptions
 
 - Card 1 (Peter, 2026-12-06): the start page, the documentation with the research articles, the catalogue and the reference move together, because they are one site with one sidebar and shared procedures.
@@ -206,7 +217,7 @@ A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation 
 - The text of the principles page is written from Peter's guidance and in his order; its wording is settled with him in the pull request that builds it.
 - Akmeon's later role as a workbench for tool engineers is not part of this feature; the site leaves room for it but promises nothing of it.
 - The move of the source is a move of the whole `etalii.adp.site` repository's history into `etalii.adp.ide.akmeon`, since the site is that repository; what stays in `etalii.adp.site` is a new, smaller publication of etalii.net. The plan says how.
-- The schema `$id` addresses stay at etalii.net; moving them would change hundreds of files across every repository and the languages' published identity, and is a separate decision.
+- The schema addresses move to akmeon.net (Peter, 19:49 UTC). About 3,300 files in six repositories name an etalii.net schema address today, most of them examples, fixtures and copies; the plan orders the change so etalii.adp moves first and the hosts follow by refreshing their copies, with the old address accepted throughout (FR-036).
 - GitHub Pages cannot answer an old address with an HTTP redirect, so a redirect is a page that sends the browser on; that is how the site redirects today.
 - The threads and routines that work on the site (the refresh procedures, the nightly documentation check, the catalogue sync, the upkeep routine) are told before the cut-over, and their briefs name the new repository afterwards.
 - Peter does the steps only an owner can do: the repositories' settings and `develop` ruleset, the GitHub App of the refresh procedures and its secrets in the new repository, the Pages source, the DNS records at the registrar, the domain verification for the organization, the custom domain and HTTPS. The plan lists them for him.
