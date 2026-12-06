@@ -2,7 +2,7 @@
 id: feature-104-akmeon-website
 type: task-spec
 title: "104 Akmeon, the ADP Documentation as Its Own Website at akmeon.net"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
