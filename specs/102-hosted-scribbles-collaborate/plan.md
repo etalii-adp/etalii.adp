@@ -16,7 +16,8 @@ It is delivered in five pull requests, each leaving the concept working.
 - **Dependencies**: `trystero` 0.27 (MIT; with `@trystero-p2p/core`, `@trystero-p2p/nostr` and `@noble/secp256k1`), bundled into the pages by esbuild. Dev: `@trystero-p2p/ws-relay` for the tests' signalling relay (research R12).
 - **Where it lives**: `hosts/_experiments/hosted/` in etalii.adp; the published shared view at `https://etalii.net/adp/experiment/hosting/collaborate/`, which etalii.adp.site's `deploy` already copies with the rest of `dist/` (no change there).
 - **What changes in the concept**:
-  - `src/common/collaborate/` (new): `protocol.ts` (the messages and their checks, [contracts/protocol.md](contracts/protocol.md)), `link.ts` (making and reading links), `patch.ts` (patches of a Scribbles document, and the steps of Undo, data-model), `channel.ts` (Trystero: the room, the actions, the settings of R11), `host.ts` (the collaboration at the host), `guest.ts` (the guest's side), `avatars.ts`, `panel.tsx` (the Collaborate panel), `presence.ts` (`HostCollaborate` for both pages).
+  - `src/storage/collaborate/` (new; research R14): `protocol.ts` (the messages and their checks, [contracts/protocol.md](contracts/protocol.md)), `link.ts` (making and reading links), `patch.ts` (patches of a Scribbles document, and the steps of Undo, data-model), `channel.ts` (Trystero: the room, the actions, the settings of R11), `host.ts` (the collaboration at the host), `guest.ts` (the guest's side), `avatars.ts`; `src/storage/disk/scribbles.ts`: an object from its line alone.
+  - `src/common/collaborate/` (new): `panel.tsx` (the Collaborate panel), `presence.ts` (`HostCollaborate` for both pages).
   - `src/common/tool/contract.ts`: `HostCollaborate` ([contracts/tool-contract.md](contracts/tool-contract.md)); `src/common/tool/kit.ts` and a template: `PresenceRow`, the pointers; `src/common/ide/tool-host.ts` provides it.
   - `src/tools/adp/knowledge-scribbles/tools-view.ts(x)`: the menu entry, the reports, the drawing of presence, following; nothing of the connection.
   - `src/common/ide/tools/shared.ts` (`edit`, `editSeveral`): a write of a shared document goes to the collaboration; `src/common/ide/titlebar.ts` and `keys.ts`: Undo and Redo of a shared document go to it.
@@ -50,15 +51,18 @@ The concept's own rules are held: a tool reaches the page through `contract.ts` 
 
 No gate is failed.
 
-## Amendment proposed
+## Amendment proposed, and taken
 
-FR-020 says that when a collaboration ends "the host's own steps stay" offered to Undo. The program's history takes a file back whole and refuses once the file changed, so after a collaboration none of its steps can be taken back that way (research R8). The plan builds: when the collaboration ends, its steps, the host's included, are no longer offered to Undo, and the file holds what they did. This is put to Peter with the plan; until he answers, the build follows it, which is the smaller change.
+FR-020 said that when a collaboration ends "the host's own steps stay" offered to Undo. The program's history takes a file back whole and refuses once the file changed, so after a collaboration none of its steps could be taken back that way (research R8). Peter chose on 2026-12-06 that when the collaboration ends its steps, the host's included, are no longer offered to Undo; FR-020 says so now.
+
+One limit of the showcase alone: the history in the page takes the whole project back to a picture, which would take a shared document back with it, so a write for a collaboration there seals the steps before it, as a commit does. In a real workspace the history keeps a journal per file, and the host's Undo of every other document stays as it was.
 
 ## Project Structure
 
 ```text
 hosts/_experiments/hosted/
-├── src/common/collaborate/   protocol, link, patch, channel, host, guest, avatars, panel, presence
+├── src/storage/collaborate/  protocol, link, patch, channel, host, guest, avatars
+├── src/common/collaborate/   panel, presence
 ├── src/common/tool/          contract.ts (HostCollaborate), kit (PresenceRow)
 ├── src/common/ide/           tool-host.ts, tools/shared.ts, titlebar.ts, keys.ts, portal.ts, shell
 ├── src/tools/adp/knowledge-scribbles/  tools-view.ts(x)
