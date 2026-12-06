@@ -253,7 +253,7 @@
     },
     {
       "repository": "etalii.adp",
-      "path": ".specify/memory/repositories/etalii.adp.site.md",
+      "path": ".specify/memory/repositories/etalii.adp.ide.akmeon.md",
       "regex": "reference for DEDL\\)",
       "reason": "the site constitution's amendment history, moved here with it"
     },

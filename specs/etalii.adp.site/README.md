@@ -2,7 +2,7 @@
 
 These features were specified in [`etalii.adp.site`](https://github.com/etalii-adp/etalii.adp.site) and moved here unchanged on 2026-10-05, from `specs/` at commit [`bc4efb3`](https://github.com/etalii-adp/etalii.adp.site/tree/bc4efb33dfa2ddd1d7167ebad78ebde752f9c3cc/specs). Their history is in that repository; their numbers are the ones its code, commits and pull requests cite.
 
-Relative links inside them that point outside `specs/` (to `../../core/...`, `../../src/...` and so on) were written for that repository and resolve against it, not against etalii.adp. The principles their plans were checked against are in [`.specify/memory/repositories/etalii.adp.site.md`](../../.specify/memory/repositories/etalii.adp.site.md).
+Relative links inside them that point outside `specs/` (to `../../core/...`, `../../src/...` and so on) were written for that repository and resolve against it, not against etalii.adp. The principles their plans were checked against are in [`.specify/memory/repositories/etalii.adp.ide.akmeon.md`](../../.specify/memory/repositories/etalii.adp.ide.akmeon.md), where they moved with the site on 2026-12-06 (spec 104).
 
 | Feature | Status |
 |---|---|
