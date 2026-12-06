@@ -1,0 +1,11 @@
+{
+  "workflow": "speckit",
+  "specName": "Akmeon, the ADP Documentation as Its Own Website at akmeon.net",
+  "branch": "claude/project-thread-nbo0tk",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    { "step": "specify", "substep": null, "kind": "start", "by": "extension", "at": "2026-12-06T19:20:00.000Z" },
+    { "step": "specify", "substep": null, "kind": "complete", "by": "extension", "at": "2026-12-06T19:45:00.000Z" }
+  ]
+}
