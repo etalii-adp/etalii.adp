@@ -129,4 +129,18 @@ One thing a new person can still trip over: with `--admin-port` the user portal'
 
 ## 6. The run on Windows (T058)
 
-Not made yet. It is the owner's, on his computer: `npm run check` and `npm test` in `C:\git\adp\etalii.adp\hosts\_experiments\hosted`, and the [quickstart](quickstart.md) by hand. What it finds is added here.
+Two runs were made on the owner's computer (Windows 11) on 6 December 2026.
+
+The owner's own, at develop after pull request 1023: `npm run check` passed, and `npm test` stopped at the unit tests with some of them red. Which ones was not written down.
+
+A full run of every command, made for spec 102 at develop `ab3a55d2` and written out in [its record](../102-hosted-scribbles-collaborate/record.md), section 3. Of what it found, this is the administration portal's or was taken up with it:
+
+| Found | Cause | What was done |
+| --- | --- | --- |
+| `test/unit/real-workspaces.test.ts`, "a link of a project reads no folder of another user of the data folder", fails every time | The test wrote its folders as `/data/users/…`. The program compares a folder with the data folder as the system writes paths, with a drive and backslashes on Windows, which is what it is handed there; the test's paths were of no system the test ran on | The test writes its paths with `resolve` and `join`. The program is unchanged |
+| 37 unit tests: "Unreachable: The storage does not answer." | With eight test files at once the calls of a test that start git took longer than the five seconds the tests' own connection waited (`test/unit/program.ts`). Alone, the same files pass. No timeout of the program is involved: the connection is the test's | The tests' connection waits thirty seconds. A call that never answers still fails, later |
+| `test/unit/program.test.ts`, "one listener serves both portals…": "socket hang up", once | The test asked its pages over connections Node keeps open. A listener that closes ends them, and the next listener can get the same port, so a request could go out on a connection that was just ended. This is the likely cause; it was not made to happen on purpose | Every request of the test opens a connection of its own |
+| `test/e2e/admin.mjs`: "1 where 2 was expected … within 2000 ms" | The walk gave the commit itself two seconds. SC-005 asks that a change shows in the Commit tool window within two seconds, and that the commit is in the log afterwards; it sets no time for git's commit, which is a few starts of git and slower on Windows | The commit is waited for up to fifteen seconds. Every wait that SC-005 or SC-002 names stays at two seconds |
+| `test/e2e/git.mjs`: 10 of 16 fail on waits of one second for what `git status` says | Not the administration portal's: the waits are spec 096's (a change in a terminal shows within a second), on a computer where git starts three times slower than on Linux | Nothing here. Whether the second holds on Windows is a question of spec 096 for the owner |
+
+None of the three repairs could be seen failing first in the cloud, where the tests passed before and pass after: they are held by the next run on Windows. T058 stays open until that run.
