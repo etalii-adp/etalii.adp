@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "Plicea, the Hosted Experiment as Its Own Website at plicea.net",
   "branch": "claude/project-thread-ne7a48",
-  "currentStep": "plan",
-  "status": "planned",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     {
       "step": "specify",
@@ -32,6 +32,20 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-06T18:20:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-06T18:15:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-06T18:35:00.000Z"
     }
   ]
 }
