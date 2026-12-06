@@ -22,7 +22,7 @@ Required before deploy: `index.html`, `docs/index.html`, `tools/index.html`, `<l
 | `/adp/` | the principles page |
 | `/adp/<path>` of a page of akmeon.net | redirect page to `https://akmeon.net/<path>`, query and fragment kept |
 | `/adp/<language>/schema/<version>/<file>` | the schema itself, same bytes as akmeon.net |
-| `/adp/experiment/hosting/...` | Plicea's showcase (as today) |
+| `/adp/experiment/hosting/...` | a forward to the same page at `https://plicea.net/` (Peter, 2026-12-06 22:38 UTC) |
 | `/adp-notion/...` | the Notion add-ons (as today) |
 | any other `/adp/...` | `404.html` that sends the browser to `https://akmeon.net/<rest>` |
 | `/adp/version.json` | the commits of every repository the publication was built from |
