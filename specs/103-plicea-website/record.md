@@ -27,3 +27,23 @@ Differences from the plan:
 
 - etalii.adp.ide.plicea.site PR #1 merged on 2026-12-06 at 19:38: `assemble.mjs`, `publish.yml` (with the 15-minute schedule of T031), `build.yml`, `404.html`, a first `docs/index.html`, the standard files (T005, T015 to T018, T029, T031). `assemble.mjs` also checks the links of the documentation, so T029's link check is part of it in both workflows.
 - The first Publish built the site and was refused at `deploy-pages`: Pages was not yet switched to "GitHub Actions". Peter took the domain steps on a card on 2026-12-06 at 19:40 (T019).
+- etalii.adp.ide.plicea.site PR #2 merged on 2026-12-06 at 19:48: the documentation (start page, getting started, tools, the IDE, administration) on Plicea's colours in both themes (T025 to T028). After Pages was switched over, Publish ran green from `develop` (by push and by hand) at 19:56 and 19:57.
+- etalii.adp.ide.plicea PR #3 merged on 2026-12-06 at 20:05: the start page has a "Docs" button beside Sign In leading to `https://plicea.net/docs/` (T020), `PUBLISHED_SHARED_VIEW` names `https://plicea.net/collaborate/` (T022), and no link in `src/` or `workspace/` names `etalii.net/adp/experiment/hosting` any more (T023). The README note of T010 merged in PR #2 of the same repository.
+- etalii.adp.site PR #440 merged on 2026-12-06 at 20:03: `deploy` builds the showcase from `etalii.adp.ide.plicea`. The Build of `develop` that followed started `deploy`, which ran green at 20:09, after PR #3 above, so the showcase at etalii.net has the Docs button too (T013).
+- Both new repositories have a row in the build tables: `.github` PR #13 and etalii.adp.site PR #441 (T034). Project memory names the new repositories (T035).
+
+## 3. Checks (T021, T024, T030, T032, T033)
+
+| Check | Result |
+| --- | --- |
+| Addresses and walk on plicea.net (T021, T024, SC-001, SC-002) | Peter, 2026-12-06 at 20:08: "it all works" (start page, `http://` and `www.` to `https://plicea.net/`, the docs and the administration portal). The cloud sessions cannot reach plicea.net, so this was checked in his browser. |
+| Documentation rules (T030) | No page names a commit, no page shows a screenshot, the `terminology` and `website` jobs were green on PR #2. "Commit" appears once, as the name of Plicea's Commit tool window. |
+| Onboarding (T030, SC-005) | A first visit, from the site assembled from `develop` and walked in a browser: the start page offers Sign In, Docs and About; every docs page answers; Sign In, any email with `42!`, then Atlas Platform opens the IDE with the Explorer, the canvas and the Git window, with no error in the console, in under a minute. Getting started says the same steps in that order. One thing a new visitor sees: in the status bar at the bottom right, at 1280 pixels wide, the item id overlaps the next items. |
+| A failed build publishes nothing (T032, FR-007, SC-004) | Publish started by hand on a branch without `docs/index.html` (run 47689757191): `assemble.mjs` stopped with "/docs/index.html is missing or empty", the upload and `deploy` were skipped, and plicea.net kept what it had. |
+| A PR builds without deploying | Every PR of etalii.adp.ide.plicea.site ran `Build` (`terminology`, `website`) and no Publish. |
+| Freshness (T033, SC-003) | Not yet shown: no scheduled Publish has run. See below. |
+
+Differences found:
+
+- **Pages builds the branch as well.** Pages is set to build from the `develop` branch, so every push to `develop` also starts GitHub's own "pages build and deployment" (Jekyll over the repository's files), which deploys beside Publish. Both pushes so far ended with Publish deploying last, so plicea.net shows the right pages. But if the branch build finishes last, plicea.net shows this repository's files in place of Plicea. The source must be "GitHub Actions" (repository Settings, Pages, Build and deployment, Source). The API path for that setting is refused to the cloud sessions, so the change is Peter's.
+- **The schedule.** Publish's `*/15` schedule had not run once by 21:00. The workflow arrived while `main` was the default branch, so PR #3 of etalii.adp.ide.plicea.site (merged at 20:34) changes the file on `develop` to register the schedule. Freshness is measured on the first change merged into etalii.adp.ide.plicea after a scheduled run is seen.
