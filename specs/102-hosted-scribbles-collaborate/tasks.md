@@ -49,4 +49,4 @@
 - [x] T025 The Settings dialog: "Collaboration" with the signalling relays, the STUN servers and a TURN server, the defaults of research R11, kept as a person's other settings; `hosted/workspace/deployment.ts`: `ADP_COLLABORATE_RELAYS`, `ADP_COLLABORATE_STUN`, `ADP_COLLABORATE_TURN` and the shared view's address from `ADP_PUBLIC_URL`, handed to the page; `hosted/test/unit/deployment.test.ts` [FR-044]
 - [x] T026 [P] `hosted/README.md` and `hosted/architecture.md`: Collaborate for a person, and the collaboration's parts, messages and keys for a reader of the code [FR-048]
 - [ ] T027 A run by hand across networks, a guest on mobile data and the host at home, from the published showcase and from a program on Fractal, with and without a TURN server, and the evaluation of how a new person starts (SC-001, SC-002), written in `record.md` (new) with what shows each requirement [SC-001, SC-002, SC-008]
-- [ ] T028 The full suite on Peter's Mac mini or on Fractal, on Linux and Windows, written in `record.md` [SC-009]
+- [x] T028 The full suite on Peter's Mac mini or on Fractal, on Linux and Windows, written in `record.md` [SC-009]
