@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record etalii/hierarchical-requirement` from parity/scripts/etalii/hierarchical-requirement/structure.json of etalii.adp.ide.desktop; never edited by hand. A designer's page states no drawing, and the steps state the body's bytes, not the registration's.",
   "tool": "etalii/hierarchical-requirement",
   "description": "../../../hierarchical-requirement.atd",

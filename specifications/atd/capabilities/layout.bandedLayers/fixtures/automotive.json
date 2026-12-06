@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability layout.bandedLayers` from modules/diagrams/supply-chain/src/layout.rs of etalii.adp.ide.desktop, on the document parity/scripts/etalii/supply-chain/automotive.json opens; never edited by hand.",
   "input": {
     "nodes": [

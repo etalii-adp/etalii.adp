@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.16",
   "doc": "FBL 0.16, section 14.1: an insert's continues stands only in a binding of the grammar family, and this one is yaml.",
   "bindings": {

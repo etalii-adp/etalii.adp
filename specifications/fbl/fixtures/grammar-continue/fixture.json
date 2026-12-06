@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.16, sections 4.9 (A statement continued), 6.2 (`continues`) and 6.3, spec 067: a new entry continues the last statement of its subject, its terminator replaced by `;`, on a line of its own after the terminator's line. Both splices are one edit, and an undo restores every byte.",
   "binding": "continue.fbl#continue",
   "input": "facts.txt",

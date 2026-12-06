@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.16, sections 4.9 (A part that goes with its separator), 5.3 (a place of its own for each entry on one line), 6.2 (`parts`, `whole`) and 6.3, spec 067: a removal takes one separator, and the whole statement when it is the last. Each is one `remove-entry`, and an undo restores every byte.",
   "binding": "parts.fbl#parts",
   "input": "facts.txt",

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability layout.rowPacking` from crates/adp-layout/src/row_packing.rs, fed by modules/diagrams/timeline/src/arrangement.rs of etalii.adp.ide.desktop, on parity/fixtures/generic/timeline/add/roadmap.tml as parity/scripts/generic/timeline/add.json opens it; never edited by hand.",
   "input": {
     "nodes": [

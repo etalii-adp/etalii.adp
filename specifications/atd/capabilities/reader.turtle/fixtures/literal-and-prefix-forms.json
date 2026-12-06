@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/literal-and-prefix-forms.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# B6: the literal forms and the prefix forms an edit rewrites, and comment lines above a statement.\n@prefix ex: <http://example.org/> .\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n# The comment above the statement.\nex:text rdfs:label '''A long\nliteral''' ;\n    rdfs:comment \"typed\"^^xsd:string ;\r\n    ex:note \"plain\"@en .\n",

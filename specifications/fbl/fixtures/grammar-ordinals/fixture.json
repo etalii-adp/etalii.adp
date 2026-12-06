@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.15, section 4.9 (A node's number), spec 067, FR-008: labels repeated, anonymous nodes, a group before what it holds, a list's item before the node it holds though they have one span. Reading the same bytes twice gives the same numbers, as a host's reading is a function of the bytes; a number is not written.",
   "binding": "ordinals.fbl#ordinals",
   "input": "nodes.txt",

@@ -16,7 +16,7 @@ parent: ded
 | Role | definition language |
 | File extension | `.ded` (the JSON form; a designer type's bindings may claim other extensions, `.md` among them) |
 | Paired language | DESL, the Designer Specification Language (`.des`) |
-| Definition schema | `ded.schema.json` (JSON Schema, draft 2020-12), `$defs/Definition`, `$id` `https://etalii.net/adp/ded/schema/0.1/ded.schema.json` (the address 0.1 gave it) |
+| Definition schema | `ded.schema.json` (JSON Schema, draft 2020-12), `$defs/Definition`, `$id` `https://akmeon.net/ded/schema/0.1/ded.schema.json` (the address 0.1 gave it); until 6 December 2026 published at `https://etalii.net/adp/ded/schema/0.1/ded.schema.json`, which still serves the same schema and is read as naming it |
 | Version key | `"ded": "0.3"` |
 | Builds on | [FBL](../fbl/FBL-specification.md) 0.3 for storage, 0.23 for the document id |
 | Licence | [Apache License 2.0](https://github.com/etalii-adp/etalii.adp/blob/develop/LICENSE) (`Apache-2.0`) |

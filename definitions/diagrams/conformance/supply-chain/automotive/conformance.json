@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record etalii/supply-chain` from parity/scripts/etalii/supply-chain/automotive.json of etalii.adp.ide.desktop; never edited by hand.",
   "tool": "etalii/supply-chain",
   "description": "../../../supply-chain.atd",

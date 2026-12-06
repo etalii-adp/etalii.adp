@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "The worked example of ATD §2.3: the example `mindmap.atd` reads a map of two nodes, adds a sibling after the second, and undoes it. Written by hand for the specification; the cases of the tool types under definitions/ are recorded.",
   "tool": "freeplane/mindmap",
   "description": "../../../mindmap.atd",

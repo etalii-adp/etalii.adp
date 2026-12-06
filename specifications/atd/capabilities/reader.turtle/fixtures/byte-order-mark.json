@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/byte-order-mark.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "﻿# B5: a body that starts with a byte-order mark and holds a Cyrillic literal before an edit point.\r\n@prefix ex: <http://example.org/> .\r\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\r\n\r\nex:moscow rdfs:label \"Москва\"@ru ;\r\n    ex:twin ex:prague .\r\nex:prague rdfs:label \"Praha\"@cs .\r\n",

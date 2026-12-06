@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.11, section 4.9 (Writing, an absent part) and section 6.1: an attribute with `empty: \"remove\"` set to its empty value is a `remove-key` of its part and the whitespace before it, and its undo writes them back; a trailing comment after the part stays. With section 15.3, the grammar family's fixtures so exercise remove-key as well. Written here for spec 066 (contracts/fixtures.md, The operation coverage).",
   "binding": "items.fbl#items",
   "input": "items.txt",

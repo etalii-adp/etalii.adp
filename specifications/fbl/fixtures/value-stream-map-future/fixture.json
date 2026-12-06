@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "Create future state (research R3) on a two-step stream, as the one transaction the operation makes: future: is created at the end of the file with its trigger first and its outcome after its steps, every copy carries basedOn, the id of what it copies, each new element takes the next free id of its kind across the file, and the flows are copied between the copies. The shown state is set to future, which creates view: after it. One undo takes all of it back.",
   "binding": "../../../../definitions/diagrams/value-stream-map.fbl#vsm",
   "input": "two-steps.vsm",

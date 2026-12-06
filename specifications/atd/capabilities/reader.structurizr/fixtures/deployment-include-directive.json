@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.structurizr` from what the desktop host's module shows when parity/cases/c4/deployment/include-directive.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "!include preamble.dsl\nworkspace \"Includes\" {\n    !include https://example.com/model.dsl\n    model {\n        !include people.dsl\n        u = person \"User\" \"A user.\"\n        s = softwareSystem \"System\" \"A system.\"\n        u -> s \"Uses\" \"HTTPS\"\n    }\n    views {\n        !include views.dsl\n        systemLandscape \"landscape\" {\n            include *\n        }\n    }\n}\n",

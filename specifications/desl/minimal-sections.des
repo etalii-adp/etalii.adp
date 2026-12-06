@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/Specification",
+  "$schema": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Specification",
   "desl": "0.4",
   "doc": "DESL's smallest page of sections (DESL 0.4, section 7.8): a trip log, whose trip is a record part and whose stops are a list part ordered by time, with a time strip that emphasises the departure and the arrival, a figure for the travel time and a mark on a stop without a note. minimal-sections.md is a document of it.",
   "language": { "id": "net.etalii.adp.example.trip-log", "version": "0.1.0", "origin": "example/trip-log", "label": "Trip log" },

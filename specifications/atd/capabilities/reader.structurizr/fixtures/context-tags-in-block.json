@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.structurizr` from what the desktop host's module shows when parity/cases/c4/context/tags-in-block.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "workspace \"Tags in a block\" {\n    model {\n        u = person \"User\" \"A user.\" \"Internal\"\n        ext = softwareSystem \"Partner\" \"Someone else's system.\" {\n            tags \"External\"\n        }\n        s = softwareSystem \"System\" \"A system.\" \"Core\" {\n            db = container \"Store\" \"Keeps things.\" \"PostgreSQL\" {\n                tags \"Database\" \"Existing System\"\n            }\n            tags \"Extra, More\"\n        }\n        u -> s \"Uses\" \"HTTPS\"\n        s -> ext \"Calls\" \"HTTPS\"\n        u -> db \"Reads\" \"SQL\"\n    }\n    views {\n        systemContext s \"context\" {\n            include *\n        }\n        container s \"containers\" {\n            include *\n        }\n    }\n}\n",

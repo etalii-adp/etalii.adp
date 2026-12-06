@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.15's constructs together on Turtle (sections 4.9, 6.3), spec 067, FR-008 and scenarios 1 to 5 of its story 4: every triple of a statement reaches its subject, `,` and `;` lists, a nested property list, a collection as its `rdf:first` and `rdf:rest`, the empty collection as `rdf:nil`, a labelled blank node numbered where it first appears, and the triples of a construct before the triple that names it. A literal's set is unescaped and written in its one quote, a term's under the file's prefixes or whole, a new triple as a statement of its own, and a removal refused: what FBL does not state of a shared statement (research R9).",
   "binding": "../../w3c-turtle-grammar.fbl#triples",
   "input": "triples.ttl",

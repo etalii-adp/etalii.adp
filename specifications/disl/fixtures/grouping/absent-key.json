@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
+  "$schema": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
   "description": "Reading a key that is not in the grouping gives an empty group, not a failure.",
   "list": [
     "a",

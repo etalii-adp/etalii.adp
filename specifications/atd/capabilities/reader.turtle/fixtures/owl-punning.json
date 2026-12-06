@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/owl-punning.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# A4: OWL punning, properties with no domain or no range, and a class expression.\r\n@prefix ex: <http://example.org/zoo#> .\r\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\r\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\r\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\r\n\r\nex:Bird a owl:Class .\r\nex:Species a owl:Class .\r\nex:Eagle a owl:Class ; rdfs:subClassOf ex:Bird .\r\nex:Eagle a ex:Species .\r\nex:Hawk a owl:Class ; rdfs:subClassOf ex:Bird .\r\nex:Raptor a owl:Class ;\r\n    owl:equivalentClass [ a owl:Class ; owl:unionOf ( ex:Eagle ex:Hawk ) ] .\r\nex:eats a owl:ObjectProperty .\r\nex:wingspan a owl:DatatypeProperty ; rdfs:domain ex:Bird .\r\nex:ringed a owl:DatatypeProperty ; rdfs:range xsd:boolean .\r\n",

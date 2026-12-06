@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "OpenSLO's examples/treat-low-traffic-as-equally-important/timeslices-slo.yaml, byte for byte, vendored in definitions/diagrams/vendored/openslo/ with OpenSLO's licence: a one-week calendar window with a 99.95% target over one-minute slices, which leave five slices of budget (the companion's budget table).",
   "binding": "../../../../../definitions/diagrams/openslo-slo.fbl#openslo",
   "input": "../../../../../definitions/diagrams/vendored/openslo/examples/treat-low-traffic-as-equally-important/timeslices-slo.yaml",

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.15, section 4.9 (The sequences of a string) and 6.3 (A string), spec 067, FR-008: a named sequence, an escaped quote of either kind, a long string holding a line ending, code points of four and eight digits, and `\\` before what is no sequence, kept. A set writes the whole node in `requote`, a line ending and a tab by their sequences, and an undo restores the bytes.",
   "binding": "strings.fbl#strings",
   "input": "strings.txt",

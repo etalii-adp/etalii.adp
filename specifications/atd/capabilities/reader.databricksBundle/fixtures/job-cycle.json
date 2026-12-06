@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.databricksBundle` from what the desktop host's module shows when parity/cases/databricks/job/cycle.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "resources:\n  jobs:\n    circular:\n      name: Circular with a tail\n      tasks:\n        - task_key: left\n          depends_on:\n            - task_key: right\n          notebook_task:\n            notebook_path: notebooks/left\n        - task_key: right\n          depends_on:\n            - task_key: left\n          notebook_task:\n            notebook_path: notebooks/right\n        - task_key: after_circle\n          depends_on:\n            - task_key: right\n          notebook_task:\n            notebook_path: notebooks/after\n        - task_key: further_after\n          depends_on:\n            - task_key: after_circle\n          notebook_task:\n            notebook_path: notebooks/further\n        - task_key: independent\n          notebook_task:\n            notebook_path: notebooks/independent\n",

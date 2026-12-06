@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ParseTables",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ParseTables",
   "grammar": "specifications/fbl/wardley-map.lark",
   "start": "start",
   "ignore": ["COMMENT", "WHITESPACE"],

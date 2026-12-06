@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.databricksBundle` from what the desktop host's module shows when parity/cases/databricks/bundle/job-commands.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "# The nightly lakehouse bundle: one job, one pipeline, two targets.\nbundle:\n  name: lakehouse-nightly\n\ninclude:\n  - resources/*.yml\n\nvariables:\n  catalog:\n    description: The Unity Catalog written to.\n    default: lakehouse_dev\n  warehouse_id:\n    default: \"4b9b953939869799\"\n\nsync:\n  exclude:\n    - notebooks/scratch/**\n\nresources:\n  jobs:\n    nightly_ingest:\n      name: Nightly ingest\n  pipelines:\n    bronze_to_gold:\n      name: Bronze to gold\n  experiments:\n    churn_model:\n      name: /Shared/churn\n\ntargets:\n  dev:\n    mode: development\n    default: true\n  prod:\n    mode: production\n    resources:\n      jobs:\n        nightly_ingest:\n          schedule:\n            quartz_cron_expression: \"0 0 2 * * ?\"\n",

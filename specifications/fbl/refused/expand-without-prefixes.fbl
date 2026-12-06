@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.15",
   "doc": "FBL 0.15, section 14.1: a slot with expand reads through the body's prefixes, and this body has none.",
   "bindings": {

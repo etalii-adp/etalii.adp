@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.databricksBundle` from what the desktop host's module shows when parity/cases/databricks/pipeline/library-ids.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "{\n  \"name\": \"library_ids\",\n  \"catalog\": \"main\",\n  \"schema\": \"gold\",\n  \"libraries\": [\n    { \"notebook\": { \"path\": \"shared/x\" } },\n    { \"file\": { \"path\": \"shared/x\" } },\n    { \"glob\": { \"include\": \"transformations/gold/**\" } },\n    { \"file\": { \"path\": \"${workspace.file_path}/{braces}.py\" } },\n    { \"jar\": \"dbfs:/a.jar\" },\n    { \"maven\": { \"coordinates\": \"org.example:lib:1.0\" } }\n  ]\n}\n",

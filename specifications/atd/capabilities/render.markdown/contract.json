@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/Capability",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/Capability",
   "name": "render.markdown",
   "version": "1.0.0",
   "extensionPoint": "render",

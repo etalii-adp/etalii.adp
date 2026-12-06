@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "A map with every key the binding reads: the vocabularies, both states with block and flow style steps, a flow, two alternatives, rework, basedOn, view.state and a root key the diagram does not read. Every element of a state carries that state, read from the key it stands under (research R2); a flow's id is formed from its ends. The flow with both share and rework is read by no rule and kept as written (the file schema refuses it); the owner key is kept and listed in unknownKeys. FBL reports nothing. Opening and saving without an edit writes the bytes that were read.",
   "binding": "../../../../definitions/diagrams/value-stream-map.fbl#vsm",
   "input": "restore-service.vsm",

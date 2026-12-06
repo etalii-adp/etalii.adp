@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.structurizr` from what the desktop host's module shows when parity/cases/c4/system-landscape/block-comments.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "workspace \"Block comments\" {\n    model {\n        /* before */ t = softwareSystem \"Other\" \"Another system.\" /* after */\n        u = person \"User\" \"A user.\" /* an inline block comment */\n        /*\n        hidden = person \"Hidden\" \"Declared inside a block comment.\"\n        u -> hidden \"Inside the comment\" {\n        */\n        s = softwareSystem \"System\" \"A system.\" /* a brace { inside a comment */\n        s -> t \"Calls\" /* between */ \"HTTPS\"\n        u -> s \"Uses\" \"HTTPS\"\n    }\n    views {\n        systemLandscape \"landscape\" {\n            include *\n        }\n    }\n}\n",

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/skos/skos-language-nospace.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# A9: one body, three registrations writing its language header above body:, without a space, and in upper case.\r\n@prefix ex: <http://example.org/drinks#> .\r\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\r\n\r\nex:drinks a skos:ConceptScheme ; skos:prefLabel \"Drinks\"@en , \"Dranken\"@nl ; skos:hasTopConcept ex:tea .\r\nex:tea a skos:Concept ; skos:topConceptOf ex:drinks ; skos:prefLabel \"Tea\"@en , \"Thee\"@nl .\r\n",

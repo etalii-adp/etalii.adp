@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability layout.crossingOrder` from modules/diagrams/sankey/src/arrangement.rs of etalii.adp.ide.desktop, on the document parity/scripts/etalii/sankey/brightwater-coffee.json opens; never edited by hand.",
   "input": {
     "nodes": [

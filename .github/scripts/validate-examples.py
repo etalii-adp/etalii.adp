@@ -145,16 +145,16 @@ root = repository / "specifications"
 # The tool definitions (definitions/diagrams/*.dis and, later, designers and editors) are checked the same way.
 folders = [root, repository / "definitions"]
 
-DISL = "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Specification"
-DID = "https://etalii.net/adp/did/schema/0.2/did.schema.json#/$defs/Definition"
-FBL = "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document"
-DESL = "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/Specification"
-FBL_REGISTRATION = "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Registration"
-FBL_FIXTURE = "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture"
-DED = "https://etalii.net/adp/ded/schema/0.1/ded.schema.json#/$defs/Definition"
-KNOWLEDGE = "https://etalii.net/adp/definitions/designers/knowledge.schema.json"
-HIERARCHICAL_REQUIREMENT = "https://etalii.net/adp/definitions/designers/hierarchical-requirement.schema.json"
-POST_INCIDENT_REVIEW = "https://etalii.net/adp/definitions/designers/post-incident-review.schema.json"
+DISL = "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Specification"
+DID = "https://akmeon.net/did/schema/0.2/did.schema.json#/$defs/Definition"
+FBL = "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document"
+DESL = "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Specification"
+FBL_REGISTRATION = "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Registration"
+FBL_FIXTURE = "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture"
+DED = "https://akmeon.net/ded/schema/0.1/ded.schema.json#/$defs/Definition"
+KNOWLEDGE = "https://akmeon.net/definitions/designers/knowledge.schema.json"
+HIERARCHICAL_REQUIREMENT = "https://akmeon.net/definitions/designers/hierarchical-requirement.schema.json"
+POST_INCIDENT_REVIEW = "https://akmeon.net/definitions/designers/post-incident-review.schema.json"
 CURRENT_EXTENSIONS = {".dis": DISL, ".did": DID, ".fbl": FBL, ".des": DESL, ".ded": DED}
 CURRENT_VERSION_KEYS = {"disl": DISL, "did": DID, "fbl": FBL, "desl": DESL, "ded": DED}
 # The file schema of each designer type whose DED definitions have one, by the origin in their `designer` key.
@@ -164,7 +164,7 @@ DESIGNERS = {"etalii/knowledge": KNOWLEDGE, "etalii/hierarchical-requirement": H
 designer_examples = repository / "definitions" / "designers" / "examples"
 
 # Alias table: each deprecated identifier and the current schema reference it is read as.
-LEGACY = "https://etalii.net/adp/dedl/schema/0.1/dedl.schema.json"
+LEGACY = "https://akmeon.net/dedl/schema/0.1/dedl.schema.json"
 ALIAS_SCHEMAS = {LEGACY: DISL, LEGACY + "#/$defs/Definition": DISL, LEGACY + "#/$defs/Document": DID}
 ALIAS_EXTENSIONS = {".dedl": DISL, ".disl": DISL}
 ALIAS_VERSION_KEYS = {"dedl": DISL, "dedlDocument": DID}
@@ -172,9 +172,20 @@ ALIAS_VERSION_KEYS = {"dedl": DISL, "dedlDocument": DID}
 # Earlier versions: every 0.1 document is a valid 0.2 document (DISL and DID, "Changes from 0.1"), so a document that
 # names a 0.1 schema is read against the current one. These are versions, not deprecated aliases, and are allowed anywhere.
 PREVIOUS_SCHEMA_IDS = {
-    "https://etalii.net/adp/disl/schema/0.1/disl.schema.json": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json",
-    "https://etalii.net/adp/did/schema/0.1/did.schema.json": "https://etalii.net/adp/did/schema/0.2/did.schema.json",
+    "https://akmeon.net/disl/schema/0.1/disl.schema.json": "https://akmeon.net/disl/schema/0.2/disl.schema.json",
+    "https://akmeon.net/did/schema/0.1/did.schema.json": "https://akmeon.net/did/schema/0.2/did.schema.json",
 }
+
+# The schemas moved from etalii.net/adp to akmeon.net (spec 104, FR-036): a document that names a schema at its former
+# address is read against the same schema, unchanged in version, and is no deprecated alias.
+FORMER_ADDRESS = "https://etalii.net/adp/"
+CURRENT_ADDRESS = "https://akmeon.net/"
+
+
+def current_address(uri: str) -> str:
+    """Returns a schema address as akmeon.net names it, for an address at etalii.net/adp too."""
+    return CURRENT_ADDRESS + uri[len(FORMER_ADDRESS):] if uri.startswith(FORMER_ADDRESS) else uri
+
 
 def is_case_input(path: Path) -> bool:
     """Whether a conformance case names the file among its inputs: a tool's own data (a Helm chart carries its
@@ -194,8 +205,9 @@ for path in sorted([*root.rglob("*.schema.json"), *(repository / "definitions").
         continue  # a document of an editor's case, such as a JSON Schema a JSON document names (spec 035, T066), or of another case
     schema = json.loads(path.read_text(encoding="utf-8"))
     schemas[schema["$id"]] = schema
+former_addresses = {FORMER_ADDRESS + uri[len(CURRENT_ADDRESS):]: schema for uri, schema in schemas.items() if uri.startswith(CURRENT_ADDRESS)}
 registry = Registry().with_resources(
-    (uri, Resource.from_contents(schema)) for uri, schema in schemas.items()
+    (uri, Resource.from_contents(schema)) for uri, schema in {**schemas, **former_addresses}.items()
 )
 
 
@@ -3448,6 +3460,7 @@ def expected_reference(path: Path, document) -> tuple[str | None, list[str], str
     declared = fields.get("$schema")
     by_schema = None
     if declared:
+        declared = current_address(declared)
         base, hash_, fragment = declared.partition("#")
         current = PREVIOUS_SCHEMA_IDS.get(base, base) + hash_ + fragment
         by_schema = ALIAS_SCHEMAS.get(declared, current)
@@ -3974,7 +3987,7 @@ for example in sorted((diagram_folder / "examples").glob("*")):
 # validated above; here the refused corpus is checked to be complete, a trace to cover its companion, a fixture's
 # files to be there and its splices to turn each step's bytes into the next, and a capability's fixtures to be
 # well formed (ATD sections 2.3 to 2.6, contracts/conformance.md).
-ATD_SCHEMA = "https://etalii.net/adp/atd/schema/0.1/atd.schema.json"
+ATD_SCHEMA = "https://akmeon.net/atd/schema/0.1/atd.schema.json"
 atd = root / "atd"
 
 
@@ -4202,6 +4215,34 @@ for path, problems in atd_checks:
             print(f"  {problem}")
     else:
         print(f"ok   {name}: ATD checks")
+
+# The former schema address (spec 104, SC-008): one example per language keeps it, to show it is still read, and each
+# specification names it once; nothing else under specifications/, definitions/ or docs/ does.
+FORMER_SCHEMA = re.compile(re.escape(FORMER_ADDRESS) + r"[a-z]+/schema/")
+KEPT_AT_FORMER_ADDRESS = {
+    "specifications/atd/mindmap.trace.json", "specifications/desl/minimal-table.des", "specifications/did/time-values.did",
+    "specifications/disl/minimal-links.dis", "specifications/fbl/mindmap.fbl",
+}
+kept_found = set()
+for folder in ("specifications", "definitions", "docs"):
+    for path in sorted((repository / folder).rglob("*")):
+        if not path.is_file():
+            continue
+        name = path.relative_to(repository).as_posix()
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if not FORMER_SCHEMA.search(text):
+            continue
+        if name in KEPT_AT_FORMER_ADDRESS:
+            kept_found.add(name)
+        elif not re.fullmatch(r"specifications/[a-z]+/[A-Z]+-specification\.md", name):
+            failures += 1
+            print(f"FAIL {name}: names a schema at {FORMER_ADDRESS}; schemas are at {CURRENT_ADDRESS} (spec 104)")
+for name in sorted(KEPT_AT_FORMER_ADDRESS - kept_found):
+    failures += 1
+    print(f"FAIL {name}: is kept to name a schema at {FORMER_ADDRESS}, and names none")
 
 print(f"{len(examples)} example(s), {failures} invalid.")
 sys.exit(1 if failures or not examples else 0)

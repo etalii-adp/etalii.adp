@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.15",
   "doc": "The binding of the fixture grammar-string-sequences (FBL 0.15, sections 4.9 and 6.3): a slot's `escape` with the sequences of Turtle's strings, read under one `match` across its quoting forms and written back in one quote.",
   "bindings": {

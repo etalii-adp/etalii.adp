@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.22",
   "doc": "The binding of this fixture alone (FBL 0.22, section 4.3): a YAML stream whose documents are a service and its checks, read with body.stream documents, so that the root of the reading is a sequence of the documents and a rule at /* reads one entry per document; when tells a service from a check by its key kind. A new check is inserted at the root as a document of its own, after the last one (section 6.2). ../yaml-stream-edits/ uses the same binding.",
   "bindings": {

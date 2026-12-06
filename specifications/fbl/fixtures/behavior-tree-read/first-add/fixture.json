@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "A Markdown file without a Behavior heading, read through behavior-tree.fbl: it holds no node. The first node added to it appends the section ## Behavior at the end of the file, as the tool does (agent-behavior-modelling.md, Adding to a file without a tree), and undo takes it away again.",
   "binding": "../../../behavior-tree.fbl#abm",
   "input": "release-notes-writer.md",

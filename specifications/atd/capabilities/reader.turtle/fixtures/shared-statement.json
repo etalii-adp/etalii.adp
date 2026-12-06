@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/shared-statement.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# B1: one statement shared by several pairs through ; and , lists, and a resource many statements name.\r\n@prefix ex: <http://example.org/> .\r\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\r\n\r\nex:alice ex:knows ex:bob , ex:carol ;\r\n    rdfs:label \"Alice\" ;\r\n    ex:worksWith ex:bob .\r\nex:bob ex:knows ex:alice ; rdfs:label \"Bob\" .\r\nex:carol ex:knows ex:bob .\r\n",

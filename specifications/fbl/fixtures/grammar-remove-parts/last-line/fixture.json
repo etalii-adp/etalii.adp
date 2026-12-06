@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.16, section 6.3: the whole statement on the last line of a body that ends without a line ending.",
   "binding": "../parts.fbl#parts",
   "input": "facts.txt",

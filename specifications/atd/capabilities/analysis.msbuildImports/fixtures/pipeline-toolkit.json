@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability analysis.msbuildImports` from modules/diagrams/dotnet-dependency-graph/src/plugin.rs of etalii.adp.ide.desktop, on the solution parity/scripts/dotnet/dependency-graph/pipeline-toolkit.json opens and the files of its folder; never edited by hand.",
   "input": {
     "elements": [

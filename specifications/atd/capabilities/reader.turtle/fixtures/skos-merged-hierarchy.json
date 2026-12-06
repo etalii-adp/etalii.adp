@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/skos-merged-hierarchy.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# A4: hierarchy stated as broader, as narrower and as both, which the reading merges into one edge each; labels in two languages.\r\n@prefix ex: <http://example.org/drinks#> .\r\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\r\n\r\nex:drinks a skos:ConceptScheme ; skos:prefLabel \"Drinks\"@en , \"Dranken\"@nl ; skos:hasTopConcept ex:hot .\r\nex:hot a skos:Concept ; skos:topConceptOf ex:drinks ; skos:prefLabel \"Hot drinks\"@en , \"Warme dranken\"@nl .\r\nex:tea a skos:Concept ; skos:inScheme ex:drinks ; skos:prefLabel \"Tea\"@en , \"Thee\"@nl ; skos:broader ex:hot .\r\nex:hot skos:narrower ex:coffee .\r\nex:coffee a skos:Concept ; skos:inScheme ex:drinks ; skos:prefLabel \"Coffee\"@en , \"Koffie\"@nl .\r\nex:cocoa a skos:Concept ; skos:inScheme ex:drinks ; skos:prefLabel \"Cocoa\"@en ; skos:broader ex:hot .\r\nex:hot skos:narrower ex:cocoa .\r\n",

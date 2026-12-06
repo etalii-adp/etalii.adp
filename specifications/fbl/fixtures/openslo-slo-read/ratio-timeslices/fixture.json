@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "OpenSLO's examples/budgeting-method/ratio-timeslices.yaml, byte for byte, vendored in definitions/diagrams/vendored/openslo/ with OpenSLO's licence: an SLO on a ratio metric with the RatioTimeslices budgeting method, its time window indented by one space less than the rest of the file, and no alertPolicies key at all.",
   "binding": "../../../../../definitions/diagrams/openslo-slo.fbl#openslo",
   "input": "../../../../../definitions/diagrams/vendored/openslo/examples/budgeting-method/ratio-timeslices.yaml",

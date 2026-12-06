@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
+  "$schema": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
   "description": "0.0 and -0.0 are one key, and so is the int 0.",
   "list": [
     0.0,

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.structurizr` from what the desktop host's module shows when parity/cases/c4/deployment/hierarchical-identifiers.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "workspace \"Hierarchical identifiers\" {\n    !identifiers hierarchical\n    model {\n        u = person \"User\" \"A user.\"\n        a = softwareSystem \"A\" \"First.\" {\n            api = container \"API\" \"A's API.\" \"Go\"\n        }\n        b = softwareSystem \"B\" \"Second.\" {\n            api = container \"API\" \"B's API.\" \"Go\"\n        }\n        u -> a.api \"Calls A\" \"HTTPS\"\n        u -> b.api \"Calls B\" \"HTTPS\"\n        u -> api \"Calls whichever\" \"HTTPS\"\n    }\n    views {\n        container a \"a\" {\n            include *\n        }\n        container b \"b\" {\n            include *\n        }\n    }\n}\n",

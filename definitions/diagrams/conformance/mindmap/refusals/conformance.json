@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record freeplane/mindmap` from parity/cases/freeplane/mindmap/refusals.json of etalii.adp.ide.desktop; never edited by hand.",
   "tool": "freeplane/mindmap",
   "description": "../../../mindmap.atd",

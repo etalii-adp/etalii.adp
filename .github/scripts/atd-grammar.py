@@ -529,7 +529,7 @@ def _symbol_key(symbol, terminal_name, helper_name):
 
 def tables_text(parser, data=None):
     data = data or normalized_tables(parser)
-    lines = ["{", '  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ParseTables",']
+    lines = ["{", '  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ParseTables",']
     for key in ("grammar", "start", "ignore"):
         lines.append(f"  {json.dumps(key)}: {json.dumps(data[key])},")
     lines.append('  "terminals": [')

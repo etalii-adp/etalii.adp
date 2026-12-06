@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/Trace",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/Trace",
   "tool": "w3c/rdf",
   "description": "w3c-rdf.atd",
   "companion": {

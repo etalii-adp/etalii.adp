@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.15, section 4.9 (A value above the entry, Further slots, A node's name, The order of a reading), spec 067, FR-008: one statement holding a list, a property list nested in it, and every fact reaching what it shares. The nested fact comes before the fact that holds it, since the body reads in the order its entries close. A set of a verb two facts share is one splice, and an undo restores it.",
   "binding": "reach.fbl#reach",
   "input": "facts.txt",

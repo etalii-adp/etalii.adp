@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record gartner/hypecycle-graph` from parity/cases/gartner/hypecycle-graph/not-yaml.json of etalii.adp.ide.desktop; never edited by hand.",
   "tool": "gartner/hypecycle-graph",
   "description": "../../../gartner-hype-cycle-graph.atd",

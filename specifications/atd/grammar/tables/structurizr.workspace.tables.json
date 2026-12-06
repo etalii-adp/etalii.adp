@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ParseTables",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ParseTables",
   "grammar": "specifications/fbl/structurizr.lark",
   "start": "start",
   "ignore": ["BLOCK_COMMENT", "HASH_COMMENT", "LINE_COMMENT", "WHITESPACE"],

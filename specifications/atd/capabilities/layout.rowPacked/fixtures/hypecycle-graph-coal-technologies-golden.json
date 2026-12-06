@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability layout.rowPacked` from crates/adp-layout/src/row_packed.rs, fed by modules/diagrams/gartner-hype-cycle-graph/src/compact.rs of etalii.adp.ide.desktop, on parity/goldens/gartner/hypecycle-graph/coal-technologies/, as the last step of parity/scripts/gartner/hypecycle-graph/coal-technologies.json leaves it; never edited by hand.",
   "input": {
     "nodes": [
