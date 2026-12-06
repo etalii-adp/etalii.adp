@@ -55,7 +55,7 @@ Every decision of the plan that the specification leaves open, with why it was t
 
 - **Decision**: while a collaboration runs, the steps of the shared document are kept by the collaboration at the host, per participant, and not in the history of the host's account. A step is a patch with, for each object it touched, the object before and after. Undo of a step makes a new patch that, object by object, puts back each property that is still as the step left it and leaves every property that another participant has changed since; an object the step added is removed, an object it removed comes back. Where an object the step changed was removed since, Undo is refused with who removed it, and the step is set aside so that the next Undo goes to the one before (spec, user story 3, scenario 3). Redo is the same, the other way. The host's own Undo and Redo, by keys and in the Edit menu, go to the collaboration while the shared document shows; elsewhere they go to the account's history as before. The writes a collaboration makes to the document's file carry a flag, `collaborated`, with which the program and the in-page `Server` write the file and keep no command.
 - **Rationale**: Peter's correction, "make the user undo his own steps only". The history of the program takes a file back whole and is refused once the file changed (`workspace/stores/history.ts`), which is right for one person and wrong for several: it would take back the guests' work with the host's. Keeping the steps of the collaboration apart leaves the host's Undo of every other document as it was (FR-020).
-- **Consequence**: when the collaboration ends, its steps are no longer offered to Undo, the host's own included; what they did is in the file. FR-020 says the host's own steps stay; the plan proposes this one-sentence amendment of FR-020 to Peter with the plan (see plan.md, "Amendment proposed").
+- **Consequence**: when the collaboration ends, its steps are no longer offered to Undo, the host's own included; what they did is in the file. Peter chose this on 2026-12-06, and FR-020 says so. In the showcase alone a write for a collaboration seals the steps before it too, since the history in the page takes the whole project back to a picture (plan.md).
 - **Alternatives**: commands on the account's history with a participant (the program's Undo restores whole files); handing the host's steps back to the account's history at the end (the file has changed under them, so the program would refuse them anyway).
 
 ## R9. The tool's side of the contract
@@ -78,6 +78,11 @@ Every decision of the plan that the specification leaves open, with why it was t
 
 - **Decision**: the tests connect the pages through a signalling relay of their own, Trystero's `@trystero-p2p/ws-relay` strategy behind a WebSocket server the test starts (a dev dependency), set through the same setting as R11. The pages run in two contexts of one Chromium, whose WebRTC connects over the loopback with host candidates and no STUN. A unit test runs the protocol, the patches and Undo in Node without WebRTC, through a pair of in-memory channels. One test, run by hand and not in CI, joins through the public Nostr relays.
 - **Rationale**: CI must not depend on public relays. The setting that replaces the relays is the one FR-044 needs anyway.
+
+## R14. Where the parts live
+
+- **Decision**: everything of a collaboration that is no drawing (the messages, the links, the patches and the steps, the avatars, the channel, the host's and the guest's sides) is under `src/storage/collaborate/`, and a page imports it through `storage/collaborate`, one of the modules of the storage a page may import (`checks.mjs`). What draws (the panel, the presence for the tools) is under `src/common/collaborate/`.
+- **Rationale**: `checks.mjs` keeps every way of reaching a network or another tab inside the storage; Trystero opens WebSockets and data channels, and the guest's backend (R7) uses the same sides.
 
 ## R13. Security
 
