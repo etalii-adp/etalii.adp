@@ -11,4 +11,6 @@
 | 7 | project | Tell the threads the new location; project memory and briefs name `etalii.adp.ide.plicea` | Done |
 | 8 | etalii.adp.ide.plicea | Carry any recorded PR (diff with shortened paths) | None left |
 
+The website repository `etalii.adp.ide.plicea.site` does not depend on the cut-over for its files, but its first publication needs step 4 merged, since it builds from `etalii.adp.ide.plicea`.
+
 Steps 4 and 5 are done the same day, so etalii.adp holds the source only until the plicea PR merges.

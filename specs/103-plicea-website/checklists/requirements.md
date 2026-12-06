@@ -32,4 +32,4 @@
 ## Notes
 
 - GitHub Pages, DNS records and "build action" are named because Peter named them as the target; they are the feature's scope, not a design choice. How the build is triggered from etalii.adp is left to the plan.
-- Peter's card (2026-12-06): approved, with the source moving to etalii.adp.ide.plicea; amended as FR-018 to FR-023 and SC-006.
+- Peter's card (2026-12-06): approved, with the source moving to etalii.adp.ide.plicea; amended as FR-018 to FR-023 and SC-006. Peter named the website repository the same day (18:12 UTC): `etalii.adp.ide.plicea.site`; FR-001, FR-004 to FR-006, FR-009 and FR-017 amended.

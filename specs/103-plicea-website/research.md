@@ -20,19 +20,20 @@
 
 ## R4. The documentation at /docs
 
-- **Decision**: hand-written HTML pages under `src/docs/`, put into the experiment's existing page frame by `build.mjs` (a `roots` entry per page), with the experiment's colours and both themes; content taken from the user-facing parts of `README.md`, written for users per ADP's web documentation rules.
-- **Rationale**: no new dependency (Principle V); the frame, theming and checks already exist; a handful of pages does not need a static-site generator.
+- **Decision**: hand-written HTML pages under `docs/` of `etalii.adp.ide.plicea.site`, using Plicea's colour tokens and page style sheet from the built `dist/common/` (linked, not copied), with both themes; content taken from the user-facing parts of Plicea's `README.md`, written for users per ADP's web documentation rules. A `404.html` beside them.
+- **Rationale**: Peter put the website in its own repository (2026-12-06 18:12 UTC), so what exists only for the website lives there; linking Plicea's built style keeps one look without a copy; no new dependency (Principle V); a handful of pages does not need a static-site generator.
 - **Alternatives**: Markdown rendered at build time (a new dependency and a second styling path); Astro like etalii.adp.site (a second build system in the repository).
 
 ## R5. Publishing to GitHub Pages
 
-- **Decision**: a `publish.yml` workflow on push to `develop` and `workflow_dispatch`, with the Pages source set to "GitHub Actions": `npm ci`, `npm run check`, check the five addresses and `404.html`, `actions/upload-pages-artifact` of `dist/`, `actions/deploy-pages`. The full test suites run in Build on the pull request before the merge, not again here.
-- **Rationale**: Pages from a workflow can publish any folder (a branch source allows only `/` or `/docs`); a failed step means no deployment, so the last publication stays (FR-007); it is the shape etalii.adp.site already uses.
+- **Decision**: `publish.yml` in `etalii.adp.ide.plicea.site`, with the Pages source set to "GitHub Actions". Triggers: push to its `develop`, `workflow_dispatch`, and a schedule every 15 minutes that first compares `etalii.adp.ide.plicea`'s `develop` head with the commit of the last publication (kept as `version.json` in the published site) and stops when they are equal. Steps: checkout of both repositories, `npm ci` and `npm run check` in Plicea's, `node assemble.mjs` (Plicea's `dist/` + `docs/` + `404.html` + `version.json`), the address check, `actions/upload-pages-artifact`, `actions/deploy-pages`. The full test suites run in Plicea's Build on its pull requests, not again here.
+- **Rationale**: Pages from a workflow can publish any folder; a failed step means no deployment, so the last publication stays (FR-007). The schedule meets FR-006's 30 minutes without a cross-repository token; a push-triggered dispatch from `etalii.adp.ide.plicea` would need a secret that only Peter can create, and can be added later to make it immediate.
+- **Alternatives**: a `repository_dispatch` from Plicea's Build on `develop` (needs a token with write access to the site repository); publishing from `etalii.adp.ide.plicea` itself (Peter chose a separate website repository).
 - **Alternatives**: a `gh-pages` branch (a second history to keep clean); publishing from Build (couples the checks of a pull request to deployment).
 
 ## R6. The custom domain
 
-- **Decision**: custom domain `plicea.net` set in the repository's Pages settings (a workflow-published site ignores a `CNAME` file); apex A records 185.199.108.153, .109.153, .110.153, .111.153 and AAAA 2606:50c0:8000::153 to 8003::153; `www` CNAME to `etalii-adp.github.io`; domain verified for the organization; "Enforce HTTPS" once the certificate is issued. These are Peter's steps (registrar and organization owner).
+- **Decision**: custom domain `plicea.net` set in the Pages settings of `etalii.adp.ide.plicea.site` (a workflow-published site ignores a `CNAME` file); apex A records 185.199.108.153, .109.153, .110.153, .111.153 and AAAA 2606:50c0:8000::153 to 8003::153; `www` CNAME to `etalii-adp.github.io`; domain verified for the organization; "Enforce HTTPS" once the certificate is issued. These are Peter's steps (registrar and organization owner).
 - **Rationale**: GitHub's documented setup; verification stops another account claiming the domain (FR-003); GitHub redirects `www` and HTTP itself (FR-002).
 
 ## R7. Links that name the old address

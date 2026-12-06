@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-06
 
-**Status**: Approved by Peter on 2026-12-06 (decision card "Approve spec 103, and where should Plicea's source live?", option "Approve, move source to plicea"), with the amendment that the hosted experiment's source moves to `etalii.adp.ide.plicea` (FR-018 to FR-023).
+**Status**: Approved by Peter on 2026-12-06 (decision card "Approve spec 103, and where should Plicea's source live?", option "Approve, move source to plicea"), with the amendment that the hosted experiment's source moves to `etalii.adp.ide.plicea` (FR-018 to FR-023). Amended the same day after Peter named the repositories (project chat, 2026-12-06 18:12 UTC): the code lives in `etalii.adp.ide.plicea`, the website is hosted from `etalii.adp.ide.plicea.site`.
 
 **Input**: Peter, 2026-12-06 (thread "Name the hosted IDE host"): "I have the domain name plicea.net and want to project it onto a github pages. Can this website also be hosted in a subfolder of etalii.adp.ide.plicea?", then: "spec it, but I already created the repo: etalii.adp.ide.plicea. Make a build action for the hosted website page. simple structure should be: / => splashscreen eyecatcher as per current splashscreen, /login, /docs, /admin, /ide".
 
@@ -12,13 +12,13 @@
 
 The hosted experiment (`hosts/_experiments/hosted/` in etalii.adp, the solution IDE concept of specs 096 to 102) is named **Plicea** since 2026-12-06 (Peter's decision card in that thread), with the tagline "where every context unfolds". Today it is published only as part of the ADP website, at `https://etalii.net/adp/experiment/hosting/`, by the deploy of `etalii.adp.site`. Peter registered the domain `plicea.net` and created the repository `etalii-adp/etalii.adp.ide.plicea` for it.
 
-This feature gives Plicea a website and a repository of its own: the hosted experiment's source moves to `etalii.adp.ide.plicea`, which builds its pages and publishes them at `https://plicea.net`, with five addresses at the top: the splash page, sign-in, documentation, administration portal and IDE.
+This feature gives Plicea a repository and a website of its own: the hosted experiment's source moves to `etalii.adp.ide.plicea`, and the repository `etalii.adp.ide.plicea.site` builds Plicea's pages from it, adds the documentation and publishes both at `https://plicea.net`, with five addresses at the top: the splash page, sign-in, documentation, administration portal and IDE.
 
 What Peter asks, and where it is required:
 
 | Id | What is asked | Requirement |
 | --- | --- | --- |
-| C1 | plicea.net serves a website published from the repository `etalii.adp.ide.plicea` | FR-001 to FR-004 |
+| C1 | plicea.net serves a website published from the repository `etalii.adp.ide.plicea.site` (Peter, 2026-12-06 18:12 UTC) | FR-001 to FR-004 |
 | C2 | A build action in that repository builds and publishes the website | FR-005 to FR-009 |
 | C3 | `/` shows the splash screen eye-catcher as the current splash page does | FR-010 |
 | C4 | `/login`, `/admin` and `/ide` are the sign-in page, the administration portal and the IDE | FR-011 to FR-013 |
@@ -80,13 +80,13 @@ A thread merges a change to Plicea into `develop` of `etalii.adp.ide.plicea`. Wi
 
 **Why this priority**: Today a change reaches the current publication only when somebody remembers to start the site's deploy; a website that falls behind its source misleads visitors.
 
-**Independent Test**: Merge a visible change to the hosted experiment, wait, and check plicea.net shows it; start the build action by hand and check it publishes.
+**Independent Test**: Merge a visible change to the hosted experiment, wait, and check plicea.net shows it; start the build action in `etalii.adp.ide.plicea.site` by hand and check it publishes.
 
 **Acceptance Scenarios**:
 
 1. **Given** a change merges into `develop` of `etalii.adp.ide.plicea`, **When** at most 30 minutes have passed, **Then** plicea.net shows that change.
-2. **Given** the build of the hosted experiment fails, **When** the build action runs, **Then** nothing is published, plicea.net keeps showing the last good publication, and the failed run is visible in the repository's Actions.
-3. **Given** Peter starts the build action by hand, **When** it ends, **Then** plicea.net shows what `develop` of `etalii.adp.ide.plicea` holds at that moment.
+2. **Given** the build of the hosted experiment fails, **When** the build action runs, **Then** nothing is published, plicea.net keeps showing the last good publication, and the failed run is visible in the Actions of `etalii.adp.ide.plicea.site`.
+3. **Given** Peter starts the build action by hand, **When** it ends, **Then** plicea.net shows what `develop` of `etalii.adp.ide.plicea` and of `etalii.adp.ide.plicea.site` hold at that moment.
 
 ### Edge Cases
 
@@ -102,18 +102,18 @@ A thread merges a change to Plicea into `develop` of `etalii.adp.ide.plicea`. Wi
 
 **The repository and the domain**
 
-- **FR-001**: The website **MUST** be published from the repository `etalii-adp/etalii.adp.ide.plicea` and served at `https://plicea.net/`.
+- **FR-001**: The website **MUST** be published from the repository `etalii-adp/etalii.adp.ide.plicea.site` and served at `https://plicea.net/`; Plicea's code **MUST NOT** be kept in that repository, only what the website adds to it.
 - **FR-002**: `http://plicea.net/` and `https://www.plicea.net/` **MUST** end on `https://plicea.net/`, and HTTPS **MUST** be enforced once the certificate is issued.
 - **FR-003**: The domain `plicea.net` **MUST** be verified for the etalii-adp organization, so that no other account can serve a website at it.
-- **FR-004**: The repository **MUST** be set up as etalii.adp's `docs/new-repository.md` asks of every repository in the organization (its `develop` branch, delivery by pull request with merge commits, its licence, its `CLAUDE.md`, its Build workflow and access for Claude), and it **MUST** be listed with this project's repositories, so its principles are in etalii.adp's `.specify/memory/repositories/` like every host's.
+- **FR-004**: Both repositories, `etalii.adp.ide.plicea` and `etalii.adp.ide.plicea.site`, **MUST** be set up as etalii.adp's `docs/new-repository.md` asks of every repository in the organization (its `develop` branch, delivery by pull request with merge commits, its licence, its `CLAUDE.md`, its Build workflow and access for Claude), and it **MUST** be listed with this project's repositories, so its principles are in etalii.adp's `.specify/memory/repositories/` like every host's.
 
 **The build action**
 
-- **FR-005**: A build action in `etalii.adp.ide.plicea` **MUST** build Plicea's pages from that repository's `develop`, with Plicea's own checks, and publish them with the documentation as the website.
-- **FR-006**: The build action **MUST** run when a change reaches `develop` of `etalii.adp.ide.plicea`, and when started by hand.
+- **FR-005**: A build action in `etalii.adp.ide.plicea.site` **MUST** build Plicea's pages from `develop` of `etalii.adp.ide.plicea`, with Plicea's own checks, and publish them with the documentation as the website, naming in each publication the commits of both repositories it was built from.
+- **FR-006**: The build action **MUST** publish a change that reaches `develop` of `etalii.adp.ide.plicea` or of `etalii.adp.ide.plicea.site` within 30 minutes without anybody starting it, and **MUST** run when started by hand.
 - **FR-007**: When any step of the build action fails, it **MUST** publish nothing, so plicea.net keeps the last publication.
 - **FR-008**: The build action **MUST** check, before it publishes, that each of `/`, `/login/`, `/docs/`, `/admin/` and `/ide/` has its page in what it is about to publish.
-- **FR-009**: On a pull request into `develop` of `etalii.adp.ide.plicea`, the same build **MUST** run as a check, without publishing.
+- **FR-009**: On a pull request into `develop` of `etalii.adp.ide.plicea.site`, the same build **MUST** run as a check, without publishing.
 
 **The addresses**
 
@@ -127,7 +127,7 @@ A thread merges a change to Plicea into `develop` of `etalii.adp.ide.plicea`. Wi
 - **FR-014**: `/docs/` **MUST** be a documentation start page that links every documentation page.
 - **FR-015**: The documentation **MUST** say, for a person who uses Plicea: what Plicea is, how to get started (splash, sign-in, opening a project), the tools it offers, how to work in the IDE, how the administration portal is used, and that the website shows example data that lives in the browser.
 - **FR-016**: The documentation **MUST** follow the rules of ADP's web documentation: ADP's words as the terminology defines them, no references to commits, and screenshots only as illustration, never as evidence.
-- **FR-017**: The documentation **MUST** have one source, kept beside Plicea's pages in `etalii.adp.ide.plicea`, so a change to Plicea and to its documentation can arrive in one pull request.
+- **FR-017**: The documentation **MUST** have one source, kept in `etalii.adp.ide.plicea.site` as part of the website; a change to Plicea that changes what the documentation says **MUST** be followed by the documentation change in that repository.
 
 **The move of the source**
 
@@ -140,7 +140,7 @@ A thread merges a change to Plicea into `develop` of `etalii.adp.ide.plicea`. Wi
 
 ### Key Entities
 
-- **The website**: what is published at plicea.net: the hosted experiment's pages and the documentation, built together by one run of the build action from named commits of etalii.adp and of etalii.adp.ide.plicea.
+- **The website**: what is published at plicea.net: the hosted experiment's pages and the documentation, built together by one run of the build action from named commits of `etalii.adp.ide.plicea` and of `etalii.adp.ide.plicea.site`.
 - **A publication**: one successful run of the build action; plicea.net always shows the last one.
 - **The documentation**: the pages under `/docs/`, written for people who use Plicea.
 
