@@ -192,6 +192,7 @@ A test in `test/unit/` is named by its file and, where the file holds more, by t
 | SC-014 the sign-in page and nothing of a project | `test/e2e/sign-in.mjs`, "a wrong email and a wrong password…" and "a page opened by its address shows the sign-in page, and nothing of a project, until somebody signs in" |
 | SC-015 none of the passwords anywhere | `test/safety/find-passwords.mjs` |
 | SC-016 a new password within two minutes | `test/e2e/sign-in.mjs`, "a forgotten password is set anew with the start code, which ends every sign-in of the account" |
+| SC-017 what a git action changed, within two seconds (added 2026-12-06) | `test/e2e/git.mjs`: every wait of `shows`, `shelves` and `lists` after an action is `SOON`, two seconds. Until then the walk waited one second, by its own choice and under the name of SC-005, which is about the Explorer; on a computer where a start of git takes a quarter of a second a rollback of an added file and an unshelve, four starts one after the other, cannot show within one (record of spec 101, section 6) |
 
 ### Two traces read back
 

@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: Completed (2026-12-04). Every task in [tasks.md](tasks.md) is ticked, and what was run, on Linux, macOS and Windows, is in [record.md](record.md). Implemented from 2026-12-01 to 2026-12-04 in etalii.adp #942, #943, #945 to #965, #967, #968 and #970. Approved by Peter on 2026-12-01 ("specification is approved."). Amended the same day for his choice "Keep the sign-in page locally" on the decision card "Choose how a person signs in to a local workspace", made just before the approval: user story 10, FR-050 to FR-057 and SC-014 to SC-016; see [plan.md](plan.md) and [tasks.md](tasks.md)
+**Status**: Completed (2026-12-04). Every task in [tasks.md](tasks.md) is ticked, and what was run, on Linux, macOS and Windows, is in [record.md](record.md). Implemented from 2026-12-01 to 2026-12-04 in etalii.adp #942, #943, #945 to #965, #967, #968 and #970. Approved by Peter on 2026-12-01 ("specification is approved."). Amended the same day for his choice "Keep the sign-in page locally" on the decision card "Choose how a person signs in to a local workspace", made just before the approval: user story 10, FR-050 to FR-057 and SC-014 to SC-016; see [plan.md](plan.md) and [tasks.md](tasks.md). Amended on 2026-12-06 for his choice "Allow 2 s where git starts slowly" on the decision card "Decide what to do about the last three Windows failures of the git walk": SC-017, which states a time for git actions where none was stated; see [record.md](record.md), section 3, and section 6 of the record of spec 101
 
 **Input**: Peter, 2026-12-01: "Can you make a plan on what is needed to start working with real files in real git repositories? But still keep a setup that can be showcased online, like we are doing now?", and on the plan that followed: "proceed with the plan". His rulings on that plan are quoted where a requirement rests on one.
 
@@ -350,6 +350,7 @@ A person who starts a real workspace meets the sign-in page they know from the s
 - **SC-014**: A wrong email, a wrong password and a page opened by its address without a sign-in each show the sign-in page and nothing of a project, in every case tried.
 - **SC-015**: After making accounts, signing in and setting a new password, a search of every file a real workspace wrote, its logs and the repositories included, finds none of the passwords used.
 - **SC-016**: A person who forgot their password is signed in again with a new one within two minutes of starting what the sign-in page says, with their projects and settings as they were.
+- **SC-017**: What a git action of the IDE changed (a commit, a rollback, a shelve and an unshelve, a move between changelists, a file added to `.gitignore`, a checkout) shows in the Commit tool window, the Shelf tab and the Explorer within two seconds of the action, also on a computer where a start of git takes a quarter of a second. SC-005 stays as it is for what the Explorer itself adds, renames, moves and deletes.
 
 ## Assumptions
 
