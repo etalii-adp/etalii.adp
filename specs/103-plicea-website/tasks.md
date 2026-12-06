@@ -91,7 +91,7 @@
 
 - [x] T031 [US4] Add to `etalii.adp.ide.plicea.site/.github/workflows/publish.yml` a `schedule` every 15 minutes whose first step reads `https://plicea.net/version.json` and `etalii.adp.ide.plicea`'s `develop` head and ends the run with success when the Plicea commit is unchanged (FR-006, research R5)
 - [x] T032 [US4] Check a failed build publishes nothing: a manual run on a branch of `etalii.adp.ide.plicea.site` without `docs/index.html` stops before `deploy-pages`, and plicea.net keeps its `version.json` (FR-007, SC-004)
-- [ ] T033 [US4] Merge a visible text change into `etalii.adp.ide.plicea` and time its arrival on plicea.net (SC-003); record it in `etalii.adp/specs/103-plicea-website/record.md`
+- [x] T033 [US4] Merge a visible text change into `etalii.adp.ide.plicea` and time its arrival on plicea.net (SC-003); record it in `etalii.adp/specs/103-plicea-website/record.md`
 
 ---
 
@@ -99,7 +99,7 @@
 
 - [x] T034 [P] Add a row for each new repository's Build to `.github/profile/README.md` and `etalii.adp.site/src/data/builds.ts` (new-repository.md, "A row in both build tables")
 - [x] T035 [P] Update project memory and the coordinator's briefs: Plicea's code is in `etalii.adp.ide.plicea`, the website in `etalii.adp.ide.plicea.site`, specs stay in etalii.adp (cut-over step 7)
-- [ ] T036 Run quickstart.md end to end and close the record in `etalii.adp/specs/103-plicea-website/record.md`; tick these tasks only for merged PRs
+- [x] T036 Run quickstart.md end to end and close the record in `etalii.adp/specs/103-plicea-website/record.md`; tick these tasks only for merged PRs
 
 ---
 
