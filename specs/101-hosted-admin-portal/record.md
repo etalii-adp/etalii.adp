@@ -29,7 +29,7 @@ Three rows were read back to what they name, to see that the string is this requ
 | Requirement | Held by |
 | --- | --- |
 | FR-001 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other` |
-| FR-002 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other` |
+| FR-002 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other`, and `started, it says where it is…` (the administration portal is of another origin by default; amended 2026-12-06, PR 1048) |
 | FR-003 | `test/e2e/set-up.mjs`: `on two ports each portal answers its own alone, and a sign-in of one is refused at the other` |
 | FR-004 | `test/unit/program.test.ts`: `a host and an origin are its own only when they name its address and its port` |
 | FR-005 | `test/unit/admin-service.test.ts`: `before the set-up the administration portal answers the set-up alone, and it needs the start code` |
@@ -167,3 +167,7 @@ What the first run found was repaired before the second: who asks for the state 
 SC-005 and SC-002 hold on Windows in these runs: every wait of two seconds of `test/e2e/admin.mjs` is met, three times of three. That is the run T058 asks for, and T058 is ticked with it: pull request 1044 merged as `2e951da`. `npm test` as a whole is not green on Windows while the three waits of spec 096 below are not met.
 
 Three waits of `test/e2e/git.mjs` are still not met there, and they are spec 096's, not this specification's: "the Commit part after the added file was rolled back, within 1000 ms" and "A file that was added to .gitignore shows as ignored, within 1000 ms", where a command is a read before it, one or two starts of git of its own and a read after it, at a quarter of a second each; and "Pushed 2 commits to origin/main" within eight seconds, after an update whose fetches took half a second to a second each. The read before a command stays: a command acts on the files as they are at that moment, also where nobody said yet that one changed, and three unit tests hold that.
+
+## 7. Changes after the record
+
+- **FR-002, 2026-12-06** (PR 1048, the second architecture review's recommendation 2, chosen by Peter on a decision card): the administration portal listens on a port of its own by default, the first free one after the user portal's, so that a script of a page of the user portal can neither read the administrator's sign-in nor call the administration portal as the administrator. `--admin-on-user-port` puts both on one port, as before.
