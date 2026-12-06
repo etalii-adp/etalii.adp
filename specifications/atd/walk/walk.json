@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/Walk",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/Walk",
   "doc": "The 30-edit walk of SC-005 (ATD §19.2): requests at fixed positions of the examples and edits to them, each with its expected result, which a language server meets in every IDE alike. Steps run in order on copies of the files, an edit staying until a later step undoes it; positions are 1-based lines and columns in code points, with the column's UTF-16 offset from the line's start. Written before any server existed (spec 035, T094).",
   "files": [
     "binding-json.atd",

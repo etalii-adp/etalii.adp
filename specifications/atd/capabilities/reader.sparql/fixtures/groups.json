@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.sparql` from modules/diagrams/sparql/src/plugin.rs of etalii.adp.ide.desktop, on the query parity/scripts/w3c/sparql/groups.json opens; never edited by hand.",
   "input": {
     "body": "PREFIX ex: <http://example.org/>\n\nSELECT ?s ?x\nWHERE {\n  ?s ex:p ?x .\n  OPTIONAL { ?s ex:q ?x . FILTER(?x > 3) }\n  OPTIONAL { ?s ex:r ?y }\n  { ?s ex:t1 ?x } UNION { ?s ex:t2 ?x } UNION { ?s ex:t3 ?x }\n  MINUS { ?s ex:banned true }\n  GRAPH ?g { ?s ex:in ?g2 }\n  SERVICE SILENT <http://example.org/sparql> { ?s ex:remote ?r }\n  FILTER NOT EXISTS { ?s ex:hidden true }\n  BIND(?x * 2 AS ?doubled)\n  VALUES ?x { 1 2 3 }\n  {\n    SELECT ?s (MAX(?v) AS ?best) WHERE { ?s ex:v ?v } GROUP BY ?s\n  }\n}\n",

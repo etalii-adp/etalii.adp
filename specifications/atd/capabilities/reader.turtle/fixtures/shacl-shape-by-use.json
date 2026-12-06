@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/shacl-shape-by-use.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# A4: a shape by declaration and one by use, property rows that are list items, and three path forms.\r\n@prefix ex: <http://example.org/shapes#> .\r\n@prefix sh: <http://www.w3.org/ns/shacl#> .\r\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\r\n\r\nex:PersonShape a sh:NodeShape ;\r\n    sh:targetClass ex:Person ;\r\n    sh:targetNode ex:alice ;\r\n    sh:property [ sh:path ex:name ; sh:datatype xsd:string ; sh:minCount 1 ] ;\r\n    sh:property [ sh:path ( ex:address ex:city ) ; sh:node ex:CityShape ] ;\r\n    sh:property [ sh:path [ sh:inversePath ex:knows ] ; sh:maxCount 5 ] .\r\nex:CityShape sh:property [ sh:path ex:postcode ; sh:pattern \"^[0-9]{4}\" ] .\r\n",

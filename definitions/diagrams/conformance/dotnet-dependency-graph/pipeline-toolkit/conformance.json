@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record dotnet/dependency-graph` from parity/scripts/dotnet/dependency-graph/pipeline-toolkit.json of etalii.adp.ide.desktop; never edited by hand.",
   "tool": "dotnet/dependency-graph",
   "description": "../../../dotnet-dependency-graph.atd",

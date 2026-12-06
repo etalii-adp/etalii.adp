@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.15",
   "doc": "The binding of the fixture grammar-reach (FBL 0.15, section 4.9): a fact is one object of a statement, whose subject and verb are written once above it. Its slots reach them with `..`, the next object with `+`, the forms of a value with `or`, and which form was met with `name`, and the body reads in the order its entries close.",
   "bindings": {

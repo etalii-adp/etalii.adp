@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.structurizr` from what the desktop host's module shows when parity/cases/c4/system-landscape/unidentified-elements.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "workspace \"Unidentified elements\" {\n    model {\n        person \"User\" \"Declared without an identifier.\"\n        softwareSystem \"System\" \"Also without one.\" {\n            container \"Web\" \"Serves.\" \"React\"\n        }\n        named = softwareSystem \"Named\" \"Has an identifier.\"\n        softwareSystem \"System\" \"A second of the same name.\"\n        person \"\" \"No name either.\"\n    }\n    views {\n        systemLandscape \"landscape\" {\n            include *\n        }\n    }\n}\n",

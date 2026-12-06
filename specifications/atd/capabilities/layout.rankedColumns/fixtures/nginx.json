@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability layout.rankedColumns` from modules/diagrams/helm-chart/src/layout.rs of etalii.adp.ide.desktop, on the chart parity/scripts/helm/chart/nginx.json opens: each node's column as `rank` and its place in it as `order`; never edited by hand.",
   "input": {
     "nodes": [

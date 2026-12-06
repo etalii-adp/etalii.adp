@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.databricksBundle` from what the desktop host's module shows when parity/scripts/databricks/pipeline/settings.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "{\r\n  \"name\": \"bronze_to_gold\",\r\n  \"catalog\": \"lakehouse_dev\",\r\n  \"schema\": \"gold\",\r\n  \"serverless\": true,\r\n  \"continuous\": false,\r\n  \"development\": true,\r\n  \"channel\": \"CURRENT\",\r\n  \"libraries\": [\r\n    { \"notebook\": { \"path\": \"transformations/bronze\" } },\r\n    { \"file\": { \"path\": \"transformations/silver.py\" } },\r\n    { \"glob\": { \"include\": \"transformations/gold/**\" } }\r\n  ],\r\n  \"notifications\": [\r\n    {\r\n      \"email_recipients\": [\"data-eng@example.com\"],\r\n      \"alerts\": [\"on-update-failure\"]\r\n    }\r\n  ],\r\n  \"edition\": \"ADVANCED\"\r\n}\r\n",

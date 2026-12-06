@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record etalii/knowledge` from parity/scripts/etalii/knowledge/cities-xml.json of etalii.adp.ide.desktop; never edited by hand. A designer's page states no drawing; the table's gestures are written as the operations `knowledge.md`'s table of gestures names, and the steps state the body's bytes.",
   "tool": "etalii/knowledge",
   "description": "../../../knowledge.atd",

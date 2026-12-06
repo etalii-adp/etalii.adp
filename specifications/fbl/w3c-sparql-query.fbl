@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.2",
   "doc": "A SPARQL 1.1 query file (definitions/diagrams/sparql-query.dis, sparql-query.md): a binding whose reader is a persistence plugin (section 11), and which is never written. A query is a recursive grammar projected onto scopes, which no rule family reads (section 11.5): of the 21 queries of the standalone module, 14 open or close a group in the middle of a line, statements span lines and share them, one written statement yields several patterns, and a prefixed name needs the prologue. Parsing stays in the plugin, which delivers one stored record per entry with its span and line; the drawn projection is the definition's. Routing, the read-only sentence, the registration and the new-document template are declared here and done by the host.",
   "bindings": {

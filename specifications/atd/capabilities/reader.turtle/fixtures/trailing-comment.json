@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/trailing-comment.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# B4: a statement ending in . with a trailing comment on its line.\r\n@prefix ex: <http://example.org/> .\r\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\r\n\r\nex:a ex:p ex:b . # the trailing comment\r\nex:b rdfs:label \"B\" .\r\n",

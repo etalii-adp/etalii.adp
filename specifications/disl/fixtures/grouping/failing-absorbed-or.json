@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
+  "$schema": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
   "description": "`||` absorbs a failure in a key as it does anywhere: true on its left decides.",
   "list": [
     {

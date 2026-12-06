@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://etalii.net/adp/definitions/diagrams/value-stream-map.schema.json",
+  "$id": "https://akmeon.net/definitions/diagrams/value-stream-map.schema.json",
   "title": "Value stream map",
   "description": "The file of the value stream map (generic/value-stream-map), .vsm: YAML, read and written through value-stream-map.fbl#vsm and described for people and agents in value-stream-map.md. A file this schema refuses may still open: ADP keeps keys it does not know and values it cannot read, and reports them as findings. What the schema cannot check (that a flow names elements of its own state, that ids are unique, that shares add up, that rework goes back) are findings of value-stream-map.dis.",
   "type": "object",

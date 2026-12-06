@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "The service is named Checkout_Service, which is not an RFC 1123 label (upper-case letters and an underscore): openslo.name, an error, at the Service. The SLO names it exactly, so the reference resolves. The findings are the definition's (openslo-slo.dis, constraints), stated with their element and severity for a host to replay; FBL itself reports nothing on this stream, and the validator's reading check compares the elements.",
   "binding": "../../../../../definitions/diagrams/openslo-slo.fbl#openslo",
   "input": "stream.yaml",

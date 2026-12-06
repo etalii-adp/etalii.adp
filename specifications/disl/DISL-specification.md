@@ -173,14 +173,14 @@ A specification **SHOULD** declare the schema it conforms to, and MUST declare t
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Specification",
+  "$schema": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Specification",
   "disl": "0.2",
   "language": { "id": "org.example.statemachine", "version": "1.0.0" },
   "metamodel": { "types": {} }
 }
 ```
 
-> The schema is published by the ADP website at `https://etalii.net/adp/disl/schema/<version>/disl.schema.json`.
+> The schema is published by the ADP website at `https://akmeon.net/disl/schema/<version>/disl.schema.json`. Until 6 December 2026 the schema was published at `https://etalii.net/adp/disl/schema/<version>/disl.schema.json`; that address still serves the same schema, unchanged in version, and a document whose `$schema` names it **MUST** be read as naming the schema at akmeon.net.
 
 Tools MAY accept YAML or JSON5 input for authoring convenience and convert it to JSON before processing, but the normative form is JSON. Because JSON has no comments, explanations belong in `doc` objects (section 2.4), which has the side effect that they reach end users.
 
@@ -364,8 +364,8 @@ Any object in a specification or DID definition MAY contain properties whose nam
 ### 2.9 Versioning
 
 - `disl` (required) is the version of DISL the specification targets, as `"major.minor"`: `"0.1"`, `"0.2"`, `"0.3"`, `"0.4"`, `"0.5"`, `"0.6"`, `"0.7"`, `"0.8"`, `"0.9"`, `"0.10"`, `"0.11"` or `"0.12"`. A runtime MUST refuse a specification with a higher major version than it supports and SHOULD warn for a higher minor version. The deprecated alias of section 18 is still read.
-- DISL 0.2 is a superset of 0.1. A 0.2 runtime **MUST** read a specification that declares `"disl": "0.1"`, or whose `$schema` names the 0.1 schema (`https://etalii.net/adp/disl/schema/0.1/disl.schema.json`), as a 0.2 specification with the same meaning, apart from the clarifications listed in [Changes from 0.1](#changes-from-01). A validator **MUST** validate such a specification against the 0.2 schema and **MUST NOT** report its 0.1 version or schema address as deprecated.
-- DISL 0.3 is a superset of 0.2. A 0.3 runtime **MUST** read a specification that declares `"disl": "0.1"` or `"disl": "0.2"` with its meaning, apart from the clarifications listed in [Changes from 0.2](#changes-from-02). While 0.3 is a draft, its schema is published at the 0.2 address (`https://etalii.net/adp/disl/schema/0.2/disl.schema.json`), which accepts every 0.2 specification unchanged; a specification that uses a construct new in 0.3 **SHOULD** declare `"disl": "0.3"`, and a 0.2 runtime **SHOULD** warn about it as a newer minor version.
+- DISL 0.2 is a superset of 0.1. A 0.2 runtime **MUST** read a specification that declares `"disl": "0.1"`, or whose `$schema` names the 0.1 schema (`https://akmeon.net/disl/schema/0.1/disl.schema.json`), as a 0.2 specification with the same meaning, apart from the clarifications listed in [Changes from 0.1](#changes-from-01). A validator **MUST** validate such a specification against the 0.2 schema and **MUST NOT** report its 0.1 version or schema address as deprecated.
+- DISL 0.3 is a superset of 0.2. A 0.3 runtime **MUST** read a specification that declares `"disl": "0.1"` or `"disl": "0.2"` with its meaning, apart from the clarifications listed in [Changes from 0.2](#changes-from-02). While 0.3 is a draft, its schema is published at the 0.2 address (`https://akmeon.net/disl/schema/0.2/disl.schema.json`), which accepts every 0.2 specification unchanged; a specification that uses a construct new in 0.3 **SHOULD** declare `"disl": "0.3"`, and a 0.2 runtime **SHOULD** warn about it as a newer minor version.
 - `language.version` (required) is the semantic version (SemVer 2.0.0) of the defined language. DID definitions record the language version they were written with; this drives migrations (section 11.9).
 - A change that can make previously valid DID definitions invalid or change their meaning is a **major** change; adding optional constructs is a **minor** change; documentation, visual and toolbox-only changes are **patch** changes. Validators MAY warn when a version increment does not match the observed difference to a previous specification.
 
@@ -5045,7 +5045,7 @@ File `statemachine.dis`:
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Specification",
+  "$schema": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Specification",
   "disl": "0.2",
   "language": {
     "id": "org.example.statemachine",
@@ -5567,7 +5567,7 @@ File `timeline.dis`:
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.1/disl.schema.json#/$defs/Specification",
+  "$schema": "https://akmeon.net/disl/schema/0.1/disl.schema.json#/$defs/Specification",
   "disl": "0.1",
   "language": {
     "id": "org.example.timeline",
@@ -5920,7 +5920,7 @@ File `erd.dis`:
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.1/disl.schema.json#/$defs/Specification",
+  "$schema": "https://akmeon.net/disl/schema/0.1/disl.schema.json#/$defs/Specification",
   "disl": "0.1",
   "language": {
     "id": "org.example.erd",
@@ -6357,7 +6357,7 @@ DISL 0.1 continues the combined format it came from: DEDL became DISL and DID, a
 |-------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
 | file extension `.dedl`                                                        | `.dis`                                                                         |
 | file extension `.disl` (DISL 0.1 before 2026-09-30)                           | `.dis`                                                                         |
-| `$schema` `https://etalii.net/adp/dedl/schema/0.1/dedl.schema.json#/$defs/Definition` | `https://etalii.net/adp/disl/schema/0.1/disl.schema.json#/$defs/Specification` |
+| `$schema` `https://akmeon.net/dedl/schema/0.1/dedl.schema.json#/$defs/Definition` | `https://akmeon.net/disl/schema/0.1/disl.schema.json#/$defs/Specification` |
 | media type `application/vnd.dedl.definition+json`                             | `application/vnd.disl.specification+json`                                      |
 | version key `"dedl": "0.1"`                                                   | `"disl": "0.1"`                                                                |
 | form item kind `"problems"` (DISL 0.1)                                        | `"findings"` (7.5, 8.6; DISL 0.2)                                              |
@@ -6368,7 +6368,7 @@ A specification carries exactly one of the two version keys; the schema accepts 
 
 ## Appendix A — JSON Schema
 
-The normative JSON Schema is published as `disl.schema.json` (JSON Schema draft 2020-12), `$id` `https://etalii.net/adp/disl/schema/0.2/disl.schema.json`. The 0.1 schema address stays published, and a document that names it is read against the 0.2 schema (2.9). While DISL 0.3 is a draft, its constructs are added to the schema at the 0.2 address, which keeps accepting every 0.2 specification and accepts `"disl": "0.3"`; the schema moves to a 0.3 address when 0.3 is published. Its root, `#/$defs/Specification`, validates **specifications**. Stored diagrams are validated by DID's schema, `did.schema.json`, which references this schema's `QualifiedId`, `SemVer` and `Point`. The schema is kept together with this document, and every specification example in section 17 validates against it.
+The normative JSON Schema is published as `disl.schema.json` (JSON Schema draft 2020-12), `$id` `https://akmeon.net/disl/schema/0.2/disl.schema.json`. The 0.1 schema address stays published, and a document that names it is read against the 0.2 schema (2.9). While DISL 0.3 is a draft, its constructs are added to the schema at the 0.2 address, which keeps accepting every 0.2 specification and accepts `"disl": "0.3"`; the schema moves to a 0.3 address when 0.3 is published. Its root, `#/$defs/Specification`, validates **specifications**. Stored diagrams are validated by DID's schema, `did.schema.json`, which references this schema's `QualifiedId`, `SemVer` and `Point`. The schema is kept together with this document, and every specification example in section 17 validates against it.
 
 ### A.1 Structure
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.16",
   "doc": "The binding of the fixture grammar-continue (FBL 0.16, sections 4.9, 6.2, 6.3): a new fact continues the last statement of its subject with `;` on a line of its own, and stands at the end of the body when the body has no statement of that subject.",
   "bindings": {

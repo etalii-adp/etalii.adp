@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json",
+  "$id": "https://akmeon.net/atd/schema/0.1/atd.schema.json",
   "title": "ATD, the ADP Tool Language, 0.1",
   "description": "The JSON forms of ATD (ATD-specification.md, Appendix A): the abstract tree of a tool description (`Tree`), findings, parse tables, traces, conformance fixtures, drawings, capability contracts and their fixtures, and the walk. A tool description itself is text, `.atd`, whose grammar is in `grammar/`; its tree is not an interchange form.",
   "$defs": {
@@ -3358,7 +3358,7 @@
         "splices": {
           "type": "array",
           "items": {
-            "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Splice"
+            "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Splice"
           }
         },
         "expect": {
@@ -4675,7 +4675,7 @@
         "splices": {
           "type": "array",
           "items": {
-            "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Splice"
+            "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Splice"
           }
         }
       },
@@ -4916,205 +4916,205 @@
       "type": "object",
       "properties": {
         "Stroke": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Stroke"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Stroke"
         },
         "Font": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Font"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Font"
         },
         "LayoutConfig": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/LayoutConfig"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/LayoutConfig"
         },
         "TextDefaults": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/TextDefaults"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/TextDefaults"
         },
         "Style": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Style"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Style"
         },
         "Theme": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Theme"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Theme"
         },
         "Attribute": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Attribute"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Attribute"
         },
         "DeslAttribute": {
-          "$ref": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/Attribute"
+          "$ref": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Attribute"
         },
         "Claims": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Claims"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Claims"
         },
         "Body": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Body"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Body"
         },
         "Header": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Header"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Header"
         },
         "Insert": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Insert"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Insert"
         },
         "Remove": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Remove"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Remove"
         },
         "AttributeBinding": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/AttributeBinding"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/AttributeBinding"
         },
         "RegistrationSettings": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/RegistrationSettings"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/RegistrationSettings"
         },
         "Template": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Template"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Template"
         },
         "Persistence": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Persistence"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Persistence"
         },
         "DeslPersistence": {
-          "$ref": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/Persistence"
+          "$ref": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Persistence"
         },
         "Behavior": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Behavior"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Behavior"
         },
         "Language": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Language"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Language"
         },
         "NodeNotation": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/NodeNotation"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/NodeNotation"
         },
         "EdgeNotation": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/EdgeNotation"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/EdgeNotation"
         },
         "Tool": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Tool"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Tool"
         },
         "ToolGroup": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/ToolGroup"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/ToolGroup"
         },
         "ContextTool": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/ContextTool"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/ContextTool"
         },
         "ContextToolSet": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/ContextToolSet"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/ContextToolSet"
         },
         "Form": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Form"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Form"
         },
         "FormItem": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/FormItem"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/FormItem"
         },
         "Canvas": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Canvas"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Canvas"
         },
         "CoordinateSystem": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/CoordinateSystem"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/CoordinateSystem"
         },
         "Axis": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Axis"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Axis"
         },
         "Snapping": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Snapping"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Snapping"
         },
         "Constraint": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Constraint"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Constraint"
         },
         "BuiltInSetting": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/BuiltInSetting"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/BuiltInSetting"
         },
         "Operation": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Operation"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Operation"
         },
         "Hook": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Hook"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Hook"
         },
         "Viewpoint": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Viewpoint"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Viewpoint"
         },
         "Plugin": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Plugin"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Plugin"
         },
         "Table": {
-          "$ref": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/Table"
+          "$ref": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Table"
         },
         "Hierarchy": {
-          "$ref": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/Hierarchy"
+          "$ref": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Hierarchy"
         },
         "ValueType": {
-          "$ref": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/ValueType"
+          "$ref": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/ValueType"
         },
         "Label": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Label"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Label"
         },
         "ShapeDef": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/ShapeDef"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/ShapeDef"
         },
         "MarkerDef": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/MarkerDef"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/MarkerDef"
         },
         "IconDef": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/IconDef"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/IconDef"
         },
         "LineSpec": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/LineSpec"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/LineSpec"
         },
         "Compartment": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Compartment"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Compartment"
         },
         "Badge": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Badge"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Badge"
         },
         "PortNotation": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/PortNotation"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/PortNotation"
         },
         "PortType": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/PortType"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/PortType"
         },
         "RelationType": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/RelationType"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/RelationType"
         },
         "NodeType": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/NodeType"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/NodeType"
         },
         "Enum": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Enum"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Enum"
         },
         "EnumValue": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/EnumValue"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/EnumValue"
         },
         "DataType": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/DataType"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/DataType"
         },
         "Containment": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Containment"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Containment"
         },
         "Confirmation": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Confirmation"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Confirmation"
         },
         "QuickFix": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/QuickFix"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/QuickFix"
         },
         "ElementRule": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/ElementRule"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/ElementRule"
         },
         "RelationRule": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/RelationRule"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/RelationRule"
         },
         "BlockRule": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/BlockRule"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/BlockRule"
         },
         "SectionRule": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/SectionRule"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/SectionRule"
         },
         "IdBinding": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/IdBinding"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/IdBinding"
         },
         "Binding": {
-          "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Binding"
+          "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Binding"
         },
         "Template_": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Template"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Template"
         },
         "Import": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Import"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Import"
         },
         "Doc": {
-          "$ref": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/Doc"
+          "$ref": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/Doc"
         }
       },
       "additionalProperties": false

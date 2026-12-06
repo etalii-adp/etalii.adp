@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "The edits of spec 085 (User Story 2, SC-002) on a stream of three documents with three comments: a target changed, a window changed, an objective added, an SLO added, and an SLI removed and the removal undone. Every byte no edit concerns stays as it was, every comment included.",
   "binding": "../../../../definitions/diagrams/openslo-slo.fbl#openslo",
   "input": "checkout.yaml",

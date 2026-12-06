@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "The agent-drafted worked review, definitions/designers/examples/checkout-latency.md, read through post-incident-review.fbl#markdown as the fixture beside this folder's parent reads the complete one. Eight entries and three proposed factors, all by:agent, and no actions: the mark line has no action number, so the document has no lastAction. E-0008, found after the first draft, is written last with the time 10:33, before E-0005's 10:41, and is read last (spec User Story 1, scenario 2); its detail is the line indented under it.",
   "binding": "../../../../../definitions/designers/post-incident-review.fbl#markdown",
   "input": "../../../../../definitions/designers/examples/checkout-latency.md",

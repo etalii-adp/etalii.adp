@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://etalii.net/adp/definitions/diagrams/agent-activity-diagram.schema.json",
+  "$id": "https://akmeon.net/definitions/diagrams/agent-activity-diagram.schema.json",
   "title": "Agent activity file",
   "description": "The activity file of the Agent activity diagram (etalii/agent-activity-diagram), `.aad`: YAML, read and written through agent-activity-diagram.fbl#aad, and described for agents in agent-activity-diagram.md. A file this schema refuses may still open: ADP keeps keys it does not know and values it cannot read, and reports them as findings. What the schema cannot check (that a key names an element of the right type, that an id is used once) are findings of agent-activity-diagram.dis and FBL. Read a moment such as `updated` as a string: a YAML 1.1 reader that turns it into a timestamp is not reading this format.",
   "type": "object",

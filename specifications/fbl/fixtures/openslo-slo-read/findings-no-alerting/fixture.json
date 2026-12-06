@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "The SLO names no alert policy and holds none inline: openslo.no-alerting, info, at the SLO. The alert policy is still drawn, joined to nothing. The findings are the definition's (openslo-slo.dis, constraints), stated with their element and severity for a host to replay; FBL itself reports nothing on this stream, and the validator's reading check compares the elements.",
   "binding": "../../../../../definitions/diagrams/openslo-slo.fbl#openslo",
   "input": "stream.yaml",

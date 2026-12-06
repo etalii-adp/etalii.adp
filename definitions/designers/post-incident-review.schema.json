@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://etalii.net/adp/definitions/designers/post-incident-review.schema.json",
+  "$id": "https://akmeon.net/definitions/designers/post-incident-review.schema.json",
   "title": "Post-incident review",
   "description": "A review of the post-incident review designer (etalii/post-incident-review), a DED 0.2 definition in Markdown, in the JSON form it is read into (post-incident-review.md, The JSON form): the envelope's two values from line 1, the marks from line 2, the time zone and summary under Summary, the impact, and the items of Timeline, Contributing factors, Actions and Categories in the order of the file. The file itself is Markdown; this is what it means. An item that cannot be read is left out of this form, and a finding reports it.",
   "type": "object",
@@ -77,7 +77,7 @@
   ],
   "allOf": [
     {
-      "$ref": "https://etalii.net/adp/ded/schema/0.1/ded.schema.json#/$defs/Definition"
+      "$ref": "https://akmeon.net/ded/schema/0.1/ded.schema.json#/$defs/Definition"
     }
   ],
   "additionalProperties": false,

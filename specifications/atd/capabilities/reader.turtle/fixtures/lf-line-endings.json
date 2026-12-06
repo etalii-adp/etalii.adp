@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/rdf/lf-line-endings.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "@prefix ex: <http://example.org/> .\nex:a ex:b ex:c .\n",

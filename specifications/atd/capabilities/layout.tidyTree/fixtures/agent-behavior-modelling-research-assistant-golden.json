@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability layout.tidyTree` from modules/diagrams/agent-behavior-modelling/src/layout.rs of etalii.adp.ide.desktop, on parity/goldens/etalii/agent-behavior-modelling/research-assistant/, as the last step of parity/scripts/etalii/agent-behavior-modelling/research-assistant.json leaves it; never edited by hand.",
   "input": {
     "nodes": [

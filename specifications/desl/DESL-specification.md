@@ -58,7 +58,7 @@ A **designer** is the kind of ADP tool that lays its content out as a form-based
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json#/$defs/Specification",
+  "$schema": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Specification",
   "desl": "0.1",
   "language": { "id": "net.etalii.adp.knowledge", "version": "0.1.0", "origin": "etalii/knowledge", "label": "Knowledge" },
   "metamodel": { "types": { "Property": { … }, "Row": { … }, "Cell": { … }, "View": { … } } },
@@ -893,4 +893,6 @@ A body is written by FBL's splices (FBL section 6.6), keeping every byte the tra
 
 ## Appendix A — JSON Schema
 
-The normative schema is [`desl.schema.json`](desl.schema.json) beside this document (JSON Schema draft 2020-12, `$id` `https://etalii.net/adp/desl/schema/0.1/desl.schema.json`, kept at the address 0.1 gave it while DESL is a draft; it accepts `"desl": "0.1"` to `"0.5"`). It defines every construct DESL uses in its own `$defs`: `Specification`, `Language`, `Function`, `Metamodel`, `ElementType`, `Containment`, `Attribute`, `Enum`, `EnumValue`, `Persistence`, `TypeMapEntry`, `IdStrategy`, `IdRule`, `Constraints`, `Constraint`, `Operation`, `Confirmation`, `Action`, `Surface` (one shape per `kind`: *(DESL 0.2)* `Table` or `Hierarchy`), `Columns`, `Cells`, `Views`, `ValueType`, `Conversion`, *(DESL 0.2)* `Mentions`, `Setting`, `HierarchyMembers`, `Labels`, `Notes`, `Filters`, `SimpleId`, `QualifiedId`, `TypeRef`, `TypeRefs`, `SemVer`, `LocalizedText`, `Message`, `Reason`, `Doc`, `Expression`, `CelValue` and `CelSource`. The one schema it references is FBL's, for `BindingRef`. `python .github/scripts/validate-examples.py` validates every `*.des` against it and performs the name checks of section 10.1, step 4.
+The normative schema is [`desl.schema.json`](desl.schema.json) beside this document (JSON Schema draft 2020-12, `$id` `https://akmeon.net/desl/schema/0.1/desl.schema.json`, kept at the address 0.1 gave it while DESL is a draft; it accepts `"desl": "0.1"` to `"0.5"`). It defines every construct DESL uses in its own `$defs`: `Specification`, `Language`, `Function`, `Metamodel`, `ElementType`, `Containment`, `Attribute`, `Enum`, `EnumValue`, `Persistence`, `TypeMapEntry`, `IdStrategy`, `IdRule`, `Constraints`, `Constraint`, `Operation`, `Confirmation`, `Action`, `Surface` (one shape per `kind`: *(DESL 0.2)* `Table` or `Hierarchy`), `Columns`, `Cells`, `Views`, `ValueType`, `Conversion`, *(DESL 0.2)* `Mentions`, `Setting`, `HierarchyMembers`, `Labels`, `Notes`, `Filters`, `SimpleId`, `QualifiedId`, `TypeRef`, `TypeRefs`, `SemVer`, `LocalizedText`, `Message`, `Reason`, `Doc`, `Expression`, `CelValue` and `CelSource`. The one schema it references is FBL's, for `BindingRef`. `python .github/scripts/validate-examples.py` validates every `*.des` against it and performs the name checks of section 10.1, step 4.
+
+Until 6 December 2026 the schema was published at `https://etalii.net/adp/desl/schema/0.1/desl.schema.json`; that address still serves the same schema, unchanged in version, and a document whose `$schema` names it **MUST** be read as naming the schema at akmeon.net.

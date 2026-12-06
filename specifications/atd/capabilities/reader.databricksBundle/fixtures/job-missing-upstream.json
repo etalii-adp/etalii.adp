@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.databricksBundle` from what the desktop host's module shows when parity/cases/databricks/job/missing-upstream.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "resources:\n  jobs:\n    stubbed:\n      name: Two tasks wait for a task nobody declares\n      tasks:\n        - task_key: first_waiter\n          depends_on:\n            - task_key: ghost\n          notebook_task:\n            notebook_path: notebooks/first\n        - task_key: second_waiter\n          depends_on:\n            - task_key: ghost\n            - task_key: phantom\n              outcome: \"true\"\n          notebook_task:\n            notebook_path: notebooks/second\n",

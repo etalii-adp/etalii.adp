@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.databricksBundle` from what the desktop host's module shows when parity/cases/databricks/job/fresh-key.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "resources:\n  jobs:\n    numbered:\n      name: Keys already taken by a pattern\n      tasks:\n        - task_key: notebook_2\n          notebook_task:\n            notebook_path: notebooks/notebook_2\n        - task_key: python_1\n          spark_python_task:\n            python_file: scripts/python_1.py\n        - task_key: condition_1\n          depends_on:\n            - task_key: python_1\n          condition_task:\n            op: EQUAL_TO\n            left: \"1\"\n            right: \"1\"\n",

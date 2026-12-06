@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.11",
   "doc": "The binding of the fixture grammar-comment-start (FBL 0.11, section 4.9, The tree): a list of named links, one per line, whose grammar states where a comment can start by its terminals alone. A URL token runs over the // of its scheme and of its path, so the comment terminal is never a candidate there; a // after a token is a comment.",
   "bindings": {

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/owl/turtle-edits-owl.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# Inserts and removals through the reader, in an ontology.\n@prefix : <http://example.org/o#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<http://example.org/o> a owl:Ontology .\n:A a owl:Class ;\n    rdfs:label \"A\" ;\n    rdfs:seeAlso :B , :C .\n:B a owl:Class .\n:C a owl:Class .\n:D a owl:Class ; rdfs:subClassOf :C .\n",

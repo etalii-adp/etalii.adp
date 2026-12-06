@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.11",
   "doc": "The binding of the fixture grammar-remove-part (FBL 0.11, section 4.9, Writing, an absent part): named items, one per line, with a positional title and note. The note is removed when it is set to empty (`empty: \"remove\"`), and written after the title when it is absent.",
   "bindings": {

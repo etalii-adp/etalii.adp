@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/skos/turtle-edits-skos.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# Inserts and removals through the reader, in a concept scheme.\n@prefix : <http://example.org/k#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n\n:s a skos:ConceptScheme ;\n    skos:prefLabel \"Scheme\"@en ;\n    skos:hasTopConcept :a .\n:a a skos:Concept ;\n    skos:prefLabel \"A\"@en ;\n    skos:topConceptOf :s .\n:b a skos:Concept ;\n    skos:prefLabel \"B\"@en ;\n    skos:broader :a , :c .\n:c a skos:Concept ; skos:prefLabel \"C\"@en ; skos:inScheme :s .\n",

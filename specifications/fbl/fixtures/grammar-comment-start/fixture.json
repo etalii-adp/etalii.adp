@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.11, section 4.9 (The tree): where a comment can start is the grammar's terminals' to say, under ATD section 3.6's lexing. On line 1 the URL token is the longest match at its first byte and runs over both //, so neither is a comment; the // after it is a trailing comment of the link. Line 2 is a leading comment of the link below it. A set of the URL replaces the token's bytes only and keeps the trailing comment. Written here for spec 066 (contracts/fixtures.md, A).",
   "binding": "links.fbl#links",
   "input": "links.txt",

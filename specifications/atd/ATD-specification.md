@@ -15,7 +15,7 @@ parent: atd
 | Status                   | Working Draft                                                                                |
 | Date                     | 2026-10-25                                                                                   |
 | Grammar                  | [`grammar/`](grammar/): `atd.lark` and the modules it imports, in ATD grammar notation (section 4) |
-| Tree schema              | `atd.schema.json` (JSON Schema, draft 2020-12), `$defs/Tree`; also `$defs/Findings`, `$defs/Trace`, `$defs/ConformanceFixture`, `$defs/Drawing`, `$defs/Capability`, `$defs/ParseTables` (Appendix A) |
+| Tree schema              | `atd.schema.json` (JSON Schema, draft 2020-12), `$defs/Tree`; also `$defs/Findings`, `$defs/Trace`, `$defs/ConformanceFixture`, `$defs/Drawing`, `$defs/Capability`, `$defs/ParseTables` (Appendix A); `$id` `https://akmeon.net/atd/schema/0.1/atd.schema.json`, until 6 December 2026 published at `https://etalii.net/adp/atd/schema/0.1/atd.schema.json`, which still serves the same schema and is read as naming it |
 | Serves                   | every kind of tool: diagrams (with [DISL](../disl/DISL-specification.md)), designers (with [DESL](../desl/DESL-specification.md)), editors (in place of [EDSL](../edsl/EDSL-specification.md)), and their bindings (with [FBL](../fbl/FBL-specification.md)) |
 | Expression language      | CEL — Common Expression Language (https://cel.dev)                                           |
 | File extension           | `.atd`, the ADP Tool Description                                                             |

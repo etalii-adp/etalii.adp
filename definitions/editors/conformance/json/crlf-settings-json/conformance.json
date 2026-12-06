@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record editor/json` from crates/adp-conformance/tests/round_trip/editors/json/examples/crlf-settings.json of etalii.adp.ide.desktop, the standalone host's example; never edited by hand.",
   "tool": "editor/json",
   "description": "../../../json.atd",

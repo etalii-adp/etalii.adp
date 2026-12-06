@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.structurizr` from what the desktop host's module shows when parity/cases/c4/dynamic/dangling-both-ends.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "workspace \"Dangling relationships\" {\n    model {\n        u = person \"User\" \"A user.\"\n        s = softwareSystem \"System\" \"A system.\"\n        u -> s \"Uses\" \"HTTPS\"\n        ghost -> phantom\n        u -> phantom\n        ghost -> s \"Labelled\" \"HTTPS\"\n        u -> s\n    }\n    views {\n        systemContext s \"context\" {\n            include *\n        }\n    }\n}\n",

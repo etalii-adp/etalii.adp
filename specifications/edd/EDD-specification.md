@@ -28,4 +28,4 @@ This is a placeholder. It holds nothing normative: no construct, no schema and n
 
 EDD will specify how an editor a user created of an editor type is stored. An EDD file (`.edd`) will hold one such editor and name the EDSL specification it was made with, as a DID file does for a diagram.
 
-When content arrives, it follows the pattern of [DISL](../disl/DISL-specification.md) and [DID](../did/DID-specification.md): this document, the schema `edd.schema.json` with `$id` `https://etalii.net/adp/edd/schema/<version>/edd.schema.json`, the version key `"edd": "<version>"`, and examples with the extension `.edd`, side by side in `specifications/edd/`.
+When content arrives, it follows the pattern of [DISL](../disl/DISL-specification.md) and [DID](../did/DID-specification.md): this document, the schema `edd.schema.json` with `$id` `https://akmeon.net/edd/schema/<version>/edd.schema.json` (the schemas of ADP were published at `https://etalii.net/adp/` until 6 December 2026), the version key `"edd": "<version>"`, and examples with the extension `.edd`, side by side in `specifications/edd/`.

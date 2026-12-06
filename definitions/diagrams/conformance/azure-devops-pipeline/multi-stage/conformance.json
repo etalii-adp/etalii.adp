@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record azure-devops/pipeline` from parity/scripts/azure-devops/pipeline/multi-stage.json of etalii.adp.ide.desktop; never edited by hand.",
   "tool": "azure-devops/pipeline",
   "description": "../../../azure-devops-pipeline.atd",

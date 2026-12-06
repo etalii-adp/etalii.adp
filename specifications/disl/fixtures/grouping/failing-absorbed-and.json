@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
+  "$schema": "https://akmeon.net/disl/schema/0.2/disl.schema.json#/$defs/GroupingFixture",
   "description": "`&&` absorbs a failure in a key as it does anywhere: false on its left decides, so the division by zero is not an error.",
   "list": [
     {

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "OpenSLO's examples/budgeting-method/timeslices-slo.yaml, byte for byte, vendored in definitions/diagrams/vendored/openslo/ with OpenSLO's licence: a calendar-aligned SLO with two objectives on the Timeslices budgeting method. Its startTime is read as written, not as a timestamp. Its duration is 1m, which OpenSLO's duration shorthand reads as one minute, although the comment beside it says a month: the window and the budget the diagram shows follow the value, not the comment.",
   "binding": "../../../../../definitions/diagrams/openslo-slo.fbl#openslo",
   "input": "../../../../../definitions/diagrams/vendored/openslo/examples/budgeting-method/timeslices-slo.yaml",

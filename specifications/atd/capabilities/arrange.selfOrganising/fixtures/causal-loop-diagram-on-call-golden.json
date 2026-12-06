@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability arrange.selfOrganising` from modules/diagrams/causal-loop-diagram/src/self_organizing.rs of etalii.adp.ide.desktop, on parity/goldens/systems/causal-loop-diagram/on-call/, as the last step of parity/scripts/systems/causal-loop-diagram/on-call.json leaves it; never edited by hand. Each element's id is the causal loop diagram's `variable:<name>`; a relation names the ids of its ends.",
   "input": {
     "elements": [

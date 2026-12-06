@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "The edits of value-stream-map.md and spec 084 (SC-005) on a two-step stream: a step added, connected, its wait time set in hours, a flow removed, undone and redone. Every byte no edit concerns stays as it was.",
   "binding": "../../../../definitions/diagrams/value-stream-map.fbl#vsm",
   "input": "small-stream.vsm",

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.19",
   "doc": "The binding of this fixture alone (FBL 0.19, sections 4.8, 6.2 and 6.3): bullets-edits/topics.fbl, its insert placed under-heading, so that the first topic of a section that holds prose and no list is written right after the heading, above the prose, and every later topic where last-child puts it.",
   "bindings": {

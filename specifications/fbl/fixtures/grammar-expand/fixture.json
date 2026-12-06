@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.15, section 4.9 (Terms, read through the body's directives) and 6.3 (A term), spec 067, FR-008: a keyword, a prefix redeclared between two uses, a `\\uXXXX` in a term written whole, a relative IRI before and after a base, and a `\\` in a local name. A set writes the IRI under the longest declaration whose local name `local` admits, whether in force there or not, a later one winning a tie, else whole, and an undo restores the bytes.",
   "binding": "expand.fbl#expand",
   "input": "terms.txt",

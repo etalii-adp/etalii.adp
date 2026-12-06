@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.helmChart` from modules/diagrams/helm-chart/src/plugin.rs of etalii.adp.ide.desktop, on the chart folder parity/scripts/helm/chart/nginx.json opens: the registration as the body, the files the binding's file rules select as `files`; never edited by hand.",
   "input": {
     "body": "helm/chart\nlayout:\n  chart: 1327.665 566.461\n  dep:common: 1715.631 587.676\n  lock:Chart.lock: -273.113 53.579\n  schema:values.schema.json: -335.494 154.642\n  sub:charts/common: 2026.842 605.222\n  tpl:templates/NOTES.txt: -50.624 1366.875\n  tpl:templates/_helpers.tpl: 585.618 1594.676\n  tpl:templates/deployment.yaml: -23.938 1569.238\n  tpl:templates/serviceaccount.yaml: -8.489 1772.997\n  tpl:templates/servicemonitor.yaml: 549.101 1003.056\n  values:values-dev.yaml: 3.121 19.902\n  values:values-prod.yaml: 37.267 128.195\n",

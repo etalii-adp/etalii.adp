@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.12",
   "doc": "Refused by FBL 0.12, section 14.1, step 6: the attribute title reads structured items (items), and the tool type it is read for, systems/causal-loop-diagram, declares a Loop's title single-valued, so the list of items has no attribute to hold it (section 5.2). The same slot without items loads.",
   "bindings": {

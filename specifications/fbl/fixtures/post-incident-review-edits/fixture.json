@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "Edits of a post-incident review (post-incident-review.fbl#markdown), LF endings: the agent-drafted worked review, checkout-latency.md, to which an agent appended three entries as text after E-0008, each written E-NEW. A person then judges the factors and agrees an action (spec User Stories 2 and 3). Each step gives the bytes it writes; every byte outside the edited values stays (SC-004).",
   "binding": "../../../../definitions/designers/post-incident-review.fbl#markdown",
   "input": "checkout-latency.md",

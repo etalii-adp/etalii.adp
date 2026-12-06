@@ -77,13 +77,13 @@ A definition **SHOULD** declare the schema it conforms to, and **MUST** declare 
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/did/schema/0.2/did.schema.json#/$defs/Definition",
+  "$schema": "https://akmeon.net/did/schema/0.2/did.schema.json#/$defs/Definition",
   "did": "0.2",
   "language": { "id": "org.example.statemachine", "version": "1.2.0" }
 }
 ```
 
-> The schema is published by the ADP website at `https://etalii.net/adp/did/schema/<version>/did.schema.json`.
+> The schema is published by the ADP website at `https://akmeon.net/did/schema/<version>/did.schema.json`. Until 6 December 2026 the schema was published at `https://etalii.net/adp/did/schema/<version>/did.schema.json`; that address still serves the same schema, unchanged in version, and a document whose `$schema` names it **MUST** be read as naming the schema at akmeon.net.
 
 A writer of this version **MUST** write `"did": "0.2"`. A reader of this version **MUST** accept `"0.1"` and `"0.2"`, and reads a DID 0.1 definition as DID 0.2: every valid 0.1 definition is a valid 0.2 definition with the same meaning (section 12). A definition that names the 0.1 schema address in `$schema` is validated against the 0.2 schema.
 
@@ -99,7 +99,7 @@ Independently of format and file split, a definition has this logical structure 
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/did/schema/0.2/did.schema.json#/$defs/Definition",
+  "$schema": "https://akmeon.net/did/schema/0.2/did.schema.json#/$defs/Definition",
   "did": "0.2",
   "language": { "id": "org.example.statemachine", "version": "1.2.0" },
   "meta": {
@@ -313,7 +313,7 @@ File `timeline.did`:
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/did/schema/0.1/did.schema.json#/$defs/Definition",
+  "$schema": "https://akmeon.net/did/schema/0.1/did.schema.json#/$defs/Definition",
   "did": "0.1",
   "language": { "id": "org.example.timeline", "version": "0.4.0" },
   "meta": { "createdAt": "2026-09-21T08:12:00Z", "modifiedAt": "2026-09-25T16:40:00Z", "generator": "Reference runtime 0.1" },
@@ -375,7 +375,7 @@ File `time-values.did`:
 
 ```json
 {
-  "$schema": "https://etalii.net/adp/did/schema/0.2/did.schema.json#/$defs/Definition",
+  "$schema": "https://akmeon.net/did/schema/0.2/did.schema.json#/$defs/Definition",
   "did": "0.2",
   "language": { "id": "org.example.history", "version": "0.2.0" },
   "meta": { "createdAt": "2026-09-30T09:00:00Z", "modifiedAt": "2026-09-30T11:25:00Z", "generator": "Reference runtime 0.2" },
@@ -438,7 +438,7 @@ DID continues the document format of the earlier combined format: DEDL became DI
 
 | Deprecated alias                                                                     | DID 0.1                                                                  |
 |--------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| `$schema` `https://etalii.net/adp/dedl/schema/0.1/dedl.schema.json#/$defs/Document`  | `https://etalii.net/adp/did/schema/0.1/did.schema.json#/$defs/Definition` |
+| `$schema` `https://akmeon.net/dedl/schema/0.1/dedl.schema.json#/$defs/Document`  | `https://akmeon.net/did/schema/0.1/did.schema.json#/$defs/Definition` |
 | media type `application/vnd.dedl.document+json`                                      | `application/vnd.did.definition+json`                                    |
 | media type `application/vnd.dedl.fragment+json`                                      | `application/vnd.did.fragment+json`                                      |
 | version key `"dedlDocument": "0.1"`                                                  | `"did": "0.1"`                                                           |
@@ -466,7 +466,7 @@ DID 0.2 changes DID 0.1 only in the places below. Everything not listed keeps it
 
 ## Appendix A — JSON Schema
 
-The normative JSON Schema is published as `did.schema.json` (JSON Schema draft 2020-12), `$id` `https://etalii.net/adp/did/schema/0.2/did.schema.json`. Its root, `#/$defs/Definition`, validates **definitions**, and every definition example validates against it. A definition that names the 0.1 `$id` is validated against this schema.
+The normative JSON Schema is published as `did.schema.json` (JSON Schema draft 2020-12), `$id` `https://akmeon.net/did/schema/0.2/did.schema.json`. Its root, `#/$defs/Definition`, validates **definitions**, and every definition example validates against it. A definition that names the 0.1 `$id` is validated against this schema.
 
 | `$defs`          | Validates                                                                                   |
 |------------------|---------------------------------------------------------------------------------------------|
@@ -477,7 +477,7 @@ The normative JSON Schema is published as `did.schema.json` (JSON Schema draft 2
 | `NodeView`       | The view data of a node.                                                                    |
 | `EdgeView`       | The view data of an edge.                                                                   |
 
-`QualifiedId`, `SemVer` and `Point` are referenced from `https://etalii.net/adp/disl/schema/0.2/disl.schema.json`. As in DISL, all objects forbid unknown properties except extension properties matching `^x-`. Rules that JSON Schema cannot express — conformance to the specification's metamodel, id uniqueness, resolvable references, the value forms of section 3 and whether a relation may omit its target — are the job of a DID validator that has the specification loaded.
+`QualifiedId`, `SemVer` and `Point` are referenced from `https://akmeon.net/disl/schema/0.2/disl.schema.json`. As in DISL, all objects forbid unknown properties except extension properties matching `^x-`. Rules that JSON Schema cannot express — conformance to the specification's metamodel, id uniqueness, resolvable references, the value forms of section 3 and whether a relation may omit its target — are the job of a DID validator that has the specification loaded.
 
 ---
 

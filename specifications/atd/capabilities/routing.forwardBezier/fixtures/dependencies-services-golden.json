@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability routing.forwardBezier` from crates/adp-scene/src/scene/builder.rs (StandardRoutePlugins) and crates/adp-scene/src/connectors.rs of etalii.adp.ide.desktop, on parity/goldens/generic/dependencies/services/, as the last step of parity/scripts/generic/dependencies/services.json leaves it; never edited by hand. The end boxes are the drawing's, as the canvas draws them.",
   "input": {
     "edges": [

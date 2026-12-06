@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/did/schema/0.1/did.schema.json#/$defs/Definition",
+  "$schema": "https://akmeon.net/did/schema/0.1/did.schema.json#/$defs/Definition",
   "did": "0.1",
   "language": { "id": "org.example.placeholder-tasks", "version": "1.0.0" },
   "elements": [

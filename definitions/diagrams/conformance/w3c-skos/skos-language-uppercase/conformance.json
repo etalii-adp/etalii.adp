@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/ConformanceFixture",
   "doc": "Recorded by `atd record w3c/skos` from parity/cases/w3c/skos/skos-language-uppercase.json of etalii.adp.ide.desktop; never edited by hand.",
   "tool": "w3c/skos",
   "description": "../../../w3c-skos.atd",

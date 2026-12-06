@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://etalii.net/adp/desl/schema/0.1/desl.schema.json",
+  "$id": "https://akmeon.net/desl/schema/0.1/desl.schema.json",
   "title": "DESL 0.2 — Designer Specification Language",
   "description": "Specifications ($defs/Specification): one designer type each, written by a tool engineer. DESL defines every construct it uses; storage is FBL's, through $defs/Persistence. See DESL-specification.md.",
   "$ref": "#/$defs/Specification",
@@ -580,7 +580,7 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": {
-            "$ref": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/BindingRef"
+            "$ref": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/BindingRef"
           }
         },
         "ids": {

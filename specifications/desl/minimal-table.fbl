@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.3",
   "doc": "The YAML binding of minimal-table.des, DESL's smallest example: a reading list of books, with typed fields and one view.",
   "bindings": {

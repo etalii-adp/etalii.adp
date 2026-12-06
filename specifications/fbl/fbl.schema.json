@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json",
+  "$id": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json",
   "title": "FBL 0.2 (draft) — Format Binding Language",
   "description": "FBL documents ($defs/Document), written by tool engineers, declare how a format maps to a language's model in both directions. The schema also describes the parsed form of an .adp registration ($defs/Registration) and round-trip fixtures ($defs/Fixture). It references DISL's Doc, LocalizedText, Expression and TypeRef.",
   "$ref": "#/$defs/Document",

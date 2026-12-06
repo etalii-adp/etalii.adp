@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.sparql` from modules/diagrams/sparql/src/plugin.rs of etalii.adp.ide.desktop, on the query parity/scripts/w3c/sparql/proteome-location-of-gene.json opens; never edited by hand.",
   "input": {
     "body": "PREFIX taxon: <http://purl.uniprot.org/taxonomy/>\r\nPREFIX up: <http://purl.uniprot.org/core/>\r\n\r\nSELECT\r\n  DISTINCT\r\n    ?proteomeData\r\n    ?replicon\r\n    ?proteome  \r\nWHERE {\r\n  # reviewed entries (UniProtKB/Swiss-Prot)\r\n  ?protein up:reviewed true . \r\n  # restricted to Human taxid\r\n  ?protein up:organism taxon:9606 .\r\n  ?protein up:proteome ?proteomeData .\r\n  BIND( strbefore( str(?proteomeData), \"#\" ) as ?proteome )\r\n  BIND( strafter( str(?proteomeData), \"#\" ) as ?replicon )\r\n}\r\n",

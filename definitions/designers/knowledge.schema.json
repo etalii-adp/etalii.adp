@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://etalii.net/adp/definitions/designers/knowledge.schema.json",
+  "$id": "https://akmeon.net/definitions/designers/knowledge.schema.json",
   "title": "Knowledge file",
   "description": "The knowledge file of the Knowledge designer (etalii/knowledge): a DED 0.1 or 0.3 definition, in its YAML and JSON forms; knowledge.md describes it and its XML form. A file this schema refuses may still open: ADP keeps keys it does not know and values it cannot read, and reports them as findings. What the schema cannot check (that a cell names a property of the table, an option of its property, one title property) are the constraints of knowledge.des.",
   "type": "object",
@@ -19,7 +19,7 @@
     "rows": { "description": "The rows, in order.", "type": "array", "items": { "$ref": "#/$defs/Row" } }
   },
   "required": ["ded", "designer", "name", "properties", "views"],
-  "allOf": [{ "$ref": "https://etalii.net/adp/ded/schema/0.1/ded.schema.json#/$defs/Definition" }],
+  "allOf": [{ "$ref": "https://akmeon.net/ded/schema/0.1/ded.schema.json#/$defs/Definition" }],
   "additionalProperties": false,
   "$defs": {
     "Id": {

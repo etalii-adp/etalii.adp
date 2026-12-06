@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.turtle` from the RDF module's parser and family findings on the body that parity/cases/w3c/shacl/turtle-edits-shacl.json of etalii.adp.ide.desktop opens; never edited by hand.",
   "input": {
     "body": "# Inserts and removals through the reader, in a shapes graph.\n@prefix : <http://example.org/s#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n:PersonShape a sh:NodeShape ;\n    sh:name \"Person\" ;\n    sh:targetClass :Person .\n:CityShape a sh:NodeShape ;\n    sh:targetClass :City ; sh:name \"City\" .\n:Lone a sh:NodeShape .\n",

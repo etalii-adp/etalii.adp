@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.15",
   "doc": "The binding of the fixture grammar-expand (FBL 0.15, sections 4.9 and 6.3): a term is read through the prefix and base directives in force where it stands, and written back through the file's declarations.",
   "bindings": {

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "FBL 0.16, section 6.3: an emit's opening line feed is a blank line, left out after a body whose last line is blank.",
   "binding": "blank-line.fbl#blank-line",
   "input": "facts.txt",

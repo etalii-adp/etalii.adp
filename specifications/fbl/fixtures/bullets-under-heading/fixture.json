@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "The bullets family's place under-heading (FBL 0.19, sections 6.2 and 6.3) on a Markdown file with LF endings whose section Topics holds a line of prose and no list, as the agent behavior model's empty-section case does: the first add goes right after the heading, the second after the first. Each undo puts back exactly the bytes its edit replaced.",
   "binding": "topics.fbl#topics",
   "input": "plan.md",

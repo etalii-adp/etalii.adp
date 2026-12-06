@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/CapabilityFixture",
   "doc": "Recorded by `atd record --capability reader.structurizr` from what the desktop host's module shows when parity/cases/c4/component/first-drag-undo.json of etalii.adp.ide.desktop opens its document; never edited by hand.",
   "input": {
     "body": "workspace \"First drag\" {\n    model {\n        a = softwareSystem \"A\" \"First.\"\n        b = softwareSystem \"B\" \"Second.\"\n        a -> b \"Calls\" \"HTTPS\"\n    }\n    views {\n        systemLandscape \"one\" {\n            include *\n        }\n        systemLandscape \"two\" {\n            include *\n        }\n    }\n}\n",

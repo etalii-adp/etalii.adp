@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "An agent's instruction file read as an agent behavior model through behavior-tree.fbl (FBL 0.7, section 4.8), CRLF endings. It shows the six things the binding declares: each node's keyword in bold with its label after it; a Retry's count inside the keyword, singular (Retry up to 1 time) and plural (Retry up to 2 times), as attempts; an item without a keyword (Thank the reporter) read by the second Do rule as an implicit Do; ids derived from place, which the binding stores nowhere: they are the ones agent-behavior-modelling.dis derives with persistence.ids (strategy derived), its parent's place, a dot and its position among its siblings; notes as continuation lines, the blank line between two paragraphs included; and nesting by indentation, each item the child of the item it is nested in. The items under How to follow the behavior and under Labels stand in no section a rule names, so they are unbound, though they look like nodes. The first node of a file without the section, which appends ## Behavior, is the fixture first-add/ beside this one, since a fixture has one input and this one has the section.",
   "binding": "../../behavior-tree.fbl#abm",
   "input": "issue-triager.md",

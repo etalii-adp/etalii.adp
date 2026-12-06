@@ -32,4 +32,4 @@ In phase 1 of the move to one language for every tool type (spec 035), the edito
 
 In EDSL a tool engineer will specify one editor type: a way of working in which typing text is the core interaction. An EDSL file (`.eds`) will hold one editor type, as a DISL file holds one diagram type. The editors users create of such a type are stored in EDD.
 
-When content arrives, it follows the pattern of [DISL](../disl/DISL-specification.md) and [DID](../did/DID-specification.md): this document, the schema `edsl.schema.json` with `$id` `https://etalii.net/adp/edsl/schema/<version>/edsl.schema.json`, the version key `"edsl": "<version>"`, and examples with the extension `.eds`, side by side in `specifications/edsl/`.
+When content arrives, it follows the pattern of [DISL](../disl/DISL-specification.md) and [DID](../did/DID-specification.md): this document, the schema `edsl.schema.json` with `$id` `https://akmeon.net/edsl/schema/<version>/edsl.schema.json` (the schemas of ADP were published at `https://etalii.net/adp/` until 6 December 2026), the version key `"edsl": "<version>"`, and examples with the extension `.eds`, side by side in `specifications/edsl/`.

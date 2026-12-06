@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Document",
   "fbl": "0.16",
   "doc": "The binding of the fixture grammar-blank-line (FBL 0.16, section 6.3): a new fact is a statement at the end of the body, with a blank line before it unless the body is empty or its last line is blank.",
   "bindings": {

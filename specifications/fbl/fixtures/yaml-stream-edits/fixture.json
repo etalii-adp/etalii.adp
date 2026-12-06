@@ -1,5 +1,5 @@
 {
-  "$schema": "https://etalii.net/adp/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
+  "$schema": "https://akmeon.net/fbl/schema/0.1/fbl.schema.json#/$defs/Fixture",
   "doc": "Edits of a YAML stream read with body.stream documents (FBL 0.22, sections 4.3 and 6.2), on the body of ../yaml-stream-read/: a set in the second document, an insert of a new document at the root with its undo and redo, and removals of the middle, the last and the first document, each with the bytes it writes.",
   "binding": "stream.fbl#stream",
   "input": "stream.yaml",
