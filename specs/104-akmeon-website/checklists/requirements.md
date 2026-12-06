@@ -32,4 +32,4 @@
 ## Notes
 
 - GitHub Pages, DNS records and the two repositories are named because Peter named them as the target; they are the feature's scope, not a design choice. How the history moves and how etalii.net's redirects are made is left to the plan.
-- Three choices are written on the recommended answers of Peter's cards (2026-12-06): the whole documentation site moves (FR-016), old addresses redirect while schemas stay served at etalii.net (FR-022 to FR-026), and the site is named Akmeon while pages keep saying ADP for the family (FR-012, FR-013). A different answer amends the requirements marked with that card.
+- Peter's cards (2026-12-06): the whole documentation site moves (FR-016); the site is named Akmeon while pages keep saying ADP for the family (FR-012, FR-013); on card 2 he chose "Other" and wrote that etalii.net/adp becomes a page with ADP's basic thinking (FR-027 to FR-032, User Story 5, SC-007, Appendix A). Moved pages' other addresses still lead to akmeon.net (FR-022).

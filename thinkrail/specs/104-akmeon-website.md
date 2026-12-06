@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-06
 
-**Status**: Draft, awaiting Peter's approval. Written on the recommended answers of three decision cards posted in the thread "Move ADP documentation to akmeon.net" on 2026-12-06 (what moves, what the old addresses do, what the site is called); a different answer changes the requirements marked with the card it comes from.
+**Status**: Draft, awaiting Peter's approval. Peter answered the three decision cards of the thread "Move ADP documentation to akmeon.net" on 2026-12-06: card 1 "The whole documentation site" (19:16 UTC), card 3 "Akmeon, documenting ADP" (19:16 UTC), and card 2 "Other", followed by his message of 19:39 UTC: the address `https://etalii.net/adp` becomes a new page with the basic thinking of ADP (FR-027 to FR-032).
 
 **Input**: Peter, 2026-12-06 19:11 UTC: "now also move the documentation that lives in https://etalii.net/adp/about/ and the corresponding git repositories to akmeon.net and the etalii.adp.ide.akmeon repo. with a github page publish in etalii.adp.ide.akmeon.site. Same publish as with the plicea."
 
@@ -35,8 +35,9 @@ What Peter asks, and where it is required:
 | C1 | The documentation of etalii.net/adp/about moves to akmeon.net (card 1: the whole documentation site) | FR-010 to FR-015 |
 | C2 | Its git repository moves to `etalii.adp.ide.akmeon` | FR-016 to FR-021 |
 | C3 | A GitHub Pages publication from `etalii.adp.ide.akmeon.site`, the same as Plicea's | FR-001 to FR-009 |
-| C4 | What the old addresses at etalii.net do (card 2: they redirect) | FR-022 to FR-026 |
+| C4 | What the old addresses at etalii.net do (card 2 and Peter's message: the start address shows ADP's thinking, a moved page's address leads to its page) | FR-022 to FR-026 |
 | C5 | What the site is called (card 3: Akmeon, documenting ADP) | FR-012, FR-013 |
+| C6 | etalii.net/adp becomes a new page with the basic thinking of ADP, pointing to akmeon.net for the specialized tools and plicea.net for tying them together (Peter, 2026-12-06 19:39 UTC) | FR-027 to FR-032 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -68,7 +69,7 @@ A visitor follows a bookmark, a search result or a link in a README to a page of
 
 1. **Given** the move is done, **When** a visitor opens an address of a moved page under `https://etalii.net/adp/`, **Then** the browser ends on the same page at akmeon.net, with its query kept.
 2. **Given** the move is done, **When** a program fetches a schema at its `$id` address under `https://etalii.net/adp/`, **Then** it gets that schema itself, not a redirect page.
-3. **Given** the move is done, **When** a visitor opens `https://etalii.net/adp/`, `https://etalii.net/adp/experiment/hosting/` or `https://etalii.net/adp-notion/`, **Then** they get what they get today: Plicea's start page, Plicea's showcase and the Notion add-ons.
+3. **Given** the move is done, **When** a visitor opens `https://etalii.net/adp/experiment/hosting/` or `https://etalii.net/adp-notion/`, **Then** they get what they get today: Plicea's showcase and the Notion add-ons; `https://etalii.net/adp/` itself shows the principles page (User Story 5).
 
 ---
 
@@ -100,6 +101,20 @@ A thread that adds a research article, refreshes the tool catalogue or changes a
 
 1. **Given** the move is done, **When** a refresh procedure runs, **Then** it opens its pull request in `etalii.adp.ide.akmeon` and that pull request merges once its checks pass.
 2. **Given** a moved file, **When** a person reads its history in `etalii.adp.ide.akmeon`, **Then** it shows the commits made to it in `etalii.adp.site`.
+
+### User Story 5 - A visitor opens etalii.net/adp and learns what ADP is for (Priority: P1)
+
+A visitor opens `https://etalii.net/adp/`. Instead of a tool or a documentation index, they find one page that says why ADP exists and the thinking behind it: the growth of information that knowledge workers face, ADP's answer of simplicity, known practices and pragmatism, and its principles. The page tells them where each stream lives: the specialized tools are made on akmeon.net, and they are tied together on plicea.net.
+
+**Why this priority**: etalii.net/adp is the address ADP has been known by; after the move it is where the thinking behind both streams is kept, and the first thing many visitors see.
+
+**Independent Test**: Open `https://etalii.net/adp/` in a fresh browser; read the page; follow its links to akmeon.net and plicea.net.
+
+**Acceptance Scenarios**:
+
+1. **Given** the move is done, **When** a visitor opens `https://etalii.net/adp/` or `https://etalii.net/`, **Then** the principles page shows, over HTTPS.
+2. **Given** the principles page is open, **When** the visitor reads it, **Then** it says why ADP exists, its approach and its principles, and that the specialized tools are developed on akmeon.net and are tied together on plicea.net, with a link to each.
+3. **Given** the principles page is open, **When** the visitor follows the link to akmeon.net or plicea.net, **Then** that site's start page opens.
 
 ### Edge Cases
 
@@ -150,15 +165,25 @@ A thread that adds a research article, refreshes the tool catalogue or changes a
 
 - **FR-022** *(card 2)*: Every address under `https://etalii.net/adp/` of a page that moved **MUST** end on the same page at akmeon.net (FR-010), with its query kept, including the addresses the site already redirects today.
 - **FR-023**: Every JSON Schema the site serves today under `https://etalii.net/adp/` **MUST** stay served there, byte for byte the file it serves today, so every `$id` keeps resolving; this feature **MUST NOT** change a `$id`.
-- **FR-024**: `https://etalii.net/adp/` (Plicea's start page), `https://etalii.net/adp/experiment/hosting/` (Plicea's showcase), `https://etalii.net/adp-notion/` (the Notion add-ons) and the root of `https://etalii.net/` **MUST** keep working as they do today, published by `etalii.adp.site`.
+- **FR-024**: `https://etalii.net/adp/experiment/hosting/` (Plicea's showcase), `https://etalii.net/adp-notion/` (the Notion add-ons) **MUST** keep working as they do today, published by `etalii.adp.site`; the root of `https://etalii.net/` **MUST** lead to the principles page (FR-027).
 - **FR-025**: A change that reaches the schemas, the Notion add-ons or Plicea **MUST** still reach etalii.net as it does today.
 - **FR-026**: Links to pages of the documentation in the `README.md`, `CLAUDE.md` and documentation of the organization's repositories **MUST** name the akmeon.net address; a link that names a schema `$id` is left as it is.
+
+**The principles page at etalii.net/adp**
+
+- **FR-027** *(card 2, Peter's message)*: `https://etalii.net/adp/` **MUST** show a new page with the basic thinking of ADP, in place of Plicea's start page, published by `etalii.adp.site`.
+- **FR-028**: The page **MUST** say, following Peter's guidance (Appendix A): why ADP exists (the ever-growing amount of data, information and knowledge that knowledge workers, technical and non-technical, must cope with, far beyond what was predicted a decade ago for the internet of things); that ADP meets it with simplicity, known practices and pragmatism; and its principles: specialization instead of generalization, with tools that people create and share and that the community selects and evolves; understanding of the structure is key, against silos and vendor lock-in; keep it simple, by distilling existing methodologies, experience and understanding with as little friction as possible; and that people understand visual data best while AI, agents and software work best with text, so ADP combines both worlds to the benefit of each.
+- **FR-029**: The page **MUST** say that the specialized tools (diagrams, designers and editors) are developed on `https://akmeon.net`, that they are tied together on `https://plicea.net` so that structural complexity is reduced, and that the thinking behind both is kept on `https://etalii.net/adp`; it **MUST** link both sites.
+- **FR-030**: The page **MUST** use ADP's words as the terminology defines them, **MUST NOT** refer to commits, and **MUST** read well in both colour themes and at phone width.
+- **FR-031**: The page **MUST** have one source, kept in `etalii.adp.site`, and changing its text **MUST** be a change to that one file.
+- **FR-032**: Plicea's start page **MUST** stay reachable at its own addresses (`https://plicea.net/` and `https://etalii.net/adp/experiment/hosting/`); a link that pointed to `https://etalii.net/adp/` for Plicea **MUST** be changed to one of them.
 
 ### Key Entities
 
 - **The site**: what is published at akmeon.net: the start page, the documentation with its research articles, the tool catalogue and the language reference, built by one run of the publish workflow from named commits of `etalii.adp.ide.akmeon` and of `etalii.adp.ide.akmeon.site`.
 - **A publication**: one successful run of the publish workflow; akmeon.net always shows the last one.
 - **An old address**: an address under `https://etalii.net/adp/` that served a page of the site before the move, and now ends on its page at akmeon.net.
+- **The principles page**: the one page at `https://etalii.net/adp/` that keeps the thinking behind ADP and points to akmeon.net and plicea.net.
 - **A schema address**: an address under `https://etalii.net/adp/` that a language's `$id` names, which keeps serving the schema itself.
 
 ## Success Criteria *(mandatory)*
@@ -171,12 +196,14 @@ A thread that adds a research article, refreshes the tool catalogue or changes a
 - **SC-004**: A change merged into `etalii.adp.ide.akmeon` is visible on akmeon.net within 30 minutes, with no step done by hand, and a failed build leaves akmeon.net unchanged in 100% of cases.
 - **SC-005**: Each refresh procedure runs once from `etalii.adp.ide.akmeon` and its pull request merges by itself; every moved file shows its earlier commits in its history.
 - **SC-006**: A new visitor arriving from an old ADP link understands within 10 seconds that they are on ADP's documentation (the project's onboarding check).
+- **SC-007**: A visitor who opens `https://etalii.net/adp/` can say after one read why ADP exists, name its principles, and reach akmeon.net and plicea.net in one click each.
 
 ## Assumptions
 
-- Card 1 is answered "the whole documentation site": the start page, the documentation with the research articles, the catalogue and the reference move together, because they are one site with one sidebar and shared procedures.
-- Card 2 is answered "redirect": etalii.net/adp keeps redirect pages for the moved pages, the schemas, Plicea and the Notion add-ons, and no full copy of the site.
-- Card 3 is answered "Akmeon, documenting ADP".
+- Card 1 (Peter, 2026-12-06): the start page, the documentation with the research articles, the catalogue and the reference move together, because they are one site with one sidebar and shared procedures.
+- Card 2 (Peter, 2026-12-06, "Other" and his message): the address `https://etalii.net/adp/` becomes the principles page. Read with it: the other addresses of moved pages still lead to their page on akmeon.net, so links into the documentation keep working, and the schemas, Plicea's showcase and the Notion add-ons stay at etalii.net; no full copy of the site is kept there.
+- Card 3 (Peter, 2026-12-06): "Akmeon, documenting ADP".
+- The text of the principles page is written from Peter's guidance and in his order; its wording is settled with him in the pull request that builds it.
 - Akmeon's later role as a workbench for tool engineers is not part of this feature; the site leaves room for it but promises nothing of it.
 - The move of the source is a move of the whole `etalii.adp.site` repository's history into `etalii.adp.ide.akmeon`, since the site is that repository; what stays in `etalii.adp.site` is a new, smaller publication of etalii.net. The plan says how.
 - The schema `$id` addresses stay at etalii.net; moving them would change hundreds of files across every repository and the languages' published identity, and is a separate decision.
@@ -184,3 +211,25 @@ A thread that adds a research article, refreshes the tool catalogue or changes a
 - The threads and routines that work on the site (the refresh procedures, the nightly documentation check, the catalogue sync, the upkeep routine) are told before the cut-over, and their briefs name the new repository afterwards.
 - Peter does the steps only an owner can do: the repositories' settings and `develop` ruleset, the GitHub App of the refresh procedures and its secrets in the new repository, the Pages source, the DNS records at the registrar, the domain verification for the organization, the custom domain and HTTPS. The plan lists them for him.
 - Both repositories are public, as every repository of the organization is, so GitHub Pages and its build minutes are free.
+
+## Appendix A - Peter's guidance for the principles page (2026-12-06 19:39 UTC, verbatim)
+
+> Approximately a decade ago the thinking arose that the world would be overwhelmed with an avalanche of information, created by the enormous increase of sensory data provided by the internet of things era.
+> In retrospect, and with the current rise of AI and the digital content it can produce, this legacy prediction seems like a small joke.
+>
+> The ADP initiative is an effort that attempts to solve the ever increasing complexity that is happening in today's world of information. Knowledge workers, both technical and non-technical all feel the pressure that comes with the need to cope with exponential increases in data, information and knowledge.
+>
+> In stark contrast with similar solutions and endeavors, ADP aims to approach this paradigm shift with simplicity, known practices and pragmatism.
+>
+> For this, it strictly applies the three distinct concepts below:
+>
+> * Specialization instead of generalization => We all know standards and generic visualizations, however a potential better approach is to make specialized visualizations that are easier to use and apply for people working on same and similar concepts. And additionally make it possible for people to create and share their specialized tools like diagrams, designers and editors in a way that the community selects and evolves the best tool for the job.
+>
+> * Understanding of the structure is key => We all know tool landscapes where it is difficult to work on data, information and knowledge because it is shattered across different solution or data silos. Many of nowadays solutions demand full vendor lock-in, whilst not completely facilitating all dimensions needed to maintain the right level of understanding.
+>
+> * Keep it Simple => No need for even more complex solutions, rather we should distill the essence of already existing methodologies, experience and understanding, and make that available in an as friction-free way as possible.
+>
+> * People are better at interpreting and understanding visual data. AI, agents and general software systems accelerate with textual (and binary) data. These two worlds need to be combined in a way that both benefit.
+>
+> For the above, the intent is to have the specialized tool development happening on **https://akmeon.net**, and to tie everything together in a way that also the structural complexity can be reduced new tools will be developed on **https://plicea.net**.
+> The principle thinking that backs both streams will be maintained on **https://etalii.net/adp**.
