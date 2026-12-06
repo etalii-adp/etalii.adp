@@ -1,0 +1,28 @@
+# Record of spec 104: Akmeon website
+
+What was done for each step of [contracts/cut-over.md](contracts/cut-over.md) and [contracts/schema-move.md](contracts/schema-move.md), on 6 December 2026.
+
+## The move of the documentation
+
+| Step | What happened |
+| --- | --- |
+| Cut-over commit (T009) | `etalii.adp.site` `develop` at `e23495352858d6324514193259cba9dc90791cb0` |
+| Open pull requests of `etalii.adp.site` (T008, T019) | None open at the cut-over; nothing to carry. `refresh.yml` and `catalogue-sync.yml` left the repository with its source in [site PR 442](https://github.com/etalii-adp/etalii.adp.site/pull/442) |
+| History in akmeon (T010) | Merged into `etalii.adp.ide.akmeon` as `b5adec0` (`--allow-unrelated-histories`); `git log -- astro.config.mjs` reaches 2026-09-26 (SC-005) |
+| Re-rooted site, Akmeon name, schema route (T011 to T014) | [akmeon PR 1](https://github.com/etalii-adp/etalii.adp.ide.akmeon/pull/1), merged with every Build job green |
+| Publisher of akmeon.net (T006, T015, T016) | [akmeon.site PR 1](https://github.com/etalii-adp/etalii.adp.ide.akmeon.site/pull/1). The build needs Chromium for its Mermaid diagrams; the workflows install it |
+| Owner steps (T017) | Peter: `github-pages` environment allows `develop`, custom domain akmeon.net, default branch `develop`, DNS; first Publish run green 2026-12-06 21:26 UTC; Peter confirmed akmeon.net shows the documentation |
+| etalii.net (T021 to T023) | [site PR 442](https://github.com/etalii-adp/etalii.adp.site/pull/442), merged 21:36 UTC after Peter's confirmation; deploy green. The `etalii.adp.site` ruleset requires only `complete` |
+
+## The move of the schemas
+
+| Step | What happened |
+| --- | --- |
+| etalii.adp (T025) | [PR 1067](https://github.com/etalii-adp/etalii.adp/pull/1067): 2,315 files name `https://akmeon.net/`; the former address read as the same schema; one kept example per language (none for DED, whose documents name no schema); a guard in `validate-examples.py` |
+| Akmeon's reference (T026) | [akmeon PR 2](https://github.com/etalii-adp/etalii.adp.ide.akmeon/pull/2): every snapshot refreshed; the newest version of an address is served there whichever host its `$id` names |
+| VS Code (T027) | [vscode PR 152](https://github.com/etalii-adp/etalii.adp.ide.vscode/pull/152): `definitions/` synced. `fixtures/` and `examples/` keep the former address until their next sync |
+| Notion (T028) | [notion PR 13](https://github.com/etalii-adp/etalii.adp.ide.notion/pull/13): the specification copy synced. Test examples keep the former address until their next sync |
+| IntelliJ (T029) | Open. `fbl/testdata/` holds checksummed copies of etalii.adp at fixed commits, never edited by hand ([PR 38](https://github.com/etalii-adp/etalii.adp.ide.intellij/pull/38) closed). They move with the next copy of the corpus |
+| Standalone (T030) | Open. Bundled definitions record their revision and SHA-256 ([PR 857](https://github.com/etalii-adp/etalii.adp.ide.standalone/pull/857) closed); re-bundle with `bundle-disl.sh` and refresh the fixtures, gates on the Mac |
+| Desktop | Not in the plan; its `atd` looks embedded schemas up by `$id`, so etalii.adp's `descriptions` job failed after PR 1067. Fixed in its own thread |
+| Plicea and the other repositories (T031) | None names a schema address |
