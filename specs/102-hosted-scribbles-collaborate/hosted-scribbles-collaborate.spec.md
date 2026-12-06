@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-06
 
-**Status**: Draft, for Peter's approval. The plan and the tasks follow his approval.
+**Status**: Approved by Peter on 2026-12-06 (decision card "Approve the Collaborate specification (spec 102), so that I plan and build it?", option "Approve as written"), with the choice of where guests join from made on its own card (see [Amendments](#amendments)). Planned in [plan.md](plan.md), with [tasks.md](tasks.md) in five phases; not built yet.
 
 **Input**: Peter, 2026-12-06: "In the context menu of the scribble document canvas add a "Collaborate" option. When pressed it provides the user with a URL on which someone else can also view the scribble canvas. This view only shows the canvas and on the right the toolbox and property grid, on the top the breadcrumb header (names + icons but not interactable), and the settings dropdown with the light/dark/follow system theme settings. This view is not loading any data from the local system but gets its data + all changes/deltas through a websocket / webrtc P2P connection. When active, the users see each others mouse cursors moving over the canvas + any changes they apply. Undo/redo can be triggered from the connecting clients, but they are handled centrally on the hosting client. A link is time-bound, and can only be used for a limited time. The link codes are also random, so that they cannot be guessed. Just like in mural the users can decide to track each other using buttons in the bottom of the document canvas, which makes them follow the other users view position, panning and zooming. The hosting user has the option to give the users a read-only view or full edit view. The hosting user can also disconnect users. The hosting user can also add additional links, for people that join later. All users need to provide a short name for the collaboration, and they get a simple avatar icon assigned just like how Mural works. Connectivity is arranged using WebSockets and STUN/TURN servers. Use common sense, practical defaults. Only that specific scribble canvas is shared. Nothing else."
 
@@ -22,12 +22,12 @@ This specification calls the person who has the Scribbles document open in the I
 | C2 | The shared view: the canvas, the Toolbox and the Properties at the right, the breadcrumb at the top that cannot be used, and a settings menu with the theme alone | FR-005 to FR-009 |
 | C3 | The shared view reads nothing of the host's computer: the drawing and every change reach it over the connection | FR-010 to FR-013 |
 | C4 | Participants see each other's pointers and changes | FR-014 to FR-017 |
-| C5 | Undo and Redo from a guest, carried out at the host | FR-018 to FR-020 |
+| C5 | Undo and Redo from a guest, carried out at the host, each participant's of their own steps (Peter's correction) | FR-018 to FR-020 |
 | C6 | Links that are random and can be used for a limited time | FR-021 to FR-025 |
 | C7 | Following another participant's view, by buttons at the bottom of the canvas | FR-026 to FR-029 |
 | C8 | The host gives each guest a view that can only look or one that can edit, disconnects guests, and adds links for people who come later | FR-030 to FR-035 |
 | C9 | A short name for everyone, and an avatar assigned to each | FR-036 to FR-039 |
-| C10 | The connection: WebSockets, STUN and TURN, with practical defaults | FR-040 to FR-044 |
+| C10 | The connection: WebSockets, STUN and TURN, with practical defaults, and no server of ADP's own (Peter's correction) | FR-040 to FR-044 |
 | C11 | Only that one canvas is shared, nothing else | FR-045 to FR-048 |
 
 ## User Scenarios & Testing *(mandatory)*
@@ -72,7 +72,7 @@ The host and two guests draw at once. Each sees the others' pointers move over t
 
 ### User Story 3 - Undo and Redo, carried out at the host (Priority: P1)
 
-A guest draws a stroke and presses Ctrl+Z. The stroke goes, for everyone. The guest presses Ctrl+Y, and it is back. The host's Edit menu shows the same steps.
+A guest draws a stroke while the host moves a shape. The guest presses Ctrl+Z. The guest's stroke goes, for everyone, and the host's shape stays where the host put it. The guest presses Ctrl+Y, and the stroke is back. Each participant undoes their own steps alone.
 
 **Why this priority**: drawing without Undo is drawing in ink; spec 100 has Undo for every gesture, and a guest must not lose it.
 
@@ -81,8 +81,9 @@ A guest draws a stroke and presses Ctrl+Z. The stroke goes, for everyone. The gu
 **Acceptance Scenarios**:
 
 1. **Given** a guest who may edit, **When** the guest presses the key of Undo or Redo or chooses it in the Toolbox's Edit menu of the shared view, **Then** the request goes to the host, the host carries it out on its history, and every participant shows the result.
-2. **Given** the host and guests who made steps, **When** anyone undoes, **Then** what is taken back is the last step made in this document by anyone in the collaboration, and its author shows in the Edit menu's text ("Undo Stroke by Ana").
-3. **Given** a guest who may only look, **When** the guest presses Ctrl+Z, **Then** nothing changes, and the shared view says that this guest can only look.
+2. **Given** the host and guests who made steps, **When** a participant undoes, **Then** what is taken back is that participant's own last step in this document, and the steps of the others stay as they are.
+3. **Given** a guest's step on an object that another participant has since deleted, **When** the guest undoes it, **Then** nothing changes, the shared view says why in words ("The shape was deleted by Peter"), and the guest's next Undo goes to the step before it.
+4. **Given** a guest who may only look, **When** the guest presses Ctrl+Z, **Then** nothing changes, and the shared view says that this guest can only look.
 
 ---
 
@@ -139,7 +140,8 @@ A guest looks around the shared view. There is the canvas, the Toolbox and the P
 ### Edge Cases
 
 - A link that is opened after its time, after the host ended it, or after the collaboration stopped: the page says which of these is the case in words, and asks for no name.
-- A link whose code is wrong: the page says the link is not valid, without saying whether a collaboration exists. Many wrong codes from one place are answered slower and slower.
+- A link whose code is wrong: the page says the link is not valid, without saying whether a collaboration exists. Many wrong codes from one guest are answered slower and slower by the host.
+- No signalling service answers, as when the guest's network blocks them: the shared view says in words that it cannot reach the services that connect it, and tries again.
 - A guest's connection that breaks: the shared view says it is reconnecting, tries again for a minute, and gets the drawing as it is then; the guest's avatar shows as away meanwhile, and leaves after that minute. A gesture that was under way and did not reach the host is not kept.
 - The host's connection that breaks, or the host's computer that sleeps: the guests see that the host is away and that they cannot change anything meanwhile; when the host is back within a minute the collaboration goes on, otherwise it ends.
 - The document is renamed or moved at the host: the collaboration goes on, and the breadcrumb shows the new name and place. The document is deleted, or its file is changed outside the IDE so that it cannot be read: the collaboration ends, and the guests see why in words.
@@ -188,9 +190,9 @@ A guest looks around the shared view. There is the canvas, the Toolbox and the P
 
 **Undo and Redo**
 
-- **FR-018** (C5): The changes made in a collaboration **MUST** be steps on the host's history of the document, one step a gesture as spec 100 has it, whoever made the gesture.
-- **FR-019** (C5): Undo and Redo **MUST** be offered to every participant who may edit, by their keys and in an Edit menu of the shared view. A guest's Undo or Redo **MUST** be sent to the host and carried out there, and **MUST** take back or make again the last step of this document in the collaboration, whoever made it. The Edit menu **MUST** name the step and who made it.
-- **FR-020** (C5): A guest's Undo **MUST NOT** reach a step of another document or a step made before the collaboration started. The host's own Undo **MUST** work as before for every other document.
+- **FR-018** (C5): The changes made in a collaboration **MUST** be steps kept at the host, one step a gesture as spec 100 has it, each with the participant who made it.
+- **FR-019** (C5): Undo and Redo **MUST** be offered to every participant who may edit, by their keys and in an Edit menu of the shared view. A guest's Undo or Redo **MUST** be sent to the host and carried out there. Each participant's Undo **MUST** take back that participant's own last step in this document, the host's included, and **MUST** leave the steps of the others as they are; Redo **MUST** make again the participant's own last step undone. Taking a step back **MUST** restore what that step changed and nothing else, where another participant has changed the same object since. A step that can no longer be taken back, because what it changed was deleted or changed again by another, **MUST** change nothing, **MUST** say why in words, and **MUST** leave the participant's next Undo to the step before it. The Edit menu **MUST** name the participant's own next step.
+- **FR-020** (C5): A guest's Undo **MUST NOT** reach a step of another document, a step of another participant, or a step made before the collaboration started. When the collaboration ends, the guests' steps **MUST NOT** be offered to Undo any longer; the host's own steps stay. The host's Undo **MUST** work as before for every other document.
 
 **Links**
 
@@ -225,11 +227,11 @@ A guest looks around the shared view. There is the canvas, the Toolbox and the P
 
 **The connection**
 
-- **FR-040** (C10): A guest on another network than the host, behind the usual home or office routers, **MUST** be able to join without the host or the guest setting anything up, from a fresh start of the program and from the showcase alike.
-- **FR-041** (C10): The participants' pages **MUST** find each other over WebSockets and **MUST** exchange the drawing, the changes and the pointers directly with each other where the networks allow it, using STUN to find a way through.
-- **FR-042** (C10): Where no direct way can be found, the exchange **MUST** go through a relay (TURN, or the WebSocket the pages found each other over), so that every guest who can open the link can take part.
-- **FR-043** (C10): Everything a collaboration exchanges **MUST** be encrypted between the participants' pages, so that no server it passes, a relay among them, can read the drawing, the names or the pointers.
-- **FR-044** (C10): The servers a collaboration uses **MUST** have defaults that work as FR-040 says, and **MUST** be replaceable by an administrator of a program where it is deployed (spec 101 and the deployment variables), including by servers of the administrator's own.
+- **FR-040** (C10): A collaboration **MUST** need no server that ADP runs: everything of it **MUST** be done by the participants' pages, which are static pages (the showcase is published on GitHub Pages, which serves no backend). A guest on another network than the host, behind the usual home routers, **MUST** be able to join without the host or the guest setting anything up, from a fresh start of the program and from the showcase alike.
+- **FR-041** (C10): The participants' pages **MUST** find each other through public signalling services that are reached over WebSockets and run by others for everyone, and **MUST** exchange the drawing, the changes and the pointers directly with each other, using public STUN servers to find a way through the routers. More than one signalling service **MUST** be asked at once, so that one that is down does not stop a collaboration.
+- **FR-042** (C10): Where no direct way can be found, as behind some company firewalls and mobile networks, the exchange **MUST** go through a TURN server where one is set; where none is set, the shared view and the host's panel **MUST** say in words that the networks do not allow a direct connection and that a TURN server can be set, and nothing else **MUST** fail.
+- **FR-043** (C10): Everything a collaboration exchanges **MUST** be encrypted between the participants' pages, so that no signalling service, STUN or TURN server it passes can read the drawing, the names or the pointers, or learn which project or document is shared.
+- **FR-044** (C10): The signalling services, the STUN servers and a TURN server **MUST** have defaults in the page, **MUST** be replaceable in the settings of the person who hosts, and **MUST** be replaceable by an administrator of a program where it is deployed (spec 101 and the deployment variables), including by servers of the administrator's own.
 
 **Only that canvas**
 
@@ -252,13 +254,13 @@ A guest looks around the shared view. There is the canvas, the Toolbox and the P
 ### Measurable Outcomes
 
 - **SC-001**: A person who is new starts a collaboration with no more than three actions from the canvas, and a guest who is new joins with no more than two after opening the link (a name and "Join"), without an error, a setting or a question on the way.
-- **SC-002**: A guest on another network than the host, behind ordinary routers, joins in ten of ten tries, with no setting changed at either side, from a fresh start of the program and from the showcase.
+- **SC-002**: A guest on another network than the host, behind ordinary home routers, joins in ten of ten tries, with no setting changed at either side, from a fresh start of the program and from the showcase; with a TURN server set, a guest whose network allows no direct connection joins too.
 - **SC-003**: A change by one participant shows at every other participant within half a second on one network and within one second across networks, in nine of ten changes; a pointer follows with no more than half a second's delay.
 - **SC-004**: After a session of three participants making every gesture of spec 100 at once for five minutes, every participant shows the drawing the host's file holds.
-- **SC-005**: Every gesture of a guest is undone and redone from that guest, and the host's file holds what each step did.
+- **SC-005**: Every gesture of a guest is undone and redone from that guest while another participant makes gestures of their own, the other's work stays, and the host's file holds what each step did.
 - **SC-006**: A guest's page that sends every request the IDE's storage knows, and messages of the collaboration that name another document, gets each refused, and the host's files and history are unchanged.
 - **SC-007**: A link is refused once its time is over, once the host ended it, and once the collaboration stopped; a disconnected guest is refused by the link it joined with.
-- **SC-008**: A recording of what passes the servers of a collaboration holds no name, no drawing and no pointer in readable form.
+- **SC-008**: A recording of what passes the signalling services and the servers of a collaboration holds no name, no drawing, no pointer and no name of a project or document in readable form.
 - **SC-009**: Every existing check of the showcase and of a real workspace passes after this feature, on Linux and on Windows.
 
 ## Out of Scope
@@ -266,7 +268,7 @@ A guest looks around the shared view. There is the canvas, the Toolbox and the P
 - Sharing any other kind of document than Scribbles, a level, a project or a whole IDE.
 - Voice, video, chat and comments.
 - Guests who keep a copy of the drawing, export it, or take part after the host left.
-- A guest's own Undo of only the guest's own steps (see Assumptions).
+- One Undo shared by everyone, which takes back the last step whoever made it (the reading Peter corrected).
 - Accounts, invitations by email and sign-in for guests; links that are bound to a person.
 - More than one host of one document, and handing the host's part to a guest.
 - Two people at two hosts sharing one document that both have open in their own IDE: one of them hosts.
@@ -275,8 +277,8 @@ A guest looks around the shared view. There is the canvas, the Toolbox and the P
 
 ## Assumptions
 
-- "Use common sense, practical defaults" for WebSockets and STUN/TURN is read as FR-040: whoever gets a link can join, from anywhere, with nothing set up. A program on a person's computer listens only on that computer (the deployment defaults), and the showcase has no program, so the participants find each other through a service on the internet that ADP runs and that sees nothing of what is shared (FR-043); a program that is deployed for others can be pointed at servers of its own (FR-044). Running that service is a choice Peter is asked to make with this specification.
-- "Undo/redo can be triggered from the connecting clients, but they are handled centrally on the hosting client" is read as one history of the document at the host, shared by everyone in the collaboration: anyone's Undo takes back the last step made by anyone. Mural gives each person an Undo of their own steps; that is the other reading, and it is listed out of scope until Peter chooses it.
+- "Use common sense, practical defaults" for WebSockets and STUN/TURN is read as FR-040 to FR-042: whoever gets a link can join from anywhere with nothing set up, wherever the networks allow a direct connection. A program on a person's computer listens only on that computer (the deployment defaults), and the showcase is a static page with no backend, so the pages find each other through public signalling services over WebSockets and public STUN servers, which see nothing of what is shared (FR-043). No free TURN server is dependable enough to be a default, so a TURN server is a setting (FR-042, FR-044). Peter chose this on 2026-12-06 (see [Amendments](#amendments)).
+- "Undo/redo can be triggered from the connecting clients, but they are handled centrally on the hosting client", with Peter's correction "make the user undo his own steps only", is read as: the host keeps every participant's steps, and each participant's Undo takes back only that participant's own, as Mural has it.
 - "A link is time-bound, and can only be used for a limited time" is read as: a link can be used to join until its time is over; whoever joined stays. The four times and the one hour default are proposals.
 - "Gets its data + all changes/deltas through a websocket / webrtc P2P connection" is read as FR-041 and FR-042: direct between the pages where it can be, through a relay where it cannot. Which of WebRTC and WebSockets carries what is for the plan.
 - "Not loading any data from the local system" is read as nothing of the host's computer reaching the guest except through the collaboration, and the guest's browser keeping nothing of the drawing; the guest's theme and name may be remembered by the guest's browser.
@@ -284,3 +286,9 @@ A guest looks around the shared view. There is the canvas, the Toolbox and the P
 - "Breadcrumb header (names + icons but not interactable)" shows the names of the project and the levels above the document. These names are shown to guests; nothing else of them is.
 - Changes of a guest are written to the host's file as the host's changes, and committed by the host as every change is (spec 096); git does not name the guest.
 - The numbers (128 bits, ten guests, half a second, one second, five and ten seconds, a minute to reconnect, twenty characters, sixteen figures and twelve colours) are proposals that say what "practical" is held to; nothing has been measured yet.
+
+## Amendments
+
+- **2026-12-06, Peter, on the card** "Where should guests be able to join a Scribbles collaboration from?": he chose "Anywhere, via an ADP relay", whose text was "A small service on the internet (e.g. at etalii.net) connects the pages; it sees nothing (end-to-end encrypted). Works from a fresh program and the showcase." This is what FR-040 to FR-044 and the first assumption already say; nothing else changed.
+- **2026-12-06, Peter, on the approval card**: he chose "Approve as written", whose text was "anyone's Undo takes back the last step in the document, whoever made it, carried out at the host". At 09:38 UTC Peter corrected it in the thread: "make the user undo his own steps only". Changed by it: C5, user story 3 (its story, scenario 2 and the new scenario 3), FR-018 to FR-020, SC-005, Out of Scope and the Undo assumption; each participant's Undo takes back that participant's own steps alone, carried out at the host.
+- **2026-12-06, Peter, in the thread at 09:40 UTC**: "wrt the adp relay service: it can only be a client-only service as github pages does not allow a backend." Changed by it: C10, FR-040 to FR-044, SC-002, SC-008, the first assumption and two edge cases. There is no server of ADP's own: the pages find each other through public signalling services over WebSockets and public STUN servers, and a TURN server is a setting with no default, since no free one is dependable; where the networks allow no direct connection and no TURN server is set, the pages say so in words. The host enforces the links, their times and the disconnections, since no server does.

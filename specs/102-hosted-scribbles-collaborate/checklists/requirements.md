@@ -33,4 +33,4 @@
 
 - WebSockets, STUN, TURN, WebRTC and Mural are named because Peter named them; which carries what, and where the servers run, is left to the plan.
 - Where guests join from (FR-040) needs a service on the internet that ADP runs; this is put to Peter as a choice with the approval, and the other choice (only where the program can be reached) is written in Assumptions.
-- Undo shared by everyone (FR-019) is one of two readings of Peter's words; the other, each person undoing their own steps, is named under Assumptions and Out of Scope so that he can choose it when he approves.
+- Each participant undoes their own steps alone (FR-019), as Peter corrected on 2026-12-06.
