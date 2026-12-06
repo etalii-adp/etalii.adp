@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-06
 
-**Status**: Draft, awaiting Peter's approval. No plan or tasks before that approval.
+**Status**: Approved by Peter on 2026-12-06 (decision card "Approve spec 103, and where should Plicea's source live?", option "Approve, move source to plicea"), with the amendment that the hosted experiment's source moves to `etalii.adp.ide.plicea` (FR-018 to FR-023).
 
 **Input**: Peter, 2026-12-06 (thread "Name the hosted IDE host"): "I have the domain name plicea.net and want to project it onto a github pages. Can this website also be hosted in a subfolder of etalii.adp.ide.plicea?", then: "spec it, but I already created the repo: etalii.adp.ide.plicea. Make a build action for the hosted website page. simple structure should be: / => splashscreen eyecatcher as per current splashscreen, /login, /docs, /admin, /ide".
 
@@ -12,7 +12,7 @@
 
 The hosted experiment (`hosts/_experiments/hosted/` in etalii.adp, the solution IDE concept of specs 096 to 102) is named **Plicea** since 2026-12-06 (Peter's decision card in that thread), with the tagline "where every context unfolds". Today it is published only as part of the ADP website, at `https://etalii.net/adp/experiment/hosting/`, by the deploy of `etalii.adp.site`. Peter registered the domain `plicea.net` and created the repository `etalii-adp/etalii.adp.ide.plicea` for it.
 
-This feature gives Plicea a website of its own: the repository `etalii.adp.ide.plicea` builds the hosted experiment's pages and publishes them at `https://plicea.net`, with five addresses at the top: the splash page, sign-in, documentation, administration portal and IDE.
+This feature gives Plicea a website and a repository of its own: the hosted experiment's source moves to `etalii.adp.ide.plicea`, which builds its pages and publishes them at `https://plicea.net`, with five addresses at the top: the splash page, sign-in, documentation, administration portal and IDE.
 
 What Peter asks, and where it is required:
 
@@ -23,6 +23,7 @@ What Peter asks, and where it is required:
 | C3 | `/` shows the splash screen eye-catcher as the current splash page does | FR-010 |
 | C4 | `/login`, `/admin` and `/ide` are the sign-in page, the administration portal and the IDE | FR-011 to FR-013 |
 | C5 | `/docs` is documentation | FR-014 to FR-017 |
+| C6 | Plicea's source lives in `etalii.adp.ide.plicea` (Peter's card, 2026-12-06) | FR-018 to FR-023 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -75,7 +76,7 @@ A visitor who wants to know what Plicea is opens `/docs` and finds a short docum
 
 ### User Story 4 - A change to Plicea reaches plicea.net by itself (Priority: P2)
 
-A thread merges a change to the hosted experiment into etalii.adp's `develop`. Without anybody starting anything by hand, plicea.net shows the change shortly after. Peter can also start a publication by hand at any time.
+A thread merges a change to Plicea into `develop` of `etalii.adp.ide.plicea`. Without anybody starting anything by hand, plicea.net shows the change shortly after. Peter can also start a publication by hand at any time.
 
 **Why this priority**: Today a change reaches the current publication only when somebody remembers to start the site's deploy; a website that falls behind its source misleads visitors.
 
@@ -83,9 +84,9 @@ A thread merges a change to the hosted experiment into etalii.adp's `develop`. W
 
 **Acceptance Scenarios**:
 
-1. **Given** a change to `hosts/_experiments/hosted/` merges into etalii.adp's `develop`, **When** at most 30 minutes have passed, **Then** plicea.net shows that change.
+1. **Given** a change merges into `develop` of `etalii.adp.ide.plicea`, **When** at most 30 minutes have passed, **Then** plicea.net shows that change.
 2. **Given** the build of the hosted experiment fails, **When** the build action runs, **Then** nothing is published, plicea.net keeps showing the last good publication, and the failed run is visible in the repository's Actions.
-3. **Given** Peter starts the build action by hand, **When** it ends, **Then** plicea.net shows what etalii.adp's `develop` holds at that moment.
+3. **Given** Peter starts the build action by hand, **When** it ends, **Then** plicea.net shows what `develop` of `etalii.adp.ide.plicea` holds at that moment.
 
 ### Edge Cases
 
@@ -108,8 +109,8 @@ A thread merges a change to the hosted experiment into etalii.adp's `develop`. W
 
 **The build action**
 
-- **FR-005**: A build action in `etalii.adp.ide.plicea` **MUST** build the hosted experiment's pages from etalii.adp's `develop` at the moment it runs, with the experiment's own checks, and publish them with the documentation as the website.
-- **FR-006**: The build action **MUST** run when a change to `hosts/_experiments/hosted/` reaches etalii.adp's `develop`, when a change reaches `develop` of `etalii.adp.ide.plicea`, and when started by hand.
+- **FR-005**: A build action in `etalii.adp.ide.plicea` **MUST** build Plicea's pages from that repository's `develop`, with Plicea's own checks, and publish them with the documentation as the website.
+- **FR-006**: The build action **MUST** run when a change reaches `develop` of `etalii.adp.ide.plicea`, and when started by hand.
 - **FR-007**: When any step of the build action fails, it **MUST** publish nothing, so plicea.net keeps the last publication.
 - **FR-008**: The build action **MUST** check, before it publishes, that each of `/`, `/login/`, `/docs/`, `/admin/` and `/ide/` has its page in what it is about to publish.
 - **FR-009**: On a pull request into `develop` of `etalii.adp.ide.plicea`, the same build **MUST** run as a check, without publishing.
@@ -126,7 +127,16 @@ A thread merges a change to the hosted experiment into etalii.adp's `develop`. W
 - **FR-014**: `/docs/` **MUST** be a documentation start page that links every documentation page.
 - **FR-015**: The documentation **MUST** say, for a person who uses Plicea: what Plicea is, how to get started (splash, sign-in, opening a project), the tools it offers, how to work in the IDE, how the administration portal is used, and that the website shows example data that lives in the browser.
 - **FR-016**: The documentation **MUST** follow the rules of ADP's web documentation: ADP's words as the terminology defines them, no references to commits, and screenshots only as illustration, never as evidence.
-- **FR-017**: The documentation **MUST** have one source, kept beside the hosted experiment's pages, so a change to Plicea and to its documentation can arrive in one pull request.
+- **FR-017**: The documentation **MUST** have one source, kept beside Plicea's pages in `etalii.adp.ide.plicea`, so a change to Plicea and to its documentation can arrive in one pull request.
+
+**The move of the source**
+
+- **FR-018**: Everything under etalii.adp's `hosts/_experiments/hosted/` (pages, program, tests, example data, documents) **MUST** move to `etalii.adp.ide.plicea`, with the history of its files kept, so `git log` of a moved file shows the commits made to it in etalii.adp.
+- **FR-019**: After the move, `etalii.adp.ide.plicea`'s Build workflow **MUST** run every check of the hosted experiment that etalii.adp's Build workflow runs today (its `hosted-experiment` and `hosted-large` jobs), on every pull request into its `develop`.
+- **FR-020**: After the move, etalii.adp **MUST** no longer hold the hosted experiment's source or run its checks; the folder **MUST** be left with only a README that names the new repository, and every link in etalii.adp that pointed into the folder **MUST** point to the new repository.
+- **FR-021**: The specifications of the hosted experiment (specs 096 to 103) **MUST** stay in etalii.adp, and their file paths in plans and tasks still to be done **MUST** be read as `etalii.adp.ide.plicea/...`, as for every host repository.
+- **FR-022**: The current publication at `https://etalii.net/adp/experiment/hosting/` and the start page at `https://etalii.net/adp/` **MUST** keep working after the move, built from `etalii.adp.ide.plicea` in place of etalii.adp.
+- **FR-023**: No open work on the hosted experiment **MUST** be lost by the move: a pull request open against etalii.adp's folder at the moment of the move **MUST** either merge before it or be carried to the new repository.
 
 ### Key Entities
 
@@ -143,12 +153,14 @@ A thread merges a change to the hosted experiment into etalii.adp's `develop`. W
 - **SC-003**: A change merged into the hosted experiment is visible on plicea.net within 30 minutes, with no step done by hand.
 - **SC-004**: A failed build leaves plicea.net unchanged in 100% of cases.
 - **SC-005**: A new visitor can get from the splash page into the example project in the IDE in under one minute without reading anything, and finds in `/docs` how to do it in under two minutes (the project's onboarding check).
+- **SC-006**: After the move, every check of the hosted experiment that passed in etalii.adp passes in `etalii.adp.ide.plicea` on its first pull request, and every moved file shows its earlier commits in its history.
 
 ## Assumptions
 
-- The hosted experiment's source stays in etalii.adp (`hosts/_experiments/hosted/`); `etalii.adp.ide.plicea` holds the build action, the domain and what only the website needs. Moving the source into `etalii.adp.ide.plicea` is not part of this feature.
+- The hosted experiment's source moves to `etalii.adp.ide.plicea` (Peter's card, 2026-12-06); its folder in that repository is the repository's root, unless the plan finds a reason for a subfolder.
+- The threads working on the hosted experiment when the move happens are told beforehand, so their work lands before the move or is carried over.
 - The published website runs, like the current publication, with the experiment's in-browser example data (the showcase); it has no program or accounts behind it.
-- The current publication at `https://etalii.net/adp/experiment/hosting/` and the experiment's start page at `https://etalii.net/adp/` stay as they are; whether they later point to plicea.net is a separate decision.
+- The current publication at `https://etalii.net/adp/experiment/hosting/` and the experiment's start page at `https://etalii.net/adp/` keep their addresses; whether they later point to plicea.net is a separate decision.
 - The rename of what the pages show to Plicea is done by its own change (thread "Create a user interface mockup") and is not part of this feature; this feature relies on it.
 - Peter does the steps only an owner can do: the DNS records at the registrar, the domain verification for the organization, and any setting a repository owner must change by hand. The plan lists them for him.
 - The repository is public, as every repository of the organization is, so GitHub Pages and its build minutes are free.

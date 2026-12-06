@@ -32,4 +32,4 @@
 ## Notes
 
 - GitHub Pages, DNS records and "build action" are named because Peter named them as the target; they are the feature's scope, not a design choice. How the build is triggered from etalii.adp is left to the plan.
-- Open for Peter as a card: where the hosted experiment's source lives (stays in etalii.adp, the assumption taken, or moves to etalii.adp.ide.plicea).
+- Peter's card (2026-12-06): approved, with the source moving to etalii.adp.ide.plicea; amended as FR-018 to FR-023 and SC-006.
