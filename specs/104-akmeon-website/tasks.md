@@ -12,11 +12,11 @@
 
 ## Phase 1: Setup (principles and records)
 
-- [ ] T001 [P] Move `etalii.adp/.specify/memory/repositories/etalii.adp.site.md` to `etalii.adp.ide.akmeon.md` (title Akmeon, akmeon.net, publication by akmeon.site; MAJOR bump of that file's version) (FR-020)
-- [ ] T002 [P] Write `etalii.adp/.specify/memory/repositories/etalii.adp.ide.akmeon.site.md` at 1.0.0 from `etalii.adp.ide.plicea.site.md`: no site code, every address answers, version.json, 15-minute poll
-- [ ] T003 [P] Write a new `etalii.adp/.specify/memory/repositories/etalii.adp.site.md` at 2.0.0: the etalii.net publisher; one principles page; redirects and schemas generated from akmeon's build, never typed; Notion add-ons and Plicea's showcase
-- [ ] T004 Amend `etalii.adp/.specify/memory/constitution.md` through `/speckit-constitution` (MINOR): Akmeon's two repositories, the principles files, the schema address (depends on T001 to T003)
-- [ ] T005 [P] Update `etalii.adp/docs/new-repository.md` (a third Pages pair) and etalii.adp's `CLAUDE.md` list of repositories specified here
+- [x] T001 [P] Move `etalii.adp/.specify/memory/repositories/etalii.adp.site.md` to `etalii.adp.ide.akmeon.md` (title Akmeon, akmeon.net, publication by akmeon.site; MAJOR bump of that file's version) (FR-020)
+- [x] T002 [P] Write `etalii.adp/.specify/memory/repositories/etalii.adp.ide.akmeon.site.md` at 1.0.0 from `etalii.adp.ide.plicea.site.md`: no site code, every address answers, version.json, 15-minute poll
+- [x] T003 [P] Write a new `etalii.adp/.specify/memory/repositories/etalii.adp.site.md` at 2.0.0: the etalii.net publisher; one principles page; redirects and schemas generated from akmeon's build, never typed; Notion add-ons and Plicea's showcase
+- [x] T004 Amend `etalii.adp/.specify/memory/constitution.md` through `/speckit-constitution` (MINOR): Akmeon's two repositories, the principles files, the schema address (depends on T001 to T003)
+- [x] T005 [P] Update `etalii.adp/docs/new-repository.md` (a third Pages pair) and etalii.adp's `CLAUDE.md` list of repositories specified here
 - [ ] T006 [P] Write the standard files of `etalii.adp.ide.akmeon.site/` per `docs/new-repository.md`: `README.md` with Build badge, `CLAUDE.md`, `LICENSE` (Apache-2.0, `Copyright © Peter Vrenken 2026`), `.gitattributes`, `.gitignore`, `CNAME` (`akmeon.net`)
 
 ---

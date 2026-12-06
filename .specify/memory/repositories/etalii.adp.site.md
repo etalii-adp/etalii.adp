@@ -1,130 +1,58 @@
 ---
 id: principles-site
 type: architecture-design
-title: Site principles
+title: etalii.net publisher principles
 status: draft
 parent: site
 ---
 <!--
 Sync Impact Report
-- Version: 1.2.0 → 1.3.0 (MINOR, amended 2026-10-25, ThinkRail and Claude hosts)
-- Modified principles (titles unchanged): I. One Site for Product and Documentation (the hosts the
-  reference carries gain ThinkRail and Claude).
-- Removed sections: none.
-- Templates: none needs a change.
-- Deferred: none.
-
-Earlier:
-- Version: 1.1.0 → 1.2.0 (MINOR, amended 2026-10-07, etalii.adp spec 011, Notion host repository)
-- Modified principles (titles unchanged): I. One Site for Product and Documentation (the hosts the
-  reference carries are the four IDE hosts and Notion).
-- Modified sections: Hosting and Content Constraints (the site's deployment also carries the published
-  tree of etalii.adp.ide.notion under /adp-notion, because a Pages deployment replaces the whole domain).
-- Removed sections: none.
-- Templates: none needs a change.
-- Deferred: none.
-
-Earlier:
-- Version: 1.0.0 → 1.1.0 (amended 2026-09-29, etalii.adp spec 002, naming convention alignment)
-- Modified principles (titles unchanged): I. One Site for Product and Documentation (ADP described as
-  "specialized tools: diagrams, designers and editors"; the reference serves tool engineers, with the
-  specification and definition languages, DISL and DID first, and the tools); III. Truthful About What
-  Exists ("tool" for "designer"); V. Maintainable by Agents (the DISL and DID reference for DEDL).
-- Added: a pointer to etalii.adp's glossary, docs/terminology.md, as the source of these terms.
-- Removed sections: none.
-- Templates: plan-template.md, spec-template.md and tasks-template.md read the principles and name no
-  retired term; none needs a change.
-- Deferred: none.
-
-Earlier:
-- Version: template → 1.0.0 (initial ratification, 2026-09-26)
-- Principles added: I. One Site for Product and Documentation; II. Sourced, Never Retyped;
-  III. Truthful About What Exists; IV. Readable by Everyone, Anywhere; V. Maintainable by Agents;
-  VI. Simplicity
-- Sections added: Hosting and Content Constraints, Development Workflow, Governance
-- Templates: plan-template.md (Constitution Check, Complexity Tracking), spec-template.md and
-  tasks-template.md checked; they are generic and read the principles below, so none needs a change.
-- Deferred: none.
-- Resolved 2026-09-26: content licence Apache-2.0; this repository alone holds etalii.net on GitHub Pages, with the site under /adp and a redirect at the root (Peter, 2026-09-26).
+- Version: 1.3.0 → 2.0.0 (MAJOR, 2026-12-06, spec 104-akmeon-website, task T003)
+- The documentation site and its principles moved to etalii.adp.ide.akmeon (its principles are `etalii.adp.ide.akmeon.md` since, at 2.0.0). This repository only publishes etalii.net now; every principle is new.
+- Templates: plan, spec and tasks templates unchanged; no follow-ups.
 -->
+> These are the principles of [`etalii.adp.site`](https://github.com/etalii-adp/etalii.adp.site), which publishes etalii.net since spec [104-akmeon-website](../../../specs/104-akmeon-website/akmeon-website.spec.md) moved the documentation site to Akmeon at akmeon.net. A plan whose code lands in `etalii.adp.site` checks them beside [etalii.adp's own](../constitution.md). Amend them here, with a pull request into etalii.adp.
 
-> These are the principles of [`etalii.adp.site`](https://github.com/etalii-adp/etalii.adp.site), moved here from that repository's `.specify/memory/constitution.md` on 2026-10-05, when its Spec Kit work moved into etalii.adp. A plan whose code lands in `etalii.adp.site` checks them beside [etalii.adp's own](../constitution.md). Amend them here, with a pull request into etalii.adp.
+# Principles
 
-# etalii.adp.site Constitution
+## Terminology
 
-The words for what ADP offers (tool; its three kinds, diagram, designer, editor; tool engineer; specification and definition languages) are defined in [`docs/terminology.md` in etalii-adp/etalii.adp](https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md); this constitution uses them as defined there.
+ADP's words are defined once, in the ADP glossary, `docs/terminology.md` in etalii.adp (https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md). The **principles page** is the page at `https://etalii.net/adp/` that keeps the thinking behind ADP. A **publication** is one deployment of etalii.net.
 
 ## Core Principles
 
-### I. One Site for Product and Documentation
+### I. One Page of Its Own
 
-The site is ADP's front door and its reference, in one place.
+- The principles page is the only page this repository writes. It keeps the thinking behind ADP, and points to akmeon.net, where the specialized tools are developed and documented, and to plicea.net, where they are tied together.
+- It MUST use ADP's words as the glossary defines them, MUST NOT refer to commits, and MUST read well in both colour themes and at phone width.
 
-- It MUST explain what ADP is to someone who has never heard of it: specialized tools: diagrams, designers and editors, for any task where a specialized visualization beats a generic diagram or plain text. It MUST NOT present ADP as an architecture-diagram tool only.
-- It MUST carry the reference material a tool engineer or user needs: the specification and definition languages specified in `etalii-adp/etalii.adp` (DISL and DID first), the tools, and the hosts: the IDE hosts the site shows (standalone, IntelliJ, VS Code, Eclipse, ThinkRail), Notion and Claude.
-- The product part and the documentation part MUST be distinguishable at a glance, and every page MUST be reachable from both the home page and the site's navigation.
+### II. Generated, Never Kept
 
-Rationale: a visitor who is convinced should find the reference one click away, and an author reading the reference should never have to search a second site.
+- Every other address under `/adp/` that served a page of the documentation site MUST lead to its page at akmeon.net, and every schema MUST be served at its former address. Both MUST be generated from the build of `etalii.adp.ide.akmeon`'s `develop` at publication, never kept here as a list or a copy.
+- The Notion add-ons of `etalii.adp.ide.notion` are published at `/adp-notion/` and Plicea's showcase from `etalii.adp.ide.plicea` at `/adp/experiment/hosting/`, each built by its own repository's build.
 
-### II. Sourced, Never Retyped
+Rationale: a list of addresses kept by hand goes stale the day a page is added.
 
-The site does not own facts about ADP; the repositories that build ADP do.
+### III. Simplicity
 
-- Every specification, schema, example, screenshot and capability shown on the site MUST come from a named source repository, and the site MUST record which source and which revision each item was taken from.
-- Content from a source MUST be brought over by a repeatable procedure, never retyped or edited by hand on the site side. A correction to sourced content is made in its source repository first.
-- A reader MUST be able to see, for every sourced page, where it came from and how current it is.
+Hosting is GitHub Pages, deployed from an Actions workflow, and nothing else. A dependency or a service MUST be justified by a current requirement.
 
-Rationale: hand-copied documentation drifts from the thing it describes within weeks, and nobody notices until a reader is misled.
+## Publication and Technology Constraints
 
-### III. Truthful About What Exists (NON-NEGOTIABLE)
-
-- The site MUST NOT claim a tool, format or IDE capability that does not exist in a released or published form. Planned and in-progress work MAY be shown only when labelled as such.
-- Each tool's availability MUST be stated per IDE host, because the hosts do not move in step.
-- Screenshots MUST show the real product, captured from it, not mock-ups presented as the product.
-
-Rationale: a reader who installs ADP on the strength of a claim that turns out false does not come back.
-
-### IV. Readable by Everyone, Anywhere
-
-- Pages MUST meet WCAG 2.2 level AA.
-- Reading content MUST NOT depend on client-side scripting; scripting MAY enhance pages (search, theme switching) but never gate them.
-- Pages MUST work at phone width without horizontal scrolling, and in light and dark colour schemes.
-- The site MUST NOT track visitors, set cookies or load third-party resources unless a specification requires it and states why.
-
-Rationale: a documentation site that some readers cannot use, or that follows them around, costs more trust than it earns.
-
-### V. Maintainable by Agents
-
-- Every recurring content task (refreshing screenshots, the DISL and DID reference and other sourced material, publishing a release of the site) MUST have a written procedure in this repository that an agent can follow from start to finish without asking a person for steps.
-- A procedure MUST end in a pull request into `develop`, never in a direct change to the published site.
-- A procedure MUST verify its own result (links resolve, sourced items carry their source and revision, pages build) before it opens the pull request.
-
-Rationale: the people behind ADP work with agents; content that only a person knows how to refresh goes stale.
-
-### VI. Simplicity
-
-Start with the smallest site that does the job and grow it by specification. Tools, dependencies and features MUST be justified by a current requirement. Prefer static pages generated at build time over anything that runs on a server.
-
-## Hosting and Content Constraints
-
-- The site is published with GitHub Pages and served at `https://etalii.net/adp`. Every link and asset MUST work under the `/adp` path prefix.
-- This repository's GitHub Pages site is the only one on the custom domain `etalii.net`: it publishes the site in its `adp/` folder and redirects the root of the domain to `/adp`. No other repository is created for it.
-- One other repository is involved. A Pages deployment replaces the whole domain, so every deployment MUST also carry the published tree of `etalii.adp.ide.notion` at its `develop`, in `adp-notion/` beside `adp/`, built by that repository's own build script. Nothing under `src/` reads or names a Notion add-on, and the site's checks run before that tree is added.
-- This repository is public, which GitHub Pages on the free plan requires.
-- The site is in English only.
-- The site's own text, images and code are licensed under the Apache License, Version 2.0 (`LICENSE`).
-- Sourced content keeps the licence of its source repository, stated beside it.
+- etalii.net is served by GitHub Pages from this repository, with the domain verified for the organization and HTTPS enforced; the root of the domain leads to `/adp/`.
+- The deploy workflow publishes on a change to `develop`, by hand (`etalii.adp.ide.notion` starts it after a change of its add-ons), and every 15 minutes when `etalii.adp.ide.akmeon`'s or `etalii.adp.ide.plicea`'s `develop` moved since the last publication. A run that fails publishes nothing, and the site stays as it was.
+- No file of the repository MUST hold a secret.
+- The repository is public and in English only, under the Apache License 2.0.
 
 ## Development Workflow
 
-- Work follows GitHub Spec Kit: constitution, specify, (clarify), plan, tasks, implement. Specifications state *what* and *why* and stay free of implementation choices; plans state *how*.
+- Work follows GitHub Spec Kit: constitution, specify, (clarify), plan, tasks, implement, with the features specified in etalii.adp under `specs/`.
 - Each feature is developed on its own branch, `features/<number>-<name>`, in its own worktree. The one exception is `claude/<name>`, which Claude's cloud sessions are handed by their harness.
-- A feature reaches `develop`, the integration branch, only through a pull request merged with a merge commit. A feature branch is never merged locally into `develop`, and nothing is pushed to `develop` directly. When the pull request is merged or closed, the branch is deleted locally and on `origin`, and the worktree removed.
+- A feature reaches `develop`, the integration branch, only through a pull request merged with a merge commit once every check of the Build workflow has passed. Nothing is pushed to `develop` directly, because what is on `develop` is published. When the pull request is merged or closed, the branch is deleted locally and on `origin`, and the worktree removed.
 - Every plan MUST include a Constitution Check against these principles; any deviation MUST be recorded with its justification in the plan's complexity-tracking section.
-- A change is mergeable only when the site builds and its automated checks (links, accessibility, source records) pass in CI.
 
 ## Governance
 
-This constitution supersedes other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in `CLAUDE.md`.
+These principles supersede other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in the repository's `CLAUDE.md`.
 
-**Version**: 1.3.0 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-10-25
+**Version**: 2.0.0 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-06
