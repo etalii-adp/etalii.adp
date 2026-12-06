@@ -29,7 +29,7 @@ Three rows were read back to what they name, to see that the string is this requ
 | Requirement | Held by |
 | --- | --- |
 | FR-001 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other` |
-| FR-002 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other` |
+| FR-002 | `test/unit/program.test.ts`: `one listener serves both portals, or each has its own, and neither answers what is the other`, and `started, it says where it is…` (the administration portal is of another origin by default; amended 2026-12-06, PR 1048) |
 | FR-003 | `test/e2e/set-up.mjs`: `on two ports each portal answers its own alone, and a sign-in of one is refused at the other` |
 | FR-004 | `test/unit/program.test.ts`: `a host and an origin are its own only when they name its address and its port` |
 | FR-005 | `test/unit/admin-service.test.ts`: `before the set-up the administration portal answers the set-up alone, and it needs the start code` |
@@ -144,3 +144,7 @@ A full run of every command, made for spec 102 at develop `ab3a55d2` and written
 | `test/e2e/git.mjs`: 10 of 16 fail on waits of one second for what `git status` says | Not the administration portal's: the waits are spec 096's (a change in a terminal shows within a second), on a computer where git starts three times slower than on Linux | Nothing here. Whether the second holds on Windows is a question of spec 096 for the owner |
 
 None of the three repairs could be seen failing first in the cloud, where the tests passed before and pass after: they are held by the next run on Windows. T058 stays open until that run.
+
+## 7. Changes after the record
+
+- **FR-002, 2026-12-06** (PR 1048, the second architecture review's recommendation 2, chosen by Peter on a decision card): the administration portal listens on a port of its own by default, the first free one after the user portal's, so that a script of a page of the user portal can neither read the administrator's sign-in nor call the administration portal as the administrator. `--admin-on-user-port` puts both on one port, as before.
