@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "Collaborate, Drawing Together on One Scribbles Canvas of the Solution IDE Concept",
   "branch": "claude/project-thread-s77y6w",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     {
       "step": "specify",
@@ -18,7 +18,39 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-06T03:05:00.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-06T09:45:00.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-06T10:40:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-06T10:40:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-06T10:55:00.000Z"
     }
   ],
-  "decisions": []
+  "decisions": [
+    "Peter 2026-12-06: approve as written",
+    "Peter 2026-12-06: each participant undoes own steps",
+    "Peter 2026-12-06: client-only, no server of ADP's own (public Nostr signalling via Trystero, public STUN, TURN as a setting)"
+  ]
 }
