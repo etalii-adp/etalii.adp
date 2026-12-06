@@ -81,10 +81,10 @@
 
 - [x] T052 [US6] `hosted/examples/administration/` (new): an example data folder as the folder contract has it, with five users, their workspaces and repository files, held to the contract by `hosted/test/unit/admin-examples.test.ts` (new); `hosted/src/storage/backends/_example/admin.yaml` (new) with what no file has. It names no real person and no address that exists; `hosted/checks.mjs` refuses its names in code [FR-050]
 - [x] T053 [US6] The administration portal in the showcase: `admin/` of the built pages opens on the example with no set-up and no sign-in; steps in `hosted/test/e2e/run.mjs` for the two views, a lock-out, a new user, a size and a commit, on the storage in the page [FR-050]
-- [ ] T054 [US6] The comparison with the stable state (`node hosted/test/e2e/diff.mjs`): the user portal differs in nothing that `hosted/test/golden/allowed.json` does not list [FR-051, SC-007]
-- [ ] T055 `hosted/README.md`, `hosted/architecture.md` and `hosted/kinds.md`: the administration portal among the pages, its tools, the second `Workspace` of the program, the data folder, and the tests [FR-053]
-- [ ] T056 `hosted/test/e2e/first-run.mjs`, to its end: from an empty computer through the set-up, an account, a clone and an open project, by what the console and the pages say alone, under three minutes, with no error of a page or the console [FR-052, SC-001]
-- [ ] T057 `specs/101-hosted-admin-portal/record.md` (new): for every requirement and success criterion the test or the run that shows it, how a new person starts at each step, and where a phase differs from its tasks
+- [x] T054 [US6] The comparison with the stable state (`node hosted/test/e2e/diff.mjs`): the user portal differs in nothing that `hosted/test/golden/allowed.json` does not list [FR-051, SC-007]
+- [x] T055 `hosted/README.md`, `hosted/architecture.md` and `hosted/kinds.md`: the administration portal among the pages, its tools, the second `Workspace` of the program, the data folder, and the tests [FR-053]
+- [x] T056 `hosted/test/e2e/first-run.mjs`, to its end: from an empty computer through the set-up, an account, a clone and an open project, by what the console and the pages say alone, under three minutes, with no error of a page or the console [FR-052, SC-001]
+- [x] T057 `specs/101-hosted-admin-portal/record.md` (new): for every requirement and success criterion the test or the run that shows it, how a new person starts at each step, and where a phase differs from its tasks
 - [ ] T058 The run on Windows, on Peter's computer: `npm run check` and `npm test` there, and the quickstart by hand; what it found goes into the record
 
 ## Dependencies
