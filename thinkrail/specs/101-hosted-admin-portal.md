@@ -131,7 +131,7 @@ The administrator locks a user out. The Commit tool window lists the user's `.ad
 
 ### User Story 5 - The administration portal on a port of its own (Priority: P2)
 
-The person starts the program and names a port for the administration portal. The console names two addresses. The administration portal answers at `admin` on its port, and the address `admin` on the port of the user portal answers that there is no such page. Without that argument both are on one port.
+The person starts the program and names a port for the administration portal. The console names two addresses. The administration portal answers at `admin` on its port, and the address `admin` on the port of the user portal answers that there is no such page. Without that argument the administration portal takes the first free port after the user portal's; both are on one port only where that is asked for.
 
 **Why this priority**: it lets the administration portal be kept away from where the users come in; on one port everything else works already.
 
@@ -182,7 +182,7 @@ A visitor of the online showcase opens `admin`. It opens on example data, with n
 **The address and the port**
 
 - **FR-001** (C1): The administration portal **MUST** be served at the address `admin` of the program.
-- **FR-002** (C1): Where nothing else is asked, the administration portal **MUST** be served on the port of the user portal.
+- **FR-002** (C1): Where nothing else is asked, the administration portal **MUST** be served on a port of its own, so that its pages are of another origin than the user portal's; the person who starts the program **MAY** ask for both on the port of the user portal. (Amended by Peter, 2026-12-06, decision card after the second architecture review; it was: on the port of the user portal.)
 - **FR-003** (C1): The person who starts the program **MUST** be able to name a port for the administration portal. The administration portal is then served on that port alone and the user portal on its own port alone, and the console **MUST** name both addresses.
 - **FR-004** (C1): What protects the user portal's address today (it answers the computer itself, its own host and its own origin alone) **MUST** hold for the administration portal on either port.
 
