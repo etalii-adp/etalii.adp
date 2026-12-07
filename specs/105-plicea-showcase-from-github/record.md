@@ -8,6 +8,7 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etal
 | --- | --- | --- |
 | 1, 2 | Plicea 15 | The relay (`relay/`), the stand-in of GitHub (`test/support/git-stand-in.mjs`), cloning by a commit's id, the rules of `checks.mjs`, the Build job `relay` |
 | 3 | Plicea 16 | git in the browser: `src/clone-worker/fs.ts`, `diff.ts`, `runner.ts` and their tests; the relay deployed at `plicea-git.notion-adp.workers.dev` |
+| 4 | Plicea 22 | The clone backend (`src/backend/backends/clone/`, moved there from `src/storage/backends/clone/` by develop's new layout), the shared worker `src/clone-worker/`, the messages, Start over, the author of commits, the showcase tests `test/e2e/showcase-clone.mjs` |
 
 ## 2. The program's real-git tests with git in the browser (T015)
 
@@ -34,3 +35,13 @@ Rows the browser refuses as not available: `init`, `rebase`, `rebaseGoing`, `rev
 - The row `checkIgnore` of `workspace/git/run.ts` fails with real git (`GIT_LITERAL_PATHSPECS` makes a pattern literal) but no reader uses it.
 - Commits in the cloud container are signed by default; tests that compare hashes of git and the runner set `commit.gpgsign=false`.
 - git 2.56 (the Build workflow's) ends a time in UTC in `%aI` with `Z`, git 2.43 with `+00:00`. The runner prints `Z` unless told otherwise; its tests ask the computer's git which (`test/unit/git-utc.ts`).
+
+## 4. Where phase 4 differs from the tasks
+
+- The clone's branch is `develop`, the branch the published commit is on, not a branch of its own.
+- Where a browser has no SharedWorker (or no Web Locks), each tab runs the worker itself; a Web Lock makes sure only one tab writes at a time.
+- Links of the example (other repositories of a component) are opened as worktrees of the one clone rather than as clones of their own.
+- "Sign out" is hidden on the clone: the visitor has no account to leave.
+- The author of commits is set through the program's `commitsAs`, which the Git page of the Settings dialog writes.
+- The start page's test (no example and no backend in the first page) reads the scripts' source maps instead of counting chunks, since chunk names changed with the build.
+- The page's Content-Security-Policy allows the relay's address in `connect-src` and `worker-src 'self'`.
