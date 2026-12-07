@@ -42,9 +42,9 @@
 
 ## Phase 4: User Story 4 - work goes on in akmeon (P2)
 
-- [ ] T018 [US4] Peter: the refresh App on `etalii.adp.ide.akmeon` and its secrets (R9); re-enable `refresh.yml` and `catalogue-sync.yml` there; one run of each procedure opens and merges its PR in akmeon (SC-005)
+- [x] T018 [US4] Peter: the refresh App on `etalii.adp.ide.akmeon` and its secrets (R9); re-enable `refresh.yml` and `catalogue-sync.yml` there; one run of each procedure opens and merges its PR in akmeon (SC-005)
 - [x] T019 [US4] Carry the PRs recorded "to carry" in T008 to akmeon; close them in `etalii.adp.site` with a link
-- [ ] T020 [US4] [P] Update the briefs: project memory, the nightly docs check routine and the upkeep routine name `etalii.adp.ide.akmeon` (through the coordinator)
+- [x] T020 [US4] [P] Update the briefs: project memory, the nightly docs check routine and the upkeep routine name `etalii.adp.ide.akmeon` (through the coordinator)
 
 ## Phase 5: User Stories 2 and 5 - etalii.net (P1)
 
