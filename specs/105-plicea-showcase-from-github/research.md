@@ -79,3 +79,19 @@ Feature: [plicea-showcase-from-github.spec.md](plicea-showcase-from-github.spec.
 ## R11. What the published website weighs
 
 - The worker bundle is the program without its server and pages (about 1 MB minified, measured from the program's own bundle: `yaml`, protobuf, `parse5`, the stores, git) plus isomorphic-git and lightning-fs (about 300 KB). The examples it replaces were about 1.8 MB of files, 1.4 MB of which are in pages today. SC-002 asks that the website be smaller by at least the example content; whether the worker's own weight keeps that true is measured at T050, and recorded in `record.md` if not (Plicea principle III).
+
+## R12. Identity in the showcase (amendment 1)
+
+- **Decision**: the workspace takes a `showcase` option. With it, `createAccount` needs no start code (FR-032), `resetPassword` is refused as not offered (FR-037), and `Identity.read` answers `in_browser: true`, from which the sign-in page leaves out the start code field and the reset link and says that accounts are kept in this browser only. Passwords are kept as the program keeps them (scrypt, the program's cost); the visitor's lower cost of FR-023 goes, since a person now types one.
+- **Alternatives considered**: a start code shown on the page (a code everybody reads protects nothing); a separate identity store for the showcase (a second implementation of the contract, review finding N5).
+
+## R13. Sign-in fetches nothing (FR-006 with amendment 1)
+
+- **Decision**: the worker makes the program in two steps. The accounts and Identity are served at once, on the browser's file system, without the clone; the clone is brought up, and the project that opens set, at the first call of a connection that is not Identity's. The control port says `preparing` only from then on, so the sign-in page shows no clone state.
+- **Alternatives considered**: cloning at the first connection, as before (the sign-in page would fetch the repository, against FR-006).
+
+## R14. The former visitor's work (FR-038)
+
+- **Decision**: the first account created in a browser whose `visitor.json` names a session of the former visitor's account takes that account over with `Accounts.change` and `Accounts.setPasswordOf`: its id stays, so its projects, windows, changelists and settings stay its own without being moved; the old session is signed out and `visitor.json` removed. A browser without `visitor.json` makes new accounts only.
+- **Alternatives considered**: moving the visitor's files to a new account's folders (copies every file kept per account, and misses any added later).
+
