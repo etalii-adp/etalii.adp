@@ -11,9 +11,9 @@ Version `1`. The messages travel as Trystero actions over the WebRTC data channe
 | `t` | Fields | The host |
 | --- | --- | --- |
 | `join` | `link`, `name` | checks the link (data-model, Link), answers `welcome` or `refused` |
-| `patch` | `id` (the guest's own counter), `patch` (data-model, Patch: `set` as the lines a file holds the objects in, `remove`, `label`) | refuses it where the guest may only look, or a part fails the check of a Scribbles document; otherwise carries it out as a step of the guest, writes the file, and sends `patched` to all |
-| `undo`, `redo` | | carries out the guest's own Undo or Redo (data-model, Step), sends `patched` to all, or `refused` with the reason to the guest |
-| `presence` | `pointer`, `selection`, `view`, `live`, `follows` (any of them; `live` is the object under way as the line a file holds it in) | sends `presence` with the guest's id to the others; at most 30 a second are taken |
+| `patch` | `id` (the guest's own counter), `patch` (data-model, Patch: `set` as the lines a file holds the objects in, `remove`, `label`), `doc` (the document it changes, in a shared hierarchy) | refuses it where the guest may only look, or a part fails the check of a Scribbles document; otherwise carries it out as a step of the guest, writes the file, and sends `patched` to all |
+| `undo`, `redo` | `doc` (the document whose step it takes back, in a shared hierarchy) | carries out the guest's own Undo or Redo (data-model, Step), sends `patched` to all, or `refused` with the reason to the guest |
+| `presence` | `pointer`, `selection`, `view`, `live`, `follows`, `doc` (any of them; `live` is the object under way as the line a file holds it in; `doc` the document the guest shows, in a shared hierarchy) | sends `presence` with the guest's id to the others; at most 30 a second are taken |
 | `again` | | sends `welcome` again (the guest missed a `seq`) |
 | `leave` | | removes the guest, sends `roster` |
 
@@ -21,14 +21,20 @@ Version `1`. The messages travel as Trystero actions over the WebRTC data channe
 
 | `t` | Fields | The guest |
 | --- | --- | --- |
-| `welcome` | `you`, `participants`, `document` (the text of the document's file), `trail`, `seq`, `undo`, `redo` (data-model, Welcome) | seeds its world and shows the drawing |
+| `welcome` | `you`, `participants`, `document` (the text of the document's file; empty in a shared hierarchy), `trail`, `seq`, `undo`, `redo` (data-model, Welcome), `items` (the shared hierarchy, where one is shared) | seeds its world and shows the drawing, or the hierarchy |
 | `refused` | `code` (`link`, `version`, `full`, `look`, `undo`, `check`), `message` | says the message in words; after `link`, `version` or `full` it joins no further |
-| `patched` | `seq`, `by`, `patch`, `of` (the guest's `id` where it was its own), `undo`, `redo` (the guest's own labels) | applies the patch; a skipped `seq` asks `again` |
-| `presence` | `by`, `pointer`, `selection`, `view`, `live`, `follows` (the guest's `presence`, any of them) | draws the pointer, the selection, the live object; follows the view where it follows `by` |
+| `patched` | `seq`, `by`, `patch`, `of` (the guest's `id` where it was its own), `undo`, `redo` (the guest's own labels), `doc` (the document it changed, in a shared hierarchy) | applies the patch; a skipped `seq` asks `again` |
+| `presence` | `by`, `pointer`, `selection`, `view`, `live`, `follows`, `doc` (the guest's `presence`, any of them) | draws the pointer, the selection, the live object; follows the view where it follows `by` |
 | `roster` | `participants` (every participant: data-model, Participant, without `link`) | redraws the row and the pointers |
 | `access` | `access` | the guest's own access changed (FR-031) |
 | `trail` | `trail` (the breadcrumb) | the document was renamed or moved |
+| `items` | `items` (the shared hierarchy, as it is now) | shows the items that were added, renamed or moved, and closes and forgets the ones that are gone |
+| `document` | `doc`, `document` (the text a guest is welcomed with, of one document of a shared hierarchy), `undo`, `redo` | holds the document, from the `seq` it last had on |
 | `ended` | `why` (`stopped`, `disconnected`, `deleted`, `unreadable`, `away`) | says why in words, forgets the drawing (FR-013), and joins no further |
+
+## A shared hierarchy
+
+Collaborate on an area or a group shares a hierarchy (Peter, 2026-12-07): the area or group, the canvas of each area and group under it, and every item under it whose tool collaborates, with the items above each of them that lead to it. `items` lists them, each with its `id`, the id of its `parent` (empty for the first), its `name`, `kind`, `icon` and `colour`, and `open`: false for an item a guest sees and cannot open, as one above the area or group that is shared. The host **MUST** send `items` again whenever an item under the shared one is added, removed, renamed or moved, and a `document` for each one a guest does not hold yet, after the `items` that names it; a `patch`, `undo`, `redo` or `presence` that names a document that is not shared is dropped. `seq` counts the changes of every document of the hierarchy together, and a `document` holds the changes up to the `seq` of the last `patched` before it.
 
 ## Timing
 
