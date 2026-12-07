@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written").
+**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written"). Amendment 2 (workspaces in the showcase, C7, FR-039 to FR-047, SC-009): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 2 (workspaces: Examples, Default, add, rename, delete)?", option "Approve as written").
 
 **Input**: Peter, 2026-12-07 (thread "Review the hosted experiment's architecture again", after the bundle-size analysis of finding N8): "Could the showcase content also be put behind the storage layer, just like how it would happen on a real host? And then lazy-loaded when needed?", then: "Could we also do it differently?: Implement a web client based git interoperability and then make that read only access the example in the github repo? Whats needed for that?". The answer compared real git in the browser, which needs a relay that lets a web page talk to GitHub's git service and is offered as a small Cloudflare Worker like the Notion add-ons' service, with reading plain files. Peter first chose plain files, then: "Stop. I've reconsidered.", and: "I want to do it with a real web based git implementation using the cloudflare approach. Read only on the repo for the web portal showcase, but with localdb commits."
 
@@ -26,7 +26,7 @@ What Peter asks, and where it is required:
 | C4 | Through a Cloudflare relay ("the Cloudflare approach") | FR-014 to FR-018 |
 | C5 | Read-only on the repository; commits kept in the browser's local database | FR-019 to FR-024 |
 | C6 | (Amendment 1) A person creates an account and signs in to the showcase; everything is kept in the browser, and the examples come from GitHub, read-only | FR-023, FR-032 to FR-038 |
-| C7 | (Amendment 2, proposed) A person sees and manages workspaces in the projects page, not on the sign-in page: an "Examples" workspace with the examples from GitHub, a "Default" workspace for their own work, and workspaces they add, rename and delete, a delete confirmed by typing its name and warning of what is lost for good | FR-039 to FR-047 |
+| C7 | (Amendment 2) A person sees and manages workspaces in the projects page, not on the sign-in page: an "Examples" workspace with the examples from GitHub, a "Default" workspace for their own work, and workspaces they add, rename and delete, a delete confirmed by typing its name and warning of what is lost for good | FR-039 to FR-047 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -235,7 +235,7 @@ The administration portal of the showcase is unchanged by this amendment: it ope
 
 - **SC-008**: In the walk of the showcase against the local stand-in, two accounts are created in one browser, each signs out and in again, each sees Atlas from the clone, and a project one makes is in its list only; no request of the walk goes anywhere but the pages and the relay.
 
-## Amendment 2 (proposed): workspaces in the showcase
+## Amendment 2: workspaces in the showcase
 
 **Input**: Peter, 2026-12-07 13:55 Berlin: "Make it possible for users to see and manage their workspaces. Do not ask them to input them in the login dialog, but in the projects panel have a grouping of projects and assets per workspace. Then introduce the following: an "Examples" workspace. It contains all example projects and assets, with the github access we already envision. A "Default" workspace. In this the user can create new projects and assets just like before. A way that users can add/remove/rename workspaces. But deletion with a very strong confirmation (input of workspace name), and a 'permadeath' message for everything that is not backed by a remote git repository."
 
