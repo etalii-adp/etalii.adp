@@ -28,7 +28,7 @@ States as of 2026-12-07, from each repository and its releases:
 | Claude | `etalii.adp.ide.claude` | Tools opened within a Claude conversation | Repository only, no code | `host-claude` |
 | ThinkRail | `etalii.adp.ide.thinkrail` | JetBrains ThinkRail | Repository only, no code | none yet |
 
-The site (`site`), Akmeon at akmeon.net, is not a host. It presents the hosts and the tools. Plicea (`etalii.adp.ide.plicea`, at plicea.net) is the hosted experiment of ADP, not a host.
+The site (`site`), Akmeon at akmeon.net, is not a host. It presents the hosts and the tools. Plicea (`etalii.adp.ide.plicea`, at plicea.net) is a host that is not an IDE: it gathers a whole solution into one hierarchy and opens each part in its tool.
 
 ## What every host owes ADP
 

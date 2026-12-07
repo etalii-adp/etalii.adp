@@ -7,7 +7,8 @@ parent: hosts
 ---
 <!--
 Sync Impact Report
-- Version: 1.0.0 → 1.0.1 (PATCH), 2026-12-07: Publishing says plicea.net is the only publication; the former showcase address forwards to it.
+- Version: 1.0.1 → 1.0.2 (PATCH), 2026-12-07: Terminology describes Plicea as its start page does and names it a host, as the glossary does; it is no longer called a mockup (Peter, 2026-12-07).
+- Previously, 1.0.0 → 1.0.1 (PATCH), 2026-12-07: Publishing says plicea.net is the only publication; the former showcase address forwards to it.
 - Previously, template → 1.0.0, first ratification on 2026-12-06 by spec 103-plicea-website (task T001), when the hosted experiment moved from etalii.adp's hosts/_experiments/hosted into its own repository.
 - Templates: plan, spec and tasks templates unchanged; no follow-ups.
 -->
@@ -17,7 +18,7 @@ Sync Impact Report
 
 ## Terminology
 
-ADP's words are defined once, in the ADP glossary, `docs/terminology.md` in etalii.adp (https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md). ADP offers **tools**, each of one kind: a **diagram**, a **designer** or an **editor**. **Plicea** is the hosted experiment of ADP: a clickable mockup of a hosted ADP solution IDE, in which a whole solution is designed and developed as one hierarchy. It is an experiment and not a host. Its **showcase** is its pages in a browser with the storage in the page, on example data; a **real workspace** is the same pages served by its program (`workspace/`) on a person's own computer, on the files of a git clone. The **user portal** is the pages a person signs in to; the **administration portal** is the pages at `admin/`.
+ADP's words are defined once, in the ADP glossary, `docs/terminology.md` in etalii.adp (https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md). ADP offers **tools**, each of one kind: a **diagram**, a **designer** or an **editor**. **Plicea**, "where every context unfolds", is the host of ADP that gathers a solution's knowledge (requirements, designs, decisions, code) into one hierarchy that people and agents work in, consistent everywhere, and opens each part in the specialized tool made for it. It is a host and not an IDE host. Its **showcase** is its pages in a browser with the storage in the page, on example data; a **real workspace** is the same pages served by its program (`workspace/`) on a person's own computer, on the files of a git clone. The **user portal** is the pages a person signs in to; the **administration portal** is the pages at `admin/`.
 
 ## Core Principles
 
@@ -77,4 +78,4 @@ Rationale: an experiment is read more often than it is written, by people who wa
 
 These principles supersede other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in the repository's `CLAUDE.md`.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
+**Version**: 1.0.2 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
