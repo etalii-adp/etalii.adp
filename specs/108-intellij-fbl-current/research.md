@@ -52,7 +52,7 @@ It lacks the rows below. "Fixtures" counts the corpus's round-trip fixtures whos
 
 ## R3. An LALR(1) builder for the `grammar` family
 
-- **Decision**: The `grammar` family uses **EtAlii.Lark for the JVM**: a Java port of Peter's EtAlii.Lark (today Rust `etalii-lark`, TypeScript `@etalii/lark`, .NET `EtAlii.Lark`), made in vrenken/EtAlii.Lark beside the other three and released from there. The `fbl` module depends on its release. The interface the module needs is in [contracts/lark-jvm.md](contracts/lark-jvm.md). This is put to Peter on a decision card, because the port is new work in his own repository and its pull requests are his to review and merge. The plan's other phases do not wait for it.
+- **Decision**: The `grammar` family uses **EtAlii.Lark for the JVM**: a Java port of Peter's EtAlii.Lark (today Rust `etalii-lark`, TypeScript `@etalii/lark`, .NET `EtAlii.Lark`), made in vrenken/EtAlii.Lark beside the other three and released from there. The `fbl` module depends on its release. The interface the module needs is in [contracts/lark-jvm.md](contracts/lark-jvm.md). Peter chose this on a decision card on 2026-12-07 ("Port EtAlii.Lark to Java"); the port's pull requests in his repository are his to review and merge. The plan's other phases do not wait for it.
 - **Rationale**:
   - FBL 4.9 and 14.1 require that a binding's grammar is built as strict LALR(1) when the binding loads and refused on a conflict.
   - The standalone host does this with EtAlii.Lark (etalii.adp spec 072: "a grammar has one verdict in every host").

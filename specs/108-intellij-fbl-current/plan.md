@@ -20,7 +20,7 @@ The approach (research R1 to R8):
   - the `bullets` family (0.7, 0.19);
   - links (0.23, section 17);
   - the `grammar` family (0.9, 0.11 to 0.13, 0.15 to 0.18), last.
-- **The `grammar` family needs an LALR(1) builder on the JVM.** Peter's rule (2026-10-23) is that every Lark/LALR(1) use goes through his EtAlii.Lark packages, which exist for Rust, TypeScript and .NET but not for the JVM. The plan takes a Java port of EtAlii.Lark as the dependency of that phase (R3). Peter decides this on a decision card, because the port is new work in his own repository.
+- **The `grammar` family needs an LALR(1) builder on the JVM.** Peter's rule (2026-10-23) is that every Lark/LALR(1) use goes through his EtAlii.Lark packages, which exist for Rust, TypeScript and .NET but not for the JVM. The plan takes a Java port of EtAlii.Lark as the dependency of that phase (R3). Peter chose the port on a decision card on 2026-12-07.
 - **Tool definitions as a second corpus.** The bindings and example documents that etalii.adp's `definitions/` name are copied at the same commit into `fbl/testdata/definitions/`. A test loads every binding and saves every example back without an edit (FR-013, FR-014).
 
 ## Technical Context
