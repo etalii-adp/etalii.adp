@@ -95,3 +95,17 @@ Feature: [plicea-showcase-from-github.spec.md](plicea-showcase-from-github.spec.
 - **Decision**: the first account created in a browser whose `visitor.json` names a session of the former visitor's account takes that account over with `Accounts.change` and `Accounts.setPasswordOf`: its id stays, so its projects, windows, changelists and settings stay its own without being moved; the old session is signed out and `visitor.json` removed. A browser without `visitor.json` makes new accounts only.
 - **Alternatives considered**: moving the visitor's files to a new account's folders (copies every file kept per account, and misses any added later).
 
+## R15. Where the showcase's workspaces live (amendment 2)
+
+- **Decision**: the worker gives the showcase's program a data folder in the browser (`<settings>/data-folder`), with a user per account, as the program on a computer has one (spec 101). Its workspaces, their names and their folders are then spec 101's, served by the calls the projects page already makes; the administration portal's example data folder stays separate.
+- **Alternatives considered**: workspaces kept as a list per account in the account's settings (a second implementation of what spec 101 already does, review finding N5).
+
+## R16. Examples and the projects made before (amendment 2)
+
+- **Decision**: "Examples" is listed by the program with the fixed id `examples` for every account of a program that is started on a clone; its projects are those the clone holds. It is never a folder of the data folder, so rename, delete and new projects in it are refused with words. A project whose repository is outside the data folder and is not the clone's is listed in the account's Default, which is how the projects made before amendment 2 (in the browser's `~/git`) keep showing (FR-047); they are not moved.
+- **Alternatives considered**: copying the examples into each account's folder (one clone per account, against FR-046); moving earlier projects into Default's folder (moves repositories whose links may name their folder).
+
+## R17. Knowing what a delete loses (amendment 2)
+
+- **Decision**: `ReadWorkspaceLoss` runs, per repository of the workspace, what the Commit tool window and the status bar already read (status, the upstream and how far ahead of it the branch is) and answers each project with one of: safe (all on a remote), no remote, commits not pushed (how many), changes not committed. The delete itself is refused by the program unless `confirm_name` equals the workspace's name, so that the typed confirmation does not rest on the page alone.
+

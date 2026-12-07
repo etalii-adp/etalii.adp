@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written").
+**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written"). Amendment 2 (workspaces in the showcase, C7, FR-039 to FR-047, SC-009): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 2 (workspaces: Examples, Default, add, rename, delete)?", option "Approve as written").
 
 **Input**: Peter, 2026-12-07 (thread "Review the hosted experiment's architecture again", after the bundle-size analysis of finding N8): "Could the showcase content also be put behind the storage layer, just like how it would happen on a real host? And then lazy-loaded when needed?", then: "Could we also do it differently?: Implement a web client based git interoperability and then make that read only access the example in the github repo? Whats needed for that?". The answer compared real git in the browser, which needs a relay that lets a web page talk to GitHub's git service and is offered as a small Cloudflare Worker like the Notion add-ons' service, with reading plain files. Peter first chose plain files, then: "Stop. I've reconsidered.", and: "I want to do it with a real web based git implementation using the cloudflare approach. Read only on the repo for the web portal showcase, but with localdb commits."
 
@@ -26,6 +26,7 @@ What Peter asks, and where it is required:
 | C4 | Through a Cloudflare relay ("the Cloudflare approach") | FR-014 to FR-018 |
 | C5 | Read-only on the repository; commits kept in the browser's local database | FR-019 to FR-024 |
 | C6 | (Amendment 1) A person creates an account and signs in to the showcase; everything is kept in the browser, and the examples come from GitHub, read-only | FR-023, FR-032 to FR-038 |
+| C7 | (Amendment 2) A person sees and manages workspaces in the projects page, not on the sign-in page: an "Examples" workspace with the examples from GitHub, a "Default" workspace for their own work, and workspaces they add, rename and delete, a delete confirmed by typing its name and warning of what is lost for good | FR-039 to FR-047 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -233,6 +234,40 @@ The administration portal of the showcase is unchanged by this amendment: it ope
 ### Measurable Outcome
 
 - **SC-008**: In the walk of the showcase against the local stand-in, two accounts are created in one browser, each signs out and in again, each sees Atlas from the clone, and a project one makes is in its list only; no request of the walk goes anywhere but the pages and the relay.
+
+## Amendment 2: workspaces in the showcase
+
+**Input**: Peter, 2026-12-07 13:55 Berlin: "Make it possible for users to see and manage their workspaces. Do not ask them to input them in the login dialog, but in the projects panel have a grouping of projects and assets per workspace. Then introduce the following: an "Examples" workspace. It contains all example projects and assets, with the github access we already envision. A "Default" workspace. In this the user can create new projects and assets just like before. A way that users can add/remove/rename workspaces. But deletion with a very strong confirmation (input of workspace name), and a 'permadeath' message for everything that is not backed by a remote git repository."
+
+The program with a data folder already groups a person's projects by workspace on the projects page (spec 101); the showcase, like the program without a data folder, has had none. This amendment gives every account of the showcase workspaces of its own.
+
+### User Story 8 - A person works in workspaces of their own (Priority: P1)
+
+A person signs in to the showcase. The projects page shows their projects and assets grouped by workspace: "Examples", with Atlas Platform, its linked components and the other example projects, read from GitHub as before; and "Default", where the New Project wizard and Clone Repository put what they make unless another workspace is chosen. They add a workspace "Research", rename it, make a project in it, and delete it again: the page asks them to type "Research" before it deletes, and names the projects whose work is lost for good because it was never pushed to a remote.
+
+**Acceptance Scenarios**:
+
+1. **Given** a new account, **When** its projects page opens, **Then** it shows the workspaces "Examples" and "Default", each with its projects and assets, Examples with every example of the published version and Default empty.
+2. **Given** the sign-in page of the showcase, **When** it is shown, **Then** it has no Workspace field.
+3. **Given** a signed-in person, **When** they add a workspace, rename it, or make a project in it, **Then** the projects page shows it at once and after a reload, and no other account sees it.
+4. **Given** a workspace with a project that has commits not on a remote, or no remote at all, **When** the person chooses to delete the workspace, **Then** the page names each such project with a warning that its work is lost for good, and deletes only once the workspace's exact name is typed.
+5. **Given** the Examples workspace, **When** the person opens its menu, **Then** it cannot be renamed or deleted; Start Over (FR-021) is how its examples are taken afresh.
+
+### Requirements
+
+- **FR-039**: The showcase's sign-in page MUST NOT ask for a workspace.
+- **FR-040**: The projects page of the showcase MUST group an account's projects and assets by workspace, as the program's projects page does with a data folder.
+- **FR-041**: Every account MUST have a workspace "Examples" holding every example project and asset of the published version from the browser clone (FR-034): Atlas Platform with its linked components, the other projects of the example, and Smart Charging Strategy. Their work stays as FR-019 to FR-024 say: commits kept in the browser, nothing sent to the repository.
+- **FR-042**: Every account MUST have a workspace "Default", in which the New Project wizard and Clone Repository make what they make unless the person chooses another workspace.
+- **FR-043**: A person MUST be able to add a workspace and rename any of their workspaces but Examples; a name MUST be unique among the account's workspaces, and refused in words otherwise.
+- **FR-044**: A person MUST be able to delete any of their workspaces but Examples, and Default only while another of their own remains. The confirmation MUST require typing the workspace's exact name, and MUST name every project of it whose work is not on a remote (no remote, or commits or changes not pushed), saying that its work is lost for good; projects whose work is all on a remote are named as safe to clone again.
+- **FR-045**: Workspaces, their names and what is in them MUST be kept per account in the browser (FR-033); one account's workspaces are never shown to another.
+- **FR-046**: The examples of the Examples workspace are one browser clone shared by the accounts (FR-035): a commit made in one account's Examples shows in every account's Examples.
+- **FR-047**: A browser with an account made before this amendment MUST keep its projects: they are placed in that account's Default workspace.
+
+### Measurable Outcome
+
+- **SC-009**: In the walk of the showcase against the local stand-in, a new account sees Examples and Default, adds, renames and deletes a workspace with a project in it, the deletion is refused until the name is typed and names the project as lost for good, and a second account sees none of it.
 
 ## Success Criteria *(mandatory)*
 

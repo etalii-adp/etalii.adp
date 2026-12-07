@@ -112,12 +112,30 @@ One pull request into Plicea's `develop`.
 
 ---
 
+## Phase 9: Amendment 2, workspaces in the showcase (US8, FR-039 to FR-047, SC-009)
+
+One pull request into Plicea's `develop`, after Phase 8's.
+
+- [ ] T049 [US8] Extend `etalii.adp.ide.plicea/test/unit/clone-showcase.test.ts`: a new account has Examples (Atlas, the example's other projects, Smart Charging Strategy) and Default; a workspace is added, renamed, given a project and deleted; Examples refuses rename, delete and new projects; a second account sees none of the first's workspaces; a project made before amendment 2 shows in Default; a delete without the exact name is refused; `ReadWorkspaceLoss` names a project with no remote, one with commits not pushed and one that is safe
+- [ ] T050 [US8] Add `ReadWorkspaceLoss` and `DeleteWorkspaceRequest.confirm_name` to `etalii.adp.ide.plicea/src/storage/contract/adp/storage/v1/projects.proto`, the store's calls in `src/storage/stores/projects.ts`, and answers in the in-page server and the administration portal (research R17)
+- [ ] T051 [US8] In `etalii.adp.ide.plicea/src/client/clone-worker/showcase.ts`: the showcase's data folder in the browser, a user per account and its workspace "Default" made with the account (R15)
+- [ ] T052 [US8] In `etalii.adp.ide.plicea/src/service/workspace/stores/projects.ts`: the Examples workspace of a program started on a clone, Default for projects outside the data folder, `readWorkspaceLoss`, and the check of `confirm_name` (R16, R17), until T049 passes
+- [ ] T053 [US8] The pages: `src/client/projects/projects.ts(x)` group by workspace on the showcase, Examples' menu offers neither Rename nor Delete, and the delete dialog lists what is lost for good and enables Delete only once the name is typed; `src/client/login/login.ts` hides the Workspace field where `in_browser` (FR-039)
+- [ ] T054 [US8] Extend `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` with the walk of SC-009
+- [ ] T055 [P] Update `etalii.adp.ide.plicea/architecture.md` and `etalii.adp.ide.plicea.site/docs/` (the showcase page): workspaces, Examples and Default, deleting
+- [ ] T056 Record amendment 2 in `etalii.adp/specs/105-plicea-showcase-from-github/record.md`: FR-039 to FR-047 and SC-009 traced to their code and tests
+
+**Checkpoint**: a person on plicea.net works in Examples, Default and workspaces of their own.
+
+---
+
 ## Dependencies
 
 - Phase 1 before everything; T003 decides whether Phase 7 gains the tag fallback.
 - Phase 2 and Phase 3 can run side by side after Phase 1.
 - Phase 4 needs Phases 2 and 3. Phase 5 needs Phase 4. Phase 6 needs Phase 5 and T040.
 - T040 needs T009 merged; T041 needs T040 and T033.
+- Phase 9 needs Phase 8 merged; T049 before T050 to T053.
 - Phase 8 needs Phase 7's code (all merged); T042 before T043 to T045; T047 and T048 after the pull request of T042 to T046 merged.
 
 ## Parallel opportunities
