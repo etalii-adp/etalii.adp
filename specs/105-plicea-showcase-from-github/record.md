@@ -10,6 +10,8 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etal
 | 3 | Plicea 16 | git in the browser: `src/clone-worker/fs.ts`, `diff.ts`, `runner.ts` and their tests; the relay deployed at `plicea-git.notion-adp.workers.dev` |
 | 4 | Plicea 22 | The clone backend (`src/backend/backends/clone/`, moved there from `src/storage/backends/clone/` by develop's new layout), the shared worker `src/clone-worker/`, the messages, Start over, the author of commits, the showcase tests `test/e2e/showcase-clone.mjs` |
 | 5, 7 | Plicea 26 | The published build without examples, the wizard's examples and the administration portal from the clone (`src/clone-worker/examples.ts`, `administration.ts`), the visitor's first window, the published build's showcase tests in CI; architecture.md and README (T036, T037) |
+| 5 | Plicea 27 | The walk on a clone (T030); the reason of a failed clone names the error |
+| 6 | plicea.site 6, 7, 8 | The published build, the live check after each publication, the documentation (T033 to T035) |
 
 ## 2. The program's real-git tests with git in the browser (T015)
 
@@ -50,3 +52,13 @@ Rows the browser refuses as not available: `init`, `rebase`, `rebaseGoing`, `rev
 
 - On its first push, CI's `program 2` failed once in `test/e2e/maps.mjs`: a layer whose data had been broken on disk still drew its 12 features 3 s after the Problems named the file. The test passed locally on the same commit and on CI's next run. Nothing in phase 5 touches the maps, so it is recorded as a race in that test to watch, not fixed here.
 - The administration portal on the clone copies `examples/administration/` into a repository of its own in the browser, with one commit naming the published commit, since the data folder is a repository by its contract (spec 101).
+
+## 6. The golden walk on a clone (T030)
+
+The task asked for the golden walk compared field by field with the stable trace, the differences explained in `allowed.json`. On the clone that comparison differs in 206 of 211 steps (2768 differences), because the clone draws what the program draws (its Problems, its tabs, its titles and git's real state), not what the in-page server draws. The test (`test/e2e/run.mjs`, "walk on a clone") therefore holds which steps work: every step but the 27 of `test/golden/clone-refused.json` must, and those must fail, each with its reason. Peter accepted these 27 on 2026-12-07 (card "Accept, record as allowed"): editing of models, ontologies and pipelines is read-only as in the program, links have no tags of their own, push and update send nothing, there is no sign-out, and git's state is real rather than simulated.
+
+## 7. The first publication (T041)
+
+- The first publication on the clone failed its live check: the pages named the website repository's commit, since a workflow step cannot set `GITHUB_SHA` and the build preferred it. The page said only that the repository could not be reached; the reason now names the error (Plicea 27), here `CommitNotFetchedError`. plicea.site 8 builds with `GITHUB_SHA` unset, and the next publication's live check passed: plicea.net/ide/ shows Atlas Platform from the clone. Peter chose to keep the clone live while it was fixed.
+- On Plicea 27's first run, the published build's "showcase clone: the administration portal" test failed once (no file to commit 5 s after a lock-out) and passed on the re-run; recorded as a race to watch.
+- SC-003 (first visit within 10 s at 10 Mbit/s, at most 10 MB) is not measured yet.

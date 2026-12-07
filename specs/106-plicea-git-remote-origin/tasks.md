@@ -6,7 +6,7 @@ Paths start with their repository. Each phase lands in `etalii.adp.ide.plicea` i
 
 ## Phase 1: Principles
 
-- [ ] T001 Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` through `/speckit-constitution` (MINOR, 1.2.0): principle IV lets the relay pass on a visitor's push and fetch of their own repository on a listed host, with the visitor's credential passed through and never kept or logged; Plicea's own repository stays read-only (FR-024)
+- [x] T001 Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` through `/speckit-constitution` (MINOR, 1.2.0): principle IV lets the relay pass on a visitor's push and fetch of their own repository on a listed host, with the visitor's credential passed through and never kept or logged; Plicea's own repository stays read-only (FR-024)
 
 ## Phase 2: Foundation, remotes in the program's git (blocks every story)
 
