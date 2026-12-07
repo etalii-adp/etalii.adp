@@ -1,0 +1,11 @@
+{
+  "workflow": "speckit",
+  "specName": "IntelliJ's FBL Library at the Current FBL",
+  "branch": "claude/project-thread-nbo0tk",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    { "step": "specify", "substep": null, "kind": "start", "by": "extension", "at": "2026-12-07T22:52:00.000Z" },
+    { "step": "specify", "substep": null, "kind": "complete", "by": "extension", "at": "2026-12-07T22:50:48.000Z" }
+  ]
+}
