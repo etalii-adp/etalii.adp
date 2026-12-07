@@ -66,12 +66,12 @@
 
 ## Phase 5: The published showcase on `clone` (US1, US3, FR-002, FR-003, FR-028)
 
-- [ ] T027 Add the published build to `etalii.adp.ide.plicea/build.mjs` (`PLICEA_PUBLISH=1`): `clone` is the default backend, the relay's address is written in, `connect-src` of the pages' policy names it, and the backends that read the bundled examples (memory, browser, slow, loopback, administration) and the example bundles are left out, so no file of `examples/` is in `dist/` (FR-002); a build without `PLICEA_COMMIT` refuses (FR-028)
-- [ ] T028 [US1] The showcase's administration portal on `clone`: the worker opens `examples/administration` of the clone as the data folder of a program's administration service, pre-signed-in as the showcase is today
-- [ ] T029 [US1] The New Project wizard on `clone`: the examples offered are those found in the clone's `examples/` (FR-013), made as the program makes them from a folder
+- [x] T027 Add the published build to `etalii.adp.ide.plicea/build.mjs` (`PLICEA_PUBLISH=1`): `clone` is the default backend, the relay's address is written in, `connect-src` of the pages' policy names it, and the backends that read the bundled examples (memory, browser, slow, loopback, administration) and the example bundles are left out, so no file of `examples/` is in `dist/` (FR-002); a build without `PLICEA_COMMIT` refuses (FR-028)
+- [x] T028 [US1] The showcase's administration portal on `clone`: the worker opens `examples/administration` of the clone as the data folder of a program's administration service, pre-signed-in as the showcase is today
+- [x] T029 [US1] The New Project wizard on `clone`: the examples offered are those found in the clone's `examples/` (FR-013), made as the program makes them from a folder
 - [ ] T030 [US1] Run the golden walk (`test/e2e/diff.mjs`) with the published build against the stand-in; add each difference FR-003 allows (git's real state and history, the first load) as lines of `test/golden/allowed.json`, each with its reason; anything else is fixed
-- [ ] T031 [P] [US3] A test of `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` that the splash page, the documentation, sign-in and the projects list make no request to the relay (FR-006, SC-002)
-- [ ] T032 Add the stand-in tests to the parts of `etalii.adp.ide.plicea/.github/workflows/build.yml` (the published build and `showcase-clone.mjs` in a part of their own if they add more than two minutes to one)
+- [x] T031 [P] [US3] A test of `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` that the splash page, the documentation, sign-in and the projects list make no request to the relay (FR-006, SC-002)
+- [x] T032 Add the stand-in tests to the parts of `etalii.adp.ide.plicea/.github/workflows/build.yml` (the published build and `showcase-clone.mjs` in a part of their own if they add more than two minutes to one)
 
 **Checkpoint**: a published build of Plicea is the showcase on a real clone, against the stand-in.
 
@@ -87,8 +87,8 @@
 
 ## Phase 7: Records, documents and Peter's Cloudflare steps
 
-- [ ] T036 [P] `etalii.adp.ide.plicea/architecture.md`: a section "The showcase on a clone": the worker, the runner, the relay, with a diagram; the tenancy note (review recommendation 9) that the showcase runs one program per browser
-- [ ] T037 [P] `etalii.adp.ide.plicea/README.md`: the `clone` backend in the table of backends, `relay/`, `PLICEA_COMMIT` and `PLICEA_PUBLISH`, the stand-in
+- [x] T036 [P] `etalii.adp.ide.plicea/architecture.md`: a section "The showcase on a clone": the worker, the runner, the relay, with a diagram; the tenancy note (review recommendation 9) that the showcase runs one program per browser
+- [x] T037 [P] `etalii.adp.ide.plicea/README.md`: the `clone` backend in the table of backends, `relay/`, `PLICEA_COMMIT` and `PLICEA_PUBLISH`, the stand-in
 - [x] T038 [P] Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` through `/speckit-constitution` (MINOR): the showcase is the program's stores in the browser on a clone of the repository; the relay reads only (principle IV gains the relay's rules)
 - [ ] T039 Write `etalii.adp/specs/105-plicea-showcase-from-github/record.md`: each requirement and success criterion traced to its code and test, the rows not available in the browser, the measurements of SC-002 and SC-003 (research R11)
 - [ ] T040 When T009 has merged: post Peter the Cloudflare steps of quickstart.md ("Deploying the relay"), as a message with the links; once he has done them, re-run the Build and check the relay answers from a browser of his (cloud sessions cannot reach `workers.dev`)
