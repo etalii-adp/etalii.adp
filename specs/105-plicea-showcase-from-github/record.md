@@ -44,4 +44,3 @@ Rows the browser refuses as not available: `init`, `rebase`, `rebaseGoing`, `rev
 - "Sign out" is hidden on the clone: the visitor has no account to leave.
 - The author of commits is set through the program's `commitsAs`, which the Git page of the Settings dialog writes.
 - The start page's test (no example and no backend in the first page) reads the scripts' source maps instead of counting chunks, since chunk names changed with the build.
-- The page's Content-Security-Policy allows the relay's address in `connect-src` and `worker-src 'self'`.
