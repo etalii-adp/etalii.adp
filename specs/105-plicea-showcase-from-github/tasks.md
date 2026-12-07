@@ -14,20 +14,20 @@
 
 ## Phase 1: Setup and the one unknown
 
-- [ ] T001 Add `isomorphic-git`, `@isomorphic-git/lightning-fs` and `@noble/hashes` to `etalii.adp.ide.plicea/package.json` (and `wrangler` as a development dependency), with a line each in `etalii.adp.ide.plicea/README.md`'s list of dependencies saying which requirement needs it
-- [ ] T002 Write `etalii.adp.ide.plicea/test/support/git-stand-in.mjs`: a bare copy of a given repository served by `git http-backend` behind a Node server, with a switch that blocks it (research R10)
-- [ ] T003 Spike, kept as `etalii.adp.ide.plicea/test/unit/clone-by-commit.test.ts`: isomorphic-git clones the stand-in at a commit given by its id with `depth: 1`, then fetches a newer commit by id relative to it; record in `etalii.adp/specs/105-plicea-showcase-from-github/research.md` R4 whether the fallback (a tag per publication) is needed, and if so add its task to Phase 7
+- [x] T001 Add `isomorphic-git`, `@isomorphic-git/lightning-fs` and `@noble/hashes` to `etalii.adp.ide.plicea/package.json` (and `wrangler` as a development dependency), with a line each in `etalii.adp.ide.plicea/README.md`'s list of dependencies saying which requirement needs it
+- [x] T002 Write `etalii.adp.ide.plicea/test/support/git-stand-in.mjs`: a bare copy of a given repository served by `git http-backend` behind a Node server, with a switch that blocks it (research R10)
+- [x] T003 Spike, kept as `etalii.adp.ide.plicea/test/unit/clone-by-commit.test.ts`: isomorphic-git clones the stand-in at a commit given by its id with `depth: 1`, then fetches a newer commit by id relative to it; record in `etalii.adp/specs/105-plicea-showcase-from-github/research.md` R4 whether the fallback (a tag per publication) is needed, and if so add its task to Phase 7
 
 ---
 
 ## Phase 2: The relay (US6, FR-014 to FR-018, FR-030)
 
-- [ ] T004 [US6] Write `etalii.adp.ide.plicea/test/unit/relay.test.ts` from contracts/relay.md: every request it passes on, every refusal (another repository, `git-receive-pack`, another method, a foreign origin, no origin, a body over 1 MB, over the limit, GitHub down), and that no `Authorization` or cookie crosses in either direction
-- [ ] T005 [US6] Write `etalii.adp.ide.plicea/relay/handler.ts` (platform-free) until T004 passes
-- [ ] T006 [P] [US6] Write `etalii.adp.ide.plicea/relay/worker.ts` and `relay/wrangler.toml` (`name = "plicea-git"`, `ALLOWED_ORIGINS`, the rate limiting binding `LIMIT` at 60 per 60 s), and `relay/README.md` saying what it is for and how it is deployed
-- [ ] T007 [US6] Put the stand-in of T002 behind `relay/handler.ts`, so every later test reaches git through the relay's own code
-- [ ] T008 [P] Add rules to `etalii.adp.ide.plicea/checks.mjs`: `relay/` imports nothing of `src/` or `workspace/`; `src/clone-worker/` imports nothing of `src/common/ide/` or a tool folder
-- [ ] T009 Add the job `relay` to `etalii.adp.ide.plicea/.github/workflows/build.yml`: on a push to `develop`, `wrangler deploy --config relay/wrangler.toml` with `CLOUDFLARE_API_TOKEN` and the account id the Notion service uses; without the secret it says so and passes (as `publish` does)
+- [x] T004 [US6] Write `etalii.adp.ide.plicea/test/unit/relay.test.ts` from contracts/relay.md: every request it passes on, every refusal (another repository, `git-receive-pack`, another method, a foreign origin, no origin, a body over 1 MB, over the limit, GitHub down), and that no `Authorization` or cookie crosses in either direction
+- [x] T005 [US6] Write `etalii.adp.ide.plicea/relay/handler.ts` (platform-free) until T004 passes
+- [x] T006 [P] [US6] Write `etalii.adp.ide.plicea/relay/worker.ts` and `relay/wrangler.toml` (`name = "plicea-git"`, `ALLOWED_ORIGINS`, the rate limiting binding `LIMIT` at 60 per 60 s), and `relay/README.md` saying what it is for and how it is deployed
+- [x] T007 [US6] Put the stand-in of T002 behind `relay/handler.ts`, so every later test reaches git through the relay's own code
+- [x] T008 [P] Add rules to `etalii.adp.ide.plicea/checks.mjs`: `relay/` imports nothing of `src/` or `workspace/`; `src/clone-worker/` imports nothing of `src/common/ide/` or a tool folder
+- [x] T009 Add the job `relay` to `etalii.adp.ide.plicea/.github/workflows/build.yml`: on a push to `develop`, `wrangler deploy --config relay/wrangler.toml` with `CLOUDFLARE_API_TOKEN` and the account id the Notion service uses; without the secret it says so and passes (as `publish` does)
 
 **Checkpoint**: the relay exists, is tested, and deploys once the secret is set (T040).
 
@@ -35,12 +35,12 @@
 
 ## Phase 3: The browser runner (US1, US2, FR-004, FR-009, FR-011, FR-012, FR-019)
 
-- [ ] T010 [P] Write `etalii.adp.ide.plicea/src/clone-worker/fs.ts`: lightning-fs with `rm` recursive, `cp`, the `Stats` the program reads, and a notice for every write; with a test in `test/unit/browser-fs.test.ts` that runs in Node on an in-memory IndexedDB
-- [ ] T011 [P] Write `etalii.adp.ide.plicea/src/clone-worker/diff.ts` (unified diff of two texts, as `git diff` prints it) with `test/unit/browser-diff.test.ts` comparing its output with real `git diff` on a set of pairs
-- [ ] T012 Write `etalii.adp.ide.plicea/test/unit/browser-git.test.ts`: for every row of contracts/browser-git.md that the browser answers, the same row run by real git and by the browser runner on two copies of one repository gives the same output (after the paths); every "not available" row is refused with its words; `push` and `pushNew` are refused and send nothing
-- [ ] T013 Write `etalii.adp.ide.plicea/src/clone-worker/runner.ts`, the reading rows first (`version` to `checkName`), until their part of T012 passes
-- [ ] T014 Add the writing rows to `runner.ts` (`add` to `apply`, `fetch`, `clone`), until T012 passes whole
-- [ ] T015 Run `etalii.adp.ide.plicea/test/unit/real-git*.test.ts` once more with the browser runner in place of git (a second entry in `test/unit/run.mjs`), and list each test that cannot pass in the browser, with its row, in `etalii.adp/specs/105-plicea-showcase-from-github/record.md`
+- [x] T010 [P] Write `etalii.adp.ide.plicea/src/clone-worker/fs.ts`: lightning-fs with `rm` recursive, `cp`, the `Stats` the program reads, and a notice for every write; with a test in `test/unit/browser-fs.test.ts` that runs in Node on an in-memory IndexedDB
+- [x] T011 [P] Write `etalii.adp.ide.plicea/src/clone-worker/diff.ts` (unified diff of two texts, as `git diff` prints it) with `test/unit/browser-diff.test.ts` comparing its output with real `git diff` on a set of pairs
+- [x] T012 Write `etalii.adp.ide.plicea/test/unit/browser-git.test.ts`: for every row of contracts/browser-git.md that the browser answers, the same row run by real git and by the browser runner on two copies of one repository gives the same output (after the paths); every "not available" row is refused with its words; `push` and `pushNew` are refused and send nothing
+- [x] T013 Write `etalii.adp.ide.plicea/src/clone-worker/runner.ts`, the reading rows first (`version` to `checkName`), until their part of T012 passes
+- [x] T014 Add the writing rows to `runner.ts` (`add` to `apply`, `fetch`, `clone`), until T012 passes whole
+- [x] T015 Run `etalii.adp.ide.plicea/test/unit/real-git*.test.ts` once more with the browser runner in place of git (a second entry in `test/unit/run.mjs`), and list each test that cannot pass in the browser, with its row, in `etalii.adp/specs/105-plicea-showcase-from-github/record.md`
 
 **Checkpoint**: the program's git table is answered in the browser, row for row, or refused in words.
 
