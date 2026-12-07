@@ -15,19 +15,20 @@ A **host** is a repository that makes ADP's tools available on one platform. Sev
 
 ## The hosts
 
-States as of 2026-10-24, from each repository and the site's refreshed `sources/hosts/hosts.json`:
+States as of 2026-12-07, from each repository and its releases:
 
 | Host | Repository | Platform | State | Node |
 |---|---|---|---|---|
 | Standalone | `etalii.adp.ide.standalone` | Web workspace: ASP.NET Core + React over gRPC-Web, run locally | Available (alpha releases); widest tool coverage | `host-standalone` |
 | Desktop | `etalii.adp.ide.desktop` | Native Rust application (egui/wgpu) | v1.0.0 (2026-10-23); parity with standalone; home of the ATD toolchain | `host-desktop` |
-| IntelliJ Platform | `etalii.adp.ide.intellij` | IntelliJ Platform plug-in (Java, Swing) for every JetBrains IDE | In progress: 2 tool types | `host-intellij` |
-| Visual Studio Code | `etalii.adp.ide.vscode` | VS Code extension (TypeScript, custom text editors, webviews) | In progress: 5 tool types | `host-vscode` |
+| IntelliJ Platform | `etalii.adp.ide.intellij` | IntelliJ Platform plug-in (Java, Swing) for every JetBrains IDE | On the JetBrains Marketplace (0.1.0): 2 tool types | `host-intellij` |
+| Visual Studio Code | `etalii.adp.ide.vscode` | VS Code extension (TypeScript, custom text editors, webviews) | On the Visual Studio Marketplace and Open VSX (0.3.0): 12 tool types | `host-vscode` |
 | Eclipse | `etalii.adp.ide.eclipse` | Eclipse plug-in | Repository only, no code | `host-eclipse` |
 | Notion | `etalii.adp.ide.notion` | Static add-on pages embedded in Notion, plus a Cloudflare Worker | In progress: 1 add-on | `host-notion` |
 | Claude | `etalii.adp.ide.claude` | Tools opened within a Claude conversation | Repository only, no code | `host-claude` |
+| ThinkRail | `etalii.adp.ide.thinkrail` | JetBrains ThinkRail | Repository only, no code | none yet |
 
-The site (`site`) is not a host. It presents the hosts and the tools.
+The site (`site`), Akmeon at akmeon.net, is not a host. It presents the hosts and the tools. Plicea (`etalii.adp.ide.plicea`, at plicea.net) is the hosted experiment of ADP, not a host.
 
 ## What every host owes ADP
 

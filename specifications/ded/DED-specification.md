@@ -7,7 +7,7 @@ parent: ded
 ---
 # DED — Designer Definition Language
 
-**Specification, version 0.2 (Draft)**
+**Specification, version 0.3 (Draft)**
 
 |   |   |
 |---|---|
