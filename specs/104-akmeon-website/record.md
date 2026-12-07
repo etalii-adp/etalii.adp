@@ -33,3 +33,29 @@ What was done for each step of [contracts/cut-over.md](contracts/cut-over.md) an
 | --- | --- |
 | Links (T024) | Every repository's `README.md`, `CLAUDE.md` and `docs/` name akmeon.net and plicea.net: etalii.adp PRs 1070 and 1072, IntelliJ 39, VS Code 153, Notion 14, Plicea 10, Plicea site 4, Eclipse 9, Claude 3, ThinkRail 2, .github 14 and 15 (profile rows for both akmeon repositories) |
 | Start page | Akmeon's start page tells what ADP is and where Akmeon fits (akmeon PR 3), points to the organisation's profile instead of listing repositories (akmeon PR 4), and lists Plicea as the ninth host with an illustration for Service management (akmeon PR 6, glossary in etalii.adp PR 1071) |
+
+## The search over every repository (T032, SC-008)
+
+Searched every repository's `develop` on 2026-12-07 for `etalii.net/adp/<language>/schema` and for the moved pages (`/about`, `/docs`, `/tools`, `/reference`, `/research`, `/catalogue`, `/experiment`).
+
+| Repository | Schema addresses | Page addresses | Verdict |
+| --- | --- | --- | --- |
+| etalii.adp | 30 files | 23 files | The kept examples (one per language), the notes in each specification on the former address, and specifications of earlier features, which record history. Clean |
+| etalii.adp.ide.akmeon | 456 files | none | Snapshots of earlier reference versions, which keep the `$id` they were published with. Clean |
+| etalii.adp.ide.vscode | 210 files | none | `fixtures/` and `examples/` copies; they move at their next sync (T027) |
+| etalii.adp.ide.notion | 3 files | none | Test example copies; they move at their next sync (T028) |
+| etalii.adp.ide.intellij | 25 files | none | `fbl/testdata/` checksummed copies (T029) |
+| etalii.adp.ide.standalone | 226 files | none | Bundled definitions and fixtures (T030) |
+| etalii.adp.ide.plicea | none | 3 files | The forward of the former showcase described, and a sample address in two unit tests. Clean |
+| etalii.adp.site, akmeon.site, plicea.site, eclipse, claude, thinkrail, .github | none | none | Clean |
+
+## The quickstart (T033)
+
+| Step | Result |
+| --- | --- |
+| 1. History | `astro.config.mjs` reaches 2026-09-26 (`4aa8299`) |
+| 2 to 6. akmeon.net, old addresses, schemas, principles page, etalii.net | Confirmed by Peter in the browser on 2026-12-06; the cloud session cannot reach akmeon.net or etalii.net, so the address-by-address checks wait for a machine that can |
+| 7. Freshness | Akmeon PRs 3, 4 and 6 were live within minutes of their merge |
+| 8. Procedures | The refresh App's secrets were added on 2026-12-07 (T018); the first run minted its token and checked out with it |
+| 9. Hosts | Waits on T029 and T030 |
+| 10. Onboarding | Waits on a person new to ADP |
