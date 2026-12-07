@@ -2,10 +2,36 @@
   "workflow": "speckit",
   "specName": "IntelliJ's FBL Library at the Current FBL",
   "branch": "claude/project-thread-nbo0tk",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "plan",
+  "status": "planned",
   "history": [
-    { "step": "specify", "substep": null, "kind": "start", "by": "extension", "at": "2026-12-07T22:52:00.000Z" },
-    { "step": "specify", "substep": null, "kind": "complete", "by": "extension", "at": "2026-12-07T22:50:48.000Z" }
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-07T22:52:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-07T22:50:48.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-07T23:05:00.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-07T23:04:55.000Z"
+    }
   ]
 }

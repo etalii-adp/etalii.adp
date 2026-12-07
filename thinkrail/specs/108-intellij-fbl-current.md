@@ -2,7 +2,7 @@
 id: feature-108-intellij-fbl-current
 type: task-spec
 title: "108 IntelliJ's FBL Library at the Current FBL"
-status: draft
+status: active
 parent: specs-archive
 references:
   - fbl
