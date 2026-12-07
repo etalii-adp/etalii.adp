@@ -19,13 +19,13 @@ Paths start with their repository. Each phase lands in `etalii.adp.ide.plicea` i
 
 ## Phase 3: User Story 3, the warning (P1)
 
-- [ ] T008 [US3] The status-bar warning in `etalii.adp.ide.plicea/src/common/ide/titlebar.ts(x)`: shown while a root that is not read-only has no remote, naming the roots, "this computer" or "this browser" by backend; pressing it opens Manage Remotes (or, before T012, the add form) for that root (FR-010, FR-011)
-- [ ] T009 [US3] `etalii.adp.ide.plicea/test/e2e/remotes.mjs` (registered in `test:workspace:2`): a project with no remote shows the warning in every view; `git remote add` in a terminal takes it away within two seconds and `git remote remove` brings it back (FR-012, SC-002)
+- [x] T008 [US3] The status-bar warning in `etalii.adp.ide.plicea/src/common/ide/titlebar.ts(x)`: shown while a root that is not read-only has no remote, naming the roots, "this computer" or "this browser" by backend; pressing it opens Manage Remotes (or, before T012, the add form) for that root (FR-010, FR-011)
+- [x] T009 [US3] `etalii.adp.ide.plicea/test/e2e/remotes.mjs` (registered in `test:workspace:2`): a project with no remote shows the warning in every view; `git remote add` in a terminal takes it away within two seconds and `git remote remove` brings it back (FR-012, SC-002)
 
 ## Phase 4: User Stories 1 and 2, the wizard (P1)
 
-- [ ] T010 [US1] [US2] The step "Repository" in `etalii.adp.ide.plicea/src/wizard/`: the services of `hosting.yaml`, "Another address" and "Not now"; the fields each asks, the name prefilled, the address shown and editable, the link to the service's page for a new repository (and the name to type where its address takes none); where the folder's repository has remotes, it names the one used and asks nothing (FR-001 to FR-008)
-- [ ] T011 [US1] `remote` of `CreateProjectRequest` sets `origin` right after `init` in the program's create (`workspace/stores/projects.ts`), in the in-page create and in the clone worker; e2e in `test/e2e/remotes.mjs`: each choice, checked with `git remote -v`; "Not now" leaves none and the warning shows (US1 AS1 to AS4)
+- [x] T010 [US1] [US2] The step "Repository" in `etalii.adp.ide.plicea/src/wizard/`: the services of `hosting.yaml`, "Another address" and "Not now"; the fields each asks, the name prefilled, the address shown and editable, the link to the service's page for a new repository (and the name to type where its address takes none); where the folder's repository has remotes, it names the one used and asks nothing (FR-001 to FR-008)
+- [x] T011 [US1] `remote` of `CreateProjectRequest` sets `origin` right after `init` in the program's create (`workspace/stores/projects.ts`), in the in-page create and in the clone worker; e2e in `test/e2e/remotes.mjs`: each choice, checked with `git remote -v`; "Not now" leaves none and the warning shows (US1 AS1 to AS4)
 
 ## Phase 5: User Story 4, Manage Remotes (P2)
 
