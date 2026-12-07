@@ -29,23 +29,23 @@ Paths start with their repository. Each phase lands in `etalii.adp.ide.plicea` i
 
 ## Phase 5: User Story 4, Manage Remotes (P2)
 
-- [ ] T012 [US4] `etalii.adp.ide.plicea/src/common/ide/remotes.ts(x)`: Git › Manage Remotes… lists each remote of the chosen root, adds (with the quick set-up of T010), renames, changes the address and removes, saying first which branches follow a remote that is removed (FR-013, FR-014)
-- [ ] T013 [US4] "Define remote" in the push dialog for a branch that follows nothing: defines it through `PushRequest.define`, pushes, and the branch follows it (FR-015)
-- [ ] T014 [US4] e2e in `test/e2e/remotes.mjs` against a local bare repository: add `upstream`, fetch shows its branches, rename, change the address, remove; compare `git remote -v` after each; Define remote on a first push (SC-003)
+- [x] T012 [US4] `etalii.adp.ide.plicea/src/common/ide/remotes.ts(x)`: Git › Manage Remotes… lists each remote of the chosen root, adds (with the quick set-up of T010), renames, changes the address and removes, saying first which branches follow a remote that is removed (FR-013, FR-014)
+- [x] T013 [US4] "Define remote" in the push dialog for a branch that follows nothing: defines it through `PushRequest.define`, pushes, and the branch follows it (FR-015)
+- [x] T014 [US4] e2e in `test/e2e/remotes.mjs` against a local bare repository: add `upstream`, fetch shows its branches, rename, change the address, remove; compare `git remote -v` after each; Define remote on a first push (SC-003)
 
 ## Phase 6: User Stories 5 and 6, push (P2)
 
-- [ ] T015 [US6] Unit test that a push of a project the wizard made goes through the program's `push`/`pushNew` rows with no credential asked or kept (`test/unit/program-remotes.test.ts`), and a refusal quotes git (FR-022)
-- [ ] T016 [US5] The relay's passage for a visitor's own repository in `etalii.adp.ide.plicea/relay/handler.ts` and `relay/wrangler.toml` (`HOSTS`, `MOST_PUSH`), as contracts/relay-push.md says; `test/unit/relay.test.ts` gains: listed host passes, unlisted refused, Plicea's own repository refused on it, only the named headers pass, nothing is logged (FR-023, FR-024)
-- [ ] T017 [US5] `etalii.adp.ide.plicea/src/clone-worker/credentials.ts` and push in the runner: a visitor's repository pushes through the relay's passage with `onAuth` from the push's credential; remembered ones in IndexedDB; "Forget credentials" in the Git menu and Start Over remove them; a refusal forgets the token and quotes the service (FR-020, FR-025, FR-026); the examples' clone still refuses push (FR-019)
-- [ ] T018 [US5] The push dialog of the showcase asks for the token, with the service's page that makes one and "Remember in this browser" (`src/common/ide/`)
-- [ ] T019 [US5] e2e `showcase clone: a new project gets a remote and pushes` in `test/e2e/showcase-clone.mjs`: a stand-in hosting service that requires a token behind the relay's handler; push arrives; a wrong token is refused and nothing is kept; after a reload a not-remembered token is asked again; the examples' clone sends nothing (SC-004, SC-005)
+- [x] T015 [US6] Unit test that a push of a project the wizard made goes through the program's `push`/`pushNew` rows with no credential asked or kept (`test/unit/program-remotes.test.ts`), and a refusal quotes git (FR-022)
+- [x] T016 [US5] The relay's passage for a visitor's own repository in `etalii.adp.ide.plicea/relay/handler.ts` and `relay/wrangler.toml` (`HOSTS`, `MOST_PUSH`), as contracts/relay-push.md says; `test/unit/relay.test.ts` gains: listed host passes, unlisted refused, Plicea's own repository refused on it, only the named headers pass, nothing is logged (FR-023, FR-024)
+- [x] T017 [US5] `etalii.adp.ide.plicea/src/clone-worker/credentials.ts` and push in the runner: a visitor's repository pushes through the relay's passage with `onAuth` from the push's credential; remembered ones in IndexedDB; "Forget credentials" in the Git menu and Start Over remove them; a refusal forgets the token and quotes the service (FR-020, FR-025, FR-026); the examples' clone still refuses push (FR-019)
+- [x] T018 [US5] The push dialog of the showcase asks for the token, with the service's page that makes one and "Remember in this browser" (`src/common/ide/`)
+- [x] T019 [US5] e2e `showcase clone: a new project gets a remote and pushes` in `test/e2e/showcase-clone.mjs`: a stand-in hosting service that requires a token behind the relay's handler; push arrives; a wrong token is refused and nothing is kept; after a reload a not-remembered token is asked again; the examples' clone sends nothing (SC-004, SC-005)
 
 ## Phase 7: Documents and record
 
-- [ ] T020 [P] `etalii.adp.ide.plicea/README.md` (rows of the program's table, the warning, Manage Remotes, the showcase's push) and `architecture.md` (the relay's two passages); `relay/README.md`
-- [ ] T021 [P] `etalii.adp.ide.plicea.site/docs/` getting-started and IDE pages: a new project's repository, the warning, pushing from the showcase with a token
-- [ ] T022 `etalii.adp/specs/106-plicea-git-remote-origin/record.md`: each requirement and success criterion traced to its code and test; deviations
+- [x] T020 [P] `etalii.adp.ide.plicea/README.md` (rows of the program's table, the warning, Manage Remotes, the showcase's push) and `architecture.md` (the relay's two passages); `relay/README.md`
+- [x] T021 [P] `etalii.adp.ide.plicea.site/docs/` getting-started and IDE pages: a new project's repository, the warning, pushing from the showcase with a token
+- [x] T022 `etalii.adp/specs/106-plicea-git-remote-origin/record.md`: each requirement and success criterion traced to its code and test; deviations
 
 ## Dependencies
 
