@@ -54,7 +54,7 @@ Searched every repository's `develop` on 2026-12-07 for `etalii.net/adp/<languag
 | Step | Result |
 | --- | --- |
 | 1. History | `astro.config.mjs` reaches 2026-09-26 (`4aa8299`) |
-| 2 to 6. akmeon.net, old addresses, schemas, principles page, etalii.net | Checked address by address on Fractal on 2026-12-07: akmeon.net's pages, the schemas at both addresses (same bytes), the principles page and etalii.net pass. Of 50 old addresses, 49 forwarded to their page with query and fragment kept; etalii.net/adp/about/ went to akmeon.net/ because etalii.net was last published before About became a page of its own. Publishing etalii.net again regenerates the forward from Akmeon's build. Without JavaScript the meta refresh drops the query, which is accepted |
+| 2 to 6. akmeon.net, old addresses, schemas, principles page, etalii.net | Checked address by address on Fractal on 2026-12-07: akmeon.net's pages, the schemas at both addresses (same bytes), the principles page and etalii.net pass. Of 50 old addresses, 49 forwarded to their page with query and fragment kept; etalii.net/adp/about/ went to akmeon.net/ because etalii.net was last published before About became a page of its own. After etalii.net was published again the same day, it lands on akmeon.net/about/ with query and fragment, so all 50 pass. Without JavaScript the meta refresh drops the query, which is accepted |
 | 7. Freshness | Akmeon PRs 3, 4 and 6 were live within minutes of their merge |
 | 8. Procedures | The refresh App's secrets were added on 2026-12-07 (T018); the first run opened [akmeon PR 9](https://github.com/etalii-adp/etalii.adp.ide.akmeon/pull/9) (IDE host states), which merged by itself |
 | 9. Hosts | Waits on T029 and T030 |
