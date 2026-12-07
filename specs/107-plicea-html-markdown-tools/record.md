@@ -12,8 +12,9 @@ This is what task T025 of [tasks.md](tasks.md) asks to be written down. Every pa
 | T019 | etalii.adp 1092 | Spec 102's data model: a text document's blocks |
 | T020 to T022, T024 | Plicea 51 | Collaborate on both kinds: blocks, merges, carets, Undo of one's own, look-only guests, both kinds in a shared hierarchy |
 | T009, T017 | Plicea 54 | A 1 MB document read in parts and drawn a stretch at a time. A README and an `.html` dropped into a real workspace |
-| T016, T018, T023 | Plicea 55 (merged) | The harmful document on a guest's page. A block deleted under the other's caret and the host's text afterwards. The walk's item "Release notes". Fixes for Enter, emptied blocks and Ctrl-click on links (section 4) |
-| ticks | etalii.adp 1093, 1094, 1096 | The tasks ticked once their pull requests merged |
+| T016, T018, T023 | Plicea 55 | The harmful document on a guest's page. A block deleted under the other's caret and the host's text afterwards. The walk's item "Release notes". Fixes for Enter, emptied blocks and Ctrl-click on links (section 4) |
+| T025 | Plicea 62 | The two hurdles of the walk of section 6: Enter at the end of a block, and a new document's name |
+| ticks | etalii.adp 1093, 1094, 1096, and the pull request of this record | The tasks ticked once their pull requests merged |
 
 ## 2. Each requirement and where it is held
 
@@ -38,7 +39,7 @@ Test names are the names the tests print. Folders: `md/` is `src/client/tools/ad
 | FR-029, FR-039 | `locked` of `rich`, `ONLY_LOOKED_AT` of `src/service/backends/guest/index.ts` | `text-collaborate.mjs` "a guest who may only look cannot type, and is told why" (both kinds) |
 | FR-031, SC-001 | The examples, `test/golden/markdown-text.json` | `examples-files.test.ts` and `markdown.mjs` "every Markdown document of the example shows in Rich text the words it showed as HTML" |
 | FR-032, SC-007 | `checks.mjs` (no shared part names a tool), `test/golden/allowed.json` | `npm run check`, the Build workflow's five parts on every pull request |
-| FR-034 | `src/service/tools/adp/document-*/collaborate/tools-collaborate.ts`, the Collaborate button of `rich` | `text-collaborate.mjs` "the host starts collaborating from the bar…" |
+| FR-034 | `src/service/tools/adp/document-*/collaborate/tools-collaborate.ts`, Collaborate in the context menu of `rich` (Plicea 58) | `text-collaborate.mjs` "the host starts collaborating from the bar…" |
 | FR-035, FR-036, SC-006 | `src/storage/collaborate/text.ts`, `patch.ts`, `host.ts` (`from`) | `text-collaborate.mjs` "a word the guest types shows at the host…", "two people typing in different blocks at once…", "fifty characters each typed in one paragraph at once are all kept…", "the host deletes the paragraph the guest's caret is in…", "the host's own text afterwards keeps all that was typed…"; `text-documents.test.ts` "two people typing in one block at once…" |
 | FR-037 | `src/client/common/tool/shared/carets.tsx` | `text-collaborate.mjs` "each sees the other's caret, with its name" |
 | FR-038 | `reversal` of `src/storage/collaborate/patch.ts` | `text-collaborate.mjs` "the guest's Undo takes back its own words and keeps the host's" |
@@ -64,8 +65,27 @@ Each fix has a test in `markdown.mjs` that failed against the code before it.
 - **FR-029**: tested for a guest who may only look, not for a level of a linked repository.
 - **FR-030**: the light and dark themes are not compared.
 - **FR-037**: carets are tested in Rich text, not in the Text view.
-- **SC-006**: one change per step is tested, not 95% of 200 changes. One of seven local runs of `text-collaborate.mjs` failed once in the Undo test, where the two pages were not yet alike when the wait ended.
-- **SC-005** and the new-user evaluation: not done with a person.
-- **Windows**: the quickstart has not yet been run on Fractal.
+- **SC-006**: one change per step is tested, not 95% of 200 changes. About two of twelve local runs of `text-collaborate.mjs` failed in the Undo test, where the two pages were not yet alike when the wait ended.
+- **SC-005**: the walk of section 6 was made by an agent in a browser, not by a person new to Plicea.
 - **Known limits**: a 1 MB HTML document is parsed whole again after each written change (about 300 ms, after the key has shown). The carets of others in blocks not yet drawn do not show. At a guest, a picture of the project shows as its alt text.
 - **The stable walk**: `diff.mjs` against `stable.json.br` reports 611 differences on `develop` that no entry explains. They come from earlier features (the canvas header, `autocomplete` of the Explorer's search, ids moved by earlier examples). This feature added one entry, for "Release notes".
+
+## 6. Windows, and a person new to Plicea
+
+**Windows.** Peter ran the quickstart on Fractal on 7 December 2026, at `develop` after Plicea 58: `git pull; npm ci; npm run check; node test/e2e/markdown.mjs; node test/e2e/html.mjs; node test/e2e/text-collaborate.mjs` in PowerShell. Every step passed: the check, the 8 tests of `markdown.mjs`, the 4 of `html.mjs` and the 18 of `text-collaborate.mjs`.
+
+**A person new to Plicea.** An agent walked through both tools in the showcase as a newcomer would, at 1440 by 900, without the tests' helpers. It took these steps:
+
+1. Right-click the level Documentation in the Explorer, then New, then Markdown document.
+2. Type a name.
+3. Open the document and type in its paragraph.
+4. Press Enter and type a second paragraph.
+5. Right-click the page.
+6. Do the same for an HTML document.
+
+The New menu offers both kinds with their icons. The document opens in Rich text with the format bar above it. The page's menu offers Collaborate. The Properties count the words and list the headings. It met two hurdles, both fixed in Plicea 62 with tests that failed before the fix:
+
+- Enter at the end of a paragraph opened no new paragraph, and what was typed next joined the paragraph before it. Enter in the middle of a paragraph worked, which is the case the tests had covered.
+- After the new document was named "Meeting notes", its heading still said "New Markdown document" (for HTML, its title and heading said "New HTML document"). A new document that is still what its kind starts one with now takes the name it is given.
+
+Left as it is: the Toolbox says "Nothing can be added to Meeting notes here." for a text document, and the Properties cut a long heading short in the outline.

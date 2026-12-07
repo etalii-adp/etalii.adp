@@ -43,7 +43,7 @@
 
 ## Phase 4: The record (pull request E in etalii.adp)
 
-- [ ] T025 `specs/107-plicea-html-markdown-tools/record.md`: every requirement and success criterion traced to the files and tests that show it, two traces read back to their artefacts; the quickstart run on Linux and once on Windows on Fractal; how a person new to Plicea starts with each tool, with every hurdle met [SC-005, SC-007]
+- [x] T025 `specs/107-plicea-html-markdown-tools/record.md`: every requirement and success criterion traced to the files and tests that show it, two traces read back to their artefacts; the quickstart run on Linux and once on Windows on Fractal; how a person new to Plicea starts with each tool, with every hurdle met [SC-005, SC-007]
 
 ## Dependencies
 
