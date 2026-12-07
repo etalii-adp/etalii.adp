@@ -62,3 +62,48 @@ The task asked for the golden walk compared field by field with the stable trace
 - The first publication on the clone failed its live check: the pages named the website repository's commit, since a workflow step cannot set `GITHUB_SHA` and the build preferred it. The page said only that the repository could not be reached; the reason now names the error (Plicea 27), here `CommitNotFetchedError`. plicea.site 8 builds with `GITHUB_SHA` unset, and the next publication's live check passed: plicea.net/ide/ shows Atlas Platform from the clone. Peter chose to keep the clone live while it was fixed.
 - On Plicea 27's first run, the published build's "showcase clone: the administration portal" test failed once (no file to commit 5 s after a lock-out) and passed on the re-run; recorded as a race to watch.
 - SC-003 (first visit within 10 s at 10 Mbit/s, at most 10 MB) is not measured yet.
+
+## 8. Amendment 1: accounts in the browser (T042 to T048)
+
+Plicea 46 (a page of a newer version takes the shared worker over, so an older one no longer holds the storage) and Plicea 49 (accounts) brought it; the documentation came with Plicea 52 and plicea.site 10.
+
+| Requirement | Code | Shown by |
+| --- | --- | --- |
+| FR-032 Create an account and sign in, no start code | `src/client/login/login.ts` (Create Account with a second password, no start code), `src/service/workspace/stores/identity.ts` (`inBrowser`: no start code) | `test/unit/clone-showcase.test.ts` "two accounts of one browser…"; `test/e2e/showcase-clone.mjs` "the splash, offline and sign-in pages ask nothing of the repository, and an account is made without a start code" |
+| FR-033 Accounts kept in the browser only | `src/client/clone-worker/showcase.ts` (the program's identity store on the browser's file system) | the same unit test, a reload of the pages in the e2e test |
+| FR-034 Every account sees the examples | `showcase.ts` `cloneFor(account)` (first window of Atlas per account) | unit "two accounts…" (each sees Atlas); e2e "two accounts of one browser sign up, out and in…" |
+| FR-035 One clone for the browser | `showcase.ts` (one clone, author per account through `commitsAs`) | unit "Atlas opens from the clone…" |
+| FR-036 Sign out | `src/client/common/sign-in/` and the projects page offer Sign Out except on the clone's administration portal; `Storage.visitor` removed | e2e "two accounts…"; `test/golden/clone-refused.json` no longer refuses sign out |
+| FR-037 No reset, said on the page | `identity.ts` refuses a reset where `inBrowser`; `#lg-in-browser` on the sign-in page; Start Over removes accounts (`showcase.ts` `fresh()`) | unit "two accounts…" (reset refused); e2e sign-in test |
+| FR-038 The former visitor's work | `showcase.ts` `adopted()` | unit "the first account made where the former visitor worked takes the visitor's projects over" |
+| SC-008 | | e2e "two accounts of one browser sign up, out and in, each sees Atlas, and a project of one is in its list only" |
+
+Where it differs from the tasks:
+
+- T042's tests went into `test/unit/clone-showcase.test.ts`, beside the showcase's other tests, not into a file of their own.
+- Identity is answered before the clone (R13) by a hook of `attach` that brings the clone up before any other call; a clone that fails is refused with the code `clone-failed`, which the page shows as GitHub out of reach rather than a broken connection.
+- After signing up or in on the showcase the page goes to the IDE, as the visitor did before, not to the projects page.
+- The administration portal of the clone keeps its pre-signed-in administrator and shows no Sign Out.
+- On Plicea 49's CI, `test/e2e/scribbles.mjs` "line:" failed once and passed on the re-run of the failed job; nothing in the amendment touches Scribbles.
+
+## 9. Amendment 2: workspaces in the showcase (T049 to T056)
+
+Plicea 52 and plicea.site 10 brought it.
+
+| Requirement | Code | Shown by |
+| --- | --- | --- |
+| FR-039 No workspace on sign-in | `src/client/login/login.ts` hides the Workspace field where `in_browser` | e2e "a new account has Examples and Default…" |
+| FR-040 Projects grouped by workspace | `src/client/projects/projects.ts(x)` on the workspaces the program lists with a data folder | the same e2e test |
+| FR-041 Examples | `src/service/workspace/stores/projects.ts` (`examples` workspace, listed first; `withExamples`), `src/client/clone-worker/main.ts` (`examples`), `src/service/backends/clone/index.ts` (the example's other projects in Examples) | unit "every account has Examples and Default…"; walk on a clone |
+| FR-042 Default | `showcase.ts` makes the browser's data folder with a user and its workspace Default per account (R15); `projects.makesIn` for the wizard and Clone Repository | unit and e2e as above; e2e wizard test (copies made in Default) |
+| FR-043 Add and rename, unique names, not Examples | `projects.ts` refuses the `examples` id; the menu of Examples offers neither (`projects.tsx` `fixed()`) | unit (Research renamed Lab; Examples refused) |
+| FR-044 Delete with the name typed, the loss named | `ReadWorkspaceLoss`, `DeleteWorkspaceRequest.confirm_name` (`projects.proto`), `lossOf()` in `projects.ts`; the dialog's "Delete for Good" waits for the name | unit (confirm refused "Type Lab…", loss "no remote", Default refused while the only one); e2e |
+| FR-045 Per account | the data folder's users (spec 101) | unit (another account sees no Lab) |
+| FR-046 One clone for Examples | Examples lists the clone's projects for every account | unit "Atlas opens from the clone…" |
+| FR-047 Earlier projects in Default | `projects.ts` `workspaceIdOf`: a project outside the data folder is in Default | unit "the first account made where the former visitor worked…" (its project is in Default) |
+| SC-009 | | e2e "a new account has Examples and Default, and adds, renames and deletes a workspace of its own, a delete naming what is lost for good" |
+
+Found on the way:
+
+- With a data folder, the settings of a user dropped every value that is an object; `src/service/workspace/admin/users.ts` now keeps Settings' values as `values.<key>`, so the author of commits is kept.
+- A copy of an example made by the wizard is now named "Smart Charging Strategy 2", since Examples already holds "Smart Charging Strategy".
