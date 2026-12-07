@@ -48,17 +48,17 @@
 
 ## Phase 4: The worker and the `clone` backend (US1, US2, US3, US4, US5)
 
-- [ ] T016 [P] Write the shims in `etalii.adp.ide.plicea/src/clone-worker/shims/` (`node:path` as POSIX, `node:crypto` from `@noble/hashes` and Web Crypto, `node:os`, `node:zlib` from pako, `node:fs` `watch` from the notices of T010) and the seam in `workspace/watch.ts` and `workspace/git/status.ts` that takes a source of change notices; the program's tests unchanged and green
-- [ ] T017 Add the worker bundle to `etalii.adp.ide.plicea/build.mjs`: `src/clone-worker/main.ts` as a module worker, with the aliases of T016, never imported by a page; and `PLICEA_COMMIT` written into the pages from a clean checkout (research R9)
-- [ ] T018 Write `etalii.adp.ide.plicea/src/clone-worker/published.ts` with `test/unit/clone-published.test.ts` against the stand-in: first clone at the published commit on a branch `showcase`; nothing fetched when current; a newer commit fetched and the visitor's commits replayed (cherry-pick, stash around it); a conflict leaves the visitor's branch as it was and sets `differs`; start over drops everything; the log deepens on demand (data-model.md, research R4, R8)
-- [ ] T019 Write `etalii.adp.ide.plicea/src/clone-worker/main.ts`: makes the file system and the one showcase account (data-model.md), runs `published.ts`, starts the program's service with the browser runner, and serves it on every port that connects
-- [ ] T020 [P] Write `etalii.adp.ide.plicea/src/storage/backends/clone/port-socket.ts` (the wire's Socket over a MessagePort) with a test that runs the wire's own test cases over it
-- [ ] T021 Write `etalii.adp.ide.plicea/src/storage/backends/clone/tabs.ts` (SharedWorker, else a Web Locks leader and BroadcastChannel) and `clone/index.ts` (`backendFor('clone')`, `?git-relay=` for tests); add `clone` to `BACKENDS` in `src/storage/backends/index.ts`, imported dynamically
-- [ ] T022 [US4] The messages: repository not readable with "Try again" (FR-025), the notice when working from what is kept (FR-026), the relay's reasons (FR-027), the room of the browser full, all through the storage's existing state of a backend, so the page shows them where it shows "offline" today
-- [ ] T023 [US2] "Start over" in the IDE (File menu, with a confirmation) and the "differs" notice with it (FR-021, FR-022)
-- [ ] T024 [US2] The author of commits on a page "Git" of the Settings dialog, with the default of data-model.md (FR-012)
-- [ ] T025 [US1] Write `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` against the stand-in: Atlas opens; the log shows real commits; edit, commit, branch, switch, reload, all kept (SC-004); a second tab sees a commit of the first (FR-024); Push says it sends nothing; with the stand-in blocked, the message and "Try again" (SC-006); a second visit makes no request to the stand-in (SC-003, FR-007)
-- [ ] T026 [US5] Add to `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` and the program's tests a check that the program's pages make no request to a relay, and run the program's suites unchanged (FR-005, SC-007)
+- [x] T016 [P] Write the shims in `etalii.adp.ide.plicea/src/clone-worker/shims/` (`node:path` as POSIX, `node:crypto` from `@noble/hashes` and Web Crypto, `node:os`, `node:zlib` from pako, `node:fs` `watch` from the notices of T010) and the seam in `workspace/watch.ts` and `workspace/git/status.ts` that takes a source of change notices; the program's tests unchanged and green
+- [x] T017 Add the worker bundle to `etalii.adp.ide.plicea/build.mjs`: `src/clone-worker/main.ts` as a module worker, with the aliases of T016, never imported by a page; and `PLICEA_COMMIT` written into the pages from a clean checkout (research R9)
+- [x] T018 Write `etalii.adp.ide.plicea/src/clone-worker/published.ts` with `test/unit/clone-published.test.ts` against the stand-in: first clone at the published commit on a branch `showcase`; nothing fetched when current; a newer commit fetched and the visitor's commits replayed (cherry-pick, stash around it); a conflict leaves the visitor's branch as it was and sets `differs`; start over drops everything; the log deepens on demand (data-model.md, research R4, R8)
+- [x] T019 Write `etalii.adp.ide.plicea/src/clone-worker/main.ts`: makes the file system and the one showcase account (data-model.md), runs `published.ts`, starts the program's service with the browser runner, and serves it on every port that connects
+- [x] T020 [P] Write `etalii.adp.ide.plicea/src/storage/backends/clone/port-socket.ts` (the wire's Socket over a MessagePort) with a test that runs the wire's own test cases over it
+- [x] T021 Write `etalii.adp.ide.plicea/src/storage/backends/clone/tabs.ts` (SharedWorker, else a Web Locks leader and BroadcastChannel) and `clone/index.ts` (`backendFor('clone')`, `?git-relay=` for tests); add `clone` to `BACKENDS` in `src/storage/backends/index.ts`, imported dynamically
+- [x] T022 [US4] The messages: repository not readable with "Try again" (FR-025), the notice when working from what is kept (FR-026), the relay's reasons (FR-027), the room of the browser full, all through the storage's existing state of a backend, so the page shows them where it shows "offline" today
+- [x] T023 [US2] "Start over" in the IDE (File menu, with a confirmation) and the "differs" notice with it (FR-021, FR-022)
+- [x] T024 [US2] The author of commits on a page "Git" of the Settings dialog, with the default of data-model.md (FR-012)
+- [x] T025 [US1] Write `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` against the stand-in: Atlas opens; the log shows real commits; edit, commit, branch, switch, reload, all kept (SC-004); a second tab sees a commit of the first (FR-024); Push says it sends nothing; with the stand-in blocked, the message and "Try again" (SC-006); a second visit makes no request to the stand-in (SC-003, FR-007)
+- [x] T026 [US5] Add to `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` and the program's tests a check that the program's pages make no request to a relay, and run the program's suites unchanged (FR-005, SC-007)
 
 **Checkpoint**: `?backend=clone` works against the stand-in in every story.
 
@@ -66,12 +66,12 @@
 
 ## Phase 5: The published showcase on `clone` (US1, US3, FR-002, FR-003, FR-028)
 
-- [ ] T027 Add the published build to `etalii.adp.ide.plicea/build.mjs` (`PLICEA_PUBLISH=1`): `clone` is the default backend, the relay's address is written in, `connect-src` of the pages' policy names it, and the backends that read the bundled examples (memory, browser, slow, loopback, administration) and the example bundles are left out, so no file of `examples/` is in `dist/` (FR-002); a build without `PLICEA_COMMIT` refuses (FR-028)
-- [ ] T028 [US1] The showcase's administration portal on `clone`: the worker opens `examples/administration` of the clone as the data folder of a program's administration service, pre-signed-in as the showcase is today
-- [ ] T029 [US1] The New Project wizard on `clone`: the examples offered are those found in the clone's `examples/` (FR-013), made as the program makes them from a folder
+- [x] T027 Add the published build to `etalii.adp.ide.plicea/build.mjs` (`PLICEA_PUBLISH=1`): `clone` is the default backend, the relay's address is written in, `connect-src` of the pages' policy names it, and the backends that read the bundled examples (memory, browser, slow, loopback, administration) and the example bundles are left out, so no file of `examples/` is in `dist/` (FR-002); a build without `PLICEA_COMMIT` refuses (FR-028)
+- [x] T028 [US1] The showcase's administration portal on `clone`: the worker opens `examples/administration` of the clone as the data folder of a program's administration service, pre-signed-in as the showcase is today
+- [x] T029 [US1] The New Project wizard on `clone`: the examples offered are those found in the clone's `examples/` (FR-013), made as the program makes them from a folder
 - [ ] T030 [US1] Run the golden walk (`test/e2e/diff.mjs`) with the published build against the stand-in; add each difference FR-003 allows (git's real state and history, the first load) as lines of `test/golden/allowed.json`, each with its reason; anything else is fixed
-- [ ] T031 [P] [US3] A test of `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` that the splash page, the documentation, sign-in and the projects list make no request to the relay (FR-006, SC-002)
-- [ ] T032 Add the stand-in tests to the parts of `etalii.adp.ide.plicea/.github/workflows/build.yml` (the published build and `showcase-clone.mjs` in a part of their own if they add more than two minutes to one)
+- [x] T031 [P] [US3] A test of `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` that the splash page, the documentation, sign-in and the projects list make no request to the relay (FR-006, SC-002)
+- [x] T032 Add the stand-in tests to the parts of `etalii.adp.ide.plicea/.github/workflows/build.yml` (the published build and `showcase-clone.mjs` in a part of their own if they add more than two minutes to one)
 
 **Checkpoint**: a published build of Plicea is the showcase on a real clone, against the stand-in.
 
@@ -87,9 +87,9 @@
 
 ## Phase 7: Records, documents and Peter's Cloudflare steps
 
-- [ ] T036 [P] `etalii.adp.ide.plicea/architecture.md`: a section "The showcase on a clone": the worker, the runner, the relay, with a diagram; the tenancy note (review recommendation 9) that the showcase runs one program per browser
-- [ ] T037 [P] `etalii.adp.ide.plicea/README.md`: the `clone` backend in the table of backends, `relay/`, `PLICEA_COMMIT` and `PLICEA_PUBLISH`, the stand-in
-- [ ] T038 [P] Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` through `/speckit-constitution` (MINOR): the showcase is the program's stores in the browser on a clone of the repository; the relay reads only (principle IV gains the relay's rules)
+- [x] T036 [P] `etalii.adp.ide.plicea/architecture.md`: a section "The showcase on a clone": the worker, the runner, the relay, with a diagram; the tenancy note (review recommendation 9) that the showcase runs one program per browser
+- [x] T037 [P] `etalii.adp.ide.plicea/README.md`: the `clone` backend in the table of backends, `relay/`, `PLICEA_COMMIT` and `PLICEA_PUBLISH`, the stand-in
+- [x] T038 [P] Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` through `/speckit-constitution` (MINOR): the showcase is the program's stores in the browser on a clone of the repository; the relay reads only (principle IV gains the relay's rules)
 - [ ] T039 Write `etalii.adp/specs/105-plicea-showcase-from-github/record.md`: each requirement and success criterion traced to its code and test, the rows not available in the browser, the measurements of SC-002 and SC-003 (research R11)
 - [ ] T040 When T009 has merged: post Peter the Cloudflare steps of quickstart.md ("Deploying the relay"), as a message with the links; once he has done them, re-run the Build and check the relay answers from a browser of his (cloud sessions cannot reach `workers.dev`)
 - [ ] T041 After T040 and T033: the first publication on `clone`; check the live check of T034 passed, and measure SC-003 on plicea.net from Peter's browser or the Build's runner; record it in record.md
