@@ -7,7 +7,8 @@ parent: hosts
 ---
 <!--
 Sync Impact Report
-- Version: 1.0.1 → 1.0.2 (PATCH), 2026-12-07: Terminology describes Plicea as its start page does and names it a host, as the glossary does; it is no longer called a mockup (Peter, 2026-12-07).
+- Version: 1.0.2 → 1.1.0 (MINOR), 2026-12-07, spec 105-plicea-showcase-from-github (T038): Terminology says the published showcase is the program's stores in the browser on a clone of the repository; principle II names the example data's new folder (src/backend/backends/_example/); principle IV gains the relay's rules; Publication says the showcase is built with PLICEA_PUBLISH=1 and checked live after each publication.
+- Previously, 1.0.1 → 1.0.2 (PATCH), 2026-12-07: Terminology describes Plicea as its start page does and names it a host, as the glossary does; it is no longer called a mockup (Peter, 2026-12-07).
 - Previously, 1.0.0 → 1.0.1 (PATCH), 2026-12-07: Publishing says plicea.net is the only publication; the former showcase address forwards to it.
 - Previously, template → 1.0.0, first ratification on 2026-12-06 by spec 103-plicea-website (task T001), when the hosted experiment moved from etalii.adp's hosts/_experiments/hosted into its own repository.
 - Templates: plan, spec and tasks templates unchanged; no follow-ups.
@@ -18,7 +19,7 @@ Sync Impact Report
 
 ## Terminology
 
-ADP's words are defined once, in the ADP glossary, `docs/terminology.md` in etalii.adp (https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md). ADP offers **tools**, each of one kind: a **diagram**, a **designer** or an **editor**. **Plicea**, "where every context unfolds", is the host of ADP that gathers a solution's knowledge (requirements, designs, decisions, code) into one hierarchy that people and agents work in, consistent everywhere, and opens each part in the specialized tool made for it. It is a host and not an IDE host. Its **showcase** is its pages in a browser with the storage in the page, on example data; a **real workspace** is the same pages served by its program (`workspace/`) on a person's own computer, on the files of a git clone. The **user portal** is the pages a person signs in to; the **administration portal** is the pages at `admin/`.
+ADP's words are defined once, in the ADP glossary, `docs/terminology.md` in etalii.adp (https://github.com/etalii-adp/etalii.adp/blob/develop/docs/terminology.md). ADP offers **tools**, each of one kind: a **diagram**, a **designer** or an **editor**. **Plicea**, "where every context unfolds", is the host of ADP that gathers a solution's knowledge (requirements, designs, decisions, code) into one hierarchy that people and agents work in, consistent everywhere, and opens each part in the specialized tool made for it. It is a host and not an IDE host. Its **showcase** is its pages in a browser on the example data; the published showcase runs the program's own stores in the visitor's browser, on a git clone of this repository at the commit the pages were built from, and keeps the visitor's commits in that browser; a **real workspace** is the same pages served by its program (`workspace/`) on a person's own computer, on the files of a git clone. The **user portal** is the pages a person signs in to; the **administration portal** is the pages at `admin/`.
 
 ## Core Principles
 
@@ -32,7 +33,7 @@ Rationale: two sets of pages drift apart, and the showcase then promises what th
 
 ### II. Example Data Is Data
 
-- Every name, number and text of the example data MUST be in the YAML files of `src/storage/backends/_example/` or the files under `examples/`, and nowhere in the code.
+- Every name, number and text of the example data MUST be in the YAML files of `src/backend/backends/_example/` or the files under `examples/`, and nowhere in the code.
 - The examples under `examples/` MUST be projects as `project-format.md` has them, which the program opens as it opens any clone.
 
 Rationale: an example written into code cannot be read by the program, and a change to it then needs a programmer.
@@ -50,6 +51,7 @@ Rationale: an experiment that specifies itself in its own code cannot be compare
 - The program MUST listen on the loopback unless a person names another address, MUST refuse a request whose host or origin it does not trust, and MUST serve its pages with a content security policy that runs no script it did not write.
 - No call MUST answer a password, a token, a key or a sign-in. git MUST be started from the one table of actions in `workspace/git/run.ts`, without a shell, with a path held inside the project's root folder.
 - One account MUST NOT reach another account's workspaces in a data folder.
+- The relay between the showcase and GitHub (`relay/`) MUST only read: it passes on the requests of a clone or a fetch of this one repository and nothing else, answers only Plicea's own pages, carries no credential either way, and keeps nothing. The showcase MUST send nothing to GitHub; a visitor's commits stay in their browser.
 
 Rationale: the program runs on the computer of the person who started it, with that person's git credentials; a mistake there is theirs to pay for.
 
@@ -61,6 +63,7 @@ Rationale: an experiment is read more often than it is written, by people who wa
 
 ## Publication and Technology Constraints
 
+- The published showcase is built with `PLICEA_PUBLISH=1`, from a clean checkout of the commit it names, and carries no example data; after each publication a live check opens it and fails the publication's run when Atlas does not open.
 - The pages are built by `npm run check` into `dist/`, and the program into `dist-workspace/adp-workspace.mjs`. Every page is a folder with an `index.html`, and links between pages are relative, so the same build works at any address.
 - The repository publishes nothing itself. plicea.net is published by `etalii.adp.ide.plicea.site` from this repository's `develop`, which the `publish` job of this repository's Build starts once a change to `develop` passed every check. The former showcase address, `etalii.net/adp/experiment/hosting/`, only forwards to plicea.net, so nothing else needs to be dispatched.
 - The Build workflow runs the checks and every test, cut into parts that run at once, on every pull request and on `develop`.

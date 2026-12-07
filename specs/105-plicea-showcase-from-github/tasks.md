@@ -89,7 +89,7 @@
 
 - [ ] T036 [P] `etalii.adp.ide.plicea/architecture.md`: a section "The showcase on a clone": the worker, the runner, the relay, with a diagram; the tenancy note (review recommendation 9) that the showcase runs one program per browser
 - [ ] T037 [P] `etalii.adp.ide.plicea/README.md`: the `clone` backend in the table of backends, `relay/`, `PLICEA_COMMIT` and `PLICEA_PUBLISH`, the stand-in
-- [ ] T038 [P] Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` through `/speckit-constitution` (MINOR): the showcase is the program's stores in the browser on a clone of the repository; the relay reads only (principle IV gains the relay's rules)
+- [x] T038 [P] Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` through `/speckit-constitution` (MINOR): the showcase is the program's stores in the browser on a clone of the repository; the relay reads only (principle IV gains the relay's rules)
 - [ ] T039 Write `etalii.adp/specs/105-plicea-showcase-from-github/record.md`: each requirement and success criterion traced to its code and test, the rows not available in the browser, the measurements of SC-002 and SC-003 (research R11)
 - [ ] T040 When T009 has merged: post Peter the Cloudflare steps of quickstart.md ("Deploying the relay"), as a message with the links; once he has done them, re-run the Build and check the relay answers from a browser of his (cloud sessions cannot reach `workers.dev`)
 - [ ] T041 After T040 and T033: the first publication on `clone`; check the live check of T034 passed, and measure SC-003 on plicea.net from Peter's browser or the Build's runner; record it in record.md
