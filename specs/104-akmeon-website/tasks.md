@@ -60,7 +60,7 @@
 - [x] T027 [P] `etalii.adp.ide.vscode/`: `npm run sync-definitions`, own fixtures and docs; `-- --check` and tests green; `CHANGELOG.md` line only if users see it
 - [x] T028 [P] `etalii.adp.ide.notion/`: the three sync scripts and their `--check`; tests green
 - [ ] T029 [P] `etalii.adp.ide.intellij/`: fixtures and docs; `./gradlew test` green
-- [ ] T030 [P] `etalii.adp.ide.standalone/`: fixtures, examples and docs; the four gates on Peters-Mac-mini
+- [x] T030 [P] `etalii.adp.ide.standalone/`: fixtures, examples and docs; the four gates on Peters-Mac-mini
 - [x] T031 [P] `etalii.adp.ide.plicea/` and any other repository the search finds: change or confirm none
 - [x] T032 SC-008 search over every repository's `develop`; record in `record.md`
 
