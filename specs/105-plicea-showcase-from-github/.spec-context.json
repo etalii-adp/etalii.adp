@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "Plicea's Showcase Reads Its Examples from Its GitHub Repository",
+  "branch": "claude/project-thread-wzkho7",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-07T00:35:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-07T00:50:00.000Z"
+    }
+  ]
+}
