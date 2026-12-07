@@ -11,18 +11,19 @@ What task T022 of [tasks.md](tasks.md) asks to be noted. Every path is from `eta
 | T008 to T011 | Plicea 32 | The status-bar warning, the wizard's step "Repository", `origin` set by the program's create |
 | T012 to T020 | Plicea 34 | Manage Remotes, Define remote in the push, the relay's second passage, the showcase's push with the visitor's token, the tests and the documents of the code |
 | T021 | plicea.site 9 | The getting-started and IDE pages of plicea.net |
+| FR-003, FR-010 (Peter's ask after T022) | Plicea 40 | The wizard keeps the remotes of a repository a project is made in; every repository of a project that goes nowhere, linked ones too, is warned of |
 
 ## 2. Each requirement and where it is held
 
 | Requirement | Code | Test |
 | --- | --- | --- |
 | FR-001, FR-002 | `src/client/wizard/wizard.ts`, `src/client/common/repository.ts(x)` | `test/e2e/remotes.mjs` "the wizard asks where the repository goes" |
-| FR-003 | Not built, see section 3 | |
+| FR-003 | `Projects.ReadRepositoryAt` in `src/service/workspace/stores/projects.ts`, `KeptRemotes` of `src/client/common/repository.tsx`, the wizard's step | `program-remotes.test.ts` "a project made in a repository that goes somewhere…", `test/e2e/remotes.mjs` (wizard) |
 | FR-004 | `src/service/workspace/stores/projects.ts` (create), `stores/git/push.ts` | `test/e2e/remotes.mjs` (wizard), `test/unit/program-remotes.test.ts` |
 | FR-005, FR-007 | `src/service/backends/_example/hosting.yaml`, `RemoteSetup.service`, `repositoryName` in `src/storage/remotes.ts` | `test/e2e/remotes.mjs` (wizard) |
 | FR-006 | `#wz-remote` of `repository.tsx`: the address shown and editable | `test/e2e/remotes.mjs` (wizard) |
 | FR-008, FR-009 | `RemoteSetup.newPage` (a link, no API call) | `test/e2e/remotes.mjs` (wizard) |
-| FR-010, FR-011, FR-012 | `noRemoteWarning` and `askManageRemotes` in `src/client/common/ide/remotes.ts`, `titlebar.ts` | `test/e2e/remotes.mjs` "the status bar warns…" (2 s after a terminal adds a remote) |
+| FR-010, FR-011, FR-012 | `goingNowhere`, `noRemoteWarning` and `askManageRemotes` in `src/client/common/ide/remotes.ts`, `titlebar.ts`; `GitRoot.repository` and the remotes of linked roots in `src/service/workspace/stores/git/context.ts` | `test/e2e/remotes.mjs` "the status bar warns…" (2 s after a terminal adds a remote) and "a linked repository that goes nowhere…", `real-links.test.ts` |
 | FR-013, FR-014 | `src/client/common/ide/remotes.ts(x)`, rows `remoteAdd`, `remoteRename`, `remoteSetUrl`, `remoteRemove` | `test/e2e/remotes.mjs` "Manage Remotes…", `program-remotes.test.ts`, `in-page-remotes.test.ts` |
 | FR-015 | `DefineRemote`, `PushRequest.define` | `test/e2e/remotes.mjs` (first push), `program-remotes.test.ts`, `in-page-remotes.test.ts` |
 | FR-016 | `address()` of the program, `addressRefusal`; in the showcase `RemoteSetup.check` and `showcaseAddress` of `src/client/clone-worker/runner.ts` | `browser-git-push.test.ts` "the showcase takes only an https address…" |
@@ -42,8 +43,8 @@ What task T022 of [tasks.md](tasks.md) asks to be noted. Every path is from `eta
 
 ## 3. Deviations from the tasks and the plan
 
-- FR-003 is not built: a project made into a folder of a repository that already has remotes keeps them, but the wizard's step does not say which; it offers the step as for a new repository.
-- FR-010's warning covers the project's own repository, not its linked repositories.
+- FR-003 and FR-010's linked repositories were first left out, and built after the record on Peter's ask (Plicea 40).
+- A linked repository is read here (spec 096, FR-041): Manage Remotes shows its remotes and says where to define them, and changes nothing of it. A link into the project's own repository goes where the project goes and is not warned of on its own. The warning of a linked repository follows a remote added there in a terminal at the project's next read of git, not within two seconds: nothing watches that repository's configuration.
 - The program lives in `src/service/workspace/` and the pages in `src/client/` (Plicea's layout changed during the work); the tasks name the old paths.
 - `GitRoot.remotes` is field 16 (15 was taken by `recent`), and the message is named `GitRemote` because `admin.proto` already has a `Remote`.
 - The checks of a remote's name and address are shared in `src/storage/remotes.ts` (`remoteNameRefusal`, `addressRefusal`, `repositoryName`, `filled`).
