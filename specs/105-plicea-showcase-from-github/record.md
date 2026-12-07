@@ -1,0 +1,36 @@
+# Record: what was built, shown and found
+
+What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etalii.adp.ide.plicea/` unless it starts with `specs/`. Runs named here were made on 7 December 2026 in a cloud container with Node.js 22 and git 2.43, and by the Build workflow on every pull request.
+
+## 1. The pull requests
+
+| Phase | Pull request | What it brought |
+| --- | --- | --- |
+| 1, 2 | Plicea 15 | The relay (`relay/`), the stand-in of GitHub (`test/support/git-stand-in.mjs`), cloning by a commit's id, the rules of `checks.mjs`, the Build job `relay` |
+| 3 | Plicea 16 | git in the browser: `src/clone-worker/fs.ts`, `diff.ts`, `runner.ts` and their tests; the relay deployed at `plicea-git.notion-adp.workers.dev` |
+
+## 2. The program's real-git tests with git in the browser (T015)
+
+`node test/unit/run.mjs --browser-git` runs every `test/unit/real-git*.test.ts` with the browser runner of `src/clone-worker/runner.ts` in the place of git. 22 of 30 pass. The 8 that cannot pass in the browser, all in `test/unit/real-git.test.ts`, each with the row it needs:
+
+| Test | Row | Why it cannot pass |
+| --- | --- | --- |
+| a folder in no repository, and a repository with no commit yet, are a project all the same | `init` | The showcase makes no repository: it clones the published one (not available) |
+| a file that is gone, one that has another name and one that was added are committed as that; a hook that refuses is quoted | `commit` with a hook | The browser runs no hook; the rest of the commit passes in `test/unit/browser-git-writes.test.ts` |
+| an update fetches and then merges or rebases, with local changes set aside on the shelf and put back, and says what came in | `fetch` of a local folder, `rebase` | The only remote is the published repository through the relay; rebase is not available |
+| an update that meets a conflict says so and keeps the local changes on the shelf, and one git refuses leaves everything as it was | `fetch` of a local folder | As above |
+| where there is nothing to update from, an update and a fetch say what is missing | `fetch` with no remote | The browser's fetch with no remote answers nothing instead of git's words |
+| a push says what goes out before it goes, sends it, makes a new branch on the remote, and writes over only with a lease | `push`, `pushNew` | Refused: the showcase sends nothing to GitHub (FR-019) |
+| a commit that is asked to push as well commits and then pushes, and a first push makes the branch on a remote that has none | `push`, `pushNew` | As above |
+| a branch is merged and rebased with the changes set aside, stops at a conflict, and is compared with what is checked out | `rebase`, `mergePreview` | Not available; merge itself passes in `test/unit/browser-git-writes.test.ts` |
+
+Rows the browser refuses as not available: `init`, `rebase`, `rebaseGoing`, `revert`, `revertGoing`, `blame`, `mergePreview`, `worktree`, `cloneBare`. `push` and `pushNew` are refused and send nothing.
+
+## 3. Found on the way
+
+- GitHub hands out a commit that is no branch's tip by its id over protocol v0, so no tag per publication is needed (research R4).
+- A clone deepened relatively (`relative: true`) answers differently on git 2.43 and 2.56; the log deepens to an absolute depth counted from the commit shown.
+- isomorphic-git's `isIgnored` drops the `/` of a folder, so a pattern such as `build/` did not match the folder `build`. The runner reads `.gitignore` with the package `ignore` itself.
+- The row `checkIgnore` of `workspace/git/run.ts` fails with real git (`GIT_LITERAL_PATHSPECS` makes a pattern literal) but no reader uses it.
+- Commits in the cloud container are signed by default; tests that compare hashes of git and the runner set `commit.gpgsign=false`.
+- git 2.56 (the Build workflow's) ends a time in UTC in `%aI` with `Z`, git 2.43 with `+00:00`. The runner prints `Z` unless told otherwise; its tests ask the computer's git which (`test/unit/git-utc.ts`).
