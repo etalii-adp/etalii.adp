@@ -7,7 +7,10 @@ parent: adp
 ---
 <!--
 Sync Impact Report
-- Version: 1.13.0 → 1.13.1 (PATCH)
+- Version: 1.13.1 → 1.13.2 (PATCH), 2026-12-07
+- Modified: the preamble names Plicea as a host that is not an IDE, as the glossary does since 2026-12-07, and describes it as its start page does, "where every context unfolds", instead of as a mockup (Peter, 2026-12-07).
+- Rationale for PATCH: a correction of a description; no principle added, removed or redefined.
+- Previously, 1.13.0 → 1.13.1 (PATCH)
 - Modified: Structure and Naming gives the `$id` of FBL and ATD at akmeon.net, where every schema has been named since spec 104-akmeon-website (T025); the former address under `https://etalii.net/adp/` still serves them.
 - Rationale for PATCH: a correction to match the schemas; no principle added, removed or redefined.
 - Templates: plan, spec and tasks templates unchanged.
@@ -48,7 +51,7 @@ Sync Impact Report
 -->
 # Constitution / Principles
 
-ADP ("A Different Perspective") is a family of task-focused tools: diagrams, designers and editors. They serve (constructive) technology assessment, collaboration between humans and agents, and bringing clarity to textual data. ADP tools run in several hosts, each in its own repository: six IDE hosts (`etalii.adp.ide.standalone`, `etalii.adp.ide.desktop`, `etalii.adp.ide.intellij`, `etalii.adp.ide.vscode`, `etalii.adp.ide.eclipse`, `etalii.adp.ide.thinkrail`) and two hosts that are not IDEs, Notion (`etalii.adp.ide.notion`) and Claude (`etalii.adp.ide.claude`). Beside them, Plicea, the hosted experiment of ADP, is an experiment and not a host: a mockup of a hosted ADP solution IDE, whose code is in `etalii.adp.ide.plicea` and whose website, plicea.net, is published from `etalii.adp.ide.plicea.site`. Akmeon, at akmeon.net, is the website that documents ADP's tools and languages, whose source is `etalii.adp.ide.akmeon` and which `etalii.adp.ide.akmeon.site` publishes; `etalii.adp.site` publishes etalii.net, where the thinking behind ADP is kept. This repository holds what those hosts share: the specifications of the formats and languages a tool is built from. It also holds the Spec Kit features through which every repository but standalone is changed. Its readers are the developers of the ADP hosts, who implement the specifications; tool engineers, who write specifications and definitions in these formats; and agents working in any ADP repository, who need one place to read what a format means. The words used here (tool, diagram, designer, editor, tool engineer, specification, definition, runtime) are defined in [docs/terminology.md](../../docs/terminology.md).
+ADP ("A Different Perspective") is a family of task-focused tools: diagrams, designers and editors. They serve (constructive) technology assessment, collaboration between humans and agents, and bringing clarity to textual data. ADP tools run in several hosts, each in its own repository: six IDE hosts (`etalii.adp.ide.standalone`, `etalii.adp.ide.desktop`, `etalii.adp.ide.intellij`, `etalii.adp.ide.vscode`, `etalii.adp.ide.eclipse`, `etalii.adp.ide.thinkrail`) and three hosts that are not IDEs, Notion (`etalii.adp.ide.notion`), Claude (`etalii.adp.ide.claude`) and Plicea. Plicea, "where every context unfolds", gathers a solution's knowledge (requirements, designs, decisions, code) into one hierarchy that people and agents work in, consistent everywhere, and opens each part in the specialized tool made for it; its code is in `etalii.adp.ide.plicea` and whose website, plicea.net, is published from `etalii.adp.ide.plicea.site`. Akmeon, at akmeon.net, is the website that documents ADP's tools and languages, whose source is `etalii.adp.ide.akmeon` and which `etalii.adp.ide.akmeon.site` publishes; `etalii.adp.site` publishes etalii.net, where the thinking behind ADP is kept. This repository holds what those hosts share: the specifications of the formats and languages a tool is built from. It also holds the Spec Kit features through which every repository but standalone is changed. Its readers are the developers of the ADP hosts, who implement the specifications; tool engineers, who write specifications and definitions in these formats; and agents working in any ADP repository, who need one place to read what a format means. The words used here (tool, diagram, designer, editor, tool engineer, specification, definition, runtime) are defined in [docs/terminology.md](../../docs/terminology.md).
 
 ## Core Principles
 
@@ -127,4 +130,4 @@ Rationale: developers work in Rider, and a list of warnings nobody corrects is t
 
 This constitution supersedes other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in `CLAUDE.md`.
 
-**Version**: 1.13.1 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-07
+**Version**: 1.13.2 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-07
