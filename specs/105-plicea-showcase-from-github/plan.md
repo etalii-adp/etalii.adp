@@ -101,6 +101,19 @@ The worker stops signing a visitor in by itself. Its program serves Identity as 
 
 Source files touched: `src/client/clone-worker/showcase.ts`, `src/service/workspace/service.ts` (the showcase's options), `src/service/workspace/stores/identity.ts`, `src/storage/contract/adp/storage/v1/identity.proto` (`IdentitySnapshot.in_browser`), `src/storage/stores/identity.ts`, `src/service/backends/clone/index.ts`, `src/storage/index.ts`, `src/storage/link.ts`, `src/storage/backend.ts`, `src/client/login/login.ts`, `src/client/common/sign-in/forms.tsx`, `src/client/projects/projects.ts(x)`, `src/client/common/ide/settings.ts`; tests `test/unit/showcase-accounts.test.ts`, `test/e2e/showcase-clone.mjs`.
 
+## Amendment 2: workspaces in the showcase (FR-039 to FR-047, SC-009)
+
+The showcase's program gets a data folder of its own in the browser, so that the workspaces of spec 101 (a person's folders in the data folder, listed, made, renamed and deleted by `Projects.*Workspace`) serve the showcase as they serve the program with a data folder (research R15). The administration portal keeps its own example data folder, as before.
+
+- **Default** (FR-042): the first workspace of every user of the showcase's data folder is made with the name "Default" when the account is made; the wizard and Clone Repository put what they make there unless another workspace is chosen, as they already do with the first workspace.
+- **Examples** (FR-041, FR-046): not a folder of the data folder but the browser clone. The program lists, for every account, a workspace `examples` named "Examples", whose projects are the project the showcase is started on (Atlas Platform with its linked components), the example's other projects, and Smart Charging Strategy, each from the clone. It is refused as a target of rename, delete and of new projects (research R16).
+- **Projects made before** (FR-047): a project of an account whose repository lies outside the data folder, except the clone's, is shown in that account's Default (research R16).
+- **Deleting** (FR-044): a new call `Projects.ReadWorkspaceLoss` answers, per project of a workspace, whether its work is all on a remote (no changes, no commits ahead of its upstream, an upstream at all); `DeleteWorkspaceRequest` gains `confirm_name`, which the program compares with the workspace's name and refuses otherwise. The page's dialog lists the projects whose work is lost for good, says so in plain words, and enables Delete only once the exact name is typed (research R17).
+- **Sign-in** (FR-039): with `in_browser`, the sign-in page hides its Workspace field.
+- **Per account** (FR-045): the data folder holds a user per account, as spec 101 does; nothing of one user's folders is listed for another (spec 101 FR-018, `confined`).
+
+Source files touched: `src/client/clone-worker/showcase.ts` (the data folder, Default at account creation), `src/service/workspace/stores/projects.ts` (Examples, Default for earlier projects, `readWorkspaceLoss`, `confirm_name`), `src/storage/contract/adp/storage/v1/projects.proto`, `src/storage/stores/projects.ts`, `src/client/projects/projects.ts(x)` (the delete dialog, Examples' menu), `src/client/login/login.ts`; tests in `test/unit/clone-showcase.test.ts` and `test/e2e/showcase-clone.mjs`.
+
 ## Delivery
 
 Each phase of `tasks.md` is one pull request into Plicea's `develop` (and one into `etalii.adp.ide.plicea.site` for its workflow), merged with a merge commit once every check of its Build passed, since Plicea's `develop` has no required checks. Tasks are ticked here in the pull request after the one they merged in. Plicea pull request 9 merges first; this plan builds on its `_example/load.ts` and dynamic backend imports.
