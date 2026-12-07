@@ -56,6 +56,8 @@ A join is accepted when the code is one of `links`, the link is not ended, `unti
 
 Applied by replacing each object of `set` by id (adding it where it is new) and removing each id of `remove`; nothing else of the document changes.
 
+A kind **MAY** say how an object of `set` that it receives is merged with the object of the same id that the host holds, where a guest changed it from a state the host no longer holds (amended for etalii.adp spec 107, FR-036: a block of a Markdown or HTML document carries the text it was changed from, `was`, and the host merges the guest's change with its own since then, so that no character either typed is lost). A kind that says nothing is applied as above, the object replaced whole. A merge **MUST** give an object that the host checks as it checks any object of `set`, and the step the host keeps holds the merged object as its `after`.
+
 ## Step (host)
 
 | Field | Type | Rule |
