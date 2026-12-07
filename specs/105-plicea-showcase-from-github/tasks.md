@@ -96,12 +96,29 @@
 
 ---
 
+## Phase 8: Amendment 1, accounts in the showcase (US7, FR-023, FR-032 to FR-038, SC-008)
+
+One pull request into Plicea's `develop`.
+
+- [ ] T042 [US7] Write `etalii.adp.ide.plicea/test/unit/showcase-accounts.test.ts` on the worker's showcase in Node (as `clone-showcase.test.ts` runs it): an account is made without a start code and signed in; a second one too; each signs out and in; a wrong password is refused; each sees Atlas; a project one makes is not in the other's list; a reset of a password is refused; no Identity call brings the clone up (R13); a browser with the former visitor's `visitor.json` gives its projects to the first account made (FR-038)
+- [ ] T043 [US7] Add `in_browser` to `IdentitySnapshot` in `etalii.adp.ide.plicea/src/storage/contract/adp/storage/v1/identity.proto` and the store's `identity.inBrowser`; the workspace's `showcase` option in `src/service/workspace/service.ts` and `src/service/workspace/stores/identity.ts`: no start code, no reset, `in_browser` (R12)
+- [ ] T044 [US7] In `etalii.adp.ide.plicea/src/client/clone-worker/showcase.ts`: Identity before the clone, the clone at the first other call (R13); no visitor sign-in; the first window of Atlas per account; the takeover of the former visitor (R14); until T042 passes
+- [ ] T045 [US7] The pages: `src/client/login/login.ts` and `src/client/common/sign-in/forms.tsx` offer creating an account and signing in on `clone`, without the start code field and the reset, with the line that accounts are kept in this browser only (FR-037); `CloneWire.visitor`, `Storage.visitor` and `Link.visitor` go, the Git page of Settings follows `visitsClone()`, and the projects page offers Sign Out (FR-036)
+- [ ] T046 [US7] Extend `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` with the walk of SC-008: two accounts in one browser, each signs out and in, each sees Atlas, a project of one is in its list only, and no request goes anywhere but the pages and the relay; the test that the sign-in page makes no request to the relay stays (FR-006)
+- [ ] T047 [P] Update `etalii.adp.ide.plicea/docs/` (the showcase's part) and `etalii.adp.ide.plicea.site/docs/` (the showcase page): accounts are made on the sign-in page and kept in this browser only; Start Over removes them too
+- [ ] T048 Record amendment 1 in `etalii.adp/specs/105-plicea-showcase-from-github/record.md`: FR-032 to FR-038 and SC-008 traced to their code and tests
+
+**Checkpoint**: a person makes an account on plicea.net, signs in and out, and sees Atlas from the clone.
+
+---
+
 ## Dependencies
 
 - Phase 1 before everything; T003 decides whether Phase 7 gains the tag fallback.
 - Phase 2 and Phase 3 can run side by side after Phase 1.
 - Phase 4 needs Phases 2 and 3. Phase 5 needs Phase 4. Phase 6 needs Phase 5 and T040.
 - T040 needs T009 merged; T041 needs T040 and T033.
+- Phase 8 needs Phase 7's code (all merged); T042 before T043 to T045; T047 and T048 after the pull request of T042 to T046 merged.
 
 ## Parallel opportunities
 

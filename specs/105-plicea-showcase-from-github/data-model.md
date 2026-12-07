@@ -39,7 +39,9 @@ none ──clone(published)──▶ current ──page has a newer PLICEA_COMMI
 
 ## Showcase account
 
-One account of the program, made by the worker at the first visit with a random id, no password and the name "Visitor of the showcase"; its commits carry that name and `visitor@showcase.plicea.net` until the visitor sets an author in Settings (FR-012). It is never shown as a sign-in.
+Until amendment 1: one account of the program, made by the worker at the first visit with a random password and the name "Visitor of the showcase", signed in for good; its session was kept in `visitor.json` beside the settings.
+
+Since amendment 1: accounts are made by people on the sign-in page (name, email address, password), kept in the browser's database as the program keeps them (FR-033), and signed in and out as on a computer. The first account created in a browser that holds `visitor.json` takes the visitor's account over (same id, new name, email address and password; FR-038), and `visitor.json` is removed. A commit carries the author the account's Settings name, else the visitor of the showcase (FR-012).
 
 ## Published version (in the pages)
 

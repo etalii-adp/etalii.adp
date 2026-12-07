@@ -89,6 +89,18 @@ etalii.adp.ide.plicea.site/
 
 **Structure Decision**: the worker's own code lives in `src/clone-worker/` and imports the program from `workspace/`; it is built by `build.mjs` as one module worker beside the pages, loaded only by the `clone` backend (FR-006). The relay is in Plicea's repository so that its contract, its tests and the pages that use it change in one pull request.
 
+## Amendment 1: accounts in the showcase (FR-023, FR-032 to FR-038, SC-008)
+
+The worker stops signing a visitor in by itself. Its program serves Identity as the program on a computer does, with three differences the showcase sets when it makes the workspace (research R12): accounts are made without a start code, a forgotten password is not offered, and Identity says that its accounts are kept in this browser, so the sign-in page says so (FR-037). A connection from a page opens signed in to nothing; the page signs in over it, and keeps the session as it does for the program (`keep` decides whether it outlives the tab, FR-033 and User Story 7 scenario 4).
+
+- **Before the clone** (FR-006): the worker makes the program's accounts and serves Identity as soon as a page connects, without the clone; the clone is brought up at the first call that is not Identity's, which is the projects list or the IDE (research R13). The sign-in page therefore fetches nothing of the repository.
+- **The former visitor** (FR-038): an account made in a browser whose `visitor.json` names the former visitor's account takes that account over: it gets the new name, email address and password, so its projects, windows and settings stay where they are; `visitor.json` is removed after (research R14). Later accounts are made as new ones.
+- **Per account** (FR-035): projects, windows, changelists and settings already are per account in the program; the first window of the project that opens (`firstWindow`) is written for each account when it first opens Atlas, not once for the visitor.
+- **The pages**: `login.ts` no longer leads a showcase visit straight to the projects list, and offers creating an account as on a computer, without the start code field; `CloneWire.visitor` and `Storage.visitor` go, and what they decided goes by `visitsClone()` (the Git page of Settings, FR-012) or by whether somebody is signed in (sign out, FR-036).
+- **Unchanged**: the administration portal (signed in, on the example data folder), Start Over (FR-021; it now removes every account too, since the settings folder goes with it), the relay and the clone.
+
+Source files touched: `src/client/clone-worker/showcase.ts`, `src/service/workspace/service.ts` (the showcase's options), `src/service/workspace/stores/identity.ts`, `src/storage/contract/adp/storage/v1/identity.proto` (`IdentitySnapshot.in_browser`), `src/storage/stores/identity.ts`, `src/service/backends/clone/index.ts`, `src/storage/index.ts`, `src/storage/link.ts`, `src/storage/backend.ts`, `src/client/login/login.ts`, `src/client/common/sign-in/forms.tsx`, `src/client/projects/projects.ts(x)`, `src/client/common/ide/settings.ts`; tests `test/unit/showcase-accounts.test.ts`, `test/e2e/showcase-clone.mjs`.
+
 ## Delivery
 
 Each phase of `tasks.md` is one pull request into Plicea's `develop` (and one into `etalii.adp.ide.plicea.site` for its workflow), merged with a merge commit once every check of its Build passed, since Plicea's `develop` has no required checks. Tasks are ticked here in the pull request after the one they merged in. Plicea pull request 9 merges first; this plan builds on its `_example/load.ts` and dynamic backend imports.
