@@ -18,7 +18,7 @@ tags:
 
 **Created**: 2026-12-07
 
-**Status**: Draft, awaiting Peter's approval
+**Status**: Approved by Peter on 2026-12-07 (23:58 Berlin, on a decision card: "Approve, target the current FBL"), so the plan targets FBL as its specification states it when planned (0.28 today)
 
 **Input**: Peter, 2026-12-07, on a decision card of spec 104 (T029), "How should IntelliJ's FBL library catch up with the current FBL?": "Write a spec to bring it to 0.23". In spec 104, the FBL conformance corpus of `etalii.adp.ide.intellij` was copied again at etalii.adp `76c6db5` (IntelliJ pull request 42), and 109 of its 1,152 tests failed, because its bindings now use FBL from 0.2 to 0.23 and the library reads FBL 0.1 and the insert constant of 0.8.
 
