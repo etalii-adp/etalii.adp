@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): proposed 2026-12-07, waiting for Peter's approval.
+**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written").
 
 **Input**: Peter, 2026-12-07 (thread "Review the hosted experiment's architecture again", after the bundle-size analysis of finding N8): "Could the showcase content also be put behind the storage layer, just like how it would happen on a real host? And then lazy-loaded when needed?", then: "Could we also do it differently?: Implement a web client based git interoperability and then make that read only access the example in the github repo? Whats needed for that?". The answer compared real git in the browser, which needs a relay that lets a web page talk to GitHub's git service and is offered as a small Cloudflare Worker like the Notion add-ons' service, with reading plain files. Peter first chose plain files, then: "Stop. I've reconsidered.", and: "I want to do it with a real web based git implementation using the cloudflare approach. Read only on the repo for the web portal showcase, but with localdb commits."
 
