@@ -16,7 +16,7 @@ ADP is one set of specifications, kept in this repository, and several hosts, ea
 flowchart LR
   specs["Specifications<br/>(languages, definitions)<br/>etalii.adp"] -->|vendored with provenance| hosts["Hosts<br/>standalone, desktop, IntelliJ,<br/>VS Code, Eclipse, Notion, Claude"]
   hosts -->|a need a host finds goes back as a spec change| specs
-  hosts -->|catalogue, screenshots, states| site["Site<br/>etalii.net/adp"]
+  hosts -->|catalogue, screenshots, states| site["Site<br/>akmeon.net"]
   specs -->|language reference, terminology| site
 ```
 

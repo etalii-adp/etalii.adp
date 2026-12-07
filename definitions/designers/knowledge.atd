@@ -8,7 +8,7 @@ designer etalii/knowledge version "0.3.0" {
   id: "net.etalii.adp.etalii.knowledge"
   authors: [{ name: "Peter Vrenken", url: "https://github.com/vrenken" }]
   license: "Apache-2.0"
-  homepage: "https://etalii.net/adp"
+  homepage: "https://akmeon.net"
   icon: "mdi-table"
   doc {
     summary: "Rows and typed properties in a YAML, JSON or XML file you own, with stored views and relations between files, working the way Notion's table does."

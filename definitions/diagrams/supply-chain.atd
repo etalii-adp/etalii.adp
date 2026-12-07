@@ -45,7 +45,7 @@ diagram etalii/supply-chain version "0.2.2" {
   defaultLocale: en
   authors: [{ name: "Peter Vrenken" }]
   license: "Apache-2.0"
-  homepage: "https://etalii.net/adp"
+  homepage: "https://akmeon.net"
   icon: "mdi-truck-delivery-outline"
   fileExtension: "supply"
   requires: { conformance: standard, features: ["persist.yaml"] }
