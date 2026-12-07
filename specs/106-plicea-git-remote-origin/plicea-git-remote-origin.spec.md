@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Draft, awaiting Peter's approval
+**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 106 (remote origin for new projects) as written?", option "Approve as written")
 
 **Input**: Peter, 2026-12-07 (thread "Show Plicea examples from GitHub", to follow spec 105): new projects push the user to configure a remote git origin, with a quick set-up for GitHub, Azure DevOps and the like; a repository without a remote shows a constant warning in the status bar; origins can be configured again later, as IntelliJ (and Rebased, its open fork) does it; this holds both for the showcase in the cloud (the visitor's own repositories) and for the program on a person's computer; and these new projects may commit and push.
 
