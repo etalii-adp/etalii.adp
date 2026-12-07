@@ -7,7 +7,8 @@ parent: hosts
 ---
 <!--
 Sync Impact Report
-- Version: template → 1.0.0, first ratification on 2026-12-06 by spec 103-plicea-website (task T001), when the hosted experiment moved from etalii.adp's hosts/_experiments/hosted into its own repository.
+- Version: 1.0.0 → 1.0.1 (PATCH), 2026-12-07: Publishing says plicea.net is the only publication; the former showcase address forwards to it.
+- Previously, template → 1.0.0, first ratification on 2026-12-06 by spec 103-plicea-website (task T001), when the hosted experiment moved from etalii.adp's hosts/_experiments/hosted into its own repository.
 - Templates: plan, spec and tasks templates unchanged; no follow-ups.
 -->
 > These are the principles of [`etalii.adp.ide.plicea`](https://github.com/etalii-adp/etalii.adp.ide.plicea), written here on 2026-12-06 by spec [103-plicea-website](../../../specs/103-plicea-website/plicea-website.spec.md): that repository has no Spec Kit setup of its own, and its features are specified in etalii.adp. A plan whose code lands in `etalii.adp.ide.plicea` checks them beside [etalii.adp's own](../constitution.md). Amend them here, with a pull request into etalii.adp.
@@ -60,7 +61,7 @@ Rationale: an experiment is read more often than it is written, by people who wa
 ## Publication and Technology Constraints
 
 - The pages are built by `npm run check` into `dist/`, and the program into `dist-workspace/adp-workspace.mjs`. Every page is a folder with an `index.html`, and links between pages are relative, so the same build works at any address.
-- The repository publishes nothing itself. plicea.net is published by `etalii.adp.ide.plicea.site` from this repository's `develop`, and the showcase at `etalii.net/adp/experiment/hosting/` by the `deploy` workflow of `etalii.adp.site`. A change that should show at the latter needs that workflow dispatched after its merge.
+- The repository publishes nothing itself. plicea.net is published by `etalii.adp.ide.plicea.site` from this repository's `develop`, which the `publish` job of this repository's Build starts once a change to `develop` passed every check. The former showcase address, `etalii.net/adp/experiment/hosting/`, only forwards to plicea.net, so nothing else needs to be dispatched.
 - The Build workflow runs the checks and every test, cut into parts that run at once, on every pull request and on `develop`.
 - The repository is public and in English only, under the Apache License 2.0.
 
@@ -76,4 +77,4 @@ Rationale: an experiment is read more often than it is written, by people who wa
 
 These principles supersede other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in the repository's `CLAUDE.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.0.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07

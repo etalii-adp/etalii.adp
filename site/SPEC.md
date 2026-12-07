@@ -18,25 +18,25 @@ depends-on:
 
 # Website
 
-Repository: [`etalii.adp.site`](https://github.com/etalii-adp/etalii.adp.site)
+Repositories: [`etalii.adp.ide.akmeon`](https://github.com/etalii-adp/etalii.adp.ide.akmeon), its source, published by [`etalii.adp.ide.akmeon.site`](https://github.com/etalii-adp/etalii.adp.ide.akmeon.site); [`etalii.adp.site`](https://github.com/etalii-adp/etalii.adp.site) publishes `etalii.net` beside it.
 
-ADP's front door and its published reference, at `https://etalii.net/adp/`. It is for visitors new to ADP, tool engineers and users. It is not a host: it presents the product, its hosts and its tools, and publishes the language reference. Its principles are `principles-site`. It is specified by `specs/etalii.adp.site/001` to `006` and `specs/032-site-desktop-host`.
+Akmeon, ADP's front door and its published reference, at `https://akmeon.net/`. Until 6 December 2026 it was published at `https://etalii.net/adp/` from `etalii.adp.site` (spec 104-akmeon-website). It is for visitors new to ADP, tool engineers and users. It is not a host: it presents the product, its hosts and its tools, and publishes the language reference. Its principles are `.specify/memory/repositories/etalii.adp.ide.akmeon.md`. It is specified by `specs/etalii.adp.site/001` to `006`, `specs/032-site-desktop-host` and `specs/104-akmeon-website`.
 
 ## What it publishes
 
-- **About** (`/adp/`): what ADP is, its focus areas, where ADP runs (one card per host), and the build status of every repository.
+- **About** (`/`): what ADP is, its focus areas, where ADP runs (one card per host), and the build status of every repository.
 - **Documentation:**
   - terminology;
   - specification and definition;
   - the DISL overview;
-  - a versioned reference for each language (`/adp/{disl,did,desl,ded,fbl,atd}/<version>/…`), with search, examples, schema pages, and the schema files served at their `$id`;
-  - the tool catalogue (`/adp/tools/`, one page per `<vendor>/<type>`, behind one filter page);
+  - a versioned reference for each language (`/{disl,did,desl,ded,fbl,atd}/<version>/…`), with search, examples, schema pages, and the schema files served at their `$id`;
+  - the tool catalogue (`/tools/`, one page per `<vendor>/<type>`, behind one filter page);
   - research articles.
-- **Notion add-ons** (`/adp-notion/`): built from `etalii.adp.ide.notion` into the same deployment, because a GitHub Pages deployment replaces the whole domain and this repository alone owns `etalii.net`. The root of the domain redirects to `/adp/`, and old addresses redirect to their new places.
+- **etalii.net**, published by `etalii.adp.site`: the principles page of ADP at `/adp/`, a redirect from every former `/adp/` address of a page to its page at akmeon.net, every schema at its former address, the Notion add-ons at `/adp-notion/` (built from `etalii.adp.ide.notion`) and a forward from `/adp/experiment/hosting/` to plicea.net.
 
 ## Shape
 
-- **Stack:** Astro with Starlight, a static build (`base: /adp`) deployed to GitHub Pages.
+- **Stack:** Astro with Starlight, a static build at the root of akmeon.net deployed to GitHub Pages.
 - **Search:** a custom pagefind index.
 - **Diagrams:** Mermaid rendered at build time.
 - **Language:** English only.

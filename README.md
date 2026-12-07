@@ -14,7 +14,7 @@ When a tool's model lives in another tool's file, such as a Structurizr workspac
 
 DISL, DID and FBL have content; the other four are placeholders. [DISL at a glance](docs/disl-overview.md) shows DISL's main concepts and how they group together. [Agent activity diagram at a glance](docs/agent-activity-diagram.md) shows what the agent activity diagram, one of the tool definitions in [definitions/](definitions/), is for and how its parts fit together. Every `etalii-adp` repository but `etalii.adp.ide.standalone` is changed through a GitHub Spec Kit feature in [specs/](specs/README.md). The Build workflow validates every example against its schema. The words used here are defined in [docs/terminology.md](docs/terminology.md).
 
-ADP, A Different Perspective, is a range of task-focused tools: diagrams, designers and editors. The site is at <https://etalii.net/adp/>.
+ADP, A Different Perspective, is a range of task-focused tools: diagrams, designers and editors. Its documentation is at <https://akmeon.net/>.
 
 ## Licence
 

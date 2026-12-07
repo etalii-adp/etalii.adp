@@ -27,13 +27,13 @@ In this repository:
 - **Languages** (`specifications/`, `languages`): one folder per language, with the edges between the languages and the invariants every specification keeps.
 - **Tool definitions** (`definitions/`, `definitions`): the concrete tool types ADP ships, written in those languages.
 - **Validators** (`.github/`, `ci-validators`): the Build workflow and its scripts, which enforce constitution principle II on every pull request.
-- **Feature specs** (`specs/`, `specs-archive`): the Spec Kit features of every repository but standalone.
+- **Feature specs** (`specs/`, `specs-archive`): the Spec Kit features of every repository, standalone included since 2026-10-31.
 - **Shared vocabulary** (`docs/terminology.md`, `terminology`): the definitions every file, name and message uses.
 
 In other repositories, specified here (each node in `hosts/` or `site/` describes code that lives elsewhere):
 
 - **Hosts** (`hosts`): one node per host, with what every host owes the specifications and the edges between hosts.
-- **Site** (`site`): `etalii.adp.site`, the product's public face and the published language reference.
+- **Site** (`site`): Akmeon, the product's public face and the published language reference at akmeon.net (`etalii.adp.ide.akmeon`, published by `etalii.adp.ide.akmeon.site`), with `etalii.adp.site` publishing etalii.net beside it. Plicea, the hosted experiment, lives in `etalii.adp.ide.plicea` and is published at plicea.net by `etalii.adp.ide.plicea.site`.
 
 ## Tool-type approaches
 
