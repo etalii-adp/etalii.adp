@@ -32,4 +32,4 @@
 ## Notes
 
 - The spec names Plicea's own files where earlier Plicea specs do (spec 099's contract, `checks.mjs`, `allowed.json`), as the place a requirement is held, not as a design choice.
-- Two choices are left to Peter's approval rather than marked: the existing kind "Document" becomes the Markdown document (Assumptions), and collaboration stays out of scope.
+- Approved by Peter on 2026-12-07; his card made Document the Markdown document, and his approval added Collaborate (FR-034 to FR-041).

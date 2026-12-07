@@ -2,6 +2,7 @@
 id: feature-107-plicea-html-markdown-tools
 type: task-spec
 title: "107 Markdown and HTML Documents in Plicea, Shown as They Look and Edited in Place"
+status: draft
 parent: specs-archive
 tags:
   - spec-kit
@@ -15,9 +16,9 @@ tags:
 
 **Created**: 2026-12-07
 
-**Status**: Draft, awaiting Peter's approval
+**Status**: Approved by Peter on 2026-12-07 (13:37 Berlin, in the thread: "approved + also add the collaboration aspects."), with Collaborate added as he asked (User Story 6, FR-034 to FR-041). On a decision card at 13:34 Berlin he chose "Yes, Document becomes Markdown": the kind Document becomes the Markdown document, rather than a second Markdown kind beside it. Where the id of a document is kept (FR-033) answers his question of 13:37 Berlin
 
-**Input**: Peter, 2026-12-07: "Add two tools for html and markdown viewing and editing."
+**Input**: Peter, 2026-12-07: "Add two tools for html and markdown viewing and editing." Then: "where will the id and other information for a markdown file be stored?" and "approved + also add the collaboration aspects."
 
 ## Context
 
@@ -37,6 +38,8 @@ The web page tool of spec 099 stays as it is. The HTML tool shows HTML with the 
 | C3 | A tool for HTML documents: shown as they look, safely | FR-013 to FR-018 |
 | C4 | ... and edited, in place and in the source | FR-019 to FR-023 |
 | C5 | What both share: making one, the view buttons, undo, the showcase and a real workspace, examples | FR-024 to FR-032 |
+| C6 | Where a document's id, name and kind are kept | FR-033 |
+| C7 | Collaborate on both, as on Scribbles (added with the approval) | FR-034 to FR-041 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -123,6 +126,26 @@ The person opens the Toolbox on the Documentation area and drags a Markdown docu
 2. **Given** a Markdown or HTML file that was put into a project's folder outside Plicea, **When** the project is read, **Then** the file shows in the hierarchy as a document of that kind and opens in its tool.
 3. **Given** a new person who has not used Plicea before, **When** they open the showcase, **Then** they find, open, change and save a Markdown document without help and without an error.
 
+---
+
+### User Story 6 - Two people write in one document at once (Priority: P2)
+
+The person opens the onboarding guide and presses Collaborate, as on a Scribbles document, and sends the link to a colleague. The colleague opens it and sees the guide in the Rich text view, with the person's caret marked in their colour and name. The colleague adds a paragraph under "Who to call" while the person corrects a word in the summary: each sees the other's change within a second. Both then type in the same paragraph, at its beginning and at its end, and both sentences are there afterwards. The colleague presses Undo, and only their own last change is taken back. The person stops the collaboration, and the file holds everything both wrote, written by the person's program. The same holds for an HTML document in the Designer view, and for both kinds within an area or group that is shared as a hierarchy.
+
+**Why this priority**: Peter added it with the approval; collaboration is how Plicea's diagrams are already worked on together, and a document is where people most often write together.
+
+**Independent Test**: collaborate on a Markdown and an HTML document between two browsers, in the showcase and from a real workspace, type in different blocks and in one block at once, undo on each side, give one guest look-only access, and compare the file afterwards with what was typed.
+
+**Acceptance Scenarios**:
+
+1. **Given** a Markdown or HTML document open in Plicea, **When** the person presses Collaborate, **Then** a link is made as for a Scribbles document, and a guest who opens it sees the document in the view it opens in.
+2. **Given** a host and a guest in one document, **When** either changes it in either view, **Then** the other sees the change within a second, and the host's file holds it.
+3. **Given** two people typing in one block at once, at different places, **When** both stop, **Then** the block holds what both typed, and no character of either is lost.
+4. **Given** a participant, **When** they place their caret or select text, **Then** the others see it marked in that participant's colour, with their name.
+5. **Given** a participant, **When** they press Undo or Redo, **Then** only their own changes are taken back or done again.
+6. **Given** a guest that may only look, **When** they try to type, **Then** nothing changes and they are told why.
+7. **Given** an area or group shared as a hierarchy, **When** it holds Markdown or HTML documents, **Then** a guest can open and write in each of them, as in the other tools that collaborate.
+
 ### Edge Cases
 
 - A Markdown file that holds only HTML, as the Document examples do today, shows as that HTML (FR-003) until it is changed; the examples themselves are rewritten as Markdown (FR-031).
@@ -134,6 +157,9 @@ The person opens the Toolbox on the Documentation area and drags a Markdown docu
 - A document in a level that the person may not change (a linked repository, a locked item) shows in both views and cannot be changed, and says why, as every other tool does.
 - A picture in Markdown or HTML that is a file of the project shows; one from the internet shows as its text (FR-015).
 - Another program changes the file while it is open: the document shows the new content, as every document of a real workspace does.
+- In a collaboration, one person deletes a block the other is typing in: the block is gone for both, and the one who was typing is told that what they typed there went with it; their Undo brings it back for everyone.
+- In a collaboration, one person changes a document in its Text view while another types in its rich view: each change is taken as the blocks it touches, as any other change.
+- A guest of an HTML document never receives a script, frame or anything else the Designer view leaves out as something that runs: what they are sent is shown as the host shows it (FR-014, FR-015).
 
 ## Requirements *(mandatory)*
 
@@ -186,10 +212,26 @@ The person opens the Toolbox on the Documentation area and drags a Markdown docu
 - **FR-031**: The Markdown examples of the showcase (every Document of Atlas Platform and Smart Charging Strategy) **MUST** be rewritten as Markdown that shows as they show today, and Atlas Platform **MUST** gain at least one HTML document that shows what the HTML tool does, styling included. The example data stays data (principle II).
 - **FR-032**: Everything else of Plicea **MUST** stay as it is: the web page tool of spec 099, the documents whose own kinds end in `.md` (requirements, prompts and an agent's instructions), and the walk of the stable state except where `allowed.json` names the meant differences of this feature.
 
+#### Where a document is kept
+
+- **FR-033**: A Markdown or HTML document's id, name and kind, and its icon and colour where they were chosen, **MUST** be kept where every document kept as one file keeps them: in its entry among the `children` of the `.adp` of the folder it is in (`project-format.md`, section 4). The `.md` or `.html` file **MUST** hold only the document's own Markdown or HTML, with no front matter, comment or attribute that Plicea added, so that it shows as it is in any other program. A file nobody entered goes by an id made from its path until a program writes that `.adp` for another change, as every file element does.
+
+#### Collaborate
+
+- **FR-034**: A Markdown document and an HTML document **MUST** offer Collaborate as a Scribbles document does (spec 102): the same button, link, access (may change, may only look), roster, presence and end.
+- **FR-035**: A change by any participant, in either view, **MUST** reach every other participant within a second, and the host's file **MUST** hold it as FR-028 says.
+- **FR-036**: Changes of two participants in different blocks **MUST** both be kept. Typing of two participants in one block at once **MUST** both be kept: no character either typed is lost, and typing at one place comes in the order it reached the host.
+- **FR-037**: Each participant's caret and selection **MUST** show to the others, in that participant's colour and with their name, in the Rich text and Designer views.
+- **FR-038**: Undo and Redo **MUST** take back and do again a participant's own changes only, as in Scribbles.
+- **FR-039**: A guest who may only look **MUST NOT** be able to change the document, and **MUST** be told why when they try.
+- **FR-040**: A Markdown or HTML document in an area or group that is shared as a hierarchy **MUST** be shared with it, as the other tools that collaborate are.
+- **FR-041**: Collaborating **MUST NOT** weaken FR-015: a guest's page shows a shared HTML document, and HTML within Markdown, with the same closed lists, and nothing of it runs or loads there either; the host **MUST** check every change a guest sends as it checks a change of a Scribbles document, and refuse one that is not a document of its kind.
+
 ### Key Entities
 
 - **Markdown document**: an item of kind `adp/document-markdown`, kept as one `<name>.md` file whose content is Markdown; what it shows is read from that file alone.
 - **HTML document**: an item of kind `adp/document-html`, kept as one `<name>.html` file; what it shows is its body and its own style, as the closed list allows.
+- **Participant**: the host or a guest of a collaboration (spec 102), with a name, a colour, an access, and a caret or selection in the document.
 - **Block**: a heading, paragraph, list, quote, table, code block or rule of a document, by the lines of its file it is written on; an edit in a rich view changes the lines of the blocks it touches and no others.
 
 ## Success Criteria *(mandatory)*
@@ -201,7 +243,8 @@ The person opens the Toolbox on the Documentation area and drags a Markdown docu
 - **SC-003**: A harmful HTML test document (scripts, event attributes, remote pictures and styles, frames, forms, links, `<base>` and `<meta>` redirects) and the same HTML within Markdown cause zero requests from the page and run zero scripts, while open, while edited and while switching views.
 - **SC-004**: A 1 MB Markdown and a 1 MB HTML document open in under two seconds, and a key typed in them shows in under 100 ms on the computers the Build workflow runs on.
 - **SC-005**: A person who has not used Plicea finds, opens, formats and saves a change in a Markdown document of the showcase in under one minute, without help and without meeting an error; the same holds for adding a new Markdown document.
-- **SC-006**: The checks of the repository (`npm run check`, `npm test`) pass, including the checks that no shared part names a tool and that the stable walk differs only where `allowed.json` says.
+- **SC-006**: In a collaboration of two browsers on one document, a change shows at the other side within one second in 95% of 200 changes, and after both type 50 characters in one paragraph at once, all 100 characters are in it.
+- **SC-007**: The checks of the repository (`npm run check`, `npm test`) pass, including the checks that no shared part names a tool and that the stable walk differs only where `allowed.json` says.
 
 ## Assumptions
 
@@ -209,6 +252,6 @@ The person opens the Toolbox on the Documentation area and drags a Markdown docu
 - The two tools are editors by ADP's terminology. The HTML tool opens in the Designer view because Peter's list of view buttons (2026-12-04) has "Designer (for example for HTML)", and the Markdown tool in Rich text because the same list has "Rich text (Markdown and other formats)".
 - The existing kind "Document" becomes the Markdown document rather than a second Markdown kind beside it, because its files already end in `.md` and two kinds for one ending would leave a file's tool to chance. Its type (`adp/document-markdown`) stays, so the `.adp` files that name it stay valid; this is one of the points of Peter's approval.
 - The safety of the HTML tool is spec 099's, not a new design: the same closed lists, a box of its own, nothing loaded.
-- Collaborate (spec 102) is not part of this feature: a Markdown or HTML document is changed by one person at a time, as today. Sharing one live is a later feature.
+- Collaborate follows spec 102's way of working (a host whose program writes the file, guests through a link, no server that holds the document); what it adds for text is that typing in one block by several people at once is merged, which spec 102's objects alone do not do.
 - No export (to PDF or elsewhere), no spelling check, and no inserting of pictures from the computer are part of this feature.
 - Full test runs go on the Mac mini, as the project's long runs do; the pull request's checks are the gate.
