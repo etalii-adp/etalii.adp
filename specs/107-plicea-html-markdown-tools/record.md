@@ -12,7 +12,7 @@ This is what task T025 of [tasks.md](tasks.md) asks to be written down. Every pa
 | T019 | etalii.adp 1092 | Spec 102's data model: a text document's blocks |
 | T020 to T022, T024 | Plicea 51 | Collaborate on both kinds: blocks, merges, carets, Undo of one's own, look-only guests, both kinds in a shared hierarchy |
 | T009, T017 | Plicea 54 | A 1 MB document read in parts and drawn a stretch at a time. A README and an `.html` dropped into a real workspace |
-| T016, T018, T023 | Plicea 55 | The harmful document on a guest's page. A block deleted under the other's caret and the host's text afterwards. The walk's item "Release notes". Fixes for Enter, emptied blocks and Ctrl-click on links (section 4) |
+| T016, T018, T023 | Plicea 55 (merged) | The harmful document on a guest's page. A block deleted under the other's caret and the host's text afterwards. The walk's item "Release notes". Fixes for Enter, emptied blocks and Ctrl-click on links (section 4) |
 | ticks | etalii.adp 1093, 1094, 1096 | The tasks ticked once their pull requests merged |
 
 ## 2. Each requirement and where it is held
