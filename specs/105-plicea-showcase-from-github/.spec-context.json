@@ -1,6 +1,6 @@
 {
   "workflow": "speckit",
-  "specName": "Plicea's Showcase Reads Its Examples from Its GitHub Repository",
+  "specName": "Plicea's Showcase Works on a Real Git Clone of Its Repository, in the Browser",
   "branch": "claude/project-thread-wzkho7",
   "currentStep": "specify",
   "status": "specified",

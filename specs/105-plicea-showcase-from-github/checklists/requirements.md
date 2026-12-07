@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Plicea's Showcase Reads Its Examples from Its GitHub Repository
+# Specification Quality Checklist: Plicea's Showcase Works on a Real Git Clone of Its Repository, in the Browser
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-12-07
@@ -31,5 +31,5 @@
 
 ## Notes
 
-- The address `raw.githubusercontent.com` is named in FR-012 because Peter chose it explicitly (2026-12-07, "make it that way"); it is a constraint of the feature, not a choice of the plan. Everything else about how files are read, kept and versioned is left to the plan.
+- The real git implementation in the browser, the Cloudflare relay, read-only access to the repository and commits kept in the browser are named in the requirements because Peter chose them explicitly (2026-12-07, "I want to do it with a real web based git implementation using the cloudflare approach. Read only on the repo for the web portal showcase, but with localdb commits."); they are constraints of the feature, not choices of the plan. The git library, the relay's address and where it is deployed from are left to the plan.
 - Depends on Plicea pull request 9 (one lazily loaded bundle per example), which must merge first.
