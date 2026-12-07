@@ -26,3 +26,10 @@ What was done for each step of [contracts/cut-over.md](contracts/cut-over.md) an
 | Standalone (T030) | Open. Bundled definitions record their revision and SHA-256 ([PR 857](https://github.com/etalii-adp/etalii.adp.ide.standalone/pull/857) closed); re-bundle with `bundle-disl.sh` and refresh the fixtures, gates on the Mac |
 | Desktop | Not in the plan; its `atd` looks embedded schemas up by `$id`, so etalii.adp's `descriptions` job failed after PR 1067. Fixed in its own thread |
 | Plicea and the other repositories (T031) | None names a schema address |
+
+## Links and follow-ups
+
+| Step | What happened |
+| --- | --- |
+| Links (T024) | Every repository's `README.md`, `CLAUDE.md` and `docs/` name akmeon.net and plicea.net: etalii.adp PRs 1070 and 1072, IntelliJ 39, VS Code 153, Notion 14, Plicea 10, Plicea site 4, Eclipse 9, Claude 3, ThinkRail 2, .github 14 and 15 (profile rows for both akmeon repositories) |
+| Start page | Akmeon's start page tells what ADP is and where Akmeon fits (akmeon PR 3), points to the organisation's profile instead of listing repositories (akmeon PR 4), and lists Plicea as the ninth host with an illustration for Service management (akmeon PR 6, glossary in etalii.adp PR 1071) |

@@ -51,7 +51,7 @@
 - [x] T021 [US5] `etalii.adp.site/principles/index.html`: the principles page from Peter's guidance (Appendix A), both themes, phone width, links to akmeon.net and plicea.net (FR-027 to FR-031); wording settled with Peter in its PR
 - [x] T022 [US2] `etalii.adp.site/assemble.mjs`: from akmeon's build write a redirect page per page and per akmeon redirect, the schemas, `404.html`, `version.json`; add principles, Notion add-ons and Plicea's showcase (R5, contracts/site-layout.md)
 - [x] T023 [US2] `etalii.adp.site/.github/workflows/build.yml` and `deploy.yml` per contracts/publish-workflows.md; remove the site's source and its other workflows; `README.md` and `CLAUDE.md` describe the etalii.net publisher and name akmeon (FR-019); merge only after T017 (cut-over step 7)
-- [ ] T024 [US2] [P] Links to documentation pages in `README.md`, `CLAUDE.md` and `docs/` of every repository, and in `.github/profile/README.md`, name akmeon.net; build rows for the two akmeon repositories (FR-026); a link to Plicea's start page names plicea.net (FR-032)
+- [x] T024 [US2] [P] Links to documentation pages in `README.md`, `CLAUDE.md` and `docs/` of every repository, and in `.github/profile/README.md`, name akmeon.net; build rows for the two akmeon repositories (FR-026); a link to Plicea's start page names plicea.net (FR-032)
 
 ## Phase 6: Stage B - the schemas (FR-033 to FR-038)
 
