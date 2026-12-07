@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "Markdown and HTML Documents in Plicea, Shown as They Look and Edited in Place",
+  "branch": "claude/project-thread-3pcfp3",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-07T12:31:16.846Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-07T12:33:08.739Z"
+    }
+  ]
+}
