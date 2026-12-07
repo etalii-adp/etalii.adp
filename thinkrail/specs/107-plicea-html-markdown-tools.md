@@ -2,7 +2,7 @@
 id: feature-107-plicea-html-markdown-tools
 type: task-spec
 title: "107 Markdown and HTML Documents in Plicea, Shown as They Look and Edited in Place"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
