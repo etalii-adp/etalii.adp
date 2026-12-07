@@ -17,7 +17,7 @@
     },
     "authors": [ { "name": "Peter Vrenken" } ],
     "license": "Apache-2.0",
-    "homepage": "https://etalii.net/adp",
+    "homepage": "https://akmeon.net",
     "icon": "mdi-graph-outline",
     "fileExtension": "dgr",
     "requires": { "conformance": "standard", "features": ["placement.bound", "edge.bezier", "label.parse"] }
