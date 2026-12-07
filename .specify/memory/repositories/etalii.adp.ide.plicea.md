@@ -7,7 +7,8 @@ parent: hosts
 ---
 <!--
 Sync Impact Report
-- Version: 1.0.2 → 1.1.0 (MINOR), 2026-12-07, spec 105-plicea-showcase-from-github (T038): Terminology says the published showcase is the program's stores in the browser on a clone of the repository; principle II names the example data's new folder (src/backend/backends/_example/); principle IV gains the relay's rules; Publication says the showcase is built with PLICEA_PUBLISH=1 and checked live after each publication.
+- Version: 1.1.0 → 1.2.0 (MINOR), 2026-12-07, spec 106-plicea-git-remote-origin (T001): principle IV lets the relay pass on a visitor's fetch and push of their own repository on a listed host with the visitor's credential, kept nowhere and logged nowhere; Plicea's own repository stays read-only.
+- Previously, 1.0.2 → 1.1.0 (MINOR), 2026-12-07, spec 105-plicea-showcase-from-github (T038): Terminology says the published showcase is the program's stores in the browser on a clone of the repository; principle II names the example data's new folder (src/backend/backends/_example/); principle IV gains the relay's rules; Publication says the showcase is built with PLICEA_PUBLISH=1 and checked live after each publication.
 - Previously, 1.0.1 → 1.0.2 (PATCH), 2026-12-07: Terminology describes Plicea as its start page does and names it a host, as the glossary does; it is no longer called a mockup (Peter, 2026-12-07).
 - Previously, 1.0.0 → 1.0.1 (PATCH), 2026-12-07: Publishing says plicea.net is the only publication; the former showcase address forwards to it.
 - Previously, template → 1.0.0, first ratification on 2026-12-06 by spec 103-plicea-website (task T001), when the hosted experiment moved from etalii.adp's hosts/_experiments/hosted into its own repository.
@@ -51,7 +52,9 @@ Rationale: an experiment that specifies itself in its own code cannot be compare
 - The program MUST listen on the loopback unless a person names another address, MUST refuse a request whose host or origin it does not trust, and MUST serve its pages with a content security policy that runs no script it did not write.
 - No call MUST answer a password, a token, a key or a sign-in. git MUST be started from the one table of actions in `workspace/git/run.ts`, without a shell, with a path held inside the project's root folder.
 - One account MUST NOT reach another account's workspaces in a data folder.
-- The relay between the showcase and GitHub (`relay/`) MUST only read: it passes on the requests of a clone or a fetch of this one repository and nothing else, answers only Plicea's own pages, carries no credential either way, and keeps nothing. The showcase MUST send nothing to GitHub; a visitor's commits stay in their browser.
+- The relay between the showcase and the hosting services (`relay/`) MUST only read this repository: for it, it passes on the requests of a clone or a fetch and nothing else, carries no credential either way, and the showcase MUST send nothing to it; a visitor's commits on the examples stay in their browser.
+- For a visitor's own repository on a hosting service the relay lists, the relay MAY pass on a fetch and a push with the credential the visitor gives for it. It MUST keep nothing of such a request, log no header or body of it, and pass on only the headers its contract names. A remembered credential MUST stay in the visitor's browser and never be written into a repository.
+- Either way the relay MUST answer only Plicea's own pages and limit what one caller asks.
 
 Rationale: the program runs on the computer of the person who started it, with that person's git credentials; a mistake there is theirs to pay for.
 

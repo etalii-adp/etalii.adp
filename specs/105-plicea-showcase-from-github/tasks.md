@@ -69,7 +69,7 @@
 - [x] T027 Add the published build to `etalii.adp.ide.plicea/build.mjs` (`PLICEA_PUBLISH=1`): `clone` is the default backend, the relay's address is written in, `connect-src` of the pages' policy names it, and the backends that read the bundled examples (memory, browser, slow, loopback, administration) and the example bundles are left out, so no file of `examples/` is in `dist/` (FR-002); a build without `PLICEA_COMMIT` refuses (FR-028)
 - [x] T028 [US1] The showcase's administration portal on `clone`: the worker opens `examples/administration` of the clone as the data folder of a program's administration service, pre-signed-in as the showcase is today
 - [x] T029 [US1] The New Project wizard on `clone`: the examples offered are those found in the clone's `examples/` (FR-013), made as the program makes them from a folder
-- [ ] T030 [US1] Run the golden walk (`test/e2e/diff.mjs`) with the published build against the stand-in; add each difference FR-003 allows (git's real state and history, the first load) as lines of `test/golden/allowed.json`, each with its reason; anything else is fixed
+- [x] T030 [US1] Run the golden walk (`test/e2e/diff.mjs`) with the published build against the stand-in; add each difference FR-003 allows (git's real state and history, the first load) as lines of `test/golden/allowed.json`, each with its reason; anything else is fixed
 - [x] T031 [P] [US3] A test of `etalii.adp.ide.plicea/test/e2e/showcase-clone.mjs` that the splash page, the documentation, sign-in and the projects list make no request to the relay (FR-006, SC-002)
 - [x] T032 Add the stand-in tests to the parts of `etalii.adp.ide.plicea/.github/workflows/build.yml` (the published build and `showcase-clone.mjs` in a part of their own if they add more than two minutes to one)
 
@@ -79,9 +79,9 @@
 
 ## Phase 6: Publication and the live check (FR-028, FR-031)
 
-- [ ] T033 In `etalii.adp.ide.plicea.site/.github/workflows/publish.yml`, build Plicea with `PLICEA_PUBLISH=1`, the relay's address and the commit of the checkout
-- [ ] T034 Add the live check to `etalii.adp.ide.plicea.site/.github/workflows/publish.yml`: after publishing, Chromium opens `https://plicea.net/ide/` through the deployed relay and waits for Atlas's first level; the run fails with the relay's or GitHub's answer otherwise (FR-031)
-- [ ] T035 [P] Update `etalii.adp.ide.plicea.site`'s documentation page of the showcase: what a visitor's commits are, where they are kept, "Start over"
+- [x] T033 In `etalii.adp.ide.plicea.site/.github/workflows/publish.yml`, build Plicea with `PLICEA_PUBLISH=1`, the relay's address and the commit of the checkout
+- [x] T034 Add the live check to `etalii.adp.ide.plicea.site/.github/workflows/publish.yml`: after publishing, Chromium opens `https://plicea.net/ide/` through the deployed relay and waits for Atlas's first level; the run fails with the relay's or GitHub's answer otherwise (FR-031)
+- [x] T035 [P] Update `etalii.adp.ide.plicea.site`'s documentation page of the showcase: what a visitor's commits are, where they are kept, "Start over"
 
 ---
 
