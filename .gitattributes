@@ -1,6 +1,10 @@
 # Normalise text to LF in the repository; check out with the platform's native endings.
 * text=auto
 
+# The settings of a folder that Plicea reads (Plicea's project-format.md, section 7): LF, and merged line by line so
+# two people who each change it merge without a conflict.
+.adp text eol=lf merge=union
+
 # Shell scripts must stay LF everywhere, or bash fails on the carriage returns.
 *.sh text eol=lf
 
