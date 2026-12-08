@@ -15,10 +15,10 @@ The baseline of T002 is not taken yet.
 
 | Measure | Before | After | Asked |
 | --- | --- | --- | --- |
-| Lines that answer git in the browser (SC-002) | 1,830 (`src/git/browser/runner.ts`) | 1,997 (`src/git/browser/`, without `credentials.ts`, which was beside the runner before as well) | 30% fewer |
+| Lines that answer git in the browser | 1,830 in one file (`src/git/browser/runner.ts`) | 1,997 in ten files of `src/git/browser/`, the longest 386 | no file longer than 400 (SC-002 as amended) |
 | Text formatted for a reader of git's output, in the browser (SC-002) | every reading row | none | none |
 
-SC-002's 30% is not met. What printed git's text in the runner was under a hundred lines; the rest reads and writes a repository with isomorphic-git, which this feature leaves as it is (FR-005). Splitting one file into ten added their imports and headings. The question is put to the owner.
+SC-002 first asked for 30% fewer lines. What printed git's text in the runner was under a hundred lines; the rest reads and writes a repository with isomorphic-git, which this feature leaves as it is (FR-005). The owner accepted that on 8 December 2026 (decision card in the project thread, "Accept, amend SC-002"), and SC-002 was amended to what was reached.
 
 `test/golden/clone-refused.json` is unchanged by both pull requests.
 

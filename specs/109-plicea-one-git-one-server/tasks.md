@@ -62,7 +62,7 @@
 
 ### The printing removed [PR 4]
 
-- [ ] T016 [US1] Delete `etalii.adp.ide.plicea/src/git/browser/runner.ts`, the temporary adapter and `test/unit/browser-git.test.ts`; move what that test alone showed (nothing is sent; the refusals' words) into `test/unit/git-answers.test.ts`; confirm that `test/golden/clone-refused.json` is unchanged and that the browser's git is at least 30% shorter than `runner.ts` was (SC-002), and write both in `record.md`.
+- [ ] T016 [US1] Delete `etalii.adp.ide.plicea/src/git/browser/runner.ts`, the temporary adapter and `test/unit/browser-git.test.ts`; move what that test alone showed (nothing is sent; the refusals' words) into `test/unit/git-answers.test.ts`; confirm that `test/golden/clone-refused.json` is unchanged and that no file of the browser's git is longer than 400 lines (SC-002 as amended on 8 December 2026), and write both in `record.md`.
 - [ ] T017 [US1] Add to `etalii.adp.ide.plicea/checks.mjs` the three rules of [contracts/git-questions.md](contracts/git-questions.md) ("What the checks refuse"), each with a test in `test/unit/checks.test.ts` that is seen to fail on a planted import (FR-026).
 - [X] T018 [P] [US1] Amend `etalii.adp/specs/105-plicea-showcase-from-github/contracts/browser-git.md`: the browser answers the questions of this feature's `contracts/git-questions.md` rather than the rows' text; keep its list of what is answered and refused (FR-006).
 - [ ] T019 [P] [US1] Update `etalii.adp.ide.plicea/architecture.md`, `docs/where-things-are.md` and `docs/program.md` for the port and the two adapters (FR-025).

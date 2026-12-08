@@ -162,7 +162,7 @@ Someone adds something the window remembers, or a part that shows it. Today they
 ### Measurable Outcomes
 
 - **SC-001**: A change to what the Git tool window shows of a repository is made in at most two places that differ (the git on a computer, the git in the browser), down from three.
-- **SC-002**: The code that answers git in the browser is at least 30% shorter than before this feature, and none of it formats text for a reader of git's output.
+- **SC-002**: None of the code that answers git in the browser formats text for a reader of git's output, and it is split by subject, no file of it longer than 400 lines. (Amended on 8 December 2026 by the owner's ruling in the project thread: the first form asked for 30% fewer lines, which the text formatting, under a hundred of 1,830 lines, could not give.)
 - **SC-003**: Each call of the storage contract has exactly one implementation, and the code base is at least 4,000 lines shorter by what the simulated server and its tests were.
 - **SC-004**: Every step of the walk of the pages that works today works on every backend name, and the walk on a clone refuses exactly the steps it refuses today.
 - **SC-005**: No place that changes what the window remembers names a part to draw, down from about 60 places.
