@@ -61,3 +61,10 @@ None yet: the backends have not moved to the worker.
 | File | What happened |
 | --- | --- |
 | `agent.test.ts` | Moved onto the example agent of the program's service. Went: "an empty project is answered as well" (a workspace without the example parts has no agent; `others.ts` refuses, and the empty question is still refused in "an empty question is refused"), and "conversations are kept with the project, and a question that was kept without its answer is answered" (the example agent keeps its conversations as long as the service runs, research R9; nothing keeps a project of the simulated server any more). |
+| `collaborate-in-page.test.ts` | Moved, as `collaborate-write.test.ts`: a write for a collaboration is written and is no step. That it seals the steps before it was the history of the storage in the page alone, which took a whole project back to a picture; the program takes files back. |
+| `clone-port.test.ts` | Moved: the port's other end is the program's service on the examples. |
+| `kept.test.ts` | Moved: "every document of the example is kept and read back" reads the documents from the program's service. |
+| `in-page-remotes.test.ts` | Went (three tests of the remotes of the storage in the page): `real-git-remotes.test.ts`, `browser-git-remotes.test.ts` and `local-remote.test.ts` ask the same of git and of the browser's git. |
+| `page-workspaces.test.ts` | Went (three tests of the workspaces of the storage in the page): `real-workspaces.test.ts` asks the same of the program. |
+| `contract.test.ts` | The contract's expectations stay on the program on a clone, and `contract-examples.test.ts` holds the same against the program's service on the examples with the browser's git. Went: the comparison of the hierarchy of the storage in the page with the program's ("the Atlas example read from a clone is the hierarchy the showcase has"), since both now read the same files with the same code. |
+| `messages.test.ts` | Moved: every call is asked of the program's service on the examples. Went with it: the trip of a kept project of the simulated server, and the same round on its empty project. |
