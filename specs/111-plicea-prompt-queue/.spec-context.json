@@ -1,0 +1,68 @@
+{
+  "workflow": "speckit",
+  "specName": "The Prompt Queue, a Designer for the Prompts Still to Be Sent to an AI",
+  "branch": "claude/project-thread-40lavs",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T12:52:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T13:10:00.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T12:54:40.722Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T12:57:28.886Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T13:03:28.963Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T13:03:29.041Z"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Peter approved the spec as written on 2026-12-08 12:54 UTC (card 'Approve as written'), including paste-as-entry and move up/down.",
+      "by": "agent",
+      "at": "2026-12-08T12:54:40.828Z"
+    },
+    {
+      "decision": "Peter, 2026-12-08 13:58 Berlin: one .md file maps onto one queue; queues are plain .md files told by the envelope on line 1 (research R10), not .prompts.md.",
+      "by": "agent",
+      "at": "2026-12-08T13:03:29.150Z"
+    },
+    {
+      "decision": "Peter, 2026-12-08 14:13 Berlin card: keep .prompts.md (one file is one queue); 14:13-14:14: filter by type and status with the knowledge designer's concepts, shared code moved to shared folders (FR-035 to FR-037, research R10).",
+      "by": "agent",
+      "at": "2026-12-08T13:17:02.237Z"
+    }
+  ]
+}
