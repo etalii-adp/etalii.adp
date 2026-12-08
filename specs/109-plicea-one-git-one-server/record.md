@@ -18,6 +18,8 @@ The baseline of T002 is not taken yet.
 | --- | --- | --- | --- |
 | Lines that answer git in the browser | 1,830 in one file (`src/git/browser/runner.ts`) | 1,997 in ten files of `src/git/browser/`, the longest 386 | no file longer than 400 (SC-002 as amended) |
 | Text formatted for a reader of git's output, in the browser (SC-002) | every reading row | none | none |
+| Lines of `src/`, `test/` and the build's scripts, part 2 against `develop` before it (SC-003) | | 4,191 added, 11,970 removed: 7,779 fewer | at least 4,000 fewer |
+| Implementations of a call of the storage contract (SC-003) | two (the simulated server, the program) | one: `checks.mjs` refuses an answer registered outside the program | one |
 
 SC-002 first asked for 30% fewer lines. What printed git's text in the runner was under a hundred lines; the rest reads and writes a repository with isomorphic-git, which this feature leaves as it is (FR-005). The owner accepted that on 8 December 2026 (decision card in the project thread, "Accept, amend SC-002"), and SC-002 was amended to what was reached.
 
@@ -76,6 +78,9 @@ The walks have not been compared with their goldens on one computer yet; this is
 - **A data folder keeps how a person's collaborations connect.** The settings of a person in a data folder's user file dropped everything under `collaborate`; the storage in the page kept them, and the walk of the settings found it.
 - **An example conversation belongs to a project only when that project has every item the conversation names**, so a project made by the wizard beside the examples shows no conversation about items it lacks.
 - **The memory backend forgets a person's settings when the page is loaded again**: its worker is the page's own (above), where the storage in the page kept settings in the browser.
+- **Four small modules are still written of the YAML files beside the examples (T037, FR-012).** The task deletes `_example/gen/`. What the build wrote of the examples themselves is gone (every file of them as a module, and the module of all YAML files), with the seed, its YAML files (`git`, `files`, `forms`, `flows`, `checks`, `code`, `documents`, `admin`, `knowledge/`) and what each tool said for the seed (`service/example/`). The build still writes `hosting.ts` (the hosting services the wizard offers on every backend), `projects.ts` (the person a page of the examples is and the projects its workspace lists), `parts.ts` (what the example environment and agent say, research R9) and `window.ts` (the first window, spec 105): the worker and the pages carry them, and none is a copy of a file of the examples.
+- **The Git store answers too (T038).** The contract names `src/service/workspace/` as the one place an answer is registered. The program's Git store has been in `src/git/stores/` since the fixes before this feature, so the rule lets both, and [contracts/backends.md](contracts/backends.md) says so now. The second rule, that no page imports the program, was there already with its test.
+- **The walk's hosted service is the program's service on the examples behind a WebSocket** (`test/e2e/service.mjs`), which puts the sign-in of the examples' person into a page's hello, as a worker tells it to a page.
 
 ## 7. The unit tests that moved, and those that went (T036, FR-013)
 
