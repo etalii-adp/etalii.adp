@@ -12,7 +12,7 @@ What task T056 of [tasks.md](tasks.md) asks to be noted. Every path is from `eta
 | T021-T025 | IntelliJ 45, 46 | Refusals, member inserts, origins, secondary slots, child keys, YAML flow sequences; every fixture run |
 | T026, T028-T030 | IntelliJ 47 | Registration blocks, streams, layout point, newline and the YAML writing settings |
 | T015 (moves), T031, T035 | IntelliJ 48 | Folder subjects, header value lists, moves, the knowledge fixtures |
-| T032, T033 | IntelliJ 49, 50 | The `bullets` family, many word slots, the designers' stand-ins |
+| T032, T033 | IntelliJ 49, 50 | The `bullets` family, many word slots, the stand-ins for the hierarchical requirement and post-incident review designers |
 | T034 | IntelliJ 51 | Links between documents and document ids |
 | T036, T037 | vrenken/EtAlii.Lark 16 | The Java port of EtAlii.Lark (LALR) and ADP's grammars in its conformance suite |
 | T038 | vrenken/EtAlii.Lark 17, 18 | Publication to Maven Central, and the check of the signing key |
