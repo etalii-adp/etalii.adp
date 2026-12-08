@@ -2,6 +2,7 @@
 id: feature-110-plicea-tool-modularity
 type: task-spec
 title: "110 Tools That Are Added and Removed by Their Folder Alone in Plicea"
+status: draft
 parent: specs-archive
 tags:
   - spec-kit
