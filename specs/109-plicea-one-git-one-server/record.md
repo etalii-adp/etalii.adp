@@ -27,9 +27,17 @@ SC-002 first asked for 30% fewer lines. What printed git's text in the runner wa
 
 ## 3. Differences found (FR-015)
 
-The walks have not been compared with their goldens on one computer yet; this is what building part 2 showed. The owner is asked to accept the list before a golden changes (T032).
+This is what building part 2 and the walk of the showcase on the examples showed. The owner is asked to accept the list before a golden changes (T032).
 
-**Speed and size (SC-007 is not met).** Measured in the cloud, the IDE page from its address until it is drawn: 0.45 s the first time and 0.3 s again before; now about 0.9 to 1.0 s on `memory`, and on `browser` 3.1 s the first time and 0.96 s again. The page of 1.57 MB now also loads the worker (1.2 MB) and the example archive (0.5 MB).
+**Speed and size (SC-007 is not met).** Measured in the cloud, the IDE page from its address until it is drawn: 0.45 s the first time and 0.3 s again before; now about 0.8 to 0.9 s on `memory`, and on `browser` 1.4 s the first time and 0.8 to 0.9 s again; about 0.37 s of it is the program reading the whole project for the first window. The page of 1.57 MB now also loads the worker (1.2 MB, 405 KB compressed) and the example archive (0.5 MB, 234 KB compressed).
+
+**The walk.** Of the 216 steps of the walk, 16 do not work on the examples, the same 16 on `memory`, `browser` and `loopback`, each of a kind the owner accepted for the showcase on a clone on 7 December 2026 (`test/golden/clone-refused.json`); they are listed with their reasons in `test/golden/examples-refused.json`, and a walk fails on any other step and on one of these that works:
+
+- ten steps that change an ontology model or one of its entity types (`entity: rename an attribute`, `entity: change a type`, `entity: required`, `entity: add an attribute`, `entity: name the new attribute`, `entity: remove an attribute`, `entity: a relation`, `entity: a reference`, `entity: to its model`, `add: an entity type`): a model and its entity types open read-only from their text, as in the program;
+- four steps on a linked repository (`link: follow another tag`, `link: update`, `link: read-only inside`, `link: unlink`): a link of the examples follows a branch of the one repository and has no tags of its own, and Link Repository suggests no repository;
+- `applications: a folder git ignores` and `git: rollback`: the examples are a real repository, without the ignored build output and the change to roll back that the simulated server made up.
+
+The walk signs in as the examples do (the sign-in page goes on by itself) and tries the sign-in page after signing out; the steps that tried single sign-on and a git provider on that page are gone with the simulated server.
 
 **What a page of the examples shows differently**, because the examples are a real repository read by the program's code:
 
@@ -80,6 +88,11 @@ The walks have not been compared with their goldens on one computer yet; this is
 - **The memory backend forgets a person's settings when the page is loaded again**: its worker is the page's own (above), where the storage in the page kept settings in the browser.
 - **Four small modules are still written of the YAML files beside the examples (T037, FR-012).** The task deletes `_example/gen/`. What the build wrote of the examples themselves is gone (every file of them as a module, and the module of all YAML files), with the seed, its YAML files (`git`, `files`, `forms`, `flows`, `checks`, `code`, `documents`, `admin`, `knowledge/`) and what each tool said for the seed (`service/example/`). The build still writes `hosting.ts` (the hosting services the wizard offers on every backend), `projects.ts` (the person a page of the examples is and the projects its workspace lists), `parts.ts` (what the example environment and agent say, research R9) and `window.ts` (the first window, spec 105): the worker and the pages carry them, and none is a copy of a file of the examples.
 - **The Git store answers too (T038).** The contract names `src/service/workspace/` as the one place an answer is registered. The program's Git store has been in `src/git/stores/` since the fixes before this feature, so the rule lets both, and [contracts/backends.md](contracts/backends.md) says so now. The second rule, that no page imports the program, was there already with its test.
+- **A model's entity types are read from its text on the examples too.** `ownTools` gives every kind its own tool, but a kind whose items are kept inside its file (an ontology model) has no items for that tool to read from the program; it stays read-only from its text (`stores/content.ts`, `fromText`).
+- **The files of the first start are kept in the browser's database at once.** Unpacking the examples wrote over a thousand files, each in a transaction of its own, which took about 2.9 s until the page was drawn; they are now held while the archive is unpacked and kept in one transaction (`src/client/worker/gathered.ts`), about 1.4 s. Lightning-fs's own IndexedDB backend is replaced by one that reads the same database and store.
+- **A person's first window is made once.** Three calls that arrived together each made it; the worker now makes it once per account.
+- **A page says while its storage works.** The root of a page has `data-storage-waiting` while a call waits for its answer and `data-storage-working` while the worker works on its files (and until 180 ms after), which is how the walk knows that what it reads is what the storage answered: the program reads git's state again after it answered, where the simulated server answered at once. The walk's comparison also orders the attributes of an element, names the hashes of the commits an update brought in, and counts ids and hashes apart.
+- **The Properties follow a revert to the shared layout at once**, where they waited for what the storage told next.
 - **The walk's hosted service is the program's service on the examples behind a WebSocket** (`test/e2e/service.mjs`), which puts the sign-in of the examples' person into a page's hello, as a worker tells it to a page.
 
 ## 7. The unit tests that moved, and those that went (T036, FR-013)
