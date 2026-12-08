@@ -7,7 +7,7 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etal
 | Part | Pull request | What it brought |
 | --- | --- | --- |
 | 1 | Plicea 82 | The git port (`src/git/port.ts`): one question for each row of the program's table, each with a typed answer. `src/git/program/answers.ts` runs a row and reads what git wrote, the one place where that is read; every module of `src/git/program/` asks the port. `test/unit/git-answers.test.ts` asks both gits the same of one repository (T003 to T007) |
-| 1 | Plicea 84 | The browser's git answers every question as what the port names for it. `src/git/browser/runner.ts` is removed, and the questions are answered in `reads.ts`, `changes.ts`, `branches.ts`, `merges.ts`, `remotes.ts` and `shelf.ts`, over `repository.ts`, `work.ts`, `index-file.ts` and `file-system.ts`. The three rules of `checks.mjs`, and the pages of the documentation (T008 to T017, T019) |
+| 1 | Plicea 84 | The browser's git answers every question as what the port names for it. `src/git/browser/runner.ts` is removed, and the questions are answered in `reads.ts`, `changes.ts`, `branches.ts`, `merges.ts`, `remotes.ts` and `shelf.ts`, over `repository.ts`, `work.ts`, `index-file.ts` and `file-system.ts`. The three rules of `checks.mjs`, and the pages of the documentation (T008 to T017, T019). For part 2: the worker's file system in memory (`src/client/clone-worker/memory-fs.ts`, T020) and a fetch from and a push to a repository in the same file system (`src/git/browser/local-remote.ts`, T021 and T024) |
 
 ## 2. Measures
 
@@ -24,7 +24,7 @@ SC-002 first asked for 30% fewer lines. What printed git's text in the runner wa
 
 ## 3. Differences found (FR-015)
 
-None yet: part 2 has not begun.
+None yet: the backends have not moved to the worker.
 
 ## 4. Where part 1 differs from the tasks
 
@@ -34,3 +34,16 @@ None yet: part 2 has not begun.
 - **`useGitRunner` stays in `run.ts`** for the tests that stand in for a computer without git (`test/unit/no-git.ts`); the rule of `checks.mjs` refuses `runGit`, `Ran` and `parse*` outside `run.ts` and `answers.ts` in `src/`.
 - **`conflictSide` of a file that is not in conflict** is the one reading question the two gits answer differently: git answers nothing, the browser refuses. It is asked apart in `git-answers.test.ts`, and nothing asks it of such a file.
 - **The program's real-git tests with the browser's git** (`node test/unit/run.mjs --browser-git`): 25 of 33 pass, the same 8 failing as before this feature, for the reasons of spec 105's record.
+
+## 5. What the two checks of part 2 showed
+
+- **A file system in memory (T020, research R6)**: lightning-fs on its own backend in memory answers every call the worker's file system makes, two of them hold nothing of each other, and the browser's git makes a repository and commits on one. The same commit was made in Node and in a worker of Chromium and got the same id, so the fallback of R6 is not needed.
+- **A remote in the same file system (T021, research R8)**: `local-remote.ts` fetches from and pushes to a repository without files beside one's own by copying objects and moving refs. `test/unit/local-remote.test.ts` does the same steps with git in one copy and with the browser's git in the other and has git read both sides of both: the same refs, the same upstreams, tags fetched, and a push that git rejects (`non-fast-forward`, `fetch first`, `stale info`) rejected with nothing changed. The fallback of R8 is not needed: Update and Push work on the examples.
+
+## 6. Where part 2 differs from the plan
+
+- **The archive holds one repository, not one for each example.** The links of the examples name `repository: "."` with a root under `examples/components/`, which resolves only where the examples are folders of one repository, as they are in Plicea's own. So the archive holds `/plicea/`, a repository with `examples/` in its root, as the showcase's clone has it, and `/remotes/atlas-platform.git/`, its remote. `examples/history.yaml` describes that one repository, and [data-model.md](data-model.md) and [contracts/backends.md](contracts/backends.md) say so now.
+- **The history names what each commit follows.** The data model had the commits in one line with a branch each; the log of `_example/git.yaml` has two merges, so a commit names its `parents`. A commit only the remote has brings no file of `examples/` (the files there are as the checked-out branch has them): it appends text of its own to a file (`appends`).
+- **"Add ontology conformance procedure" is a commit and no longer an uncommitted file.** `_example/git.yaml` had the procedure both as a commit of yesterday and as a file that was not committed yet; a real repository has it once. What is not committed when the examples are opened is five changed files, one new file (Tariff classes) and one new folder (the Outage map page).
+- **The times of the commits are fixed days** (counted back from 27 November 2026), where the simulated log said "Today" and "Yesterday" whenever it was opened: the same files must give the same commit ids.
+- **A file of the archive that has the bytes of one before it carries none**: its entry in the index names that one as a third value. The remote holds the objects the repository holds, and the archive has them once: 526 KB, 232 KB compressed.

@@ -48,24 +48,24 @@
 
 ### The browser answers its reads directly [PR 2]
 
-- [ ] T008 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/repository.ts` (the tree of a commit, a commit as a `CommitRead`, the refs) and `index-file.ts` (the index with its conflict stages), taken from `runner.ts` without its formatting.
-- [ ] T009 [US1] Create `etalii.adp.ide.plicea/src/git/browser/reads.ts`: `remotes`, `remoteAddress`, `remotesWithAddresses`, `headBranch`, `headTag`, `lastCommit`, `aheadBehind`, `refs`, `log`, `logAll`, `containing`, `show`, `fileAt`, `diff`, `outgoing`, `checkName`, `conflictSide`, `version`, `where`, each returning the port's answer; wire them into `browserGit` in place of the temporary ones.
-- [ ] T010 [US1] Create `etalii.adp.ide.plicea/src/git/browser/changes.ts` with `status` (a `StatusRead` from the status matrix, the index's stages and what the repository is in the middle of) and `checkIgnore`; wire them in.
+- [X] T008 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/repository.ts` (the tree of a commit, a commit as a `CommitRead`, the refs) and `index-file.ts` (the index with its conflict stages), taken from `runner.ts` without its formatting.
+- [X] T009 [US1] Create `etalii.adp.ide.plicea/src/git/browser/reads.ts`: `remotes`, `remoteAddress`, `remotesWithAddresses`, `headBranch`, `headTag`, `lastCommit`, `aheadBehind`, `refs`, `log`, `logAll`, `containing`, `show`, `fileAt`, `diff`, `outgoing`, `checkName`, `conflictSide`, `version`, `where`, each returning the port's answer; wire them into `browserGit` in place of the temporary ones.
+- [X] T010 [US1] Create `etalii.adp.ide.plicea/src/git/browser/changes.ts` with `status` (a `StatusRead` from the status matrix, the index's stages and what the repository is in the middle of) and `checkIgnore`; wire them in.
 
 ### The browser answers its actions directly [PR 3]
 
-- [ ] T011 [P] [US1] Add `add`, `commit`, `commitAs`, `restore`, `clean` and `forget` to `etalii.adp.ide.plicea/src/git/browser/changes.ts`.
-- [ ] T012 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/branches.ts`: `branch`, `switch`, `switchDetached`, `branchRename`, `branchDelete`, `reset`.
-- [ ] T013 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/merges.ts`: `merge`, `mergeGoing`, `cherryPick`, `cherryPickGoing`, `resolveWith`, and the refusals of `rebase`, `rebaseGoing`, `revert`, `revertGoing`, `blame`, `mergePreview` with `NOT_HERE`.
-- [ ] T014 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/remotes.ts`: `remoteAdd`, `remoteRename`, `remoteSetUrl`, `remoteRemove`, `fetch`, `push`, `pushNew`, `init`, `clone`, `cloneBare`, `worktree`, answering and refusing exactly what the runner does today, `SENDS_NOTHING` included (FR-005).
-- [ ] T015 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/shelf.ts`: `patch` and `apply`, a `Patch` in git's unified form (research R3).
+- [X] T011 [P] [US1] Add `add`, `commit`, `commitAs`, `restore`, `clean` and `forget` to `etalii.adp.ide.plicea/src/git/browser/changes.ts`.
+- [X] T012 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/branches.ts`: `branch`, `switch`, `switchDetached`, `branchRename`, `branchDelete`, `reset`.
+- [X] T013 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/merges.ts`: `merge`, `mergeGoing`, `cherryPick`, `cherryPickGoing`, `resolveWith`, and the refusals of `rebase`, `rebaseGoing`, `revert`, `revertGoing`, `blame`, `mergePreview` with `NOT_HERE`.
+- [X] T014 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/remotes.ts`: `remoteAdd`, `remoteRename`, `remoteSetUrl`, `remoteRemove`, `fetch`, `push`, `pushNew`, `init`, `clone`, `cloneBare`, `worktree`, answering and refusing exactly what the runner does today, `SENDS_NOTHING` included (FR-005).
+- [X] T015 [P] [US1] Create `etalii.adp.ide.plicea/src/git/browser/shelf.ts`: `patch` and `apply`, a `Patch` in git's unified form (research R3).
 
 ### The printing removed [PR 4]
 
-- [ ] T016 [US1] Delete `etalii.adp.ide.plicea/src/git/browser/runner.ts`, the temporary adapter and `test/unit/browser-git.test.ts`; move what that test alone showed (nothing is sent; the refusals' words) into `test/unit/git-answers.test.ts`; confirm that `test/golden/clone-refused.json` is unchanged and that no file of the browser's git is longer than 400 lines (SC-002 as amended on 8 December 2026), and write both in `record.md`.
-- [ ] T017 [US1] Add to `etalii.adp.ide.plicea/checks.mjs` the three rules of [contracts/git-questions.md](contracts/git-questions.md) ("What the checks refuse"), each with a test in `test/unit/checks.test.ts` that is seen to fail on a planted import (FR-026).
+- [X] T016 [US1] Delete `etalii.adp.ide.plicea/src/git/browser/runner.ts`, the temporary adapter and `test/unit/browser-git.test.ts`; move what that test alone showed (nothing is sent; the refusals' words) into `test/unit/git-answers.test.ts`; confirm that `test/golden/clone-refused.json` is unchanged and that no file of the browser's git is longer than 400 lines (SC-002 as amended on 8 December 2026), and write both in `record.md`.
+- [X] T017 [US1] Add to `etalii.adp.ide.plicea/checks.mjs` the three rules of [contracts/git-questions.md](contracts/git-questions.md) ("What the checks refuse"), each with a test in `test/unit/checks.test.ts` that is seen to fail on a planted import (FR-026).
 - [X] T018 [P] [US1] Amend `etalii.adp/specs/105-plicea-showcase-from-github/contracts/browser-git.md`: the browser answers the questions of this feature's `contracts/git-questions.md` rather than the rows' text; keep its list of what is answered and refused (FR-006).
-- [ ] T019 [P] [US1] Update `etalii.adp.ide.plicea/architecture.md`, `docs/where-things-are.md` and `docs/program.md` for the port and the two adapters (FR-025).
+- [X] T019 [P] [US1] Update `etalii.adp.ide.plicea/architecture.md`, `docs/where-things-are.md` and `docs/program.md` for the port and the two adapters (FR-025).
 
 **Checkpoint**: the showcase on a clone and the program behave as before; US1 is done.
 
@@ -79,14 +79,14 @@
 
 ### Checked before code depends on it
 
-- [ ] T020 [P] [US2] Show in `etalii.adp.ide.plicea/test/unit/memory-fs.test.ts` that lightning-fs runs on a backend kept in memory (`src/client/clone-worker/memory-fs.ts`, new) in Node and, in a page test, in a worker, with every call `fs.ts` makes; if it cannot, use lightning-fs's own database under a name of the page's own that is wiped at its start, and note the choice in `record.md` (research R6).
-- [ ] T021 [P] [US2] Show in `etalii.adp.ide.plicea/test/unit/local-remote.test.ts` that a fetch from and a push to a repository in the same file system can be done with isomorphic-git's own reading and writing of objects and refs, compared with what the git of the computer leaves after the same fetch and push; if it cannot, record the fallback of research R8 (no remote; Update and Push are differences for T032) in `record.md`.
+- [X] T020 [P] [US2] Show in `etalii.adp.ide.plicea/test/unit/memory-fs.test.ts` that lightning-fs runs on a backend kept in memory (`src/client/clone-worker/memory-fs.ts`, new) in Node and, in a page test, in a worker, with every call `fs.ts` makes; if it cannot, use lightning-fs's own database under a name of the page's own that is wiped at its start, and note the choice in `record.md` (research R6).
+- [X] T021 [P] [US2] Show in `etalii.adp.ide.plicea/test/unit/local-remote.test.ts` that a fetch from and a push to a repository in the same file system can be done with isomorphic-git's own reading and writing of objects and refs, compared with what the git of the computer leaves after the same fetch and push; if it cannot, record the fallback of research R8 (no remote; Update and Push are differences for T032) in `record.md`.
 
 ### The examples as repositories [PR 5]
 
 - [ ] T022 [US2] Write `etalii.adp.ide.plicea/examples/history.yaml` and its JSON Schema beside it, as [data-model.md](data-model.md) has it ("the commits of a repository, applied in order, MUST end with every file of the example as it is under `examples/` apart from `changed`; a path in `brings` MUST exist"), taking the people, messages, branches, the tag and ahead and behind from `src/service/backends/_example/git.yaml`.
 - [ ] T023 [US2] Create `etalii.adp.ide.plicea/src/service/examples-archive.ts` (make the file system of [contracts/backends.md](contracts/backends.md) from `examples/` and `history.yaml` with the browser's git on a file system in memory; write and read the archive) and have `build.mjs` write `dist/examples.bin` unless `PLICEA_PUBLISH=1`; `test/unit/examples-archive.test.ts` shows that two runs give the same bytes and the same commit ids and that each rule of the history holds.
-- [ ] T024 [US2] Create `etalii.adp.ide.plicea/src/git/browser/local-remote.ts` (per T021) and use it in `remotes.ts` for an address that is a folder of the worker's file system, and for no other.
+- [X] T024 [US2] Create `etalii.adp.ide.plicea/src/git/browser/local-remote.ts` (per T021) and use it in `remotes.ts` for an address that is a folder of the worker's file system, and for no other.
 
 ### The worker starts on the examples [PR 6]
 

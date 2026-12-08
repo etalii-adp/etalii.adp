@@ -26,8 +26,8 @@ Feature: [plicea-one-git-one-server.spec.md](../plicea-one-git-one-server.spec.m
 
 ## The example archive
 
-- `dist/examples.bin`, written by the build unless `PLICEA_PUBLISH=1`: the length of an index as 4 bytes, the index as JSON (`{ "files": [[path, length], …] }`), then the bytes of every file in that order.
-- It holds, for each example of `examples/`, a folder that is a git repository with the example's files checked out, and a repository beside it that is its remote, as `examples/history.yaml` describes them ([data-model.md](../data-model.md)).
+- `dist/examples.bin`, written by the build unless `PLICEA_PUBLISH=1`: the length of an index as 4 bytes, the index as JSON (`{ "files": [[path, length], …] }`), then the bytes of every file in that order. A path that ends in `/` is a folder without files; a file with the bytes of one before it names that one's place in the list as a third value and has no bytes of its own.
+- It holds one git repository with `examples/` in its root and the files of every example checked out, and a repository beside it that is its remote, as `examples/history.yaml` describes them ([data-model.md](../data-model.md)).
 - The same sources **MUST** give the same bytes: names, addresses and times of the commits are fixed in `history.yaml`.
 - The worker fetches it from the pages' own site and from nowhere else.
 

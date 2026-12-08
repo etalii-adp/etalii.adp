@@ -31,11 +31,13 @@ Made by the build, read by the worker and the unit tests ([contracts/backends.md
 
 | Part | Holds |
 | --- | --- |
-| `/examples/<folder>/` | an example's files, checked out, with its `.git` |
-| `/remotes/<folder>.git/` | the repository that is its `origin`, with the commits that are only there |
+| `/plicea/` | one repository with `examples/` in its root, as Plicea's own repository has it, with the files of every example checked out and its `.git` |
+| `/remotes/atlas-platform.git/` | the repository that is its `origin`, with the commits that are only there |
 | `/data/` | the example data folder of the administration portal |
 
-## History of the example repositories
+The examples are one repository and not one each: their links name `repository: "."` with a root under `examples/components/`, which resolves only inside one repository.
+
+## History of the example repository
 
 `examples/history.yaml` in etalii.adp.ide.plicea, validated by the build.
 
@@ -43,12 +45,11 @@ Made by the build, read by the worker and the unit tests ([contracts/backends.md
 | --- | --- |
 | `date` | the fixed day every time of the archive is counted back from |
 | `people` | names and addresses the commits are made in |
-| `repositories[].folder` | the example under `examples/` |
-| `repositories[].branch`, `upstream`, `remote` | what is checked out, what it follows, and the remote's name and address as shown |
-| `repositories[].commits[]` | in order: `message`, `author`, `daysAgo`, `time`, `brings` (the folders or files of the example this commit adds or changes), `on` (the branch), `only` (`local` or `remote` when the other side does not have it), `tag` |
-| `repositories[].changed[]` | files that differ from the last commit when the archive is opened, each with the text that replaces a line, so the Commit tool window has something to show |
+| `branch`, `upstream`, `remote` | what is checked out, the branch of the remote it follows, and the remote's name and the name of its folder |
+| `commits[]` | in order: `id` (the name the others know it by), `parents`, `message`, `author`, `daysAgo`, `time`, `brings` (the folders or files of `examples/` this commit brings: a file is brought by the commit that names the longest path it is under), `appends` (text a commit of the remote alone writes at the end of a file), `only` (`local` or `remote` when the other side does not have it), `branch`, `remoteBranch`, `tag` |
+| `changed[]` | what differs from the last commit when the archive is opened, so the Commit tool window has something to show: a file with a `line` that the commit has as `was` or does not have, or a file or folder no commit has (`added`) |
 
-Rules: the commits of a repository, applied in order, **MUST** end with every file of the example as it is under `examples/` apart from `changed`; a path in `brings` **MUST** exist; two runs of the build **MUST** give the same commit ids.
+Rules: the commits, applied in order, **MUST** end with every file of the example as it is under `examples/` apart from `changed`; a path in `brings` **MUST** exist; two runs of the build **MUST** give the same commit ids.
 
 ## Example parts
 
