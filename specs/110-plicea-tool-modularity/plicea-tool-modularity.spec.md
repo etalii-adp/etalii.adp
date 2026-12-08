@@ -122,7 +122,7 @@ Someone changes the inside of the knowledge graph tool or the form designer. Tod
 **Acceptance Scenarios**:
 
 1. **Given** a tool that imports a file of another tool, **When** that file is not the other tool's public face, **Then** the checks refuse it.
-2. **Given** the form, flow, check and code designers, **When** a tool shows one, **Then** it does so through the designer's contract with its own configuration, and the page's contract does not list the designers by name.
+2. **Given** each generic designer (form, flow, check and code), **When** a tool shows one, **Then** it does so through the designer's contract with its own configuration, and the page's contract does not list them by name.
 3. **Given** the contract between the page and the tools, **When** each member is read, **Then** none is meaningful only for one tool.
 
 ---
@@ -199,7 +199,7 @@ Someone removes a tool, or changes its document format. Today eleven tools canno
 **Designers and the contract (C6)**
 
 - **FR-024**: The form, flow, check and code designers MUST be building blocks with a contract of their own that tools use with their own configuration; the contract between the page and the tools MUST NOT list them by name.
-- **FR-025**: The shapes of those designers' documents MUST belong to the designers, not to the page's storage.
+- **FR-025**: The shapes of each generic designer's documents MUST belong to that designer, not to the page's storage.
 - **FR-026**: No member of the contract between the page and the tools MUST be meaningful only for one tool; the rule MUST be written in the contract and held by a test or a check where it can be.
 
 **Public faces and libraries (C7)**
