@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "GitHub Spec Kit, a Designer in Plicea That Shows a Repository's Spec Kit Features",
+  "branch": "claude/project-thread-7xt4ie",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T13:55:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T14:10:00.000Z"
+    }
+  ]
+}
