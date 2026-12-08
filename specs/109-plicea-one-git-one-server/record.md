@@ -27,9 +27,9 @@ SC-002 first asked for 30% fewer lines. What printed git's text in the runner wa
 
 ## 3. Differences found (FR-015)
 
-This is what building part 2 and the walk of the showcase on the examples showed. The owner is asked to accept the list before a golden changes (T032).
+This is what building part 2 and the walk of the showcase on the examples showed. The owner accepted the list on 8 December 2026 (decision card in the project thread, "Accept, amend SC-007"), before a golden changed (T032).
 
-**Speed and size (SC-007 is not met).** Measured in the cloud, the IDE page from its address until it is drawn: 0.45 s the first time and 0.3 s again before; now about 0.8 to 0.9 s on `memory`, and on `browser` 1.4 s the first time and 0.8 to 0.9 s again; about 0.37 s of it is the program reading the whole project for the first window. The page of 1.57 MB now also loads the worker (1.2 MB, 405 KB compressed) and the example archive (0.5 MB, 234 KB compressed).
+**Speed and size (SC-007 as first written is not met, and was amended to what was measured).** Measured in the cloud, the IDE page from its address until it is drawn: 0.45 s the first time and 0.3 s again before; now about 0.8 to 0.9 s on `memory`, and on `browser` 1.4 s the first time and 0.8 to 0.9 s again; about 0.37 s of it is the program reading the whole project for the first window. The page of 1.57 MB now also loads the worker (1.2 MB, 405 KB compressed) and the example archive (0.5 MB, 234 KB compressed).
 
 **The walk.** Of the 216 steps of the walk, 16 do not work on the examples, the same 16 on `memory`, `browser` and `loopback`, each of a kind the owner accepted for the showcase on a clone on 7 December 2026 (`test/golden/clone-refused.json`); they are listed with their reasons in `test/golden/examples-refused.json`, and a walk fails on any other step and on one of these that works:
 

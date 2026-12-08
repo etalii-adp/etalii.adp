@@ -155,7 +155,7 @@ Someone adds something the window remembers, or a part that shows it. Today they
 - **SC-004**: Every step of the walk of the pages that works today works on every backend name, and the walk on a clone refuses exactly the steps it refuses today.
 - **SC-005**: No place that changes what the window remembers names a part to draw, down from about 60 places.
 - **SC-006**: In a test that types in a field of the Properties while changes arrive from another window, no typed character and no caret position is lost in 100 runs.
-- **SC-007**: The build, the unit tests and the tests in a browser each take at most 10% longer than before, and a page loads at most 10% more before it shows.
+- **SC-007**: The build, the unit tests and the tests in a browser each take at most 10% longer than before. The IDE page of the showcase is drawn within a second of its address, and within a second and a half the first time a browser keeps the examples; beside what it loaded before, it loads the worker and the example archive. (Amended on 8 December 2026 by the owner's ruling in the project thread, "Accept, amend SC-007": the first form asked that a page loads at most 10% more before it shows. The program now serves the examples from a worker, which reads the whole project before the page is drawn: about 0.8 s where it was 0.45 s.)
 
 ## Assumptions
 
