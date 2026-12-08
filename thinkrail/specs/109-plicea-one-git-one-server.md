@@ -2,7 +2,7 @@
 id: feature-109-plicea-one-git-one-server
 type: task-spec
 title: "109 One git, One Server and a Window That Follows Its State in Plicea"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-08
 
-**Status**: Draft, waiting for Peter's approval. Plan and tasks are made only after it.
+**Status**: Approved by Peter on 2026-12-08 (12:13 Berlin), on a decision card asking "Approve spec 109 so that its plan and tasks can be made?", where he chose "Approve as written".
 
 **Input**: Peter, 2026-12-07, on the architecture analysis of Plicea: "fix the below findings and recommendations: [...] Recommendations: 1, 2, 3 [...], 4, 5, 7, 8." On 2026-12-08, on a decision card asking how far recommendations 4 and 5 go now, he chose "Seam now, spec for the rest": git's text is kept inside `src/git/program` now, and a specification is written for typed browser git answers and for moving the development backends and the page tests onto the real stores, for his approval.
 

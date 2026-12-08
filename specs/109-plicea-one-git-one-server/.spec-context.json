@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "One git, One Server and a Window That Follows Its State in Plicea",
   "branch": "claude/project-thread-tp3j8y",
-  "currentStep": "plan",
-  "status": "planned",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     {
       "step": "specify",
@@ -32,6 +32,20 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-08T11:21:33.031Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T11:21:33.268Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T11:23:22.721Z"
     }
   ]
 }
