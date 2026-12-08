@@ -6,12 +6,12 @@
 
 ```json
 {
-  "fixture:openslo-stream-insert": { "construct": "body.stream", "fbl": "0.22", "section": "4.3" },
-  "binding:structurizr.fbl":       { "construct": "grammar",     "fbl": "0.9",  "section": "4.9" }
+  "ConformanceFixturesTest#theFixturePasses(conformance/fixtures/structurizr-add-view)": { "construct": "grammar", "fbl": "0.9", "section": "4.9" },
+  "ConformanceFixturesTest#theFixturePasses(conformance/fixtures/yaml-stream-read)":     { "construct": "stream",  "fbl": "0.22", "section": "4.3" }
 }
 ```
 
-- Keys are the corpus test ids of [data-model.md](../data-model.md) (`binding:`, `fixture:`, `refused:`, `registration:`, and `definition:` for the definitions copy).
+- Keys are JUnit's ids of the test invocations, `<TestClass>#<method>(<arguments>)`, as built in etalii.adp.ide.intellij PR 43 (the `binding:`/`fixture:` ids of [data-model.md](../data-model.md) were the plan).
 - Every entry names the construct, its FBL version and its section. The construct is FBL's own name for it.
 - Keys are sorted, so a diff shows what changed.
 
