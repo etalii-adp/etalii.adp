@@ -1,0 +1,299 @@
+{
+  "$schema": "https://akmeon.net/desl/schema/0.1/desl.schema.json#/$defs/Specification",
+  "desl": "0.4",
+  "doc": "The prompt queue designer: the prompts a person still has to give an AI, as rows of a status, a type and a prompt, kept as one Markdown file.",
+  "language": {
+    "id": "net.etalii.adp.etalii.prompt-queue",
+    "version": "0.1.0",
+    "origin": "etalii/prompt-queue",
+    "label": "Prompt queue designer",
+    "doc": {
+      "summary": "The prompts you still have to give an AI, each with its state, in a Markdown file you and an agent both keep.",
+      "description": "Prompt queue keeps the prompts you still have to give an AI in one place, in the order you mean to send them, each with the state it is in: prepared, being processed, or processed. You write the next prompts while the agent works on the last one, so no thought is lost while you wait, and you never wonder whether a prompt was already sent. Select one or several prompts and copy them in one gesture, in a form an AI reads as separate requests, and mark them as being processed in the same gesture. Because the queue is a plain Markdown file in your project, it is versioned with your work, readable in any editor, and as easy for an agent to read and update as it is for you. What DESL cannot say (the file form in full, Copy's text, the looks) is in `prompt-queue.md` beside this file.",
+      "rationale": "A queue is a header form and one list of rows with three fixed columns; nothing in it is drawn connected. That is why it is a designer.",
+      "tags": [
+        "ai",
+        "prompts",
+        "agents",
+        "queue",
+        "markdown"
+      ],
+      "seeAlso": [
+        {
+          "title": "What DESL cannot express for this tool",
+          "href": "prompt-queue.md"
+        },
+        {
+          "title": "The Markdown binding",
+          "href": "prompt-queue.fbl"
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "Peter Vrenken",
+        "url": "https://github.com/vrenken"
+      }
+    ],
+    "license": "Apache-2.0",
+    "homepage": "https://akmeon.net",
+    "icon": "mdi-format-list-checks"
+  },
+  "metamodel": {
+    "document": {
+      "children": {
+        "allowed": [
+          "Entry"
+        ]
+      },
+      "attributes": {
+        "description": {
+          "type": "string",
+          "label": "Description",
+          "doc": "What the queue is for: `- Description:` of the header."
+        },
+        "target": {
+          "type": "string",
+          "label": "Target",
+          "doc": "The AI or agent the prompts are meant for: `- Target:` of the header."
+        },
+        "preamble": {
+          "type": "text",
+          "label": "Preamble",
+          "doc": "The text Copy puts before several prompts: `- Preamble:` of the header, with the lines indented under it."
+        }
+      },
+      "doc": "The queue. Its DED envelope (line 1) is the binding's header, not an attribute; its title, the `#` heading, and the legend comment under it are unbound text, kept as written. A host shows the title as the queue's name."
+    },
+    "enums": {
+      "State": {
+        "ordered": true,
+        "values": {
+          "prepared": {
+            "label": "Prepared",
+            "doc": "Written, not yet given to the AI: `[ ]`."
+          },
+          "processing": {
+            "label": "Processing",
+            "doc": "Given to the AI, which is working on it: `[ ]` with `(processing)` after its type."
+          },
+          "processed": {
+            "label": "Processed",
+            "doc": "Done: `[x]`."
+          }
+        },
+        "doc": "The three states of an entry, in the order an entry goes through them."
+      }
+    },
+    "types": {
+      "Entry": {
+        "label": "Prompt",
+        "icon": "mdi-message-text-outline",
+        "labelAttribute": "type",
+        "attributes": {
+          "done": {
+            "type": "bool",
+            "label": "Processed",
+            "default": false,
+            "doc": "The box: `[x]` processed, `[ ]` not."
+          },
+          "processing": {
+            "type": "bool",
+            "label": "Processing",
+            "default": false,
+            "doc": "`(processing)` after the type; read only where the box is `[ ]`."
+          },
+          "type": {
+            "type": "string",
+            "label": "Type",
+            "pattern": "^[^\\n]*$",
+            "doc": "Free text of one line, the bold text after the box; absent where the entry has none."
+          },
+          "prompt": {
+            "type": "text",
+            "label": "Prompt",
+            "doc": "Free text of any number of lines, kept as written: the lines indented under the item."
+          }
+        },
+        "doc": "One prompt to give an AI (FR-007)."
+      },
+      "Unreadable": {
+        "label": "Unreadable item",
+        "attributes": {},
+        "doc": "An item under Prompts in no known form; kept as written."
+      }
+    }
+  },
+  "persistence": {
+    "format": "fbl",
+    "bindings": [
+      "prompt-queue.fbl#markdown"
+    ],
+    "typeMap": {
+      "Header": {
+        "as": "document",
+        "doc": "The fields of the header are the document's attributes."
+      },
+      "Unreadable": {
+        "as": "unreadable",
+        "doc": "An item under Prompts in no known form: reported by std.unreadableEntry and kept as written."
+      }
+    },
+    "ids": {
+      "missing": "assign",
+      "types": {
+        "Entry": {
+          "strategy": "derived",
+          "expression": "'entry/' + string(self.positionIn(document.elementsOfType('Entry')))",
+          "ephemeral": true,
+          "doc": "An entry is known by its place in the queue; nothing of it is stored."
+        }
+      }
+    }
+  },
+  "functions": {
+    "stateOf": {
+      "params": [
+        {
+          "name": "e",
+          "type": "Entry",
+          "doc": "An entry."
+        }
+      ],
+      "returns": "string",
+      "cel": "e.done ? 'processed' : (e.processing ? 'processing' : 'prepared')",
+      "doc": "The State of an entry, from its box and `(processing)`."
+    }
+  },
+  "constraints": {
+    "defaults": {
+      "timing": [
+        "live"
+      ]
+    },
+    "blockSaveOn": "never",
+    "rules": [
+      {
+        "id": "emptyPrompt",
+        "code": "pq.empty-prompt",
+        "scope": [
+          "Entry"
+        ],
+        "severity": "info",
+        "rule": "has(self.prompt) && self.prompt != ''",
+        "message": "This entry has no prompt; Copy leaves it out."
+      }
+    ]
+  },
+  "surface": {
+    "kind": "sections",
+    "parts": [
+      {
+        "id": "header",
+        "title": "Queue",
+        "kind": "record",
+        "type": "Header",
+        "fields": [
+          {
+            "attribute": "description",
+            "label": "Description"
+          },
+          {
+            "attribute": "target",
+            "label": "Target"
+          },
+          {
+            "attribute": "preamble",
+            "label": "Preamble",
+            "widget": "text"
+          }
+        ]
+      },
+      {
+        "id": "prompts",
+        "title": "Prompts",
+        "kind": "list",
+        "type": "Entry",
+        "fields": [
+          {
+            "attribute": "done",
+            "label": "Status"
+          },
+          {
+            "attribute": "type",
+            "label": "Type"
+          },
+          {
+            "attribute": "prompt",
+            "label": "Prompt",
+            "widget": "text"
+          }
+        ],
+        "add": "addEntry"
+      }
+    ],
+    "doc": "One header and one list of rows, each apart from the next by a line (FR-010, FR-011). The status column shows stateOf(self) as an icon; selection, the context menu and Copy are in prompt-queue.md, The designer."
+  },
+  "operations": {
+    "addEntry": {
+      "label": "Add entry",
+      "for": "document",
+      "actions": [
+        {
+          "create": {
+            "type": "'Entry'",
+            "attributes": {
+              "prompt": "''"
+            }
+          }
+        }
+      ],
+      "doc": "A prepared entry at the end of the queue."
+    },
+    "setPrepared": {
+      "label": "Prepared",
+      "for": [
+        "Entry"
+      ],
+      "actions": [
+        {
+          "set": {
+            "done": "false",
+            "processing": "false"
+          }
+        }
+      ],
+      "doc": "Set state: Prepared."
+    },
+    "setProcessing": {
+      "label": "Processing",
+      "for": [
+        "Entry"
+      ],
+      "actions": [
+        {
+          "set": {
+            "done": "false",
+            "processing": "true"
+          }
+        }
+      ],
+      "doc": "Set state: Processing; with Copy before it, Copy + Set state to Processing."
+    },
+    "setProcessed": {
+      "label": "Processed",
+      "for": [
+        "Entry"
+      ],
+      "actions": [
+        {
+          "set": {
+            "done": "true",
+            "processing": "false"
+          }
+        }
+      ],
+      "doc": "Set state: Processed."
+    }
+  }
+}

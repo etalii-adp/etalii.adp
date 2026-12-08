@@ -1,0 +1,26 @@
+{
+  "$schema": "https://akmeon.net/atd/schema/0.1/atd.schema.json#/$defs/Trace",
+  "tool": "etalii/prompt-queue",
+  "description": "prompt-queue.atd",
+  "companion": {
+    "file": "prompt-queue.md",
+    "sections": [
+      "What FBL reads of a prompt",
+      "What stays with the host"
+    ]
+  },
+  "items": [
+    {
+      "id": "what-fbl-reads-of-a-prompt/1",
+      "text": "FBL 0.7's `bullets` family reads a prompt as its entry's continuation, up to its first nested item (FBL section 4.8); a prompt's own list is kept unbound, byte for byte, and a nested item with a box reads as one more entry. A host that reads the file by spec 111's contract, as Plicea does, reads the whole prompt. Until FBL can read every line of an item as its text, a host **SHOULD** read the queue by the contract.",
+      "statedBy": "binding markdown element entry"
+    },
+    {
+      "id": "what-stays-with-the-host/1",
+      "text": "The icons and colours of the states, the selection, the menu's keys, the clipboard, the count shown after Copy, and how a typing run becomes one step of undo.",
+      "hostConcern": "rendering",
+      "reason": "How rows, states and the menu look and which gesture starts which operation are the host's; the description names the operations and the state function."
+    }
+  ],
+  "hostCode": []
+}

@@ -1,0 +1,158 @@
+atd 0.1
+
+/// The prompt queue designer: the prompts a person still has to give an AI, as rows of a status, a type and a prompt,
+/// kept in one Markdown file a person and an agent both read and write, specified by etalii.adp's spec 111.
+///
+/// Prompt queue keeps the prompts you still have to give an AI in one place, in the order you mean to send them, each
+/// with the state it is in: prepared, being processed, or processed. You write the next prompts while the agent works
+/// on the last one, so no thought is lost while you wait, and you never wonder whether a prompt was already sent.
+/// Select one or several prompts and copy them in one gesture, in a form an AI reads as separate requests, and mark
+/// them as being processed in the same gesture. Because the queue is a plain Markdown file in your project, it is
+/// versioned with your work, readable in any editor, and as easy for an agent to read and update as it is for you.
+///
+/// The filter by type and status is the host's, kept outside the file.
+///
+/// This description carries `prompt-queue.des` and the binding `markdown` of `prompt-queue.fbl` (in
+/// prompt-queue.markdown.atd). The selection, the context menu, the clipboard and the looks are the host's (ATD §17),
+/// as `prompt-queue.md` lists them.
+designer etalii/prompt-queue version "0.1.0" {
+  label "Prompt queue designer"
+  id: "net.etalii.adp.etalii.prompt-queue"
+  authors: [{ name: "Peter Vrenken", url: "https://github.com/vrenken" }]
+  license: "Apache-2.0"
+  homepage: "https://akmeon.net"
+  icon: "mdi-format-list-checks"
+  doc {
+    summary: "The prompts you still have to give an AI, each with its state, in a Markdown file you and an agent both keep."
+    rationale: "A queue is a header form and one list of rows with three fixed columns; nothing in it is drawn connected. That is why it is a designer."
+    tags: ["ai", "prompts", "agents", "queue", "markdown"]
+    seeAlso: [
+      { title: "What DESL cannot express for this tool", href: "prompt-queue.md" },
+      { title: "The Markdown binding", href: "prompt-queue.markdown.atd" }
+    ]
+  }
+
+  import "prompt-queue.markdown.atd"
+
+  model {
+    /// The queue. Its DED envelope (line 1) is the binding's header, not an attribute; its title, the `#` heading, and
+    /// the legend comment under it are unbound text, kept as written. A host shows the title as the queue's name.
+    document {
+      contains Entry
+      /// What the queue is for: `- Description:` of the header.
+      attribute description: string { label: "Description" }
+      /// The AI or agent the prompts are meant for: `- Target:` of the header.
+      attribute target: string { label: "Target" }
+      /// The text Copy puts before several prompts: `- Preamble:` of the header, with the lines indented under it.
+      attribute preamble: text { label: "Preamble" }
+    }
+
+    /// The three states of an entry, in the order an entry goes through them.
+    enum State {
+      ordered: true
+      /// Written, not yet given to the AI: `[ ]`.
+      prepared { label: "Prepared" }
+      /// Given to the AI, which is working on it: `[ ]` with `(processing)` after its type.
+      processing { label: "Processing" }
+      /// Done: `[x]`.
+      processed { label: "Processed" }
+    }
+
+    /// One prompt to give an AI (FR-007).
+    element Entry {
+      label "Prompt"
+      icon: "mdi-message-text-outline"
+      labelAttribute: type
+      /// The box: `[x]` processed, `[ ]` not.
+      attribute done: bool default false { label: "Processed" }
+      /// `(processing)` after the type; read only where the box is `[ ]`.
+      attribute processing: bool default false { label: "Processing" }
+      /// Free text of one line, the bold text after the box; absent where the entry has none.
+      attribute type: string { label: "Type", pattern: r"^[^\n]*$" }
+      /// Free text of any number of lines, kept as written: the lines indented under the item.
+      attribute prompt: text { label: "Prompt" }
+    }
+
+    /// An item under Prompts in no known form; kept as written.
+    element Unreadable {
+      label "Unreadable item"
+    }
+  }
+
+  persistence {
+    format: fbl
+    typeMap: {
+      Header: { as: "document", doc: "The fields of the header are the document's attributes." }
+      Unreadable: { as: "unreadable", doc: "An item under Prompts in no known form: reported by std.unreadableEntry and kept as written." }
+    }
+    ids: {
+      missing: assign
+      types: {
+        Entry: { strategy: "derived", expression: ('entry/' + string(self.positionIn(document.elementsOfType('Entry')))), ephemeral: true, doc: "An entry is known by its place in the queue; nothing of it is stored." }
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- State
+
+  /// The State of an entry, from its box and `(processing)`.
+  fn stateOf(e: Entry) -> string {
+    return e.done ? 'processed' : (e.processing ? 'processing' : 'prepared')
+  }
+
+  // ---------------------------------------------------------------- Constraints
+
+  /// A queue an agent wrote that breaks a rule still opens and shows; each breach is a finding where it is.
+  constraints {
+    defaults: { timing: [live] }
+    blockSaveOn: never
+
+    constraint emptyPrompt for Entry {
+      rule has(self.prompt) && self.prompt != ''
+      severity info
+      message "This entry has no prompt; Copy leaves it out."
+      code: "pq.empty-prompt"
+    }
+  }
+
+  // ---------------------------------------------------------------- The page
+
+  /// One header and one list of rows, each apart from the next by a line (FR-010, FR-011). The status column shows
+  /// stateOf(self) as an icon; selection, the context menu and Copy are in prompt-queue.md, The designer.
+  surface sections {
+    /// The fields of the header.
+    record header "Queue" Header {
+      fields: [{ attribute: description, label: "Description" }, { attribute: target, label: "Target" }, { attribute: preamble, label: "Preamble", widget: text }]
+    }
+    /// The entries in the order of the file.
+    list prompts "Prompts" Entry {
+      fields: [{ attribute: done, label: "Status" }, { attribute: type, label: "Type" }, { attribute: prompt, label: "Prompt", widget: text }]
+      add: addEntry
+    }
+  }
+
+  // ---------------------------------------------------------------- Operations
+
+  /// A prepared entry at the end of the queue.
+  operation addEntry "Add entry" for document {
+    create Entry { prompt: '' }
+  }
+
+  /// Set state: Prepared.
+  operation setPrepared "Prepared" for Entry {
+    set done = false
+    set processing = false
+  }
+
+  /// Set state: Processing; with Copy before it, Copy + Set state to Processing.
+  operation setProcessing "Processing" for Entry {
+    set done = false
+    set processing = true
+  }
+
+  /// Set state: Processed.
+  operation setProcessed "Processed" for Entry {
+    set done = true
+    set processing = false
+  }
+}
