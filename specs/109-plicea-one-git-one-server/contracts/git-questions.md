@@ -66,5 +66,5 @@ Where this table and what the browser's git does today differ, today's behaviour
 ## What the checks refuse (FR-026)
 
 - An import of `runGit`, `Ran`, a `parse*` function or a format of `src/git/program/run.ts` outside `src/git/program/run.ts` and `src/git/program/answers.ts`.
-- An import of `isomorphic-git` outside `src/git/browser/` and the worker's start.
+- An import of `isomorphic-git` outside `src/git/browser/` and the clone's worker (`src/client/clone-worker/`), which clones and fetches by a commit's id with it.
 - In `src/git/browser/`, an import from `src/git/program/` of anything but types and `GitRefused`.
