@@ -130,7 +130,7 @@ Someone adds something the window remembers, or a part that shows it. Today they
 - **FR-013**: The simulated server and the repository it draws MUST be removed from the code, together with every test whose only subject is the simulated server; a test that says something of the storage's behaviour MUST be kept, and ask the one server.
 - **FR-014**: The agent of the example, which answers from the project in words, and the New Project wizard's recipes MUST work as today on every backend.
 - **FR-015**: What a walk of the pages shows on a backend MUST be what it shows today, apart from differences that come from the simulated server having behaved differently from the program; each such difference MUST be listed in the feature's record and accepted by Peter.
-- **FR-016**: The time of the build and of the tests, and the size of what a page loads before it shows, MUST each stay within 10% of what they are before this feature, measured on the same machine.
+- **FR-016**: The time of the build and of the tests MUST each stay within 10% of what they are before this feature, measured on the same machine; what a page of the showcase loads and how soon it is drawn is held by SC-007. (Amended with SC-007 on 8 December 2026.)
 
 **A window that follows its state (C3)**
 
@@ -167,7 +167,7 @@ Someone adds something the window remembers, or a part that shows it. Today they
 - **SC-004**: Every step of the walk of the pages that works today works on every backend name, and the walk on a clone refuses exactly the steps it refuses today.
 - **SC-005**: No place that changes what the window remembers names a part to draw, down from about 60 places.
 - **SC-006**: In a test that types in a field of the Properties while changes arrive from another window, no typed character and no caret position is lost in 100 runs.
-- **SC-007**: The build, the unit tests and the tests in a browser each take at most 10% longer than before, and a page loads at most 10% more before it shows.
+- **SC-007**: The build, the unit tests and the tests in a browser each take at most 10% longer than before. The IDE page of the showcase is drawn within a second of its address, and within a second and a half the first time a browser keeps the examples; beside what it loaded before, it loads the worker and the example archive. (Amended on 8 December 2026 by the owner's ruling in the project thread, "Accept, amend SC-007": the first form asked that a page loads at most 10% more before it shows. The program now serves the examples from a worker, which reads the whole project before the page is drawn: about 0.8 s where it was 0.45 s.)
 
 ## Assumptions
 
