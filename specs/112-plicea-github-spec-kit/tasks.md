@@ -62,3 +62,7 @@
 ## Phase 11: Ticks
 
 - [x] T022 Tick the tasks whose pull requests merged, and write `record.md` with what was built and any difference [—]
+
+## Phase 12: Add as Spec Kit (added 2026-12-08)
+
+- [ ] T023 `plicea`: a kind says it adopts files (`adopts` in `src/tools/kind.ts`, the catalogue's `Kind`, `KindInfo`); `AddItemRequest.file`; `adopt` in `src/service/workspace/hierarchy.ts` (the showcase refuses); "Add as <kind>" in the Explorer's menu of a plain file; the Spec Kit kind adopts; `tests/spec-kit-real.test.ts` and `test/e2e/write.mjs` [FR-038, FR-004, FR-006]

@@ -35,6 +35,7 @@ Plicea opens a repository as a solution, and a repository that is specified with
 | C5 | Not a core ADP tool: in a tool folder under a set "github" | FR-003, FR-031 to FR-033 |
 | C6 | Everything else a tool of Plicea does: themes, the showcase and a real workspace, examples, its own folder | FR-025 to FR-030 |
 | C7 | Ticking and unticking a task from the designer (added at approval) | FR-034 to FR-037 |
+| C8 | A context menu entry on `.speckit.yaml` files (added 2026-12-08, 18:36 Berlin) | FR-004, FR-006, FR-038 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -166,9 +167,9 @@ Peter merged the pull request of three tasks of spec 111. In its Tasks tab he se
 - **FR-001**: There **MUST** be a new tool, **GitHub Spec Kit**, called `github-spec-kit`, and a kind of item it opens, shown as **Spec Kit**.
 - **FR-002**: GitHub Spec Kit **MUST** be a designer by ADP's terminology (a form-based layout with nothing connected); its view buttons **MUST** be Text and Designer, with Designer at the right, where it opens.
 - **FR-003**: The tool **MUST** belong to a new set of tools, **GitHub**, for formats of GitHub's ecosystem, beside ADP's own set and the administration portal's; it **MUST NOT** be listed as one of ADP's own kinds, and the set **MUST** be able to take further tools of GitHub's formats later.
-- **FR-004**: A Spec Kit item **MUST** stand for the Spec Kit project of one folder: a folder that holds Spec Kit's `.specify/` folder, with its features under `specs/` beside it. Where the folder of a solution, area or group holds `.specify/`, that level **MUST** show one Spec Kit item, without anybody having entered it. *(Under question, 2026-12-08: the plan's research R1 proposes an item kept as a small file that names that folder, added from the Toolbox, in place of an item that shows by itself; Peter is asked on a card. This requirement and FR-006 are rewritten to his answer.)*
+- **FR-004**: A Spec Kit item **MUST** stand for the Spec Kit project of one folder: a folder that holds Spec Kit's `.specify/` folder, with its features under `specs/` beside it. Where the folder of a solution, area or group holds `.specify/`, a Spec Kit item is kept as a small file ending in `.speckit.yaml` that names that folder (research R1). A level that takes Spec Kit items shows such a file as one by itself; a Spec Kit item is added from the Toolbox (FR-006) or made of an existing file from its context menu (FR-038). *(Rewritten 2026-12-08 to Peter's answer: in the thread at 18:36 Berlin he proposed a context menu entry active only on `.speckit.yaml` files, and on the card "Build the context menu entry for .speckit.yaml files?" he chose "Yes, beside the Toolbox".)*
 - **FR-005**: The designer **MUST** read the files Spec Kit and its users write, as they are, and **MUST NOT** change, add or remove any file, with the one exception of ticking and unticking tasks (FR-034 to FR-037). Making a Spec Kit project, a feature or a document stays the work of Spec Kit's own commands.
-- **FR-006**: The Toolbox and the New menu **MUST NOT** offer a Spec Kit item, since there is nothing for the designer to make (FR-005).
+- **FR-006**: The Toolbox and the New menu **MUST** offer a Spec Kit item where a level takes one: its new file names the level's own folder as the Spec Kit project.
 
 #### Overview and the list of features (spec-workflow's home view and Spec Explorer)
 
@@ -224,6 +225,7 @@ Peter merged the pull request of three tasks of spec 111. In its Tasks tab he se
 - **FR-035**: Ticking or unticking **MUST** change only the character between the brackets of each task acted on (` ` to `x`, `x` or `X` to ` `); every other character of the file **MUST** stay as it was.
 - **FR-036**: Every tick or untick of one gesture **MUST** be one step of Plicea's Undo and Redo, and **MUST** be in the file within a second in a real workspace, as a person's write that git shows.
 - **FR-037**: In a level the person may not change, the checkboxes **MUST** show but not change, and Mark done and Mark open **MUST** be offered disabled with the reason.
+- **FR-038**: A file whose name ends in `.speckit.yaml`, shown as a plain file of a level (a level that does not take Spec Kit items), **MUST** offer "Add as Spec Kit" in its context menu, and no other file may offer it. It **MUST** make the file a Spec Kit item of that level, named as the file without its ending, and **MUST NOT** change the file. A file that is an item already, or whose name has another ending, is refused with its reason.
 
 ### Key Entities
 
@@ -253,7 +255,7 @@ Peter merged the pull request of three tasks of spec 111. In its Tasks tab he se
 - "Spec kit workflow" is read as spec-workflow, the Spec Workflow MCP server whose dashboard and Visual Studio Code extension the project used until 2026-10-31. Its views map onto Spec Kit as follows: specifications to features, the Requirements, Design and Tasks documents to Spec Kit's specification, plan and tasks with its further documents, steering documents to the constitution, the archive to the done features, and the task list with Copy prompt to the tasks of `tasks.md`.
 - The tool is a viewer, as "viewer" in the ask says, that changes no file but the ticks of tasks (FR-005, FR-034), which Peter added at approval. spec-workflow's approval buttons (approve, request changes, reject) are left out, since Spec Kit keeps no approval files and a feature's approval is a line its owner writes.
 - The set's folder is `github` and the tool's folder `github-spec-kit`, as Peter named them; the kind's label is "Spec Kit".
-- A Spec Kit item appears by itself where `.specify/` is (FR-004), and is not made from the Toolbox (FR-006), since making a Spec Kit project is Spec Kit's own work.
+- A Spec Kit item is a small `.speckit.yaml` file that names the folder of the Spec Kit project (FR-004); it is added from the Toolbox or made of an existing file from its context menu (FR-006, FR-038). Making the Spec Kit project itself stays Spec Kit's own work.
 - The stage is read from files alone (FR-010) so that it is right for any repository that uses Spec Kit, with or without the Companion extension.
 - Opening a repository as a solution in Plicea is the way a person reaches a real repository's Spec Kit, as etalii.adp is opened in Plicea; this feature does not change how a repository is opened.
 - Full test runs go on the Mac mini, as the project's long runs do; the pull request's checks are the gate.
