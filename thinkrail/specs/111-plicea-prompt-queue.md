@@ -2,7 +2,7 @@
 id: feature-111-plicea-prompt-queue
 type: task-spec
 title: "111 The Prompt Queue, a Designer for the Prompts Still to Be Sent to an AI, Kept as One Markdown File"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-08
 
-**Status**: Draft, waiting for Peter's approval. On a decision card at 13:51 Berlin he chose "Spec first": only this specification is written now; the plan and the tasks follow his approval.
+**Status**: Approved by Peter on 2026-12-08 (13:54 Berlin, decision card "Approve spec 111 (Prompt queue) so I plan and build it?", option "Approve as written"). On an earlier card (13:51 Berlin) he chose "Spec first"; see [plan.md](../../specs/111-plicea-prompt-queue/plan.md).
 
 **Input**: Peter, 2026-12-08: "Add a new tool that stores information in a markdown but is optimized to maintain a list of prompts that still need to be send to an AI. The tool should be a designer, not a diagram. In markdown it should be stored as a big list with a header, where the header has the meta-data. In the designer, the list is clearly separated in terms of entries (i.e. there are lines between the text). The user can add new entries and modify the previous ones. Each entry also has columns: a type column (free text, single line), and a prompt (free text, multi line). Also there is a status icon at the start: "Prepared", "Processing", "Processed". using row selection (single row and multi-row), and then using the context menu the user can also very quickly copy and paste all texts in a format on the clipboard that can be pasted into an AI prompt. In the same context menu, the user can also change the state of one or more rows, and has the option to "Copy + Set state to "Processing". This tool should also be added to other places in the ADP ecosystem + a description on why it is so useful."
 

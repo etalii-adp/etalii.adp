@@ -2,10 +2,43 @@
   "workflow": "speckit",
   "specName": "The Prompt Queue, a Designer for the Prompts Still to Be Sent to an AI",
   "branch": "claude/project-thread-40lavs",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "plan",
+  "status": "planned",
   "history": [
-    { "step": "specify", "substep": null, "kind": "start", "by": "extension", "at": "2026-12-08T12:52:00.000Z" },
-    { "step": "specify", "substep": null, "kind": "complete", "by": "extension", "at": "2026-12-08T13:10:00.000Z" }
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T12:52:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T13:10:00.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T12:54:40.722Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T12:57:28.886Z"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Peter approved the spec as written on 2026-12-08 12:54 UTC (card 'Approve as written'), including paste-as-entry and move up/down.",
+      "by": "agent",
+      "at": "2026-12-08T12:54:40.828Z"
+    }
   ]
 }
