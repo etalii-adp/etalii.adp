@@ -195,7 +195,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
   - From 0.12: a block on the next line, segments in any order, and `items` with `separator`.
   - From 0.13: `split`, with sets written as a difference.
   - From 0.18: `holds`.
-- [ ] T044 [US1] The Turtle constructs of 0.15 and 0.16 (FBL 4.9, 5.2, 6.3). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/`.
+- [x] T044 [US1] The Turtle constructs of 0.15 and 0.16 (FBL 4.9, 5.2, 6.3). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/`.
   - Selectors `..` and `+`.
   - The `or` of grammar slots.
   - `expand` through `prefixes`.
