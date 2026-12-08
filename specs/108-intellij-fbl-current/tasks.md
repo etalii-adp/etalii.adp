@@ -137,7 +137,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 ### Folder subjects and the `bullets` family ([PR 5])
 
-- [ ] T031 [P] [US1] Folder subjects: file rules, `ignore`, no following of links, and `listing: true` handing a plugin the folder's listing (0.26, FBL 10). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/routing/` and `.../plugin/`.
+- [x] T031 [P] [US1] Folder subjects: file rules, `ignore`, no following of links, and `listing: true` handing a plugin the folder's listing (0.26, FBL 10). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/routing/` and `.../plugin/`.
 - [ ] T032 [US1] New package `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/bullets/`: the `bullets` family (0.7, FBL 4.8).
   - `sections` and `within`, and the `{continuation: true}` slot.
   - Word slots of `many` attributes (FBL 4.6).
@@ -145,7 +145,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
   - `emit` with literal brackets, a case-insensitive `map`, and an insert right after the header (FBL 5.2, 6.2).
   - `re-emit-line` on retype (FBL 6.4).
   - A fixture's `read` with a parent (FBL 15.3).
-- [ ] T033 [US1] The `under-heading` place of `bullets` inserts (0.19, FBL 6.2, 6.3). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/bullets/`.
+- [x] T033 [US1] The `under-heading` place of `bullets` inserts (0.19, FBL 6.2, 6.3). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/bullets/`.
 
 ### Links between documents ([PR 6])
 
@@ -156,7 +156,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
   - load-time validation;
   - computed backlinks;
   - the findings `link.malformed`, `link.broken-document`, `link.broken-element` and `link.ambiguous-document`.
-- [ ] T035 [P] [US1] A header's `value` as a list of accepted values (0.23, FBL 5.6). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/HeaderSettings.java`.
+- [x] T035 [P] [US1] A header's `value` as a list of accepted values (0.23, FBL 5.6). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/HeaderSettings.java`.
 
 ### EtAlii.Lark for the JVM (Peter's choice, 2026-12-07; vrenken/EtAlii.Lark, Peter reviews and merges)
 
