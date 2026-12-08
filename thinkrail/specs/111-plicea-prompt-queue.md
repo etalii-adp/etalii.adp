@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-08
 
-**Status**: Approved by Peter on 2026-12-08 (13:54 Berlin, decision card "Approve spec 111 (Prompt queue) so I plan and build it?", option "Approve as written"). On an earlier card (13:51 Berlin) he chose "Spec first"; see [plan.md](../../specs/111-plicea-prompt-queue/plan.md). Amended on 2026-12-08 at his correction (13:58 Berlin, "The idea is that one .md file maps onto one queue."): a queue is a plain `.md` file, not `.prompts.md` (FR-001, FR-004).
+**Status**: Approved by Peter on 2026-12-08 (13:54 Berlin, decision card "Approve spec 111 (Prompt queue) so I plan and build it?", option "Approve as written"). On an earlier card (13:51 Berlin) he chose "Spec first"; see [plan.md](../../specs/111-plicea-prompt-queue/plan.md). Amended on 2026-12-08 at his words: "The idea is that one .md file maps onto one queue" (13:58 Berlin), and on a card (14:13 Berlin, "Keep .prompts.md") that the file keeps its `.prompts.md` ending (FR-001, FR-004); "also make it possible to filter for prompt types and status" and "for that use the same concepts already available, for example in the knowledge designer" (14:13 Berlin), User Story 2 scenario 8 and FR-035 to FR-037.
 
 **Input**: Peter, 2026-12-08: "Add a new tool that stores information in a markdown but is optimized to maintain a list of prompts that still need to be send to an AI. The tool should be a designer, not a diagram. In markdown it should be stored as a big list with a header, where the header has the meta-data. In the designer, the list is clearly separated in terms of entries (i.e. there are lines between the text). The user can add new entries and modify the previous ones. Each entry also has columns: a type column (free text, single line), and a prompt (free text, multi line). Also there is a status icon at the start: "Prepared", "Processing", "Processed". using row selection (single row and multi-row), and then using the context menu the user can also very quickly copy and paste all texts in a format on the clipboard that can be pasted into an AI prompt. In the same context menu, the user can also change the state of one or more rows, and has the option to "Copy + Set state to "Processing". This tool should also be added to other places in the ADP ecosystem + a description on why it is so useful."
 
@@ -44,6 +44,7 @@ This paragraph is the description that goes with the tool everywhere it is liste
 | C8 | ... that sets the state of one or more rows, and "Copy + Set state to Processing" | FR-025, FR-026 |
 | C9 | Everything else a tool of Plicea does: undo, read-only levels, themes, a real workspace, examples | FR-027 to FR-029 |
 | C10 | The tool in the other places of the ADP ecosystem, with the description of why it is useful | FR-030 to FR-034 |
+| C11 | Filtering by type and status, with the knowledge designer's concepts (added with the amendment) | FR-035 to FR-037 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -82,6 +83,7 @@ The agent has finished. The person clicks the "Fix" row, Shift-clicks the "Docs"
 5. **Given** a selection, **When** the person chooses Copy + Set state to Processing, **Then** the clipboard holds what Copy would put there, and every selected row shows Processing, as one step of Undo.
 6. **Given** a selection, **When** the person chooses a state under Set state, **Then** every selected row has that state, in the designer and in the file, as one step of Undo.
 7. **Given** a selection and no text being typed, **When** the person presses Ctrl+C, **Then** it does what Copy does.
+8. **Given** a queue of many entries, **When** the person adds a filter "Status is Prepared" and "Type is Fix or Docs" in the bar, or chooses Filter in the Type column's menu, **Then** only those rows show, the bar says how many of how many, and Ctrl+A then Copy + Set state to Processing acts on those rows alone.
 
 ---
 
@@ -134,10 +136,10 @@ A person opens the showcase for the first time and finds the example prompt queu
 
 #### The tool and its document
 
-- **FR-001**: There **MUST** be a new kind, the **Prompt queue**, an item of which is kept as one Markdown file, `<name>.md`: one file is one queue, and one queue is one file. It opens in the Prompt queue designer.
+- **FR-001**: There **MUST** be a new kind, the **Prompt queue**, an item of which is kept as one Markdown file whose name ends in `.prompts.md`: one file is one queue, and one queue is one file. It opens in the Prompt queue designer.
 - **FR-002**: The Prompt queue **MUST** be a designer by ADP's terminology (a form-based layout with nothing connected); its view buttons **MUST** be Text and Designer, with Designer at the right, where a queue opens.
 - **FR-003**: The kind **MUST** be in the set of the AI's kinds beside the Prompt (`adp/ai-prompt`), and the Prompt **MUST** stay as it is.
-- **FR-004**: A Prompt queue **MUST** be made from the Toolbox and the New menu on every level that takes documents, and a `.md` file that nobody entered **MUST** show in the hierarchy as a Prompt queue where its level takes it and its first line is the envelope of FR-006; any other `.md` file stays what it is today (a Markdown document).
+- **FR-004**: A Prompt queue **MUST** be made from the Toolbox and the New menu on every level that takes documents, and a `.prompts.md` file that nobody entered **MUST** show in the hierarchy as a Prompt queue where its level takes it.
 
 #### How it is kept in Markdown
 
@@ -184,13 +186,20 @@ A person opens the showcase for the first time and finds the example prompt queu
 - **FR-033**: Plicea's own catalogue of kinds, and its documentation of the tools where it lists them, **MUST** name the Prompt queue with the same description.
 - **FR-034**: No other host (standalone, desktop, IntelliJ, VS Code, Eclipse, ThinkRail, Notion, Claude) **MUST** be changed by this feature; each can take the designer type later from its definition.
 
+#### Filtering (added with the amendment)
+
+- **FR-035**: The Designer view **MUST** offer a filter by type and by status, with the concepts of the knowledge designer's table: a bar above the rows with **Search** and **Filter**; each condition shown in the bar as an item that is removed with its cross and opened for editing with a click; **Filter** offered as well in the menu of the Type and Status column headers; conditions combined by **all** or **any**. A type condition **MUST** offer *is*, *is not*, *contains*, *is empty* and *is not empty*, its value chosen from the types the queue holds or typed; a status condition **MUST** offer *is* and *is not* with one or more of the three states. Search **MUST** show only the rows whose type or prompt holds the typed text.
+- **FR-036**: Rows the filter or search leaves out **MUST** be hidden, and the bar **MUST** say how many rows show of how many. Selection, Ctrl+A, Copy, Copy + Set state and Set state **MUST** act only on rows that show. An entry added while a filter is on **MUST** stay in sight until the filter changes, even where the filter would hide it, as a new row does in the knowledge designer.
+- **FR-037**: The filter **MUST NOT** be written into the queue's file, so that the file stays one header and one list (FR-005); Plicea **MUST** remember it for that queue in the person's browser and show it again when the queue opens.
+
 ### Key Entities
 
-- **Prompt queue**: an item of the new kind, kept as one `<name>.md` file: a header and a list of entries.
+- **Prompt queue**: an item of the new kind, kept as one `<name>.prompts.md` file: a header and a list of entries.
 - **Header**: the metadata of a queue: the DED envelope, its title, and its description, target and copy preamble where given.
 - **Entry**: one prompt to be sent: its state, its type and its prompt, at a place in the order of the queue.
 - **State**: one of Prepared (written, not yet sent), Processing (sent, the AI is working on it) and Processed (done).
 - **Selection**: the entries a person has selected, which the context menu and the keys act on.
+- **Filter**: the conditions on type and status and the searched text a person has set for a queue, kept in their browser.
 
 ## Success Criteria *(mandatory)*
 
@@ -202,13 +211,15 @@ A person opens the showcase for the first time and finds the example prompt queu
 - **SC-004**: A queue of 1,000 entries opens in under two seconds, and a key typed in it shows in under 100 ms, on the computers the Build workflow runs on.
 - **SC-005**: A person new to Plicea adds an entry, copies it with its state set to Processing and finds it marked, in under one minute, without help and without meeting an error.
 - **SC-006**: The example queue reads in a common Markdown viewer with every entry's state, type and prompt legible, and validates in etalii.adp's checks.
+- **SC-008**: With a filter on type and status, the rows that show are exactly those its conditions keep, in 100% of a test corpus of 50 queues and filters, and Copy copies only them.
 - **SC-007**: The checks of every repository changed pass, including Plicea's checks that no shared part names a tool and that the stable walk differs only where `allowed.json` says.
 
 ## Assumptions
 
 - Plicea is where the designer is built first, as its other new tools were; the definition in etalii.adp makes it available to the other hosts later (FR-034).
-- The kind sits beside the Prompt (`adp/ai-prompt`) in the AI's set, and its files end in `.md`, as every Markdown file does: a queue is told from a Markdown document by its entry in the project and, for a file nobody entered, by the envelope on its first line (Peter, 2026-12-08: "one .md file maps onto one queue"); the exact form of the list item and of the Processing state is settled by the plan's contract, within FR-005 to FR-008.
+- The kind sits beside the Prompt (`adp/ai-prompt`) in the AI's set, and its files end in `.prompts.md`, so that a queue, a single prompt (`.prompt.md`) and a Markdown document (`.md`) are told apart by their names (Peter's card of 2026-12-08); one file is one queue; the exact form of the list item and of the Processing state is settled by the plan's contract, within FR-005 to FR-008.
 - "Copy and paste ... in a format that can be pasted into an AI prompt" is read as FR-023: plain text, one entry's prompt as it is, several as numbered requests under their types. The copy preamble of the header is optional, and empty in a new queue.
 - Paste into the list (FR-019) and moving entries (FR-017) are added because a queue is reordered and filled from elsewhere; they are small, and can be dropped at approval.
-- Sending prompts to an AI from Plicea, filtering or hiding processed entries, timestamps per entry, and Collaborate are not part of this feature.
+- The filter is kept in the browser and not in the file (FR-037), since the knowledge designer keeps its views in its own `.adp` document and a queue is a plain Markdown file; a sort and a grouping, which the knowledge designer has too, were not asked for.
+- Sending prompts to an AI from Plicea, timestamps per entry, and Collaborate are not part of this feature.
 - Full test runs go on the Mac mini, as the project's long runs do; the pull request's checks are the gate.

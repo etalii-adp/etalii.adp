@@ -48,3 +48,14 @@ Every state can be set from every other by Set state or the status icon; Copy al
 ## Selection (page only, never written)
 
 An ordered set of entry keys, with the row last clicked as its anchor for Shift-click. It is not part of the file and not shared.
+
+## Filter (page only, never written; FR-035 to FR-037)
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `match` | `all` or `any` | How the conditions combine; `all` when not set |
+| `conditions` | Condition[] | Each `{ on: 'type' \| 'status', operator, values }` |
+| `search` | string | Rows whose type or prompt holds it, ignoring case |
+| `kept` | entry keys | Entries added while the filter is on, shown until it changes |
+
+Operators: for `type`, `is`, `is-not`, `contains`, `is-empty`, `is-not-empty`; for `status`, `is` and `is-not` with one or more of `prepared`, `processing`, `processed`. Kept in the browser's storage by the queue's item id.

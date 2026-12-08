@@ -16,6 +16,7 @@ Both pass; the first reads `definitions/designers/examples/next-for-the-agent.md
 ```powershell
 npm run check
 npx vitest run src/tools/adp/ai-prompt-queue
+node test/e2e/table-look.mjs
 node test/e2e/prompt-queue.mjs
 ```
 
@@ -25,6 +26,7 @@ Then, in the showcase (`npm run check`, then `npm start` and http://localhost:80
 2. Press **Add entry**. A Prepared row appears with the caret in its prompt; type two lines and a type.
 3. Click one row, Shift-click another, right-click: the menu has Copy, Copy + Set state to "Processing", Set state, Add entry above and below, Move up and down, Delete.
 4. Choose **Copy + Set state to "Processing"**, paste into a text field: the preamble and two numbered prompts under their types, nothing of the file's markup. Both rows show Processing; a toast says two prompts were copied.
+4a. In the bar, add Filter › Status is Prepared and Filter › Type is Fix: only those rows show, the bar says how many of how many; Ctrl+A and Copy copy only them. Remove a condition with its cross; close and open the queue: the filter is still there.
 5. Press Ctrl+Z: both rows are as before. Ctrl+Y: Processing again.
 6. Press **Text**: the Markdown of the contract, the changed entries as written. Press **Designer** to return.
 7. In a real workspace, make the same changes and run `git diff`: only the lines of the changed entries differ.

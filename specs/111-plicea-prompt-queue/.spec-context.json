@@ -58,6 +58,11 @@
       "decision": "Peter, 2026-12-08 13:58 Berlin: one .md file maps onto one queue; queues are plain .md files told by the envelope on line 1 (research R10), not .prompts.md.",
       "by": "agent",
       "at": "2026-12-08T13:03:29.150Z"
+    },
+    {
+      "decision": "Peter, 2026-12-08 14:13 Berlin card: keep .prompts.md (one file is one queue); 14:13-14:14: filter by type and status with the knowledge designer's concepts, shared code moved to shared folders (FR-035 to FR-037, research R10).",
+      "by": "agent",
+      "at": "2026-12-08T13:17:02.237Z"
     }
   ]
 }
