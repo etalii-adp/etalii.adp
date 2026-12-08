@@ -39,5 +39,5 @@ Feature: [plicea-one-git-one-server.spec.md](../plicea-one-git-one-server.spec.m
 
 ## What the checks refuse (FR-026)
 
-- A file outside `src/service/workspace/` that registers an answer to a method of the storage contract (`server.on(<Store>.method.…)`), apart from the example parts under `src/service/workspace/example/`.
+- A file outside `src/service/workspace/` and the program's Git store (`src/git/stores/`) that registers an answer to a method of the storage contract (`server.on(<Store>.method.…)`); the example parts under `src/service/workspace/example/` are inside it.
 - An import of `src/service/workspace/` from a page's own code; only the worker and the program's entry import it.
