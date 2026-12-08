@@ -22,14 +22,14 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `etalii.adp/specs/109-plicea-one-git-one-server/record.md` with the sections "1. The pull requests", "2. Measures" and "3. Differences found (FR-015)", as `specs/105-plicea-showcase-from-github/record.md` has them.
+- [X] T001 Create `etalii.adp/specs/109-plicea-one-git-one-server/record.md` with the sections "1. The pull requests", "2. Measures" and "3. Differences found (FR-015)", as `specs/105-plicea-showcase-from-github/record.md` has them.
 - [ ] T002 Add `etalii.adp.ide.plicea/test/tools/measure.mjs`, which times `npm run check`, `node test/unit/run.mjs` and the tests in a browser and counts the bytes the IDE page loads before it shows (`?backend=browser`), and writes them as JSON; run it on Peters-Mac-mini on `develop` and commit the result as `etalii.adp.ide.plicea/test/golden/baseline-109.json`, with the machine's name, and copy the numbers into section 2 of `record.md` (FR-016, SC-007).
 
 ---
 
 ## Phase 2: Foundational (blocks US1 and US2)
 
-- [ ] T003 Create `etalii.adp.ide.plicea/src/git/port.ts`: the interface `Git` with one member per row of the table in `src/git/program/run.ts` and the answer [contracts/git-questions.md](contracts/git-questions.md) names for it; the answer types moved there from `src/git/program/` (`StatusRead`, `Changed`, `RefRead`, `RemoteRead`, `GitFolders`, `CommitRead`, `FileRead`, `LineRead`, `LastCommit`) and re-exported where they were; the new `Patch` and `AheadBehind`; `useGit(git)` and `git()`, which throws when none was given; `GitRefused` re-exported. **[PR 1]**
+- [X] T003 Create `etalii.adp.ide.plicea/src/git/port.ts`: the interface `Git` with one member per row of the table in `src/git/program/run.ts` and the answer [contracts/git-questions.md](contracts/git-questions.md) names for it; the answer types moved there from `src/git/program/` (`StatusRead`, `Changed`, `RefRead`, `RemoteRead`, `GitFolders`, `CommitRead`, `FileRead`, `LineRead`, `LastCommit`) and re-exported where they were; the new `Patch` and `AheadBehind`; `useGit(git)` and `git()`, which throws when none was given; `GitRefused` re-exported. **[PR 1]**
 
 ---
 
@@ -41,10 +41,10 @@
 
 ### The port in place, nothing behaves differently [PR 1]
 
-- [ ] T004 [US1] Create `etalii.adp.ide.plicea/src/git/program/answers.ts` with `programGit: Git`: each member runs its row with `runGit` and reads what git wrote; move `parseStatus`, `parseRefs`, `parseRemotes`, `parseCommits`, `parseFiles`, `parseBlame`, `parseIgnored` and the one-line reads of `repository.ts` and `details.ts` into it (research R2).
-- [ ] T005 [US1] Make every module of `etalii.adp.ide.plicea/src/git/program/` (`status.ts`, `log.ts`, `branches.ts`, `commit.ts`, `conflicts.ts`, `file.ts`, `push.ts`, `update.ts`, `shelf.ts`, `remotes.ts`, `repository.ts`, `details.ts`) ask `git()` instead of `runGit`; in `run.ts` stop exporting `GitRunner`, `Ran` and `useGitRunner` to anything but `answers.ts`; the program's entry (`src/service/workspace/main.ts`) calls `useGit(programGit)`.
-- [ ] T006 [US1] Add a temporary `browserGit(settings): Git` in `etalii.adp.ide.plicea/src/git/browser/index.ts` that asks the old runner (`runner.ts`) for each row and reads its text with the readers of `answers.ts`; make `src/client/clone-worker/main.ts`, `published.ts` and `administration.ts` use `useGit` (research R5).
-- [ ] T007 [US1] Write `etalii.adp.ide.plicea/test/unit/git-answers.test.ts` (tag "real git"): the repositories of research R4 made by the git of the computer at fixed times; every reading member asked of `programGit` and `browserGit` and compared as values; every acting member run on a copy by both, with every reading member asked after; a list of the members the browser refuses; a failure when a member is in neither list (FR-004).
+- [X] T004 [US1] Create `etalii.adp.ide.plicea/src/git/program/answers.ts` with `programGit: Git`: each member runs its row with `runGit` and reads what git wrote; move `parseStatus`, `parseRefs`, `parseRemotes`, `parseCommits`, `parseFiles`, `parseBlame`, `parseIgnored` and the one-line reads of `repository.ts` and `details.ts` into it (research R2).
+- [X] T005 [US1] Make every module of `etalii.adp.ide.plicea/src/git/program/` (`status.ts`, `log.ts`, `branches.ts`, `commit.ts`, `conflicts.ts`, `file.ts`, `push.ts`, `update.ts`, `shelf.ts`, `remotes.ts`, `repository.ts`, `details.ts`) ask `git()` instead of `runGit`; in `run.ts` stop exporting `GitRunner`, `Ran` and `useGitRunner` to anything but `answers.ts`; the program's entry (`src/service/workspace/main.ts`) calls `useGit(programGit)`.
+- [X] T006 [US1] Add a temporary `browserGit(settings): Git` in `etalii.adp.ide.plicea/src/git/browser/index.ts` that asks the old runner (`runner.ts`) for each row and reads its text with the readers of `answers.ts`; make `src/client/clone-worker/main.ts`, `published.ts` and `administration.ts` use `useGit` (research R5).
+- [X] T007 [US1] Write `etalii.adp.ide.plicea/test/unit/git-answers.test.ts` (tag "real git"): the repositories of research R4 made by the git of the computer at fixed times; every reading member asked of `programGit` and `browserGit` and compared as values; every acting member run on a copy by both, with every reading member asked after; a list of the members the browser refuses; a failure when a member is in neither list (FR-004).
 
 ### The browser answers its reads directly [PR 2]
 
@@ -62,9 +62,9 @@
 
 ### The printing removed [PR 4]
 
-- [ ] T016 [US1] Delete `etalii.adp.ide.plicea/src/git/browser/runner.ts`, the temporary adapter and `test/unit/browser-git.test.ts`; move what that test alone showed (nothing is sent; the refusals' words) into `test/unit/git-answers.test.ts`; confirm that `test/golden/clone-refused.json` is unchanged and that the browser's git is at least 30% shorter than `runner.ts` was (SC-002), and write both in `record.md`.
+- [ ] T016 [US1] Delete `etalii.adp.ide.plicea/src/git/browser/runner.ts`, the temporary adapter and `test/unit/browser-git.test.ts`; move what that test alone showed (nothing is sent; the refusals' words) into `test/unit/git-answers.test.ts`; confirm that `test/golden/clone-refused.json` is unchanged and that no file of the browser's git is longer than 400 lines (SC-002 as amended on 8 December 2026), and write both in `record.md`.
 - [ ] T017 [US1] Add to `etalii.adp.ide.plicea/checks.mjs` the three rules of [contracts/git-questions.md](contracts/git-questions.md) ("What the checks refuse"), each with a test in `test/unit/checks.test.ts` that is seen to fail on a planted import (FR-026).
-- [ ] T018 [P] [US1] Amend `etalii.adp/specs/105-plicea-showcase-from-github/contracts/browser-git.md`: the browser answers the questions of this feature's `contracts/git-questions.md` rather than the rows' text; keep its list of what is answered and refused (FR-006).
+- [X] T018 [P] [US1] Amend `etalii.adp/specs/105-plicea-showcase-from-github/contracts/browser-git.md`: the browser answers the questions of this feature's `contracts/git-questions.md` rather than the rows' text; keep its list of what is answered and refused (FR-006).
 - [ ] T019 [P] [US1] Update `etalii.adp.ide.plicea/architecture.md`, `docs/where-things-are.md` and `docs/program.md` for the port and the two adapters (FR-025).
 
 **Checkpoint**: the showcase on a clone and the program behave as before; US1 is done.

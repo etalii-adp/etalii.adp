@@ -1,6 +1,6 @@
 # Contract: the program's git actions in the browser
 
-The program starts git only through the one table of actions in `etalii.adp.ide.plicea/workspace/git/run.ts` (Plicea principle IV), and every start goes through one function, which `useGitRunner` replaces. In the showcase's worker that function is the **browser runner**: it answers each row with isomorphic-git on the file system of [research R3](../research.md#r3-the-file-system-in-the-browsers-database), and prints what git itself would print for the row's arguments, so that every reader of git's output in `workspace/git/` stays as it is.
+The program starts git only through the one table of actions in `etalii.adp.ide.plicea/src/git/program/run.ts` (Plicea principle IV). Since spec 109 each row of that table is a question of the git port (`src/git/port.ts`) with an answer of its own type ([specs/109, contracts/git-questions.md](../../109-plicea-one-git-one-server/contracts/git-questions.md)), and `useGit` names what answers them. In the showcase's worker that is the **browser's git** (`src/git/browser/`): it answers each question with isomorphic-git on the file system of [research R3](../research.md#r3-the-file-system-in-the-browsers-database), as what the port names for it. It prints nothing as git prints it: until spec 109 it did, as the "browser runner" that `useGitRunner` put in the place of git, and the program read that text again. What is answered and what is refused did not change with that, and the table below still says it; where its third column says "printed", read "answered as the port's type".
 
 A row that the browser cannot do is refused with `GitRefused` and the words "This is not available in the showcase: it keeps its repository in this browser." The program already shows a refused git action as a message, so nothing in the page changes for it (FR-004). A row that would send something to the repository is refused with "The showcase keeps its commits in this browser and sends nothing to the repository." (FR-019).
 
@@ -36,6 +36,6 @@ A row that the browser cannot do is refused with `GitRefused` and the words "Thi
 - The clone is at `/plicea` in the browser's file system; the examples are `/plicea/examples/<name>`, and the program finds them as it finds any project in a folder (FR-013).
 - Links of the examples (`repository: .`, a root under `examples/components/`) resolve inside the same clone, as they do in a checkout on disk.
 
-## What the runner keeps
+## What the browser's git keeps
 
-Nothing beyond the repository itself: no cache of its own that could disagree with git's objects. Counts of starts (`gitStarts`) and the trace (`ADP_GIT_TRACE`) work as in the program, with "start" meaning one row answered.
+Nothing beyond the repository itself: no cache of its own that could disagree with git's objects. Counts of starts (`gitStarts`) and the trace (`ADP_GIT_TRACE`) work as in the program, with "start" meaning one question answered.
