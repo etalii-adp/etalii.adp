@@ -47,6 +47,7 @@ The walk signs in as the examples do (the sign-in page goes on by itself) and tr
 - Items: the entity types of a model are no items of the Explorer; a section is not renamed with the link it shows; un-ignoring inside an ignored folder is refused.
 - Text: the wording of validation and of an update's message is the program's; a new web page starts as the program's starter; a Markdown document ends with a new line.
 - The `memory` backend forgets settings when its page is loaded again.
+- Tools that arrived on `develop` while part 2 was built: a task of a Spec Kit is ticked in the showcase as on a computer (its files are written, where the simulated server kept them as they were); the prompt queue's view keeps its newest text while earlier answers arrive.
 - A card a guest moves on a canvas that is not shown at 100% is read back by the guest in fractions until the program placed it on whole numbers (one step of the hierarchy collaboration walk).
 
 **What was chosen on the way** (section 6): every kind keeps its own tool on the examples (`ownTools`); one repository with a remote beside it; the examples' person is signed in; the guest of a shared view is a worker.
