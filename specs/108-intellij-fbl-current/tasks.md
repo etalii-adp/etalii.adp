@@ -168,7 +168,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
   - comments and ignored tokens with their ranges;
   - Java only, no native code, Apache-2.0.
 - [x] T037 [US1] Add to `EtAlii.Lark/java/` the test suite the other ports share: the same grammars give the same verdicts and trees. Include `structurizr.lark`, `wardley-map.lark`, `w3c-turtle.lark` and etalii.adp's `atd.flat.lark`.
-- [ ] T038 [US1] Add a release workflow for `EtAlii.Lark/java/`. Where it publishes (Maven Central or GitHub Packages) is decided in that repository. Cut its first release.
+- [x] T038 [US1] Add a release workflow for `EtAlii.Lark/java/`. Where it publishes (Maven Central or GitHub Packages) is decided in that repository. Cut its first release.
 
 ### The `grammar` family ([PR 7], after T038)
 
