@@ -78,7 +78,7 @@
   - Report each property, family or construct the library does not read with one warning `fbl.unsupported-construct`, naming the property path, its FBL version and its section (FR-016).
   - Keep refusing what FBL 14.1 refuses.
   - The table of constructs and versions lives in one new class, `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/Constructs.java`, the "Construct support" of data-model.md.
-- [ ] T011 Make a reading keep the text an unsupported construct governs:
+- [x] T011 Make a reading keep the text an unsupported construct governs:
   - Deferred from PR 1 to a later IntelliJ pull request (with T048).
   - no splice touches it;
   - a save without an edit returns the bytes read;
@@ -215,8 +215,8 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 **Independent Test**: [quickstart.md](quickstart.md) step 3.
 
-- [ ] T045 [US2] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/definitions/DefinitionBindingsTest.java`. It reads the binding table of `testdata/definitions/README.md`, loads each binding with no error-severity problem, and saves each example document and registration back without an edit, byte for byte. Its tests are the `definition:` ids of T006, so pending ones go through the ratchet. Can start right after Phase 2; its lines leave `pending.json` as the US1 constructs land.
-- [ ] T046 [US2] Fix what the definitions use beyond the corpus fixtures, found by T045. If a definition's binding and FBL disagree, raise an issue in etalii.adp and do not settle it here (research R8). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/...` as found.
+- [x] T045 [US2] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/definitions/DefinitionBindingsTest.java`. It reads the binding table of `testdata/definitions/README.md`, loads each binding with no error-severity problem, and saves each example document and registration back without an edit, byte for byte. Its tests are the `definition:` ids of T006, so pending ones go through the ratchet. Can start right after Phase 2; its lines leave `pending.json` as the US1 constructs land.
+- [x] T046 [US2] Fix what the definitions use beyond the corpus fixtures, found by T045. If a definition's binding and FBL disagree, raise an issue in etalii.adp and do not settle it here (research R8). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/...` as found.
 
 **Checkpoint**: `pending.json` is `{}`.
 
@@ -231,7 +231,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 - [x] T047 [P] [US3] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/document/NewerVersionTest.java`:
   - A corpus binding with `fbl` raised to `0.99` loads with exactly one `fbl.newer-version` warning, which names 0.99 and 0.28.
   - A binding with `fbl` `1.0` is refused.
-- [ ] T048 [P] [US3] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/document/UnsupportedConstructTest.java`. A binding in the `blocks` family, and one with an unknown property of a newer version:
+- [x] T048 [P] [US3] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/document/UnsupportedConstructTest.java`. A binding in the `blocks` family, and one with an unknown property of a newer version:
   - each loads with one `fbl.unsupported-construct` warning naming it;
   - its body saves back byte for byte without an edit;
   - an edit elsewhere leaves the governed text byte for byte.
@@ -246,22 +246,22 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 **Independent Test**: [quickstart.md](quickstart.md) step 5.
 
-- [ ] T049 [US4] Keep the baseline tests under `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/` (`BaselineCoverageTest`, `baseline/`, `LimitsTest`) green in every pull request. A 0.1 binding reads exactly as before (FR-017). Each pull request's CI is the check.
-- [ ] T050 [US4] Re-check `etalii.adp.ide.intellij/fbl/testdata/divergences.json` against the real-file tests in `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/real/`. Remove each entry that no longer occurs, and keep only those that still do (FR-019).
-- [ ] T051 [US4] Run `gradlew build` and `gradlew integrationTest` on the Mac mini or Fractal for the last pull request ([PR 8]). The FreeMind, draw.io and real-IDE tests pass (FR-018).
+- [x] T049 [US4] Keep the baseline tests under `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/` (`BaselineCoverageTest`, `baseline/`, `LimitsTest`) green in every pull request. A 0.1 binding reads exactly as before (FR-017). Each pull request's CI is the check.
+- [x] T050 [US4] Re-check `etalii.adp.ide.intellij/fbl/testdata/divergences.json` against the real-file tests in `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/real/`. Remove each entry that no longer occurs, and keep only those that still do (FR-019).
+- [x] T051 [US4] Run `gradlew build` and `gradlew integrationTest` on the Mac mini or Fractal for the last pull request ([PR 8]). The FreeMind, draw.io and real-IDE tests pass (FR-018).
 
 ---
 
 ## Phase 7: Polish & close-out ([PR 8])
 
-- [ ] T052 If FBL moved on after `023a30d4`:
+- [x] T052 If FBL moved on after `023a30d4`:
   - re-run `etalii.adp.ide.intellij/scripts/sync-fbl-corpus.sh` at the newest etalii.adp and standalone `develop`;
   - implement what the new tests need;
   - leave `pending.json` at `{}` (research R1).
-- [ ] T053 [P] Update `etalii.adp.ide.intellij/fbl/testdata/conformance/README.md` (written by the script) and the library's own notes on supported FBL in `etalii.adp.ide.intellij/docs/` to say FBL 0.28 and the `blocks` family's state.
-- [ ] T054 [P] Add a line to the `Unreleased` section of `etalii.adp.ide.intellij/CHANGELOG.md` only if a user sees a change. The library is used by no tool yet, so most likely none is needed; say so in the pull request.
-- [ ] T055 Tick spec 104's T029 in `etalii.adp/specs/104-akmeon-website/tasks.md` and fill its row in `etalii.adp/specs/104-akmeon-website/record.md`, naming the IntelliJ pull requests (SC-005).
-- [ ] T056 Write `etalii.adp/specs/108-intellij-fbl-current/record.md`:
+- [x] T053 [P] Update `etalii.adp.ide.intellij/fbl/testdata/conformance/README.md` (written by the script) and the library's own notes on supported FBL in `etalii.adp.ide.intellij/docs/` to say FBL 0.28 and the `blocks` family's state.
+- [x] T054 [P] Add a line to the `Unreleased` section of `etalii.adp.ide.intellij/CHANGELOG.md` only if a user sees a change. The library is used by no tool yet, so most likely none is needed; say so in the pull request.
+- [x] T055 Tick spec 104's T029 in `etalii.adp/specs/104-akmeon-website/tasks.md` and fill its row in `etalii.adp/specs/104-akmeon-website/record.md`, naming the IntelliJ pull requests (SC-005).
+- [x] T056 Write `etalii.adp/specs/108-intellij-fbl-current/record.md`:
   - the pull requests;
   - the commits copied;
   - the EtAlii.Lark release;

@@ -20,6 +20,7 @@ What task T056 of [tasks.md](tasks.md) asks to be noted. Every path is from `eta
 | T044 | IntelliJ 54 | The `grammar` family's constructs of FBL 0.15 and 0.16 |
 | T011, T045, T046, T048, T050 | IntelliJ 55 | The definitions' bindings and examples; a newer FBL's properties and families reported and their text kept; the library at FBL 0.28 |
 | T052-T054 | IntelliJ 56 | The corpus copied again at the newest etalii.adp; the notes say FBL 0.28 |
+| T055, T056 | etalii.adp (this record's pull request) | The ticks, spec 104's T029 and this record |
 | FBL 4.3 amendment | etalii.adp 1108 | Key slots read a YAML flow mapping's members, read-only, within FBL 0.28 (Peter's card, 8 December 2026) |
 
 ## 2. The commits copied
