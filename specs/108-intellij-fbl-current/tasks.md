@@ -160,14 +160,14 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 ### EtAlii.Lark for the JVM (Peter's choice, 2026-12-07; vrenken/EtAlii.Lark, Peter reviews and merges)
 
-- [ ] T036 [US1] Add `EtAlii.Lark/java/`, a Java port of EtAlii.Lark beside `rust/`, `typescript/` and `dotnet/`, providing what [contracts/lark-jvm.md](contracts/lark-jvm.md) lists:
+- [x] T036 [US1] Add `EtAlii.Lark/java/`, a Java port of EtAlii.Lark beside `rust/`, `typescript/` and `dotnet/`, providing what [contracts/lark-jvm.md](contracts/lark-jvm.md) lists:
   - build from Lark text in strict LALR(1);
   - refuse a conflict, naming it;
   - parse with byte ranges, rule and terminal names;
   - error positions with resumption at tokens the caller names;
   - comments and ignored tokens with their ranges;
   - Java only, no native code, Apache-2.0.
-- [ ] T037 [US1] Add to `EtAlii.Lark/java/` the test suite the other ports share: the same grammars give the same verdicts and trees. Include `structurizr.lark`, `wardley-map.lark`, `w3c-turtle.lark` and etalii.adp's `atd.flat.lark`.
+- [x] T037 [US1] Add to `EtAlii.Lark/java/` the test suite the other ports share: the same grammars give the same verdicts and trees. Include `structurizr.lark`, `wardley-map.lark`, `w3c-turtle.lark` and etalii.adp's `atd.flat.lark`.
 - [ ] T038 [US1] Add a release workflow for `EtAlii.Lark/java/`. Where it publishes (Maven Central or GitHub Packages) is decided in that repository. Cut its first release.
 
 ### The `grammar` family ([PR 7], after T038)
