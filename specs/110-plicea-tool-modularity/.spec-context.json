@@ -3,7 +3,7 @@
   "specName": "Tools That Are Added and Removed by Their Folder Alone in Plicea",
   "branch": "claude/project-thread-dyedtf",
   "currentStep": "specify",
-  "status": "specified",
+  "status": "approved",
   "history": [
     { "step": "specify", "substep": null, "kind": "start", "by": "extension", "at": "2026-12-08T12:25:00.000Z" },
     { "step": "specify", "substep": null, "kind": "complete", "by": "extension", "at": "2026-12-08T12:45:00.000Z" }

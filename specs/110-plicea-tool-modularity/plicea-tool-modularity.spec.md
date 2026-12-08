@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-08
 
-**Status**: Draft, for Peter's approval. Its implementation starts only once spec 109 (`specs/109-plicea-one-git-one-server`) is finished.
+**Status**: Approved by Peter on 2026-12-08 (13:31 Berlin), on a decision card asking "Approve spec 110 so its plan and tasks can be made?", where he chose "Approve, plan only after 109": the plan and tasks are made once spec 109 (`specs/109-plicea-one-git-one-server`) is finished, from the code as it leaves it.
 
 **Input**: Peter, 2026-12-08, on the analysis "Plicea tool modularity analysis" (https://claude.ai/artifact/GhzTymKConhdEjrV7zDAsA): "In terms of R3: add a field/property somewhere that identifies a tool to be 'system' i.e. system=true. This means they are non-removable. R4 is not ideal, as sometimes the need can be to have a variant of documents under one container. Better would be that there are common defaults for specific containers when they get added, and then the accepted tools are changed using a context menu popup. For now therefore implement R3, R2, R1, R5, R6, R7, R8, R9, R10 (consider moving the tests into the tool folder), R11, but not R4 but rather the above proposed alternative. But also move tool specific data from the src/service/backends/_example into a subfolder of the tool folder, and the rest into /examples/source. Create a specification for the above but wait for spec 109 to finish before starting with it."
 
