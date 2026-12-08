@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-08
 
-**Status**: Draft, waiting for Peter's approval. On a card (2026-12-08, 14:54 Berlin) he chose "Spec first": only this specification is written; the plan and tasks follow his approval.
+**Status**: Approved by Peter on 2026-12-08 (15:34 Berlin, decision card "Approve spec 112 (GitHub Spec Kit viewer) so I plan and build it?", option "Approve, and tick tasks too": as written, plus ticking and unticking a task in `tasks.md` from the designer, as spec-workflow's Mark complete did). On an earlier card (14:54 Berlin) he chose "Spec first". The ticking is FR-034 to FR-037 and User Story 7; FR-005, FR-021, SC-007 and the Assumptions were changed to match.
 
 **Input**: Peter, 2026-12-08: "add a spec kit viewer, just like spec kit workflow, call it "github-spec-kit". Make it follow the spec kit workflow MCP user interface available in VS Code. Just fyi - This is a designer tool, not a diagram, and not a core 'adp' tool, so it should be added to a tool folder under the 'github' folder."
 
@@ -22,6 +22,7 @@ Plicea opens a repository as a solution, and a repository that is specified with
 | C4 | A designer, not a diagram | FR-002 |
 | C5 | Not a core ADP tool: in a tool folder under a set "github" | FR-003, FR-031 to FR-033 |
 | C6 | Everything else a tool of Plicea does: themes, the showcase and a real workspace, examples, its own folder | FR-025 to FR-030 |
+| C7 | Ticking and unticking a task from the designer (added at approval) | FR-034 to FR-037 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -117,6 +118,20 @@ A person opens the showcase for the first time, finds the example's Spec Kit ite
 
 1. **Given** the showcase, **When** a new person opens the example's Spec Kit item, **Then** it opens on its Overview, and the features, their documents and Copy prompt can be found without help.
 
+### User Story 7 - A person ticks a task that is done (Priority: P2)
+
+Peter merged the pull request of three tasks of spec 111. In its Tasks tab he selects the three rows and chooses **Mark done** from their context menu. Their checkboxes are ticked in `tasks.md`, the bars move, and git shows only those three lines changed. He ticked one too many, and Undo takes that back.
+
+**Why this priority**: ticking a task after its pull request is merged is the one change made to Spec Kit's files by hand most often, and spec-workflow's Mark complete did it from the same view.
+
+**Independent Test**: tick and untick one task and several, by the checkbox and the menu, in a real workspace and in the showcase, compare the file with git before and after, and undo.
+
+**Acceptance Scenarios**:
+
+1. **Given** an open task, **When** the person clicks its checkbox or chooses Mark done, **Then** its line in `tasks.md` is ticked, and no other character of the file changes.
+2. **Given** several selected tasks, **When** the person chooses Mark done or Mark open, **Then** every one of them changes, as one step of Undo.
+3. **Given** a Spec Kit in a level the person may not change, **When** they look at a task, **Then** its checkbox cannot be changed, and the menu says why.
+
 ### Edge Cases
 
 - A Spec Kit with no features shows its Overview with zeros and one line that says features appear here once Spec Kit has specified one.
@@ -139,8 +154,8 @@ A person opens the showcase for the first time, finds the example's Spec Kit ite
 - **FR-001**: There **MUST** be a new tool, **GitHub Spec Kit**, called `github-spec-kit`, and a kind of item it opens, shown as **Spec Kit**.
 - **FR-002**: GitHub Spec Kit **MUST** be a designer by ADP's terminology (a form-based layout with nothing connected); its view buttons **MUST** be Text and Designer, with Designer at the right, where it opens.
 - **FR-003**: The tool **MUST** belong to a new set of tools, **GitHub**, for formats of GitHub's ecosystem, beside ADP's own set and the administration portal's; it **MUST NOT** be listed as one of ADP's own kinds, and the set **MUST** be able to take further tools of GitHub's formats later.
-- **FR-004**: A Spec Kit item **MUST** stand for the Spec Kit project of one folder: a folder that holds Spec Kit's `.specify/` folder, with its features under `specs/` beside it. Where the folder of a solution, area or group holds `.specify/`, that level **MUST** show one Spec Kit item, without anybody having entered it.
-- **FR-005**: The designer **MUST** read the files Spec Kit and its users write, as they are, and **MUST NOT** change, add or remove any file. Making a Spec Kit project, a feature or a document stays the work of Spec Kit's own commands.
+- **FR-004**: A Spec Kit item **MUST** stand for the Spec Kit project of one folder: a folder that holds Spec Kit's `.specify/` folder, with its features under `specs/` beside it. Where the folder of a solution, area or group holds `.specify/`, that level **MUST** show one Spec Kit item, without anybody having entered it. *(Under question, 2026-12-08: the plan's research R1 proposes an item kept as a small file that names that folder, added from the Toolbox, in place of an item that shows by itself; Peter is asked on a card. This requirement and FR-006 are rewritten to his answer.)*
+- **FR-005**: The designer **MUST** read the files Spec Kit and its users write, as they are, and **MUST NOT** change, add or remove any file, with the one exception of ticking and unticking tasks (FR-034 to FR-037). Making a Spec Kit project, a feature or a document stays the work of Spec Kit's own commands.
 - **FR-006**: The Toolbox and the New menu **MUST NOT** offer a Spec Kit item, since there is nothing for the designer to make (FR-005).
 
 #### Overview and the list of features (spec-workflow's home view and Spec Explorer)
@@ -165,7 +180,7 @@ A person opens the showcase for the first time, finds the example's Spec Kit ite
 - **FR-018**: Every task **MUST** offer **Copy prompt**, which puts plain text on the clipboard that an agent can act on: the feature's folder, then the task's id and description as written, and the instruction to implement that task of the feature. For several selected tasks it **MUST** name each of them, in the file's order. The designer **MUST** say briefly that it copied.
 - **FR-019**: Tasks **MUST** be selectable as a list is everywhere in Plicea (click, Ctrl- or Cmd-click, Shift-click, Ctrl+A, Escape), and filterable by status, phase and user story and searchable by text, with the counts of what shows of how many.
 - **FR-020**: The navigation's **Tasks** **MUST** show the open tasks of every feature in progress, grouped by feature, with the same rows, filters and Copy prompt, as the Visual Studio Code extension's Task List did.
-- **FR-021**: A task's context menu **MUST** offer Copy prompt, Copy id, and Open in tasks.md, which opens the file as text at that task's line.
+- **FR-021**: A task's context menu **MUST** offer Copy prompt, Copy id, Mark done, Mark open, and Open in tasks.md, which opens the file as text at that task's line.
 
 #### Constitution (spec-workflow's steering view)
 
@@ -191,6 +206,13 @@ A person opens the showcase for the first time, finds the example's Spec Kit ite
 - **FR-032**: Since the tool reads a format of GitHub's and not one of ADP's, no DESL definition, FBL binding or ATD description **MUST** be written for it in etalii.adp by this feature.
 - **FR-033**: The tool **MUST NOT** be added to Akmeon's catalogue or the Notion "Tools" database by this feature, which list ADP's own tools.
 
+#### Ticking tasks (added at approval)
+
+- **FR-034**: Every task row **MUST** have a checkbox that shows its status; a click on it, and **Mark done** and **Mark open** in the context menu of a selection, **MUST** tick or untick the task's line in `tasks.md`.
+- **FR-035**: Ticking or unticking **MUST** change only the character between the brackets of each task acted on (` ` to `x`, `x` or `X` to ` `); every other character of the file **MUST** stay as it was.
+- **FR-036**: Every tick or untick of one gesture **MUST** be one step of Plicea's Undo and Redo, and **MUST** be in the file within a second in a real workspace, as a person's write that git shows.
+- **FR-037**: In a level the person may not change, the checkboxes **MUST** show but not change, and Mark done and Mark open **MUST** be offered disabled with the reason.
+
 ### Key Entities
 
 - **Spec Kit project**: the folder that holds `.specify/` and `specs/`; one Spec Kit item in Plicea.
@@ -211,13 +233,13 @@ A person opens the showcase for the first time, finds the example's Spec Kit ite
 - **SC-004**: A tick written into a `tasks.md` by another program shows in the open designer within five seconds.
 - **SC-005**: A copied prompt, pasted into a plain text field, holds the feature's folder and every selected task's id and description exactly as written.
 - **SC-006**: A person new to Plicea finds the feature furthest along, opens its specification and copies the prompt of its next open task in under two minutes, without help and without meeting an error.
-- **SC-007**: Not one file of a Spec Kit project changes by anything done in the designer.
+- **SC-007**: Nothing done in the designer changes a file of a Spec Kit project, except a tick or untick, which changes exactly the one character of each task acted on.
 - **SC-008**: The checks of Plicea pass, including that no shared part names a tool, that the tool is removable by its folder, and that the stable walk differs only where `allowed.json` says.
 
 ## Assumptions
 
 - "Spec kit workflow" is read as spec-workflow, the Spec Workflow MCP server whose dashboard and Visual Studio Code extension the project used until 2026-10-31. Its views map onto Spec Kit as follows: specifications to features, the Requirements, Design and Tasks documents to Spec Kit's specification, plan and tasks with its further documents, steering documents to the constitution, the archive to the done features, and the task list with Copy prompt to the tasks of `tasks.md`.
-- The tool is a viewer, as "viewer" in the ask says: it changes no file (FR-005). spec-workflow's approval buttons (approve, request changes, reject) and "mark complete" are left out, since Spec Kit keeps no approval files and a feature's approval is a line its owner writes; ticking tasks or recording an approval from the designer can be added later.
+- The tool is a viewer, as "viewer" in the ask says, that changes no file but the ticks of tasks (FR-005, FR-034), which Peter added at approval. spec-workflow's approval buttons (approve, request changes, reject) are left out, since Spec Kit keeps no approval files and a feature's approval is a line its owner writes.
 - The set's folder is `github` and the tool's folder `github-spec-kit`, as Peter named them; the kind's label is "Spec Kit".
 - A Spec Kit item appears by itself where `.specify/` is (FR-004), and is not made from the Toolbox (FR-006), since making a Spec Kit project is Spec Kit's own work.
 - The stage is read from files alone (FR-010) so that it is right for any repository that uses Spec Kit, with or without the Companion extension.
