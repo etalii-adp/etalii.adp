@@ -125,7 +125,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 ### Registration and YAML writing ([PR 4])
 
 - [x] T026 [US1] `registration.blocks`: their order, keyed or not, and whether writes are history steps (0.7, FBL 8.1, 8.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/`.
-- [ ] T027 [US1] Identities with `kind` and `ordinal`, entries moving with their key, an id first stored being written with the next write and not being a history step, and `legacyIdentities` as a JSON array of `{id, kind, key}` (0.12, FBL 5.3, 8.6, 8.7). The legacy object form is not read. File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/`.
+- [x] T027 [US1] Identities with `kind` and `ordinal`, entries moving with their key, an id first stored being written with the next write and not being a history step, and `legacyIdentities` as a JSON array of `{id, kind, key}` (0.12, FBL 5.3, 8.6, 8.7). The legacy object form is not read. File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/`.
 - [x] T028 [P] [US1] `registration.layoutPoint` `corner` / `anchor` (0.20, FBL 8.3), with the anchor taken from the host, and `registration.newline` `crlf` / `lf` (0.21, FBL 8.4) (FR-006). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/RegistrationSettings` usage and its writer.
 - [x] T029 [P] [US1] `body.stream` `first` / `documents`: the root is a sequence of documents, a new document is inserted with its own `---` line, a document is removed with its span, and a marker is evaluated on the first document. It is refused outside `yaml` (0.22, FBL 4.3, 6.2, 12.2, 14.1). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/`, `.../document/BodySettings.java`.
 - [x] T030 [US1] YAML writing from FBL 0.24 to 0.28 (FBL 6.2, 6.3, 6.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/` and `.../plan/`.
@@ -172,8 +172,8 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 ### The `grammar` family ([PR 7], after T038)
 
-- [ ] T039 [US1] Add the EtAlii.Lark release of T038 as a pinned dependency in `etalii.adp.ide.intellij/fbl/build.gradle.kts`, and keep `HostFreeTest` green.
-- [ ] T040 [US1] New package `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/` (0.9, FBL 4.9, 14.1):
+- [x] T039 [US1] Add the EtAlii.Lark release of T038 as a pinned dependency in `etalii.adp.ide.intellij/fbl/build.gradle.kts`, and keep `HostFreeTest` green.
+- [x] T040 [US1] New package `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/` (0.9, FBL 4.9, 14.1):
   - the grammar, inline or a `.lark` file beside the binding, built at load and cached for the binding's life;
   - a conflict refuses the binding;
   - rules select nodes by name;
@@ -181,8 +181,8 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
   - a node's splice is its byte range;
   - unmapped text is kept;
   - `emit` for new entries, and removal with their lines.
-- [ ] T041 [US1] `recover`, including `nested` and `unclosed`, with reports at the line. Comments owned by their statement (0.9, 0.11, FBL 4.9, 7.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/`.
-- [ ] T042 [US1] The Structurizr constructs of 0.11 (FBL 4.9, 5.1, 5.2, 6.2, 6.3, 8.7, 9.3):
+- [x] T041 [US1] `recover`, including `nested` and `unclosed`, with reports at the line. Comments owned by their statement (0.9, 0.11, FBL 4.9, 7.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/`.
+- [x] T042 [US1] The Structurizr constructs of 0.11 (FBL 4.9, 5.1, 5.2, 6.2, 6.3, 8.7, 9.3):
   - `escape`;
   - `create.after` and `pad`;
   - `gather`;
@@ -191,7 +191,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
   - the legacy layout's case-insensitive keys and `fbl.duplicate-key`.
 
   File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/`.
-- [ ] T043 [US1] The Wardley constructs of 0.12 and 0.13, and `holds` (0.18) (FBL 4.9, 5.2, 6.3). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/`.
+- [x] T043 [US1] The Wardley constructs of 0.12 and 0.13, and `holds` (0.18) (FBL 4.9, 5.2, 6.3). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/grammar/`.
   - From 0.12: a block on the next line, segments in any order, and `items` with `separator`.
   - From 0.13: `split`, with sets written as a difference.
   - From 0.18: `holds`.
