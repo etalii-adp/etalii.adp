@@ -4,7 +4,7 @@ This is the form of a prompt queue on disk (FR-005 to FR-009), which Plicea's de
 
 ## 1. The file
 
-A prompt queue is one UTF-8 file whose name ends in `.prompts.md`, with LF line endings and a final newline. It is Markdown (CommonMark with GitHub's task lists), in two parts: the **header** and the **list**.
+A prompt queue is one UTF-8 file whose name ends in `.md` (one file is one queue), with LF line endings and a final newline. It is Markdown (CommonMark with GitHub's task lists), in two parts: the **header** and the **list**.
 
 ~~~~markdown
 <!-- ded: 0.2 designer: etalii/prompt-queue -->
@@ -39,7 +39,7 @@ A prompt queue is one UTF-8 file whose name ends in `.prompts.md`, with LF line 
 
 Everything before the line `## Prompts` is the header.
 
-1. Line 1 **MUST** be the DED envelope `<!-- ded: 0.2 designer: etalii/prompt-queue -->` (DED section 2). A file without it is not a prompt queue, whatever its name.
+1. Line 1 **MUST** be the DED envelope `<!-- ded: 0.2 designer: etalii/prompt-queue -->` (DED section 2). It is the file's marker: a `.md` file that nobody entered is a prompt queue exactly when its first line is this envelope (the binding's `claims.marker`), and a Markdown document otherwise.
 2. The first heading of level 1 is the queue's **title**. A new queue's title is its name.
 3. An HTML comment between the title and the fields is the **legend** for agents and people who read the file elsewhere. A new queue gets the legend above; the designer shows it nowhere and keeps it as it is.
 4. The **fields** are the items of the one list of the header, each `- <Name>: <value>`, where `<Name>` is `Description`, `Target` or `Preamble`, in any case. A value of several lines (only the preamble needs it) continues on lines indented by two spaces. A field that is not given is not written. An item of another name is kept as it is and shown under the fields, read-only, as a note.
