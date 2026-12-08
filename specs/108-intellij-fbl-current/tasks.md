@@ -116,11 +116,11 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 ### Tree families, FBL 0.8 to 0.14 ([PR 3])
 
-- [ ] T021 [US1] `origins` per rule and `byOrigin` per resource. One open body keeps one model per origin, sharing one history. A header naming a missing resource opens the reading empty with `fbl.missing-resource` (0.10, FBL 5.1, 7.4, 8.2, 9.1, 9.2). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/rule/`, `.../registration/`, `.../history/`.
-- [ ] T022 [P] [US1] `refusals`, `secondary` slots, writing through `child` into an add's mapping, and the template placeholder `{key:lower}` (0.10, FBL 5.2, 6.2, 13). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/`, `.../plan/`, `.../routing/`.
-- [ ] T023 [P] [US1] Flow sequences in `yaml`: an empty one is opened into a block sequence, a one-line one takes and gives up items, and a multi-line one refuses an insert (0.10, FBL 4.3, 6.2). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/FlowReader.java` and `YamlFamily.java`.
-- [ ] T024 [US1] Fixture `template` and `expectFiles` in the fixture runner (0.10, FBL 15.3). File: `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/ConformanceFixturesTest.java`.
-- [ ] T025 [US1] An insert of a member under a captured key: `at` ending in `{capture}`, `place` among members, `skeleton`, and `refusals.key` / `refusals.duplicate` (0.14, FBL 6.2), in `yaml` and `json`. Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/plan/`, `.../family/yaml/`, `.../family/json/`.
+- [x] T021 [US1] `origins` per rule and `byOrigin` per resource. One open body keeps one model per origin, sharing one history. A header naming a missing resource opens the reading empty with `fbl.missing-resource` (0.10, FBL 5.1, 7.4, 8.2, 9.1, 9.2). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/rule/`, `.../registration/`, `.../history/`.
+- [x] T022 [P] [US1] `refusals`, `secondary` slots, writing through `child` into an add's mapping, and the template placeholder `{key:lower}` (0.10, FBL 5.2, 6.2, 13). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/`, `.../plan/`, `.../routing/`.
+- [x] T023 [P] [US1] Flow sequences in `yaml`: an empty one is opened into a block sequence, a one-line one takes and gives up items, and a multi-line one refuses an insert (0.10, FBL 4.3, 6.2). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/FlowReader.java` and `YamlFamily.java`.
+- [x] T024 [US1] Fixture `template` and `expectFiles` in the fixture runner (0.10, FBL 15.3). File: `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/ConformanceFixturesTest.java`.
+- [x] T025 [US1] An insert of a member under a captured key: `at` ending in `{capture}`, `place` among members, `skeleton`, and `refusals.key` / `refusals.duplicate` (0.14, FBL 6.2), in `yaml` and `json`. Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/plan/`, `.../family/yaml/`, `.../family/json/`.
 
 ### Registration and YAML writing ([PR 4])
 
