@@ -84,8 +84,8 @@
 
 ### The examples as repositories [PR 5]
 
-- [ ] T022 [US2] Write `etalii.adp.ide.plicea/examples/history.yaml` and its JSON Schema beside it, as [data-model.md](data-model.md) has it ("the commits of a repository, applied in order, MUST end with every file of the example as it is under `examples/` apart from `changed`; a path in `brings` MUST exist"), taking the people, messages, branches, the tag and ahead and behind from `src/service/backends/_example/git.yaml`.
-- [ ] T023 [US2] Create `etalii.adp.ide.plicea/src/service/examples-archive.ts` (make the file system of [contracts/backends.md](contracts/backends.md) from `examples/` and `history.yaml` with the browser's git on a file system in memory; write and read the archive) and have `build.mjs` write `dist/examples.bin` unless `PLICEA_PUBLISH=1`; `test/unit/examples-archive.test.ts` shows that two runs give the same bytes and the same commit ids and that each rule of the history holds.
+- [X] T022 [US2] Write `etalii.adp.ide.plicea/examples/history.yaml` and its JSON Schema beside it, as [data-model.md](data-model.md) has it ("the commits of a repository, applied in order, MUST end with every file of the example as it is under `examples/` apart from `changed`; a path in `brings` MUST exist"), taking the people, messages, branches, the tag and ahead and behind from `src/service/backends/_example/git.yaml`.
+- [X] T023 [US2] Create `etalii.adp.ide.plicea/src/service/examples-archive.ts` (make the file system of [contracts/backends.md](contracts/backends.md) from `examples/` and `history.yaml` with the browser's git on a file system in memory; write and read the archive) and have `build.mjs` write `dist/examples.bin` unless `PLICEA_PUBLISH=1`; `test/unit/examples-archive.test.ts` shows that two runs give the same bytes and the same commit ids and that each rule of the history holds.
 - [X] T024 [US2] Create `etalii.adp.ide.plicea/src/git/browser/local-remote.ts` (per T021) and use it in `remotes.ts` for an address that is a folder of the worker's file system, and for no other.
 
 ### The worker starts on the examples [PR 6]

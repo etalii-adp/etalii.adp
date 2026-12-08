@@ -8,6 +8,7 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etal
 | --- | --- | --- |
 | 1 | Plicea 82 | The git port (`src/git/port.ts`): one question for each row of the program's table, each with a typed answer. `src/git/program/answers.ts` runs a row and reads what git wrote, the one place where that is read; every module of `src/git/program/` asks the port. `test/unit/git-answers.test.ts` asks both gits the same of one repository (T003 to T007) |
 | 1 | Plicea 84 | The browser's git answers every question as what the port names for it. `src/git/browser/runner.ts` is removed, and the questions are answered in `reads.ts`, `changes.ts`, `branches.ts`, `merges.ts`, `remotes.ts` and `shelf.ts`, over `repository.ts`, `work.ts`, `index-file.ts` and `file-system.ts`. The three rules of `checks.mjs`, and the pages of the documentation (T008 to T017, T019). For part 2: the worker's file system in memory (`src/client/clone-worker/memory-fs.ts`, T020) and a fetch from and a push to a repository in the same file system (`src/git/browser/local-remote.ts`, T021 and T024) |
+| 2 | Plicea 86 | The examples as a git repository in one file: `examples/history.yaml` with its schema, `src/git/browser/made.ts` (a repository made from given commits), `src/service/examples-history.ts` (the history held to its rules), `src/service/examples-archive.ts` (a file system as one file and back), and `dist/examples.bin` written by the build (T022, T023) |
 
 ## 2. Measures
 
