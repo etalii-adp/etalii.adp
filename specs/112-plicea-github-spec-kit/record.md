@@ -6,7 +6,7 @@
 - Views: Overview, Features, a feature's documents as tabs (rendered Markdown with a table of contents, or highlighted source), Tasks by phase with selection, Copy prompt, Copy ids, Mark done, Mark open and Open in tasks.md, the Tasks view over every feature, and Constitution.
 - Ticking (User Story 7): one save of `tasks.md` per gesture through the new `HostStores.file` and `HostStores.saveFile`, changing one character; `tests/spec-kit-real.test.ts` holds that on a clone.
 - Example: Atlas Platform holds "Feature specs" with a constitution and four features at four stages.
-- etalii.adp.ide.plicea.site PR 17: the section on the tools page (T021).
+- etalii.adp.ide.plicea.site PR 17 (merged 2026-12-08): the section on the tools page (T021).
 
 ## 2. Differences from the plan
 

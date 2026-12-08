@@ -57,8 +57,8 @@
 
 ## Phase 10: plicea.net
 
-- [ ] T021 `etalii.adp.ide.plicea.site/docs/tools/index.html`: a section for GitHub Spec Kit, what it shows and why it is useful, as a person using it reads it [FR-030]
+- [x] T021 `etalii.adp.ide.plicea.site/docs/tools/index.html`: a section for GitHub Spec Kit, what it shows and why it is useful, as a person using it reads it [FR-030]
 
 ## Phase 11: Ticks
 
-- [ ] T022 Tick the tasks whose pull requests merged, and write `record.md` with what was built and any difference [—]
+- [x] T022 Tick the tasks whose pull requests merged, and write `record.md` with what was built and any difference [—]
