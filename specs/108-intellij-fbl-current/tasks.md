@@ -124,11 +124,11 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 ### Registration and YAML writing ([PR 4])
 
-- [ ] T026 [US1] `registration.blocks`: their order, keyed or not, and whether writes are history steps (0.7, FBL 8.1, 8.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/`.
+- [x] T026 [US1] `registration.blocks`: their order, keyed or not, and whether writes are history steps (0.7, FBL 8.1, 8.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/`.
 - [ ] T027 [US1] Identities with `kind` and `ordinal`, entries moving with their key, an id first stored being written with the next write and not being a history step, and `legacyIdentities` as a JSON array of `{id, kind, key}` (0.12, FBL 5.3, 8.6, 8.7). The legacy object form is not read. File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/`.
-- [ ] T028 [P] [US1] `registration.layoutPoint` `corner` / `anchor` (0.20, FBL 8.3), with the anchor taken from the host, and `registration.newline` `crlf` / `lf` (0.21, FBL 8.4) (FR-006). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/RegistrationSettings` usage and its writer.
-- [ ] T029 [P] [US1] `body.stream` `first` / `documents`: the root is a sequence of documents, a new document is inserted with its own `---` line, a document is removed with its span, and a marker is evaluated on the first document. It is refused outside `yaml` (0.22, FBL 4.3, 6.2, 12.2, 14.1). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/`, `.../document/BodySettings.java`.
-- [ ] T030 [US1] YAML writing from FBL 0.24 to 0.28 (FBL 6.2, 6.3, 6.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/` and `.../plan/`.
+- [x] T028 [P] [US1] `registration.layoutPoint` `corner` / `anchor` (0.20, FBL 8.3), with the anchor taken from the host, and `registration.newline` `crlf` / `lf` (0.21, FBL 8.4) (FR-006). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/registration/RegistrationSettings` usage and its writer.
+- [x] T029 [P] [US1] `body.stream` `first` / `documents`: the root is a sequence of documents, a new document is inserted with its own `---` line, a document is removed with its span, and a marker is evaluated on the first document. It is refused outside `yaml` (0.22, FBL 4.3, 6.2, 12.2, 14.1). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/`, `.../document/BodySettings.java`.
+- [x] T030 [US1] YAML writing from FBL 0.24 to 0.28 (FBL 6.2, 6.3, 6.4). File: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/yaml/` and `.../plan/`.
   - `insert.newKeys` `in-order` / `after-first` (0.24).
   - `text.keepStyle` (0.25).
   - The one-line `literal` written `|-` (0.27).
