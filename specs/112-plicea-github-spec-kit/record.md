@@ -7,6 +7,7 @@
 - Ticking (User Story 7): one save of `tasks.md` per gesture through the new `HostStores.file` and `HostStores.saveFile`, changing one character; `tests/spec-kit-real.test.ts` holds that on a clone.
 - Example: Atlas Platform holds "Feature specs" with a constitution and four features at four stages.
 - etalii.adp.ide.plicea.site PR 17 (merged 2026-12-08): the section on the tools page (T021).
+- etalii.adp.ide.plicea PR 99 (merged 2026-12-08): "Add as Spec Kit" in the Explorer's menu of a plain `.speckit.yaml` file, through a kind that `adopts` files and `AddItemRequest.file` (T023, FR-038). The same pull request makes the lines of the tabs, toolbars and task rows run from edge to edge and draws the bar of the views in the overlay, so it is not tweened in (Peter's ask).
 
 ## 2. Differences from the plan
 
@@ -21,4 +22,4 @@
 
 - FR-008 "changed last": the latest features are ordered by number, since the page has no dates of files.
 - "Open in tasks.md" shows the file's text inside the designer at that line, not in the code editor.
-- FR-004 is under question on Peter's card (an item added from the Toolbox, as built, or one that shows by itself where `.specify/` is).
+- FR-004: Peter chose the Toolbox together with "Add as Spec Kit" on a `.speckit.yaml` file (FR-038). In a level that takes Spec Kit items such a file is an item already, so the entry shows only in levels that do not take them.
