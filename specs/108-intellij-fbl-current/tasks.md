@@ -138,7 +138,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 ### Folder subjects and the `bullets` family ([PR 5])
 
 - [x] T031 [P] [US1] Folder subjects: file rules, `ignore`, no following of links, and `listing: true` handing a plugin the folder's listing (0.26, FBL 10). Files: `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/routing/` and `.../plugin/`.
-- [ ] T032 [US1] New package `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/bullets/`: the `bullets` family (0.7, FBL 4.8).
+- [x] T032 [US1] New package `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/family/bullets/`: the `bullets` family (0.7, FBL 4.8).
   - `sections` and `within`, and the `{continuation: true}` slot.
   - Word slots of `many` attributes (FBL 4.6).
   - Re-indenting moves (FBL 5.5, 6.3).
@@ -149,7 +149,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 ### Links between documents ([PR 6])
 
-- [ ] T034 [US1] New package `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/links/` (0.23, FBL 17, FR-007):
+- [x] T034 [US1] New package `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/links/` (0.23, FBL 17, FR-007):
   - the link text form `$<document-id>@<document-name>#<element-id>.<name-prop>=<name>`;
   - `document.id` of a binding;
   - resolution within a workspace that the host supplies;
