@@ -23,7 +23,7 @@
 
 ## Phase 3: Foundational (Plicea; blocks every story)
 
-- [ ] T008 Test first that the longest ending decides, with no shared change: `pq/tests/queue-kind.test.ts` (new) reads a level with an unentered `a.prompts.md`, `b.prompt.md` and `c.md`, and finds a Prompt queue, a Prompt and a Markdown document [FR-001, FR-004]
+- [x] T008 Test first that the longest ending decides, with no shared change: `pq/tests/queue-kind.test.ts` (new) reads a level with an unentered `a.prompts.md`, `b.prompt.md` and `c.md`, and finds a Prompt queue, a Prompt and a Markdown document [FR-001, FR-004]
 - [x] T009 [P] Test first, then the reader and writer of the contract in `pq/client/tools-queue.ts`: text to header (title, fields, legend, notes), `listAt`, rows of entries and notes with their `lines` [from, to), as [data-model.md](data-model.md) has them; an entry or a field back to lines (type escaped `*`, `\`, `_`, line breaks of a type turned into spaces; each prompt line indented by two spaces, an empty line empty); splices that add, change, move and delete entries and change fields, each touching only its lines, and `## Prompts` added with the first entry where missing (contract section 4). `pq/tests/queue-file.test.ts` (new): every case of the contract's sections 2 to 4, the example of T002, CRLF and a missing final newline, and a corpus of 200 random changes after each of which every other line is as it was [FR-005 to FR-009, SC-003]
 - [x] T010 [P] Test first, then Copy's text in `pq/client/tools-queue.ts`: one entry gives its prompt as it is; several give the preamble, then `## <n>. <type>` (or `## <n>.`), a blank line and the prompt, entries apart by a blank line, empty prompts left out and unnumbered, one final newline (contract section 5). `pq/tests/queue-copy.test.ts` (new): the contract's example, 1, 2 and 10 entries, prompts holding lists, headings and code blocks, no character of the file's markup in the text [FR-023, SC-001]
 - [x] T011 `pq/disk/tools-starter.ts`: the envelope, `# <name>` escaped as the Markdown document's starter escapes it, the legend comment of the contract, a blank line and `## Prompts`; `pq/tests/queue-file.test.ts` reads it as an empty queue [FR-006, US1 scenario 1]
@@ -38,7 +38,7 @@
 - [x] T013 [US1] `pq/client/tools-rows.tsx` and `pq/client/tools-view.css`: the header block (title and the fields Description, Target, Preamble, each changed in place; other fields as read-only notes), the header row "Status · Type · Prompt", one row per entry with the status button, a one-line type input and a prompt textarea that grows with its text in a font that keeps line breaks and indentation, a line between every two rows, a note row in its place, an "Add entry" button under the last row; a row is a component that draws again only when its lines or its selection change; a typing run is written when it ends (leaving the field or a second's pause) as one step of Undo; light and dark themes from Plicea's tokens (research R5) [FR-006, FR-010, FR-011, FR-013 to FR-016, FR-028, SC-004]
 - [x] T014 [US1] Adding and moving in `pq/client/tools-rows.tsx`: Add entry at the end (button and Ctrl+Enter), new entries Prepared with the type of the row beside them and the caret in the prompt; moving selected entries by dragging a row's handle and by Alt+Up and Alt+Down [FR-015, FR-017]
 - [x] T015 [P] [US1] `plicea/examples/atlas-platform/ai/prompts/next-for-the-agent.prompts.md` (the queue of T002, with Atlas Platform's prompts) and its entry among the `children` of that folder's `.adp`; `npm run generate`; the stable walk's new item as lines of `plicea/test/golden/allowed.json` [FR-029]
-- [ ] T016 [US1] `pq/tests/real-queue.test.ts` (new), as `knowledge-designer/tests/real-table.test.ts` is written: in a real workspace a new queue is one `.prompts.md` file, an added and a changed entry are in the file within a second, and `git diff` names only their lines [FR-004, FR-009, FR-027, SC-003]
+- [x] T016 [US1] `pq/tests/real-queue.test.ts` (new), as `knowledge-designer/tests/real-table.test.ts` is written: in a real workspace a new queue is one `.prompts.md` file, an added and a changed entry are in the file within a second, and `git diff` names only their lines [FR-004, FR-009, FR-027, SC-003]
 
 ## Phase 5: User Story 2 - A person sends several prompts to an AI in one gesture (P1)
 
@@ -60,8 +60,8 @@
 
 **Independent test**: quickstart step 6; the example in a Markdown viewer; a queue written by a text editor opened in Plicea.
 
-- [ ] T024 [US3] The Text view through `shows` and the code editor; `pq/tests/real-queue.test.ts`: a queue's file changed by another program shows anew with the selection kept where its entries remain, and an unentered `.prompts.md` dropped into a level shows as a queue [FR-004, FR-009, US3 scenarios 2 to 4]
-- [ ] T025 [P] [US3] `pq/tests/queue-large.test.ts` (new): a queue of 1,000 entries read and written within the budget of SC-004 on the Build workflow's computers, and `plicea/test/e2e/prompt-queue.mjs` opening it and typing a key in under 100 ms [SC-004]
+- [x] T024 [US3] The Text view through `shows` and the code editor; `pq/tests/real-queue.test.ts`: a queue's file changed by another program shows anew with the selection kept where its entries remain, and an unentered `.prompts.md` dropped into a level shows as a queue [FR-004, FR-009, US3 scenarios 2 to 4]
+- [x] T025 [P] [US3] `pq/tests/queue-large.test.ts` (new): a queue of 1,000 entries read and written within the budget of SC-004 on the Build workflow's computers, and `plicea/test/e2e/prompt-queue.mjs` opening it and typing a key in under 100 ms [SC-004]
 
 ## Phase 7: User Story 4 - A person who has never used Plicea starts a queue (P2)
 
@@ -69,18 +69,18 @@
 
 **Independent test**: quickstart step 8.
 
-- [ ] T026 [US4] The empty queue's one-line hint ("Press Add entry or Ctrl+Enter to add your first prompt") in `pq/client/tools-rows.tsx`; the new-user walk in `plicea/test/e2e/prompt-queue.mjs`: from the showcase's start, find the example, add an entry, Copy + Set state to Processing, find it marked, with every hesitation written down in the record [US4, SC-005]
+- [x] T026 [US4] The empty queue's one-line hint ("Press Add entry or Ctrl+Enter to add your first prompt") in `pq/client/tools-rows.tsx`; the new-user walk in `plicea/test/e2e/prompt-queue.mjs`: from the showcase's start, find the example, add an entry, Copy + Set state to Processing, find it marked, with every hesitation written down in the record [US4, SC-005]
 - [x] T027 [US4] `plicea/kinds.md` (a row: "Prompt queue", `adp/ai-prompt-queue@0.0.1`, "One file, `*.prompts.md`", Designer) and the area row's list of kinds; run `npm run check` and the tests above. Open the Plicea pull request [FR-028, FR-033, SC-007]
 
 ## Phase 8: The catalogue
 
 - [x] T028 Notion "Tools" database, through the agent's own Notion connection (no token): a row "Prompt queue", Kind Designer, the description of the spec's "Why it is useful", the Plicea column set to its state once the Plicea pull request has merged, every other host column "Not available" [FR-031, FR-034]
-- [ ] T029 `etalii.adp.ide.akmeon`: run "Refresh the tool catalogue" as `procedures/refresh-catalogue.md` says, after T028; nothing under `sources/` written by hand; its pull request merges by itself once `Build` and `refresh-checks` pass; akmeon.net lists the Prompt queue under Plicea with the description [FR-032]
+- [x] T029 `etalii.adp.ide.akmeon`: run "Refresh the tool catalogue" as `procedures/refresh-catalogue.md` says, after T028; nothing under `sources/` written by hand; its pull request merges by itself once `Build` and `refresh-checks` pass; akmeon.net lists the Prompt queue under Plicea with the description [FR-032]
 
 ## Phase 9: Polish
 
-- [ ] T030 `specs/111-plicea-prompt-queue/record.md` (new): what each requirement is shown by, what was run where, the new-user walk's notes, and any difference raised; quickstart run end to end
-- [ ] T031 Tick T001 to T030 in this file once their pull requests have merged, in one etalii.adp pull request
+- [x] T030 `specs/111-plicea-prompt-queue/record.md` (new): what each requirement is shown by, what was run where, the new-user walk's notes, and any difference raised; quickstart run end to end
+- [x] T031 Tick T001 to T030 in this file once their pull requests have merged, in one etalii.adp pull request
 
 ## Dependencies
 
