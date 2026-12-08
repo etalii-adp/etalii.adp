@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-07
 
-**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written")
+**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written"). Amendment 2 (workspaces in the showcase, C7, FR-039 to FR-047, SC-009): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 2 (workspaces: Examples, Default, add, rename, delete)?", option "Approve as written").
 
 **Input**: Peter, 2026-12-07 (thread "Review the hosted experiment's architecture again", after the bundle-size analysis of finding N8): "Could the showcase content also be put behind the storage layer, just like how it would happen on a real host? And then lazy-loaded when needed?", then: "Could we also do it differently?: Implement a web client based git interoperability and then make that read only access the example in the github repo? Whats needed for that?". The answer compared real git in the browser, which needs a relay that lets a web page talk to GitHub's git service and is offered as a small Cloudflare Worker like the Notion add-ons' service, with reading plain files. Peter first chose plain files, then: "Stop. I've reconsidered.", and: "I want to do it with a real web based git implementation using the cloudflare approach. Read only on the repo for the web portal showcase, but with localdb commits."
 
@@ -37,6 +37,8 @@ What Peter asks, and where it is required:
 | C3 | A real, web-based git implementation, on the example in the GitHub repository | FR-009 to FR-013 |
 | C4 | Through a Cloudflare relay ("the Cloudflare approach") | FR-014 to FR-018 |
 | C5 | Read-only on the repository; commits kept in the browser's local database | FR-019 to FR-024 |
+| C6 | (Amendment 1) A person creates an account and signs in to the showcase; everything is kept in the browser, and the examples come from GitHub, read-only | FR-023, FR-032 to FR-038 |
+| C7 | (Amendment 2) A person sees and manages workspaces in the projects page, not on the sign-in page: an "Examples" workspace with the examples from GitHub, a "Default" workspace for their own work, and workspaces they add, rename and delete, a delete confirmed by typing its name and warning of what is lost for good | FR-039 to FR-047 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -189,7 +191,7 @@ The relay passes on requests to read Plicea's repository and nothing else: no ot
 - **FR-020**: Local changes, commits and branches MUST be kept in the browser's own database, per site, and MUST survive a reload and a later visit in the same browser.
 - **FR-021**: A visitor MUST be able to start over, after confirming, which drops the local clone with its local changes and commits and shows the published version again.
 - **FR-022**: When a new version is published, a visitor's local commits MUST be kept; where they cannot be placed on the new version without a conflict, the showcase MUST keep the visitor's work as it was, say so, and offer to start over.
-- **FR-023**: No sign-in, token or credential MUST be asked of a visitor or used to read the repository.
+- **FR-023** (amended by Amendment 1): Reading the repository MUST need no sign-in, token or credential, and none MUST be used for it.
 - **FR-024**: Two tabs of the showcase in one browser MUST see one clone, and a change, commit or branch in one MUST show in the other.
 
 **When the relay or GitHub cannot be reached**
@@ -211,6 +213,73 @@ The relay passes on requests to read Plicea's repository and nothing else: no ot
 - **Published version**: the commit of Plicea's repository that a publication of the website was built from; the pages and the clone they show are of this one version.
 - **Browser clone**: the git repository the showcase keeps in a visitor's browser: the published version as fetched, and the visitor's own changes, commits and branches on top of it.
 - **Relay**: the Cloudflare Worker that passes a page's read requests for Plicea's repository to GitHub's git service and the answers back, and refuses everything else.
+
+## Amendment 1: accounts in the showcase
+
+**Input**: Peter, 2026-12-07 13:33 Berlin, after using plicea.net: "I would have expected the showcase on plicea.net to still have a register + login, i.e. so that the user can create a new account and login there, but with all data stored in localdb + access to the github examples (localdb persisted, github read only)."
+
+Until this amendment the showcase signed a visitor in by itself, to one account nobody could sign in to by hand. With it, the showcase's sign-in page works as the program's user portal does: a person creates an account and signs in with it, and everything of every account is kept in the browser.
+
+### User Story 7 - A person creates an account in the showcase and signs in (Priority: P1)
+
+A person opens plicea.net, presses Sign In, creates an account with a name, an email address and a password, and is signed in. Atlas Platform, read from GitHub as before, is in their projects list, and the New Project wizard offers the examples. They sign out, and sign in again with the same email address and password; their projects and settings are as they left them. A second person in the same browser creates an account of their own and has projects and settings of their own.
+
+**Acceptance Scenarios**:
+
+1. **Given** a browser that never visited, **When** a person opens the sign-in page, **Then** they can create an account (name, email address, password, the password twice) without a start code, and are signed in once it is made.
+2. **Given** an account, **When** the person signs out and signs in with its email address and password, **Then** their projects, windows and settings are as they left them; with a wrong password they are refused in words and nothing of the account shows.
+3. **Given** two accounts in one browser, **When** one makes a project, **Then** it is in that account's list and not in the other's; Atlas, read from GitHub, is in both lists.
+4. **Given** a signed-in person, **When** they reload the page or come back another day in the same browser, **Then** they are still signed in where they asked to be kept signed in, and asked to sign in where they did not.
+
+### Requirements
+
+- **FR-032**: The showcase's sign-in page MUST offer to create an account and to sign in with an email address and a password, as the user portal of the program does, without a start code or anything from an administrator.
+- **FR-033**: Every account, its password (kept as the program keeps one, never as typed), its settings and everything it makes MUST be kept in the browser's own database only, and survive reloads and later visits; nothing of an account MUST be sent to GitHub, the relay or any other server.
+- **FR-034**: Every account MUST see the published examples from the browser clone: Atlas Platform in its projects list, and the examples in the New Project wizard; the repository stays read-only (FR-019).
+- **FR-035**: The browser clone is one for the browser, as one folder is for the people of one computer: a commit or a branch made by one account in Atlas shows for every account of that browser, with the author that account's settings name (FR-012). Projects an account makes, its windows, changelists and settings are its own.
+- **FR-036**: A person MUST be able to sign out, after which the pages of the showcase that need an account lead to the sign-in page.
+- **FR-037**: As no mail can be sent from the browser, a forgotten password MUST NOT be offered as a reset by mail; the sign-in page MUST say that accounts are kept in this browser only, and File › Start Over keeps doing what FR-021 says, removing every account of the browser with the clone.
+- **FR-038**: A browser that holds the work of the former visitor's account MUST keep it: the clone with its commits stays as it is, and the projects that account made are given to the first account created in that browser.
+
+The administration portal of the showcase is unchanged by this amendment: it opens on the example data folder, signed in (Peter, 2026-12-06).
+
+### Measurable Outcome
+
+- **SC-008**: In the walk of the showcase against the local stand-in, two accounts are created in one browser, each signs out and in again, each sees Atlas from the clone, and a project one makes is in its list only; no request of the walk goes anywhere but the pages and the relay.
+
+## Amendment 2: workspaces in the showcase
+
+**Input**: Peter, 2026-12-07 13:55 Berlin: "Make it possible for users to see and manage their workspaces. Do not ask them to input them in the login dialog, but in the projects panel have a grouping of projects and assets per workspace. Then introduce the following: an "Examples" workspace. It contains all example projects and assets, with the github access we already envision. A "Default" workspace. In this the user can create new projects and assets just like before. A way that users can add/remove/rename workspaces. But deletion with a very strong confirmation (input of workspace name), and a 'permadeath' message for everything that is not backed by a remote git repository."
+
+The program with a data folder already groups a person's projects by workspace on the projects page (spec 101); the showcase, like the program without a data folder, has had none. This amendment gives every account of the showcase workspaces of its own.
+
+### User Story 8 - A person works in workspaces of their own (Priority: P1)
+
+A person signs in to the showcase. The projects page shows their projects and assets grouped by workspace: "Examples", with Atlas Platform, its linked components and the other example projects, read from GitHub as before; and "Default", where the New Project wizard and Clone Repository put what they make unless another workspace is chosen. They add a workspace "Research", rename it, make a project in it, and delete it again: the page asks them to type "Research" before it deletes, and names the projects whose work is lost for good because it was never pushed to a remote.
+
+**Acceptance Scenarios**:
+
+1. **Given** a new account, **When** its projects page opens, **Then** it shows the workspaces "Examples" and "Default", each with its projects and assets, Examples with every example of the published version and Default empty.
+2. **Given** the sign-in page of the showcase, **When** it is shown, **Then** it has no Workspace field.
+3. **Given** a signed-in person, **When** they add a workspace, rename it, or make a project in it, **Then** the projects page shows it at once and after a reload, and no other account sees it.
+4. **Given** a workspace with a project that has commits not on a remote, or no remote at all, **When** the person chooses to delete the workspace, **Then** the page names each such project with a warning that its work is lost for good, and deletes only once the workspace's exact name is typed.
+5. **Given** the Examples workspace, **When** the person opens its menu, **Then** it cannot be renamed or deleted; Start Over (FR-021) is how its examples are taken afresh.
+
+### Requirements
+
+- **FR-039**: The showcase's sign-in page MUST NOT ask for a workspace.
+- **FR-040**: The projects page of the showcase MUST group an account's projects and assets by workspace, as the program's projects page does with a data folder.
+- **FR-041**: Every account MUST have a workspace "Examples" holding every example project and asset of the published version from the browser clone (FR-034): Atlas Platform with its linked components, the other projects of the example, and Smart Charging Strategy. Their work stays as FR-019 to FR-024 say: commits kept in the browser, nothing sent to the repository.
+- **FR-042**: Every account MUST have a workspace "Default", in which the New Project wizard and Clone Repository make what they make unless the person chooses another workspace.
+- **FR-043**: A person MUST be able to add a workspace and rename any of their workspaces but Examples; a name MUST be unique among the account's workspaces, and refused in words otherwise.
+- **FR-044**: A person MUST be able to delete any of their workspaces but Examples, and Default only while another of their own remains. The confirmation MUST require typing the workspace's exact name, and MUST name every project of it whose work is not on a remote (no remote, or commits or changes not pushed), saying that its work is lost for good; projects whose work is all on a remote are named as safe to clone again.
+- **FR-045**: Workspaces, their names and what is in them MUST be kept per account in the browser (FR-033); one account's workspaces are never shown to another.
+- **FR-046**: The examples of the Examples workspace are one browser clone shared by the accounts (FR-035): a commit made in one account's Examples shows in every account's Examples.
+- **FR-047**: A browser with an account made before this amendment MUST keep its projects: they are placed in that account's Default workspace.
+
+### Measurable Outcome
+
+- **SC-009**: In the walk of the showcase against the local stand-in, a new account sees Examples and Default, adds, renames and deletes a workspace with a project in it, the deletion is refused until the name is typed and names the project as lost for good, and a second account sees none of it.
 
 ## Success Criteria *(mandatory)*
 
