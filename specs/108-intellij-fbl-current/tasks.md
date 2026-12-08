@@ -30,20 +30,21 @@
 
 **Purpose**: One corpus copy at one commit, the definitions copy, and the script that makes both.
 
-- [ ] T001 Write `etalii.adp.ide.intellij/scripts/sync-fbl-corpus.sh` as [contracts/corpus-copy.md](contracts/corpus-copy.md) says.
+- [x] T001 Write `etalii.adp.ide.intellij/scripts/sync-fbl-corpus.sh` as [contracts/corpus-copy.md](contracts/corpus-copy.md) says.
   - Options: `--adp`, `--adp-ref`, `--standalone`, `--standalone-ref`, `--check`.
   - Copy from git objects with `core.autocrlf=false`, and empty both target folders first.
   - Write `SHA256SUMS` and `README.md` (source, commit(s), licence, how to copy again).
   - The definitions list is read from `definitions/**/*.dis` and `*.des` at `--adp-ref`. A `raw.githubusercontent.com/etalii-adp/etalii.adp.ide.standalone/develop/<path>` address is copied from `<path>` at `--standalone-ref`. A bare file name is looked up beside the definition, then in the standalone module of that name.
   - `--check` reads no other repository.
-- [ ] T002 [P] Write `etalii.adp.ide.intellij/scripts/sync-fbl-corpus.ps1`, behaving exactly as T001 (parameters `-Adp`, `-AdpRef`, `-Standalone`, `-StandaloneRef`, `-Check`), for Windows PowerShell 5 and PowerShell 7.
-- [ ] T003 Run T001 at etalii.adp `develop` and etalii.adp.ide.standalone `develop`. This fills:
+- [x] T002 [P] Write `etalii.adp.ide.intellij/scripts/sync-fbl-corpus.ps1`, behaving exactly as T001 (parameters `-Adp`, `-AdpRef`, `-Standalone`, `-StandaloneRef`, `-Check`), for Windows PowerShell 5 and PowerShell 7.
+  - Shipped in etalii.adp.ide.intellij PR 43 untested: the cloud session had no PowerShell. Its first run on Fractal is part of quickstart step 1.
+- [x] T003 Run T001 at etalii.adp `develop` and etalii.adp.ide.standalone `develop`. This fills:
   - `etalii.adp.ide.intellij/fbl/testdata/conformance/`: bindings, `*.lark`, `fixtures/`, `refused/`, `registrations/`, `links-example/`, `fbl.schema.json`;
   - `etalii.adp.ide.intellij/fbl/testdata/definitions/`: `etalii.adp/definitions/...` and `etalii.adp.ide.standalone/src/...`, paths kept.
 
   Delete `etalii.adp.ide.intellij/fbl/testdata/conformance-0.8/`. Confirm `.gitattributes` still keeps `fbl/testdata/**` from line-ending conversion.
-- [ ] T004 Extend `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/CorpusUnchangedTest.java` to check both `conformance/SHA256SUMS` and `definitions/SHA256SUMS`. It fails on a file that is changed, missing, or not listed.
-- [ ] T005 Add a step to the `build` job of `etalii.adp.ide.intellij/.github/workflows/build.yml` that runs `scripts/sync-fbl-corpus.sh --check`.
+- [x] T004 Extend `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/CorpusUnchangedTest.java` to check both `conformance/SHA256SUMS` and `definitions/SHA256SUMS`. It fails on a file that is changed, missing, or not listed.
+- [x] T005 Add a step to the `build` job of `etalii.adp.ide.intellij/.github/workflows/build.yml` that runs `scripts/sync-fbl-corpus.sh --check`.
 
 **Checkpoint**: The copies are in place and recorded at one commit each (FR-009, FR-012). Tests that read them may now fail; Phase 2 holds them.
 
@@ -53,39 +54,43 @@
 
 **Purpose**: The ratchet, and a loader that loads every corpus binding, so that every later pull request is green and only turns warnings into readings.
 
-- [ ] T006 Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/CorpusTests.java`. It enumerates the corpus tests with the ids of [data-model.md](data-model.md):
+- [x] T006 Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/CorpusTests.java`. It enumerates the corpus tests with the ids of [data-model.md](data-model.md):
   - `binding:<file>`, `fixture:<folder>`, `refused:<file>` and `registration:<file>` from `testdata/conformance/`;
   - `definition:<binding path>#<fragment>` from `testdata/definitions/`.
 
   The ids are stable across copies, and each test is runnable on its own.
-- [ ] T007 Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/PendingRatchetTest.java`, as [contracts/pending-ratchet.md](contracts/pending-ratchet.md) says:
+  - As built (etalii.adp.ide.intellij PR 43): no separate `CorpusTests` class. The existing parameterized tests (`LoadingTest`, `ConformanceFixturesTest`, the reading and writing tests) are the corpus tests, and a JUnit extension, `support/PendingTests.java`, judges them. A test id is `<TestClass>#<method>(<arguments>)`, as JUnit names the invocation, in place of the `binding:`/`fixture:` ids of data-model.md.
+- [x] T007 Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/PendingRatchetTest.java`, as [contracts/pending-ratchet.md](contracts/pending-ratchet.md) says:
   - a passing test that is listed fails with "<id> passes now; remove its line from pending.json";
   - a failing test that is not listed fails with its own failure;
   - an unknown id fails;
   - a listed test that fails is reported with its construct.
-- [ ] T008 Make `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/ConformanceFixturesTest.java` read the one copy through `CorpusTests` and skip the ids listed in `testdata/pending.json`, so that the ratchet alone judges them. Remove its reading of `conformance-0.8/`.
-- [ ] T009 In `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/FblDocumentLoader.java`:
+- [x] T008 Make `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/conformance/ConformanceFixturesTest.java` read the one copy through `CorpusTests` and skip the ids listed in `testdata/pending.json`, so that the ratchet alone judges them. Remove its reading of `conformance-0.8/`.
+- [x] T009 In `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/FblDocumentLoader.java`:
   - add `SUPPORTED = "0.28"` beside `SUPPORTED_MAJOR`;
   - accept every 0.x up to 0.28;
   - for a newer 0.x, load with one warning `fbl.newer-version`: "This binding declares FBL 0.x; this library reads FBL 0.28." (FR-015, FBL 2.7, [contracts/version-and-degradation.md](contracts/version-and-degradation.md));
   - keep the error for another major version.
 
   Add the code to `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/FindingCodes.java`.
-- [ ] T010 Stop refusing unknown properties in `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/BindingReader.java` and `BindingChecker.java`.
+  - As built (etalii.adp.ide.intellij PR 43): `SUPPORTED` is `0.1` and is raised as each construct lands, so the warning names what the library reads today. The codes live in `document/Constructs.java` beside the construct table; there is no `FindingCodes.java`.
+- [x] T010 Stop refusing unknown properties in `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/BindingReader.java` and `BindingChecker.java`.
   - Report each property, family or construct the library does not read with one warning `fbl.unsupported-construct`, naming the property path, its FBL version and its section (FR-016).
   - Keep refusing what FBL 14.1 refuses.
   - The table of constructs and versions lives in one new class, `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/document/Constructs.java`, the "Construct support" of data-model.md.
 - [ ] T011 Make a reading keep the text an unsupported construct governs:
+  - Deferred from PR 1 to a later IntelliJ pull request (with T048).
   - no splice touches it;
   - a save without an edit returns the bytes read;
   - a family the library lacks opens its body as unreadable-but-kept, with the warning.
 
   Do this in `etalii.adp.ide.intellij/fbl/src/main/java/etalii/adp/fbl/plan/` and `.../family/` (FBL 15.1, 0.17).
-- [ ] T012 Run the module's tests (CI or Fractal) and write `etalii.adp.ide.intellij/fbl/testdata/pending.json` from every failing corpus and definitions test.
+- [x] T012 Run the module's tests (CI or Fractal) and write `etalii.adp.ide.intellij/fbl/testdata/pending.json` from every failing corpus and definitions test.
+  - etalii.adp.ide.intellij PR 43: 236 entries (grammar 154, bullets 34, the rest spread over FBL 0.2-0.22). The `blocks` family was already read by the library, so research R2 was wrong to list it as missing.
   - Keys are sorted.
   - Each entry has `construct`, `fbl` and `section`, taken from research R2.
   - Then `PendingRatchetTest` passes.
-- [ ] T013 Close etalii.adp.ide.intellij PR 42 with a comment naming the pull request of T001-T012, which supersedes it.
+- [x] T013 Close etalii.adp.ide.intellij PR 42 with a comment naming the pull request of T001-T012, which supersedes it.
 
 **Checkpoint**: Every corpus binding loads, the build is green, and `pending.json` lists what is left. **[PR 1] merges here.**
 
@@ -223,7 +228,7 @@ Each task below removes from `pending.json` the lines its construct unblocks, in
 
 **Independent Test**: [quickstart.md](quickstart.md) step 4.
 
-- [ ] T047 [P] [US3] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/document/NewerVersionTest.java`:
+- [x] T047 [P] [US3] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/document/NewerVersionTest.java`:
   - A corpus binding with `fbl` raised to `0.99` loads with exactly one `fbl.newer-version` warning, which names 0.99 and 0.28.
   - A binding with `fbl` `1.0` is refused.
 - [ ] T048 [P] [US3] Add `etalii.adp.ide.intellij/fbl/src/test/java/etalii/adp/fbl/document/UnsupportedConstructTest.java`. A binding in the `blocks` family, and one with an unknown property of a newer version:
