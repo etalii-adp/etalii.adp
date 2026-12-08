@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://akmeon.net/definitions/designers/prompt-queue.schema.json",
+  "title": "Prompt queue",
+  "description": "A queue of the prompt queue designer (etalii/prompt-queue), a DED 0.2 definition in Markdown, in the JSON form it is read into (prompt-queue.md, The JSON form): the envelope's two values from line 1, the title, the fields of the header, and the entries under Prompts in the order of the file. The file itself is Markdown; this is what it means.",
+  "type": "object",
+  "properties": {
+    "ded": {
+      "description": "The version of DED the file is written in, from line 1.",
+      "const": "0.2"
+    },
+    "designer": {
+      "description": "The designer type whose document this is, from line 1.",
+      "const": "etalii/prompt-queue"
+    },
+    "title": {
+      "description": "The first heading of level 1.",
+      "type": "string"
+    },
+    "description": {
+      "description": "`- Description:` of the header.",
+      "type": "string"
+    },
+    "target": {
+      "description": "`- Target:` of the header: the AI or agent the prompts are meant for.",
+      "type": "string"
+    },
+    "preamble": {
+      "description": "`- Preamble:` of the header, with the lines indented under it: the text Copy puts before several prompts.",
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Entry"
+      }
+    }
+  },
+  "required": [
+    "ded",
+    "designer",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Entry": {
+      "description": "One prompt to give an AI: a task list item under Prompts.",
+      "type": "object",
+      "properties": {
+        "state": {
+          "description": "prepared (`[ ]`), processing (`[ ]` with `(processing)` after the type) or processed (`[x]`).",
+          "enum": [
+            "prepared",
+            "processing",
+            "processed"
+          ]
+        },
+        "type": {
+          "description": "The bold text after the box: free text of one line, empty where the entry has none.",
+          "type": "string",
+          "pattern": "^[^\\n]*$"
+        },
+        "prompt": {
+          "description": "The lines indented under the item, with the indentation of the item's content taken off, joined by LF.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "type",
+        "prompt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

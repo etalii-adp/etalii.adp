@@ -15,7 +15,7 @@ Knowledge designer), which takes its expressions from the designer type's bindin
 `bullets` family (FBL 0.7, section 4.8): into the JSON form `hierarchical-requirement.schema.json` describes, which is
 validated, and into what reading it would report, each a failure at its line: a bullet in no known form, a number an
 earlier entry carries, a mention or an assessment that names nothing, and a requirement out of place (at the top level,
-or anything nested in a requirement). An entry written `ITEM-NEW` or `REQ-NEW` is not a failure. A Markdown definition whose envelope names the post-incident review designer (`etalii/post-incident-review`) is read by `reviews_from_markdown`, through that designer type's binding with the `BulletsModel` below, into the JSON form `post-incident-review.schema.json` describes, an item in no known form, a number given twice and a mention that names nothing each a failure at its line (spec 086). A designer type's
+or anything nested in a requirement). An entry written `ITEM-NEW` or `REQ-NEW` is not a failure. A Markdown definition whose envelope names the post-incident review designer (`etalii/post-incident-review`) is read by `reviews_from_markdown`, through that designer type's binding with the `BulletsModel` below, into the JSON form `post-incident-review.schema.json` describes, an item in no known form, a number given twice and a mention that names nothing each a failure at its line (spec 086). A Markdown definition whose envelope names the prompt queue designer (`etalii/prompt-queue`) is read by `queues_from_markdown` the same way, into the JSON form `prompt-queue.schema.json` describes, an item under Prompts in no known form a failure at its line (spec 111). A designer type's
 registration (`*.adp` under `definitions/designers/examples/`) is parsed as the registrations under `specifications/fbl/`
 are. A `$schema` the example names must agree with that; its part before `#`
 is matched against the `$id` of a `*.schema.json` in this repository, so the schemas in the same commit are used,
@@ -155,11 +155,12 @@ DED = "https://akmeon.net/ded/schema/0.1/ded.schema.json#/$defs/Definition"
 KNOWLEDGE = "https://akmeon.net/definitions/designers/knowledge.schema.json"
 HIERARCHICAL_REQUIREMENT = "https://akmeon.net/definitions/designers/hierarchical-requirement.schema.json"
 POST_INCIDENT_REVIEW = "https://akmeon.net/definitions/designers/post-incident-review.schema.json"
+PROMPT_QUEUE = "https://akmeon.net/definitions/designers/prompt-queue.schema.json"
 CURRENT_EXTENSIONS = {".dis": DISL, ".did": DID, ".fbl": FBL, ".des": DESL, ".ded": DED}
 CURRENT_VERSION_KEYS = {"disl": DISL, "did": DID, "fbl": FBL, "desl": DESL, "ded": DED}
 # The file schema of each designer type whose DED definitions have one, by the origin in their `designer` key.
 DESIGNERS = {"etalii/knowledge": KNOWLEDGE, "etalii/hierarchical-requirement": HIERARCHICAL_REQUIREMENT,
-             "etalii/post-incident-review": POST_INCIDENT_REVIEW}
+             "etalii/post-incident-review": POST_INCIDENT_REVIEW, "etalii/prompt-queue": PROMPT_QUEUE}
 # A designer's examples are documents in the formats its bindings read (definitions/designers/examples/).
 designer_examples = repository / "definitions" / "designers" / "examples"
 
@@ -836,6 +837,37 @@ def reviews_from_markdown(text: str):
             if match.group("id") is not None and match.group("id") not in ids:
                 problems.append(f"line {line}: {match.group('id')} names no entry, factor or action (std.mentions)")
     problems.sort(key=lambda problem: int(problem.split(":", 1)[0].removeprefix("line ")))
+    return document, problems
+
+
+QUEUE_DESIGNER = repository / "definitions" / "designers" / "prompt-queue"
+TITLE = re.compile(r"^ {0,3}# +(?P<title>.*?)(?: +#+)? *$")
+
+
+def queues_from_markdown(text: str):
+    """Reads a prompt queue (prompt-queue.md, The file) through its binding, prompt-queue.fbl#markdown, with the
+    BulletsModel the reading check uses, into the JSON form prompt-queue.schema.json describes, and returns it with
+    what reading it reports, each a problem at its line: an item under Prompts in no known form (std.unreadableEntry).
+    The title, which the binding leaves unbound, is the first heading of level 1. A prompt is what FBL reads of it, up
+    to its own first list item (prompt-queue.md, What FBL reads of a prompt). Raises when line 1 is no envelope."""
+    document = dict(definition_from_markdown(text))
+    binding = json.loads(QUEUE_DESIGNER.with_suffix(".fbl").read_text(encoding="utf-8"))["bindings"]["markdown"]
+    specification = json.loads(QUEUE_DESIGNER.with_suffix(".des").read_text(encoding="utf-8"))
+    model = BulletsModel(binding, text, specification)
+    for line in text.split("\n"):
+        if match := TITLE.match(line.removesuffix("\r")):
+            document["title"] = match.group("title")
+            break
+    document.update({name: value for name, value in model.document.items() if value not in ("", None)})
+    document["entries"] = []
+    for element in model.elements:
+        if element["rule"]["type"] != "Entry":
+            continue
+        attributes = element["attributes"]
+        state = "processed" if attributes.get("done") else "processing" if attributes.get("processing") else "prepared"
+        kind = re.sub(r"\\(.)", r"\1", attributes.get("type") or "")
+        document["entries"].append({"state": state, "type": kind, "prompt": attributes.get("prompt") or ""})
+    problems = [f"line {number}: an item under Prompts in no known form (std.unreadableEntry): {item!r}" for number, item in model.unreadable]
     return document, problems
 
 
@@ -3508,6 +3540,8 @@ for path in examples:
                     document, reading[path] = requirements_from_markdown(path.read_text(encoding="utf-8"))
                 elif document["designer"] == "etalii/post-incident-review":
                     document, reading[path] = reviews_from_markdown(path.read_text(encoding="utf-8"))
+                elif document["designer"] == "etalii/prompt-queue":
+                    document, reading[path] = queues_from_markdown(path.read_text(encoding="utf-8"))
             else:
                 import yaml  # only the designers' examples need it
 
@@ -3552,7 +3586,7 @@ for path in examples:
         print(f"FAIL {name}: {len(problems)} finding(s) on reading")
         for problem in problems[:10]:
             print(f"  {problem}")
-    elif reference in (HIERARCHICAL_REQUIREMENT, POST_INCIDENT_REVIEW) and (problems := reading.get(path)):
+    elif reference in (HIERARCHICAL_REQUIREMENT, POST_INCIDENT_REVIEW, PROMPT_QUEUE) and (problems := reading.get(path)):
         failures += 1
         print(f"FAIL {name}: {len(problems)} finding(s) on reading")
         for problem in problems[:10]:
