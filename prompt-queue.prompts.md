@@ -287,3 +287,5 @@
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
 - [ ] **Tool / Prompt queue**
   In the prompt queue, the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
+- [ ] **Spec Kit**
+  Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
