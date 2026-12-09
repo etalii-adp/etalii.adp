@@ -228,6 +228,7 @@
 - [ ] **General / Architecture**
   Scan the solution for architectural inconsistencies:
   - What are some of the anti-patterns that we use in the codebase?
+  - Walk through the application and make sure that the HTML and JavaScript never throws errors on the developer console.
 - [ ] **General / Architecture**
   UI architecture / code reuse analysis
 - [ ] **General / Architecture**
