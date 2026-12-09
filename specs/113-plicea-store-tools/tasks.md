@@ -145,7 +145,7 @@ description: "Tasks of spec 113: git storage and collaboration as tools other to
 
 - [x] T048 [US5] Make `etalii.adp.ide.plicea/test/tools/removable.mjs` take `collaborate` away and assert that the thirteen tools that name it go with it and nothing else, and that the pages, storage and program type-check and the recipes and examples run (FR-022)
 - [x] T049 [US5] Add a page check (unit, with no page, as `test/unit/two-views.test.ts` does) that with no part offering `sharing` the title bar has no Collaborate entry, `host.capability('collaborate')` says the page offers none (PP-3), and nothing is reported as an error (FR-023)
-- [ ] T050 [US5] By hand once, as [quickstart.md](quickstart.md) section 2 says: delete each tool's folder, build, start the program with `npm run application`, open a project; write what was seen to `record.md`
+- [x] T050 [US5] By hand once, as [quickstart.md](quickstart.md) section 2 says: delete each tool's folder, build, start the program with `npm run application`, open a project; write what was seen to `record.md`
 
 ---
 
