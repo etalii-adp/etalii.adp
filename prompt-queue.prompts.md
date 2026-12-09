@@ -203,7 +203,7 @@
   In terms of the open source list:
   - put it under https://plicea.net/docs/open-source/, and update the link in the about dialog and in the documentation webpage.
   - Keep the sections as-is, including the headers, but make all columns across the sections the same width.
-- [ ] **General / Architecture** (processing)
+- [x] **General / Architecture**
   Improve the repository folder structure:
   - /src/core => should be what the current /src/core contains. 
   - /src/desktop => should be what the current /desktop contains. i.e. the electron version.
@@ -229,6 +229,10 @@
   Scan the solution for architectural inconsistencies
 - [ ] **General / Architecture**
   UI architecture / code reuse analysis
+- [ ] **General / Architecture**
+  In each of the the tool modules:
+  - Rename the client/tool.ts to client/client.ts and service/tool.ts to service/service.ts
+  - Move the disk/kind.ts and disk/settings-schema.json to the root of the tool folder.
 - [x]
   Add GeoJSON drawing tools to the toolbox related to "adp/data-geojson" and "adp/analysis-map" documents.
   Also allow the map base layer to be configured. i.e. we currently have one but there might be more variants available + the user might want to be able to configure its own source. 
@@ -249,7 +253,7 @@
 - [ ] **General / Hosting / Online**
   In the online version of Plicea, make the clone repository work, by fetching the data into the localdb version. 
   When the repository does not yet have a root .adp for the solution-structure, add one automagically.
-- [ ] **Tool / Advanced web WYSIWYG mockup**
+- [ ] **Tool / Web WYSIWYG mockup**
   Markdown powered UI mockup:
 
   - With html snippets. 
