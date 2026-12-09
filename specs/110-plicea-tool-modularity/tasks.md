@@ -189,7 +189,7 @@ description: "Tasks of spec 110: tools that are added and removed by their folde
 ### For everything
 
 - [x] T072 [P] Update `etalii.adp.ide.plicea/architecture.md`, `etalii.adp.ide.plicea/docs/where-things-are.md`, `etalii.adp.ide.plicea/kinds.md` and the page of `etalii.adp.ide.plicea/docs/` that says how a tool is made, after each part (FR-041)
-- [ ] T073 Amend `.specify/memory/repositories/etalii.adp.ide.plicea.md` in etalii.adp with `/speckit-constitution` (PATCH): principle II names `examples/source/` and the tools' folders for the example data; principle I names `src/client/common/tool/`
+- [x] T073 Amend `.specify/memory/repositories/etalii.adp.ide.plicea.md` in etalii.adp with `/speckit-constitution` (PATCH): principle II names `examples/source/` and the tools' folders for the example data; principle I names `src/client/common/tool/`
 - [x] T074 Measure SC-008 on Peters-Mac-mini against T002 and write the result to `record.md`
 - [x] T075 Tick the tasks of each merged pull request in this file, batched into one etalii.adp pull request; when the last of this feature's pull requests has merged, tell the thread "Restructure Plicea repository folders" that it can start
 
