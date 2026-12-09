@@ -289,3 +289,6 @@
   In the prompt queue, the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
 - [ ] **Spec Kit**
   Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
+- [ ] **online**
+  In the online version of Plicea, make the clone repository work, by fetching the data into the localdb version. 
+  When the repository does not yet have a root .adp for the solution-structure, add one automagically.
