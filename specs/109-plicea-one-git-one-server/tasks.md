@@ -158,7 +158,7 @@
 - [ ] T055 [P] Go through SC-001 to SC-007 in `etalii.adp/specs/109-plicea-one-git-one-server/record.md`, each with the number or the search that shows it.
 - [ ] T056 [P] Check that nothing a person sees, keeps in a project or keeps in a browser changed apart from section 3 of `record.md` (FR-023): the keys of the browser's storage, the names of its databases that hold a visitor's work (`plicea-showcase`), and the golden walks.
 - [ ] T057 Fill section 1 of `etalii.adp/specs/109-plicea-one-git-one-server/record.md` with every pull request and what it brought, and set the specification's status to built.
-- [ ] T058 Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` with `/speckit-constitution` (PATCH): the paths of principles II and IV as they are now (`src/service/backends/_example/`, `src/git/program/run.ts`), and that every backend is the one server on files kept somewhere; update Plicea's `CLAUDE.md` where it names a moved folder.
+- [x] T058 Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` with `/speckit-constitution` (PATCH): the paths of principles II and IV as they are now (`src/service/backends/_example/`, `src/git/program/run.ts`), and that every backend is the one server on files kept somewhere; update Plicea's `CLAUDE.md` where it names a moved folder.
 
 ---
 
