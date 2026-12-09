@@ -2,7 +2,7 @@
 id: feature-086-post-incident-review-designer
 type: task-spec
 title: "086 The Post-Incident Review Designer"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-11-23
 
-**Status**: Approved on 2026-11-23 (decision card "Approve all three"); DESL 0.4 merged; definition, binding, schema, companion, examples and fixtures merged (#785); the tool description with the ADP tool language's work (Peter's choice of 2026-11-23); the folder overview cut (Peter's choice of 2026-11-23); catalogue row merged (standalone #820) and Notion page added
+**Status**: Completed (2026-11-23). Every task in [tasks.md](../../specs/086-post-incident-review-designer/tasks.md) is ticked but the six of the folder overview (T034 to T039), which Peter cut on 2026-11-23. Approved on 2026-11-23 (decision card "Approve all three"); DESL 0.4 merged; definition, binding, schema, companion, examples and fixtures merged (#785); the tool description with the ADP tool language's work (Peter's choice of 2026-11-23); the folder overview cut (Peter's choice of 2026-11-23); catalogue row merged (standalone #820) and Notion page added
 
 **Input**: The maintainer, 2026-11-23: "All of them.", answering which of the three leading candidates of the desk research *Service management tools: a ranked shortlist* (23 November 2026) should be specified first. This is candidate 3; candidates 1 and 2 are specs [084](../../specs/084-value-stream-map/value-stream-map.spec.md) and [085](../../specs/085-openslo-slo-map/openslo-slo-map.spec.md).
 

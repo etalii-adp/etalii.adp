@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "The Prompt Queue, a Designer for the Prompts Still to Be Sent to an AI",
   "branch": "claude/project-thread-40lavs",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -46,6 +46,13 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-08T13:03:29.041Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-08T23:59:00.000Z"
     }
   ],
   "decisions": [
@@ -64,5 +71,6 @@
       "by": "agent",
       "at": "2026-12-08T13:17:02.237Z"
     }
-  ]
+  ],
+  "last_action": "Closed on 2026-12-09: every task in tasks.md ticked, its pull requests merged (completed 2026-12-08)"
 }
