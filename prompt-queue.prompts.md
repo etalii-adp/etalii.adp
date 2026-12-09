@@ -71,9 +71,9 @@
   - Connectivity is arranged using WebSockets and STUN/TURN servers. Use common sense, practical defaults. 
   - Only that specific scribble canvas is shared. Nothing else.
 - [ ] **AI / MCP**
-  - MCP interface.
-  - Put the tool specific mcp functions in a subfolder.
-  - Settings page.
+  - [ ] MCP interface.
+  - [ ] Put the tool specific mcp functions in a subfolder.
+  - [X] Settings page.
 - [x] **Fixes**
   Apply the following small fixes:
   - The canvas (for areas and groups) should also be represented using a text editor tool. i.e. there is always a .adp file for them. This should be clear by the corresponding Text toggle button in the top-right of the document pane. 
@@ -88,6 +88,7 @@
   Related to the AI agent/chat dialog.
 
   - Change the send button into an enter icon, i.e. an arrow going down and left.
+  - Make the "About <Something>" button above the text input hierarchically, i.e. show the whole hierarchical path, both in the hierarchy, but also when items in a document are selected.
 - [ ] **Cloud based GIT access + LocalDB**
 - [x] **Workspace settings panel**
   - Keyboard shortcuts.
@@ -311,6 +312,11 @@
   - Bring the "Generate visualization" from VS code to Plicea as a menu item in the file and canvas context menu.
 - [x] **Tool / Prompt queue**
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
+- [ ] **Tool / Spec Kit**
+  In the spec kit overview and features tab:
+
+  - a feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
+  - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
 - [ ] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
