@@ -2,7 +2,7 @@
 id: feature-113-plicea-store-tools
 type: task-spec
 title: "113 Git Storage and Collaboration as Tools Other Tools Depend On in Plicea"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
