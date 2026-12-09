@@ -128,25 +128,25 @@
 
 ### The state as signals, with the old calls kept [PR 11]
 
-- [ ] T041 [US3] Add `@preact/signals-core` to `etalii.adp.ide.plicea/package.json` and make `src/client/common/ide/state.ts` back every member of `State` with a signal; before `bindState()` every read throws "The window's state is read before the project is open." (FR-021); `changes(() => …)` batches; one effect hands `windowState()` to the storage (FR-019) ([contracts/window-state.md](contracts/window-state.md)).
-- [ ] T042 [US3] Create `etalii.adp.ide.plicea/src/client/common/ide/parts.ts` with `part(name, draw)` (an effect per part) and make a store's change notice count as a change of what a part read from it; keep `repaint(parts)` in `repaint.ts` as a layer that only runs pending effects, so that nothing else has to change yet.
-- [ ] T043 [US3] Write `etalii.adp.ide.plicea/test/unit/window-state.test.ts`: a change of one remembered thing runs the parts that read it and no other; two parts that read the same thing each run once; several changes in one batch run a part once; a part that asked the storage for something not there runs when it arrives and no other does; a read before the project is open throws (FR-017, FR-021).
+- [x] T041 [US3] Add `@preact/signals-core` to `etalii.adp.ide.plicea/package.json` and make `src/client/common/ide/state.ts` back every member of `State` with a signal; before `bindState()` every read throws "The window's state is read before the project is open." (FR-021); `changes(() => …)` batches; one effect hands `windowState()` to the storage (FR-019) ([contracts/window-state.md](contracts/window-state.md)).
+- [x] T042 [US3] Create `etalii.adp.ide.plicea/src/client/common/ide/parts.ts` with `part(name, draw)` (an effect per part) and make a store's change notice count as a change of what a part read from it; keep `repaint(parts)` in `repaint.ts` as a layer that only runs pending effects, so that nothing else has to change yet.
+- [x] T043 [US3] Write `etalii.adp.ide.plicea/test/unit/window-state.test.ts`: a change of one remembered thing runs the parts that read it and no other; two parts that read the same thing each run once; several changes in one batch run a part once; a part that asked the storage for something not there runs when it arrives and no other does; a read before the project is open throws (FR-017, FR-021).
 
 ### The parts, one by one [PR 12 to PR 14]
 
-- [ ] T044 [P] [US3] Register the Explorer with `part` in `etalii.adp.ide.plicea/src/client/common/ide/explorer.ts` (or the module that draws it) and remove `'explorer'` from every call of `repaint`.
-- [ ] T045 [P] [US3] Register the document area and `marks` with `part` in the modules of `etalii.adp.ide.plicea/src/client/common/ide/` that draw them, with the redraw counter that `host.window.redraw` raises (FR-022), and remove `'editor'` and `'marks'` from every call of `repaint`.
-- [ ] T046 [US3] Register the Properties with `part`; make the field helpers under `etalii.adp.ide.plicea/src/client/common/` leave a field that has the focus and was changed by the person since it got it, and draw the Properties through Preact's `render` where it still replaces its content (FR-020, research R13).
-- [ ] T047 [P] [US3] Register the status bar and the title bar with `part` in `etalii.adp.ide.plicea/src/client/common/ide/` and remove `'status'` and `'title'` from every call of `repaint`.
-- [ ] T048 [P] [US3] Register the Problems and the Commit tool windows with `part` and remove `'problems'` and `'commit'` from every call of `repaint` in `etalii.adp.ide.plicea/src/client/common/ide/`.
-- [ ] T049 [P] [US3] Register the Git and the Agent tool windows with `part` and remove `'git'` and `'agent'` from every call of `repaint` in `etalii.adp.ide.plicea/src/client/common/ide/`.
-- [ ] T050 [US3] Add the walk "typing" to `etalii.adp.ide.plicea/test/e2e/run.mjs`: a field of the Properties is typed in while a second page changes the same project, 100 times; no character and no caret position is lost (SC-006).
+- [x] T044 [P] [US3] Register the Explorer with `part` in `etalii.adp.ide.plicea/src/client/common/ide/explorer.ts` (or the module that draws it) and remove `'explorer'` from every call of `repaint`.
+- [x] T045 [P] [US3] Register the document area and `marks` with `part` in the modules of `etalii.adp.ide.plicea/src/client/common/ide/` that draw them, with the redraw counter that `host.window.redraw` raises (FR-022), and remove `'editor'` and `'marks'` from every call of `repaint`.
+- [x] T046 [US3] Register the Properties with `part`; make the field helpers under `etalii.adp.ide.plicea/src/client/common/` leave a field that has the focus and was changed by the person since it got it, and draw the Properties through Preact's `render` where it still replaces its content (FR-020, research R13).
+- [x] T047 [P] [US3] Register the status bar and the title bar with `part` in `etalii.adp.ide.plicea/src/client/common/ide/` and remove `'status'` and `'title'` from every call of `repaint`.
+- [x] T048 [P] [US3] Register the Problems and the Commit tool windows with `part` and remove `'problems'` and `'commit'` from every call of `repaint` in `etalii.adp.ide.plicea/src/client/common/ide/`.
+- [x] T049 [P] [US3] Register the Git and the Agent tool windows with `part` and remove `'git'` and `'agent'` from every call of `repaint` in `etalii.adp.ide.plicea/src/client/common/ide/`.
+- [x] T050 [US3] Add the walk "typing" to `etalii.adp.ide.plicea/test/e2e/run.mjs`: a field of the Properties is typed in while a second page changes the same project, 100 times; no character and no caret position is lost (SC-006).
 
 ### The old calls removed [PR 15]
 
-- [ ] T051 [US3] Remove every call of `repaint`, `repaintAll` and `keep` from `etalii.adp.ide.plicea/src/client/` and `src/tools/`, delete `src/client/common/ide/repaint.ts` (what `onRepainted` told a collaboration of is told by an effect), and count the places that named a part before and after in `record.md` (SC-005).
-- [ ] T052 [US3] Add to `etalii.adp.ide.plicea/checks.mjs` the three rules of [contracts/window-state.md](contracts/window-state.md) ("What the checks refuse"), each with a test in `test/unit/checks.test.ts` seen to fail on a planted call (FR-026).
-- [ ] T053 [P] [US3] Update `etalii.adp.ide.plicea/architecture.md` and `docs/where-things-are.md` for the window's state and its parts (FR-025).
+- [x] T051 [US3] Remove every call of `repaint`, `repaintAll` and `keep` from `etalii.adp.ide.plicea/src/client/` and `src/tools/`, delete `src/client/common/ide/repaint.ts` (what `onRepainted` told a collaboration of is told by an effect), and count the places that named a part before and after in `record.md` (SC-005).
+- [x] T052 [US3] Add to `etalii.adp.ide.plicea/checks.mjs` the three rules of [contracts/window-state.md](contracts/window-state.md) ("What the checks refuse"), each with a test in `test/unit/checks.test.ts` seen to fail on a planted call (FR-026).
+- [x] T053 [P] [US3] Update `etalii.adp.ide.plicea/architecture.md` and `docs/where-things-are.md` for the window's state and its parts (FR-025).
 
 **Checkpoint**: US3 is done.
 
