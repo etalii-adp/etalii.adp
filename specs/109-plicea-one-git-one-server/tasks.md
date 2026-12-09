@@ -23,7 +23,7 @@
 ## Phase 1: Setup
 
 - [X] T001 Create `etalii.adp/specs/109-plicea-one-git-one-server/record.md` with the sections "1. The pull requests", "2. Measures" and "3. Differences found (FR-015)", as `specs/105-plicea-showcase-from-github/record.md` has them.
-- [ ] T002 Add `etalii.adp.ide.plicea/test/tools/measure.mjs`, which times `npm run check`, `node test/unit/run.mjs` and the tests in a browser and counts the bytes the IDE page loads before it shows (`?backend=browser`), and writes them as JSON; run it on Peters-Mac-mini on `develop` and commit the result as `etalii.adp.ide.plicea/test/golden/baseline-109.json`, with the machine's name, and copy the numbers into section 2 of `record.md` (FR-016, SC-007).
+- [x] T002 Add `etalii.adp.ide.plicea/test/tools/measure.mjs`, which times `npm run check`, `node test/unit/run.mjs` and the tests in a browser and counts the bytes the IDE page loads before it shows (`?backend=browser`), and writes them as JSON; run it on Peters-Mac-mini on `develop` and commit the result as `etalii.adp.ide.plicea/test/golden/baseline-109.json`, with the machine's name, and copy the numbers into section 2 of `record.md` (FR-016, SC-007).
 
 ---
 
@@ -114,7 +114,7 @@
 - [X] T037 [US2] Delete `etalii.adp.ide.plicea/src/service/backends/common/server/`, `src/git/simulated/`, `src/service/backends/_example/gen/`, `src/service/backends/memory/`, `src/service/backends/browser/`, `src/service/backends/empty/seed.ts`, `src/service/backends/common/in-page.ts` and `carried.ts`, and what of `_example/` and `example.mjs` only they read; confirm at least 4,000 lines fewer (SC-003) in `record.md`.
 - [X] T038 [US2] Add to `etalii.adp.ide.plicea/checks.mjs` the two rules of [contracts/backends.md](contracts/backends.md) ("What the checks refuse"), each with a test in `test/unit/checks.test.ts` seen to fail on a planted file (FR-026).
 - [X] T039 [P] [US2] Update `etalii.adp.ide.plicea/architecture.md`, `docs/where-things-are.md`, `docs/program.md` and `README.md` for the one server, the backends and the example archive (FR-025).
-- [ ] T040 [US2] Run `etalii.adp.ide.plicea/test/tools/measure.mjs` on Peters-Mac-mini and compare with `test/golden/baseline-109.json`; each measure within 10% (FR-016), written in section 2 of `record.md`; what is over is brought back before the story is called done.
+- [x] T040 [US2] Run `etalii.adp.ide.plicea/test/tools/measure.mjs` on Peters-Mac-mini and compare with `test/golden/baseline-109.json`; each measure within 10% (FR-016), written in section 2 of `record.md`; what is over is brought back before the story is called done.
 
 **Checkpoint**: one implementation of every call of the storage contract; US2 is done.
 
@@ -154,10 +154,10 @@
 
 ## Phase 6: Polish and what holds for everything
 
-- [ ] T054 Run [quickstart.md](quickstart.md) from its first line on Peters-Mac-mini after the last pull request of each story and write what it showed in `etalii.adp/specs/109-plicea-one-git-one-server/record.md`.
-- [ ] T055 [P] Go through SC-001 to SC-007 in `etalii.adp/specs/109-plicea-one-git-one-server/record.md`, each with the number or the search that shows it.
-- [ ] T056 [P] Check that nothing a person sees, keeps in a project or keeps in a browser changed apart from section 3 of `record.md` (FR-023): the keys of the browser's storage, the names of its databases that hold a visitor's work (`plicea-showcase`), and the golden walks.
-- [ ] T057 Fill section 1 of `etalii.adp/specs/109-plicea-one-git-one-server/record.md` with every pull request and what it brought, and set the specification's status to built.
+- [x] T054 Run [quickstart.md](quickstart.md) from its first line on Peters-Mac-mini after the last pull request of each story and write what it showed in `etalii.adp/specs/109-plicea-one-git-one-server/record.md`.
+- [x] T055 [P] Go through SC-001 to SC-007 in `etalii.adp/specs/109-plicea-one-git-one-server/record.md`, each with the number or the search that shows it.
+- [x] T056 [P] Check that nothing a person sees, keeps in a project or keeps in a browser changed apart from section 3 of `record.md` (FR-023): the keys of the browser's storage, the names of its databases that hold a visitor's work (`plicea-showcase`), and the golden walks.
+- [x] T057 Fill section 1 of `etalii.adp/specs/109-plicea-one-git-one-server/record.md` with every pull request and what it brought, and set the specification's status to built.
 - [x] T058 Amend `etalii.adp/.specify/memory/repositories/etalii.adp.ide.plicea.md` with `/speckit-constitution` (PATCH): the paths of principles II and IV as they are now (`src/service/backends/_example/`, `src/git/program/run.ts`), and that every backend is the one server on files kept somewhere; update Plicea's `CLAUDE.md` where it names a moved folder.
 
 ---

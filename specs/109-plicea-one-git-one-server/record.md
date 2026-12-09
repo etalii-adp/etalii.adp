@@ -14,6 +14,8 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etal
 | 3 | Plicea 107 | `@preact/signals-core`; the members of the window's state as signals (`src/client/common/ide/state.ts`), `parts.ts` with `part`, `waitsHere` and `arrived`, and `test/unit/window-state.test.ts`. |
 | 3 | Plicea 111 | Every part of the IDE page an effect registered in `shell.ts` that reads what it shows; `repaint.ts` and its 76 calls removed; the Properties keep a typed field; `checks.mjs` refuses naming a part to draw, `keep` outside `state.ts` and a change of the state inside a part; the guards against frozen page tests. |
 | 3 | Plicea 133 | The last of naming a part to draw (`nudge`, `isPart`) removed from `parts.ts`. |
+| — | Plicea 136 | The four walks in one part of the tests in a browser, the other tests spread over the rest (the owner's ruling of 9 December 2026, section 2). |
+| — | Plicea 139 | The showcase on a clone imports its modules as `file:` addresses, so its tests start on Windows too (found by T054, section 10). |
 | — | Plicea 132 | The baseline of T002 (`test/golden/baseline-109.json`), measured on Fractal at 04d4d50, the commit before this feature's first pull request. |
 | — | etalii.adp 1104, 1106, 1124, 1130, 1140, 1141 | The plan and tasks; the record of parts 1, 2 and 3 with their ticks; SC-002 and SC-007 amended by the owner's rulings; Plicea's principles 1.2.1 (T058). |
 
@@ -34,7 +36,7 @@ The workspace measure is not comparable: the baseline's tests of a workspace ran
 
 `develop` at 309cf5ba holds more than this feature: specs 110, 111 and 112, the restructure of Plicea PR 116 and the guards against frozen tests of Plicea PR 110 came after the baseline, and each added checks and tests. The owner ruled on 9 December 2026 (decision card in the project thread, "Shorten page tests, accept rest"): the growth of `npm run check` and of the unit tests is accepted as the work of those later specifications, and the tests in a browser are shortened by walking every backend in one part of the Build instead of each part walking it again (Plicea PR 136). FR-016 is amended to that.
 
-PART_TIMES_PLACEHOLDER
+The tests in a browser run on GitHub in four parts at once, so what a pull request waits for is the longest part. Before this feature the longest was pages 1 with 497 s; after part 2 it was 585 s, and with the guards of Plicea PR 110 766 s, because each part walked the backends again. Since Plicea PR 136 the four walks run in pages 1 alone and the other tests are spread over pages 2 to 4. On the Build of `develop` after it (run 48408969495, 3b3ae23b) the parts took 462 s (pages 1, the four walks 395 s of it), 221 s, 227 s and 488 s: the longest part, 488 s, is under the 497 s before this feature.
 
 | Measure | Before | After | Asked |
 | --- | --- | --- | --- |
