@@ -40,9 +40,11 @@
   - Therefore facilitate the configuration of remote git repositories, including faster configuration of the usual suspects like github, azure and the likes.
   - If a git repo is not backed by a remote origin there should be a constant warning in the bottom status bar making this very clear.
   - As with normal IntelliJ / Rebased functionalities, the user needs to be able to reconfigure the origins afterwards. If done correctly the warning goes away.
-- [ ] **Backend based errors and validations**
+- [ ] **Validation**
+  Backend based errors and validations
   - Per tool.
-- [ ] **Scan the solution for architectural  inconsistencies**
+- [ ] **Architecture**
+  Scan the solution for architectural inconsistencies
 - [x] **Sketching / Drawing canvas**
   Create a new tool for a new .adp file document. The tool should be technically named "knowledge-scribbles", and mentioned to the user as "Scribbles".
   It should facilitate the following:
@@ -73,11 +75,11 @@
   - All users need to provide a short name for the collaboration, and they get a simple avatar icon assigned just like how Mural works. 
   - Connectivity is arranged using WebSockets and STUN/TURN servers. Use common sense, practical defaults. 
   - Only that specific scribble canvas is shared. Nothing else.
-- [ ] **Sketching / Drawing canvas**
+- [ ] **Tool / Scribbles**
   - With links 
   - Later cleanup using AI. 
   - Copy paste of images. Stored as files relative to the sketching.
-- [ ] **External Agent connection**
+- [ ] **AI / MCP**
   - MCP interface.
   - Put the tool specific mcp functions in a subfolder.
   - Settings page.
@@ -213,7 +215,7 @@
   In terms of the open source list:
   - put it under https://plicea.net/docs/open-source/, and update the link in the about dialog and in the documentation webpage.
   - Keep the sections as-is, including the headers, but make all columns across the sections the same width.
-- [ ]
+- [ ] **Git**
   Make the git commit window detect renames and moves.
 - [x]
   Combine the two tools folders from src/client/tools and src/service/tools to src/tools.
@@ -229,7 +231,7 @@
   Also check out how "select" is implemented on the scribbles canvas, and apply that to the other canvas documents (including causal loop diagram) as well in the same way. Again move code to a shared/common location if it can be reused.
 - [ ]
   When running in the plicea.net hosted instance, add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
-- [ ] (processing)
+- [ ] **Architecture** (processing)
   Improve the repository folder structure:
   - /src/core => should be what the current /src/core contains. 
   - /src/desktop => should be what the current /desktop contains. i.e. the electron version.
@@ -256,9 +258,9 @@
   - A warning should be shown when nodes are not connected to anything. 
   - The 'Flip curve' option should be added to the context menu of a CLD relation.
   - The 'Invert' option should be added to the context menu of a CLD relation.
-- [ ] (processing)
+- [ ] **Tool / Prompt queue** (processing)
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
-- [ ]
+- [ ] **Docs / FAQ**
   Add Frequently asked questions entries for the following questions:
   	• How can I work with Github Spec Kit?
   	• How can Plicea help me in managing LLM chat prompts?
@@ -269,17 +271,17 @@
 - [ ] (processing)
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
-- [ ]
+- [ ] **Tool / Prompt queue**
   In the prompt queue:
   - When dragging a row to a new location recalculate the vertical height of the impacted rows. Something is off when dragging multi-line rows.
   - In collapsed mode show the header as a label, not as a textbox. 
   - When dragging rows, show a placeholder to see the impact of the drag.
   Replace the filter panel by a simple filter popup that appears on both the status and type columns. Also allow sorting for the status and type columns on the same way. Store these settings in the corresponding .adp file???
-- [ ]
+- [ ] **Hierarchy**
   In the hierarchy, in the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
-- [ ]
+- [ ] **Hierarchy**
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
-- [ ]
+- [ ] **online**
   With regards the online showcase:
   - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
@@ -289,3 +291,8 @@
   In the prompt queue, the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
 - [ ] **Spec Kit**
   Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
+- [ ] **online**
+  In the online version of Plicea, make the clone repository work, by fetching the data into the localdb version. 
+  When the repository does not yet have a root .adp for the solution-structure, add one automagically.
+- [ ] **Examples**
+  Add the field service app example project in all its richness.
