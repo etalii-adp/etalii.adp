@@ -31,7 +31,7 @@ SC-008 holds: no step took more than 10% longer, the program's tests at the limi
 
 ## 4. Differences from the plan and the tasks
 
-- T073 (the Plicea principles, PATCH 1.2.2: principle I names the host a tool is handed, principle II names `examples/source/` and the tools' folders) waits for the owner's approval, in a pull request of its own.
+- T073 (the Plicea principles, PATCH 1.2.2: principle I names the host a tool is handed, principle II names `examples/source/` and the tools' folders) was approved by the owner on 2026-12-09 and made in a pull request of its own.
 
 ### Part A
 
