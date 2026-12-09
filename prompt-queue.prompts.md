@@ -103,7 +103,7 @@
   In the Atlas project demo and example, add documents that showcase the following tools: causal loop diagram, mindmap, knowledge designer. Make sure that the information and content presented makes sense from the Atlas project.
 - [ ]
   Improve tool-typed document add ability.
-- [ ] **Scribble**
+- [ ] **Tool / Scribble**
   - Add grouping/ungrouping
 - [x] **Scribble**
   Except for the 'drawing', 'connect', 'basic shapes' and 'text', make the other toolbox 'categories' collapsed by default.
@@ -248,7 +248,7 @@
   Also make sure both document kinds can be used in a collaboration.
 - [ ] **Settings**
   In the settings tool panel, also list the real versions of the tools available, next to the latest and latest preview option.
-- [ ] **Causal loop diagram**
+- [ ] **Tool / Causal loop diagram**
   - A dropdown should allow each loop to be assigned with one of the loops in the diagram. The list of these need to be calculated, which should be done each time a relation is added or removed, and hence also when a node is removed. 
   - When a loop is pressed to be dragged, small dashed, pseudo transparent lines to the center of the relation links should be shown, to indicate how the loop is functioning. When the loop is released, the dashed indicator lines disappear. 
   - A error should be shown when a loop no longer is defined by a continuous set of relations, i.e. when the loop is broken. 
@@ -283,3 +283,5 @@
   With regards the online showcase:
   - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
+- [ ] **Tool / Prompt queue** (processing)
+  In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
