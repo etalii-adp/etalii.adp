@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-09
 
-**Status**: Draft
+**Status**: Approved by Peter on 2026-12-09 (13:16 Berlin), on a decision card asking "Approve spec 113 so its plan and tasks can be made?", where he chose "Approve, plan after F1/F2 merge": the plan and tasks are made once the composition root (F1) and the layering check (F2) of the modularity analysis have merged in etalii.adp.ide.plicea, from the code as they leave it.
 
 **Input**: Peter, 2026-12-09, on the analysis "Plicea modularity analysis" (https://claude.ai/artifact/Mph7GkDakoka15SvXZiu4e). On finding F8: "Advise in the document to make collaboration also a tool that other tools can depend upon." On finding F3: "and make git/stores also a tool that other tools can depend upon. git-storage. But it will be a tool that cannot be used in the hierarchy." Then: "correct according to the provided directives", and, on a decision card (11:27 UTC), "Spec F3 and F8, build the rest": these two findings are specified first, the others are built directly.
 
