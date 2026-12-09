@@ -84,6 +84,13 @@
   In the commit panel
   - reduce the space left and right of the checkbox and the icon. Take the same margins of the hierarchy as a starting point.
   - Use the icon that is specified for the document / area / group / folder.
+- [x] **AI / Agent Dialog**
+  Wire the settings and the chat dialog together so that a chat dialog can happen. Do not wire any tools in it yet.
+- [ ] **AI / Agent Dialog** (processing)
+  Improve the chat dialog:
+
+  - Where possible, make the text not appear when finished, but add it incrementally as it comes through the endpoints.
+  - Make sure that text is styled correctly with the information that it contains.
 - [ ] **AI / Agent Dialog**
   Related to the AI agent/chat dialog.
 
