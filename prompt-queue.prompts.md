@@ -40,11 +40,6 @@
   - Therefore facilitate the configuration of remote git repositories, including faster configuration of the usual suspects like github, azure and the likes.
   - If a git repo is not backed by a remote origin there should be a constant warning in the bottom status bar making this very clear.
   - As with normal IntelliJ / Rebased functionalities, the user needs to be able to reconfigure the origins afterwards. If done correctly the warning goes away.
-- [ ] **Validation**
-  Backend based errors and validations
-  - Per tool.
-- [ ] **Architecture**
-  Scan the solution for architectural inconsistencies
 - [x] **Sketching / Drawing canvas**
   Create a new tool for a new .adp file document. The tool should be technically named "knowledge-scribbles", and mentioned to the user as "Scribbles".
   It should facilitate the following:
@@ -75,15 +70,13 @@
   - All users need to provide a short name for the collaboration, and they get a simple avatar icon assigned just like how Mural works. 
   - Connectivity is arranged using WebSockets and STUN/TURN servers. Use common sense, practical defaults. 
   - Only that specific scribble canvas is shared. Nothing else.
-- [ ] **Tool / Scribbles**
-  - With links 
-  - Later cleanup using AI. 
-  - Copy paste of images. Stored as files relative to the sketching.
 - [ ] **AI / MCP**
   - MCP interface.
   - Put the tool specific mcp functions in a subfolder.
   - Settings page.
-- [ ] **Markdown powered ui mockup**
+- [ ] **Tool / Advanced web WYSIWYG mockup**
+  Markdown powered UI mockup:
+
   - With html snippets. 
   - With links from ui element to left right descriptions. 
   - With links to other data types.
@@ -105,8 +98,6 @@
   In the Atlas project demo and example, add documents that showcase the following tools: causal loop diagram, mindmap, knowledge designer. Make sure that the information and content presented makes sense from the Atlas project.
 - [ ]
   Improve tool-typed document add ability.
-- [ ] **Tool / Scribble**
-  - Add grouping/ungrouping
 - [x] **Scribble**
   Except for the 'drawing', 'connect', 'basic shapes' and 'text', make the other toolbox 'categories' collapsed by default.
 - [x] **Canvas**
@@ -115,7 +106,10 @@
   - Correct so that the options are: "Revert to shared layout" and "Update shared layout"
 - [x] **Pipeline canvas**
   The pipeline canvas cannot be panned / zoomed using the mouse.
-- [ ] **Security**
+- [ ] **General / Validation**
+  Backend based errors and validations
+  - Per tool.
+- [ ] **General / Security**
   The only file actions should be git based. Anything that runs any other command should be ignored/halted.
 - [x] **Panel positioning**
   - Replace the checkboxes with icons to the Move to targets. Make the current location read-only. Take a look at how it is done in intellij / rebased.
@@ -177,7 +171,7 @@
 - [x]
   - The navigate up button on the area and group document panel is not influenced by the tweening animations. Can we apply that also to the other places the button is visible? Make it a reusable component.
   - Do the same for the animate/pan/zoom panel. Not impacted by animations and as a reusable component everywhere.
-- [ ]
+- [ ] **General / User Interface**
   Change all document panel headers in an overlay just like the back/up button and zoom controls.
 - [x]
   Introduce a backend 'tools' folder. Below it, put all backend specific tools logic and content in a dedicated tool folder using the same convention as applied for the frontend.
@@ -192,9 +186,9 @@
   Check for version updates in github + notification if there is one?
 - [x] **Collaboration**
   Also make the collaboration capability available on the project view. i.e. the root node.
-- [ ] **Collaboration**
+- [ ] **General / Collaboration**
   Find a way that the collaboration 'client' view can be either a web client or locally installed client. This needs to be clarified how it works.
-- [ ]
+- [ ] **General / Canvas**
   Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers.  Use common defaults on the host and allow the user to override them in the layers.
 - [x]
   Add two tools for html and markdown viewing
@@ -208,14 +202,16 @@
   - Change the header where the styles can be configured. Give it the normal color + border styles as other headers have, but also make it an overlay so that it is not impacted by any tweening/animations.
   - Search for "Collaborate…", "Rename…", "Move…", "Change Icon…", and any other location where three dots are appended after a menu item or context menu item or action. Remove the dots as that looks very ugly. 
   - Make sure that all menu items and context menu items have the right icon assigned.
-- [ ]
+- [ ] **General / Architecture**
   - Folder structure for tools
   - Backend based Error and warning Validation checks, based on lark grammars.
 - [x]
   In terms of the open source list:
   - put it under https://plicea.net/docs/open-source/, and update the link in the about dialog and in the documentation webpage.
   - Keep the sections as-is, including the headers, but make all columns across the sections the same width.
-- [ ] **Git**
+- [ ] **General / Hosting**
+  When running in the plicea.net hosted instance, add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
+- [ ] **Tool / Git**
   Make the git commit window detect renames and moves.
 - [x]
   Combine the two tools folders from src/client/tools and src/service/tools to src/tools.
@@ -229,8 +225,6 @@
 - [x]
   Check out the 'relation' toolbox option on the area/group canvas, and add it to the causal loop diagram for the links there. If code can be reused then move it to a shared / common location. 
   Also check out how "select" is implemented on the scribbles canvas, and apply that to the other canvas documents (including causal loop diagram) as well in the same way. Again move code to a shared/common location if it can be reused.
-- [ ]
-  When running in the plicea.net hosted instance, add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
 - [ ] **Architecture** (processing)
   Improve the repository folder structure:
   - /src/core => should be what the current /src/core contains. 
@@ -241,7 +235,9 @@
   Make sure that all processes and documentations are also adequately corrected, including tests, CI/CD pipelines, user processes and npm actions. 
 
   Do this after the whole tool architectural optimizations are done.
-- [ ]
+- [ ] **General / Architecture**
+  Scan the solution for architectural inconsistencies
+- [ ] **General / Architecture**
   UI architecture / code reuse analysis
 - [x]
   Add GeoJSON drawing tools to the toolbox related to "adp/data-geojson" and "adp/analysis-map" documents.
@@ -250,6 +246,26 @@
   Also make sure both document kinds can be used in a collaboration.
 - [ ] **Settings**
   In the settings tool panel, also list the real versions of the tools available, next to the latest and latest preview option.
+- [ ] **Tool / Scribbles**
+  - With links 
+  - Later cleanup using AI. 
+  - Copy paste of images. Stored as files relative to the sketching.
+- [ ] **Tool / Scribble**
+  - Add grouping/ungrouping
+- [ ] **Tool / Prompt queue**
+  In the prompt queue:
+  - When dragging a row to a new location recalculate the vertical height of the impacted rows. Something is off when dragging multi-line rows.
+  - In collapsed mode show the header as a label, not as a textbox, i.e. make the header show as a non editable label when it is collapsed. 
+  - When dragging rows, show a placeholder to see the impact of the drag.
+  - the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
+  - Replace the filter panel by a simple filter popup that appears on both the status and type columns. 
+  - Also allow sorting for the status and type columns on the same way. 
+  - Store these settings in the corresponding .adp file???
+- [ ] **Tool / Spec Kit** (processing)
+  I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
+  Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
+- [ ] **Tool / Spec Kit**
+  Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
 - [ ] **Tool / Causal loop diagram**
   - A dropdown should allow each loop to be assigned with one of the loops in the diagram. The list of these need to be calculated, which should be done each time a relation is added or removed, and hence also when a node is removed. 
   - When a loop is pressed to be dragged, small dashed, pseudo transparent lines to the center of the relation links should be shown, to indicate how the loop is functioning. When the loop is released, the dashed indicator lines disappear. 
@@ -268,33 +284,18 @@
   Add screenshots + make the FAQ segment collapsible and searchable. 
 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
-- [ ] (processing)
-  I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
-  Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
-- [ ] **Tool / Prompt queue**
-  In the prompt queue:
-  - When dragging a row to a new location recalculate the vertical height of the impacted rows. Something is off when dragging multi-line rows.
-  - In collapsed mode show the header as a label, not as a textbox. 
-  - When dragging rows, show a placeholder to see the impact of the drag.
-  Replace the filter panel by a simple filter popup that appears on both the status and type columns. Also allow sorting for the status and type columns on the same way. Store these settings in the corresponding .adp file???
+- [ ] **Examples**
+  Add the field service app example project in all its richness.
 - [ ] **Hierarchy**
   In the hierarchy:
   - In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
-- [ ] **online**
+- [ ] **General / Hosting / Online**
   With regards the online showcase:
   - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
-- [ ] **Tool / Prompt queue**
-  In the prompt queue:
-  - the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
-  - make the header show as a non editable label when it is collapsed.
-- [ ] **Spec Kit**
-  Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
-- [ ] **online**
+- [ ] **General / Hosting / Online**
   In the online version of Plicea, make the clone repository work, by fetching the data into the localdb version. 
   When the repository does not yet have a root .adp for the solution-structure, add one automagically.
-- [ ] **Examples**
-  Add the field service app example project in all its richness.
