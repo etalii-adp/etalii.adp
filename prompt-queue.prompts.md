@@ -289,6 +289,7 @@
   - A warning should be shown when nodes are not connected to anything. 
   - The 'Flip curve' option should be added to the context menu of a CLD relation.
   - The 'Invert' option should be added to the context menu of a CLD relation.
+  - Bring the "Generate visualization" from VS code to Plicea as a menu item in the file and canvas context menu.
 - [x] **Tool / Prompt queue**
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
 - [ ] **Support / FAQ**
