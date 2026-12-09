@@ -258,13 +258,13 @@
   - A warning should be shown when nodes are not connected to anything. 
   - The 'Flip curve' option should be added to the context menu of a CLD relation.
   - The 'Invert' option should be added to the context menu of a CLD relation.
-- [ ] **Tool / Prompt queue** (processing)
+- [x] **Tool / Prompt queue**
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
 - [ ] **Docs / FAQ**
   Add Frequently asked questions entries for the following questions:
-  	• How can I work with Github Spec Kit?
-  	• How can Plicea help me in managing LLM chat prompts?
-  	• How can I collaborate with others on content managed by Plicea?
+  - How can I work with Github Spec Kit?
+  - How can Plicea help me in managing LLM chat prompts?
+  - How can I collaborate with others on content managed by Plicea?
   Add screenshots + make the FAQ segment collapsible and searchable. 
 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
@@ -278,17 +278,19 @@
   - When dragging rows, show a placeholder to see the impact of the drag.
   Replace the filter panel by a simple filter popup that appears on both the status and type columns. Also allow sorting for the status and type columns on the same way. Store these settings in the corresponding .adp file???
 - [ ] **Hierarchy**
-  In the hierarchy, in the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
-- [ ] **Hierarchy**
+  In the hierarchy:
+  - In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
 - [ ] **online**
   With regards the online showcase:
   - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
-- [ ] **Tool / Prompt queue** (processing)
+- [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
 - [ ] **Tool / Prompt queue**
-  In the prompt queue, the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
+  In the prompt queue:
+  - the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
+  - make the header show as a non editable label when it is collapsed.
 - [ ] **Spec Kit**
   Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
 - [ ] **online**
