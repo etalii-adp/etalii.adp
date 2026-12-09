@@ -11,6 +11,7 @@ children:
   - { id: 25o6vxtblffxo02vekyvqdjak, file: Specifications.speckit.yaml, name: "Specifications", kind: adp/github-spec-kit@0.0.1, icon: reqtree }
   - { id: 1wtw6mihohbaclxfmz8ttck4i, file: goal-and-requirements.md, name: "goal-and-requirements", kind: adp/document-markdown@0.0.1 }
   - { id: 6ao8zv8c6xlztdlup3a1nozqf, file: prompt-queue.prompts.md, name: "Prompt queue", kind: adp/ai-prompt-queue@0.0.1, icon: chat }
+  - { id: 96mdwc072gxhux9xswb81dd65, folder: hosts }
 canvas:
   - { note: 0rggaly1ttpa9who2ry1l64af, by: "test", at: "2026-12-09T00:48:41.227Z", colour: blue, box: { x: 520, y: -485, width: 220, height: 150 }, text: "This canvas shows the primary directions to find out information related to the ADP initiative. " }
   - { from: 6ao8zv8c6xlztdlup3a1nozqf, to: 25o6vxtblffxo02vekyvqdjak }
