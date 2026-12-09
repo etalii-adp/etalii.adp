@@ -1,0 +1,289 @@
+<!-- ded: 0.2 designer: etalii/prompt-queue -->
+# Claude prompt queue
+
+<!-- Each item under Prompts is one prompt to give an AI: [ ] prepared, [ ] with (processing) after its type being processed, [x] processed. Its type is the bold text after the box, its prompt the lines indented under it. Leave line 1 as it is. -->
+
+## Prompts
+
+- [x] **Visualization**
+  In the top-right of the document panel there are a few buttons that configure how the document content should be represented to the user. There are some improvements that we need to do, as per the following list:
+
+  - The order of the buttons matters. The most usefull variant should be right-most. The least usefull (most often "Text") should be right.
+  - Each button has an icon. If you don't have an icon yet for some of the buttons then find them.
+  - The toggle buttons to use should be from the following list:
+    ○ Diagram
+    ○ Table
+    ○ Form
+    ○ Map
+    ○ Graph
+    ○ Designer (for example for HTML)
+    ○ Rich text (which is markdown but also for other formats)
+    ○ Text for all non-rich-text visualizations. 
+    ○  Canvas => will be used for groups and areas.
+  - There are some document editor that currently have  a canvas button, but that does not make sense as it just opens the parent area/group canvas.
+  - There are some document pages that also have toggle buttons on other header rows, these should be consolidated into the primary (and only) visualization toggle principle as per above description.
+
+  Make an inventory first, and If there are document views that you cannot map on the above list of buttons then let me know.
+- [x] **Administration**
+  Add an administration page with the page url "admin". 
+  	- By default it should be hosted on the same port as the primary user portal, however it should also be possible to host it using a different port.
+  	- The default admin username / password are mandatory to be set at first access of the portal (use the same console link code approach).
+  	- Until the admin portal is configured the user portal remains offline.
+  	- At startup the admin portal also requires a folder to be selected in which all user data is stored. This should be one .adp file for user settings + then the user workspaces and in that the folders for all git repositories.
+  	- The admin needs to be able to see and manage the users, including deletion, locking out etc.
+  	- For each user he can also see the details of the user account + the list of workspaces + below them the repositories. The admin can request size calculations on repo and workspace level. He can also see the git details like origins etc, but of course cannot access any of the authentication/authorization related data (like tokens/passwords).
+  	- In terms of implementation: Take the tools concept as available on the primary user interface and re-apply it to define and implement the admin pages. I.e. define "admin-*" tools and put them under admin/tools.
+  	- Use the same layout and panels as also used on the normal user portal. When code is shared move it to a common folder. 
+  This means that the information on the admin page is also presented as a file and logical hierarchy, and therefore the content also needs to be committed to GIT when changed. Keep as much patterns and code logic the same.
+- [x] **Project creation**
+  When creating a project, the user should be pushed into also configuring a remote git origin. Reason is that without it the data will only live locally which is not a good thing.
+  - Therefore facilitate the configuration of remote git repositories, including faster configuration of the usual suspects like github, azure and the likes.
+  - If a git repo is not backed by a remote origin there should be a constant warning in the bottom status bar making this very clear.
+  - As with normal IntelliJ / Rebased functionalities, the user needs to be able to reconfigure the origins afterwards. If done correctly the warning goes away.
+- [ ] **Backend based errors and validations**
+  - Per tool.
+- [ ] **Scan the solution for architectural  inconsistencies**
+- [x] **Sketching / Drawing canvas**
+  Create a new tool for a new .adp file document. The tool should be technically named "knowledge-scribbles", and mentioned to the user as "Scribbles".
+  It should facilitate the following:
+
+  - It's a canvas, but people can draw on it. Use the default zoom/pan controls.
+  - All information is stored in the yaml file. 
+  - The user should be able to draw with different pen type, stroke types and markers, be able to add a wide range of SVG based, grouped primitives from the toolbox (using drag and drop), be able to change the colors (also afterwards). Implement a wide range and make sure that you can easily extend it in the future. 
+  - There are also a lot of connection lines like bezier curves, rectangular, rounded. And of course with controllable begin/end types, thickness color etc. Of course the primitives should have anchor points for the connection lines to attach to.
+  - The users should also have access to two types of eraser: stroke based and 'area' based (i.e. with an increasing size.
+  - Everything is stored as typed objects in in the yaml + as streams of vector coordinates.
+  - The user can also select, deselect of one and multiple items, and then move, rotate and/or scale them. 
+  - Of course undo and redo using the existing patterns are also implemented as how users expect it. 
+  - People should also be able to add texts in any form: labels, memos, font selection, size, thickness etc. Of course also editable. 
+  - Create a few example files for this that showcase all different tool capabilities, including scribbles.
+
+
+  In the context menu of the scribble document canvas add a "Collaborate" option. 
+  - When pressed it provides the user with a URL on which someone else can also view the scribble canvas. 
+  - This view only shows the canvas and on the right the toolbox and property grid, on the top the breadcrumb header (names + icons but not interactable), and the settings dropdown with the light/dark/follow system theme settings. 
+  - This view is not loading any data from the local system but gets its data + all changes/deltas through a websocket / webrtc P2P connection. 
+  - When active, the users see each others mouse cursors moving over the canvas + any changes they apply. 
+  - Undo/redo can be triggered from the connecting clients, but they are handled centrally on the hosting client. 
+  - A link is time-bound, and can only be used for a limited time. The link codes are also random, so that they cannot be guessed.
+  - Just like in mural the users can decide to track each other using buttons in the bottom of the document canvas, which makes them follow the other users view position, panning and zooming. 
+  - The hosting user has the option to give the users a read-only view or full edit view. 
+  - The hosting user can also disconnect users. 
+  - The hosting user can also add additional links, for people that join later. 
+  - All users need to provide a short name for the collaboration, and they get a simple avatar icon assigned just like how Mural works. 
+  - Connectivity is arranged using WebSockets and STUN/TURN servers. Use common sense, practical defaults. 
+  - Only that specific scribble canvas is shared. Nothing else.
+- [ ] **Sketching / Drawing canvas**
+  - With links 
+  - Later cleanup using AI. 
+  - Copy paste of images. Stored as files relative to the sketching.
+- [ ] **External Agent connection**
+  - MCP interface.
+  - Put the tool specific mcp functions in a subfolder.
+  - Settings page.
+- [ ] **Markdown powered ui mockup**
+  - With html snippets. 
+  - With links from ui element to left right descriptions. 
+  - With links to other data types.
+- [x] **Fixes**
+  Apply the following small fixes:
+  - The canvas (for areas and groups) should also be represented using a text editor tool. i.e. there is always a .adp file for them. This should be clear by the corresponding Text toggle button in the top-right of the document pane. 
+  - Allow the icon color to be changed. i.e. the icons that can be configured in the hierarchy.
+- [x] **Git**
+  Double-clicking a change in the commit window does not always open up the diff viewer.
+- [x] **Git**
+  In the commit panel
+  - reduce the space left and right of the checkbox and the icon. Take the same margins of the hierarchy as a starting point.
+  - Use the icon that is specified for the document / area / group / folder.
+- [ ] **Cloud based GIT access + LocalDB**
+- [x] **Workspace settings panel**
+  - Keyboard shortcuts.
+  - List of usable tools.
+- [x]
+  In the Atlas project demo and example, add documents that showcase the following tools: causal loop diagram, mindmap, knowledge designer. Make sure that the information and content presented makes sense from the Atlas project.
+- [ ]
+  Improve tool-typed document add ability.
+- [ ] **Tool / Scribble**
+  - Add grouping/ungrouping
+- [x] **Scribble**
+  Except for the 'drawing', 'connect', 'basic shapes' and 'text', make the other toolbox 'categories' collapsed by default.
+- [x] **Canvas**
+  - Remove the header that is right of the the button in the left-top corner of the document canvas that activates the previous document.
+  Improve the notification in the left bottom of the document canvas that describes "Your own layout … Use shared layout". 
+  - Correct so that the options are: "Revert to shared layout" and "Update shared layout"
+- [x] **Pipeline canvas**
+  The pipeline canvas cannot be panned / zoomed using the mouse.
+- [ ] **Security**
+  The only file actions should be git based. Anything that runs any other command should be ignored/halted.
+- [x] **Panel positioning**
+  - Replace the checkboxes with icons to the Move to targets. Make the current location read-only. Take a look at how it is done in intellij / rebased.
+- [x] **Compare/diff**
+  Add two synchronized horizontal scrollbars so that the right content that not fits in the view can be made visible.
+- [x]
+  In a new thread related to the experiment / hosted application:
+  - Make sure the mindmap, timeline, dependency graph and causal loop diagram as are shown in the smart meter example are also available in the Atlas showcase (i.e. the project that is first visible on both the local and cloud hosted instances.
+  - In the scribbles toolbox, make all content also two columns responsive to one, just like in the connect/draw and write sections. 
+  - In the group/area canvas, the notification at the left bottom wrt the own or shared layout is not easy to read in terms of links. Change it to the following where the Bold items are the links:
+  You're own layout, saved in .user.adp. Revert to or Update shared layout.
+  - The pipeline canvases cannot be panned / zoomed using the mouse - use the same concept as the area/group panning and zooming.
+  - Introduce a settings popup at the corresponding places in the UI. Use the settings approach from IntelliJ / Rebased, and make the settings layered so that they can be stored in the host instance, user profile, workspace, and project. Make at least the keyboard settings accessible in there, but also the view settings etc. 
+  - In the commit panel reduce the space left and right of the checkbox and the icon. Take the same margins of the hierarchy as a starting point. Also Use the icon that is specified for the document / area / group / folder.
+  In the git diff / conflict resolution view, add two synchronized horizontal scrollbars so that the right content that not fits in the view can be made visible.
+- [x] **Map view**
+  When zooming in and out the map views flicker occasionally.
+  When zooming in and out on the map the tiles or complete map occasionally still flickers. Check out how it is done on https://www.openstreetbrowser.org/ and reapply it here.
+- [x] **Startup**
+  The startup time of the IDE is taking longer. Add skeleton loader placeholders for each of the panels.
+- [x]
+  When hovering over the scribbles tool, make the shift button toggle the "select" toolbox entry, and when the shift gets deselected the previous tool get selected again. Selection using the toolbox should remain as-is
+- [x] **Scribble**
+  In the scribble view the right context menu option should always show the shortcuts on the right, even if nothing is selected and the menu item is disabled.
+- [x] **Admin**
+  Admin portal:
+  In the admin portal the toolbox "nothing can be added to the administration here" message should follow the label styles as per the user portal, which includes font color and margin to the left. Also check out the separator lines.
+- [x] **Deployment**
+  New name
+  Move the experiments / hosted application to the corresponding etalli.adp.ide.ak repository. Also move the build pipelines. Keep the spec kit specifications in etalii.adp.
+  The build pipeline of that repository should do three things: deploy the application to the etalii.net/adp portal. I.e. it was on the https://etalii.net/adp/experiment/hosting location, but now should be accessible on: 
+  https://etalii.net/adp/experiment/hosting 
+  adTwo client side installers: 1 standalone executable, that has no
+- [x] **Mindmap**
+  - Make the node colors configurable using the normal color picker principles in the property grid.
+  - Allow for reordering of sibblings (visually updated in realtime)
+  - Allow for nodes to be collapsed/expanded.
+- [x] **Settings**
+  Add a settings entry in which the tools that can be used for the project can be selected/deselected. In case they are deselected they also do not get loaded, and if no tool for a specific content kind is available is only viewable as text.
+- [x]
+  In a new thread:
+  - The release pipelines and quality test suite pipelines are still not showing as a diagram in the atlas demo project.
+  - The current pipeline diagrams do not drag the view but rather the content. Check out how it works on the area/group canvas and re-apply it there. 
+  - The causal loop diagram tool is not used nor visible in the atlas project, only the text tool is used. 
+  - For the mindmap tool: Make the node colors configurable using the normal color picker principles in the property grid. Also allow for reordering of the mindmap sibblings (visually updated in realtime), and allow for nodes to be collapsed/expanded. In terms of node adding/deletion introduce a context menu as well as introduce keyboard shortcuts. Look into other ADP hosts for the mindmap keyboard shortcuts to use.
+  - On the settings panel: Add an entry in which the tools that can be used for the project can be selected/deselected. In case they are deselected they also do not get loaded, and if no tool for a specific content kind is available is only viewable as text. 
+  In the admin portal the toolbox "nothing can be added to the administration here" message should follow the label styles as per the user portal, which includes font color and margin to the left. Also check out the separator lines. (check out the screenshots)
+- [x]
+  Create a help => About dialog, and on it show the version. + a link to a version history page
+- [x] **Settings**
+  - The collaboration settings cannot be found through the search box.
+  - Bring the settings panel in the admin portal in sync with the user settings panel. It currently looks very ugly. Find reusable concepts and put them in a common folder
+- [x] **Canvas**
+  - When visible the navigate 'up' button on the document panel should be the same for all pages, and not contain a header label. Make it in a reusable fashion and apply it everywhere.
+  - All canvas / diagram document panels should have the same mouse pan/zoom control.
+  - All canvas / diagram document panels should have the small dot based grid from the area / group view. Make this toggleable in the settings.
+- [x] **Projects**
+  When running Plicea locally make sure the examples are also available in the new project wizard.
+- [x]
+  - The navigate up button on the area and group document panel is not influenced by the tweening animations. Can we apply that also to the other places the button is visible? Make it a reusable component.
+  - Do the same for the animate/pan/zoom panel. Not impacted by animations and as a reusable component everywhere.
+- [ ]
+  Change all document panel headers in an overlay just like the back/up button and zoom controls.
+- [x]
+  Introduce a backend 'tools' folder. Below it, put all backend specific tools logic and content in a dedicated tool folder using the same convention as applied for the frontend.
+  In it introduce subfolders for each of the different capabilities that a tool can or must provide.
+- [x]
+  Improve the collaboration capabilities:
+  - Also add collaboration capability to the area / group tools, as well as to the causal loop diagram tool.
+  - Make sure the context menu on the causal loop diagram also shows, as currently this is not the case. 
+  - Also allow the collaboration to be started on a supported item in the hierarchy. When this is done the collaboration client web page also shows the hierarchy panel, but in it solely the items and subitems that have been selected to be part of the collaboration and have a collaboration capability. Of course also show the parent items in the hierarchy, but at the collaboration client those cannot be interacted with and do not show a document. 
+  If in the multi-document collaboration mode the host adds a new item in the hierarchy selected for collaboration, and these items support collaboration then they also appear at the client. Same should be the case for removal.
+- [x] **Local installer**
+  Check for version updates in github + notification if there is one?
+- [x] **Collaboration**
+  Also make the collaboration capability available on the project view. i.e. the root node.
+- [ ] **Collaboration**
+  Find a way that the collaboration 'client' view can be either a web client or locally installed client. This needs to be clarified how it works.
+- [ ]
+  Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers.  Use common defaults on the host and allow the user to override them in the layers.
+- [x]
+  Add two tools for html and markdown viewing
+  Give the HTML and markdown tools collaboration capabilities.
+- [x] **Tools**
+  - add a spec kit viewer, just like spec kit workflow, call it "github-spec-kit". Make it follow the spec kit workflow MCP user interface available in VS Code. Just fyi - This is a designer tool, not a diagram,  and not a core 'adp' tool, so it should be added to a tool folder under the 'github' folder. 
+  - In the settings. Add per tool a dropdown in which the tool version can be selected. By default this should be "latest", but it can also be set to "latest preview", and later on to all versions of the tools available. It of course works again that these settings can be overridden using the layers mechanism.
+  Can we combine the tool checkbox and version dropdown in the settings into one line?
+- [x] **Markdown and html**
+  - Remove the "Collaborate…" button from the header on the document pages of the markdown and html editor. Re-add them as a context menu on those pages.
+  - Change the header where the styles can be configured. Give it the normal color + border styles as other headers have, but also make it an overlay so that it is not impacted by any tweening/animations.
+  - Search for "Collaborate…", "Rename…", "Move…", "Change Icon…", and any other location where three dots are appended after a menu item or context menu item or action. Remove the dots as that looks very ugly. 
+  - Make sure that all menu items and context menu items have the right icon assigned.
+- [ ]
+  - Folder structure for tools
+  - Backend based Error and warning Validation checks, based on lark grammars.
+- [x]
+  In terms of the open source list:
+  - put it under https://plicea.net/docs/open-source/, and update the link in the about dialog and in the documentation webpage.
+  - Keep the sections as-is, including the headers, but make all columns across the sections the same width.
+- [ ]
+  Make the git commit window detect renames and moves.
+- [x]
+  Combine the two tools folders from src/client/tools and src/service/tools to src/tools.
+  In it recreate the adp folder and then all tool specific folders. However make sure to in each tool folder put also a client and service folder, so it is clear which purpose the files serve. Anything that is shared between the service and the client should go in the root tool folder, and anything that is shared across all tools should go in the /src/service/tools folder.
+
+  Examples are:
+  /src/tools/knowledge-causal-loop/service
+  /src/tools/knowledge-causal-loop/client
+
+  In the end there should only be one tools folder at /src/tools.
+- [x]
+  Check out the 'relation' toolbox option on the area/group canvas, and add it to the causal loop diagram for the links there. If code can be reused then move it to a shared / common location. 
+  Also check out how "select" is implemented on the scribbles canvas, and apply that to the other canvas documents (including causal loop diagram) as well in the same way. Again move code to a shared/common location if it can be reused.
+- [ ]
+  When running in the plicea.net hosted instance, add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
+- [ ] (processing)
+  Improve the repository folder structure:
+  - /src/core => should be what the current /src/core contains. 
+  - /src/desktop => should be what the current /desktop contains. i.e. the electron version.
+  - /src/collaboration-relay => should be what the current /relay contains.
+  - /src/container => should be what the current /hosting contains. 
+
+  Make sure that all processes and documentations are also adequately corrected, including tests, CI/CD pipelines, user processes and npm actions. 
+
+  Do this after the whole tool architectural optimizations are done.
+- [ ]
+  UI architecture / code reuse analysis
+- [x]
+  Add GeoJSON drawing tools to the toolbox related to "adp/data-geojson" and "adp/analysis-map" documents.
+  Also allow the map base layer to be configured. i.e. we currently have one but there might be more variants available + the user might want to be able to configure its own source. 
+
+  Also make sure both document kinds can be used in a collaboration.
+- [ ] **Settings**
+  In the settings tool panel, also list the real versions of the tools available, next to the latest and latest preview option.
+- [ ] **Tool / Causal loop diagram**
+  - A dropdown should allow each loop to be assigned with one of the loops in the diagram. The list of these need to be calculated, which should be done each time a relation is added or removed, and hence also when a node is removed. 
+  - When a loop is pressed to be dragged, small dashed, pseudo transparent lines to the center of the relation links should be shown, to indicate how the loop is functioning. When the loop is released, the dashed indicator lines disappear. 
+  - A error should be shown when a loop no longer is defined by a continuous set of relations, i.e. when the loop is broken. 
+  - A warning should be shown when all relations from a loop do not have the right directionality.
+  - A warning should be shown when nodes are not connected to anything. 
+  - The 'Flip curve' option should be added to the context menu of a CLD relation.
+  - The 'Invert' option should be added to the context menu of a CLD relation.
+- [ ] (processing)
+  in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
+- [ ]
+  Add Frequently asked questions entries for the following questions:
+  	• How can I work with Github Spec Kit?
+  	• How can Plicea help me in managing LLM chat prompts?
+  	• How can I collaborate with others on content managed by Plicea?
+  Add screenshots + make the FAQ segment collapsible and searchable. 
+
+  Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
+- [ ] (processing)
+  I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
+  Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
+- [ ]
+  In the prompt queue:
+  - When dragging a row to a new location recalculate the vertical height of the impacted rows. Something is off when dragging multi-line rows.
+  - In collapsed mode show the header as a label, not as a textbox. 
+  - When dragging rows, show a placeholder to see the impact of the drag.
+  Replace the filter panel by a simple filter popup that appears on both the status and type columns. Also allow sorting for the status and type columns on the same way. Store these settings in the corresponding .adp file???
+- [ ]
+  In the hierarchy, in the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
+- [ ]
+  - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
+- [ ]
+  With regards the online showcase:
+  - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
+  - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
+- [ ] **Tool / Prompt queue** (processing)
+  In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
+- [ ] **Tool / Prompt queue**
+  In the prompt queue, the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.

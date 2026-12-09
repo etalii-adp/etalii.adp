@@ -1,5 +1,12 @@
 # Shared settings of this folder. Committed with the project.
 id: 8pyj1w75p3hxpr0x0rrt3fqph
-name: "etalii.adp"
+name: "ADP Project"
 kind: adp/structure-solution@0.0.1
 accepts: [adp/structure-group, adp/document-markdown, adp/github-spec-kit, adp/ai-prompt-queue]
+children:
+  - { id: d3hrap6nspwq0f4udxvhrnn51, file: CLAUDE.md, name: "CLAUDE", kind: adp/document-markdown@0.0.1 }
+  - { id: 41xhla1ki0wjc828t45nkqqsk, file: README.md, name: "README", kind: adp/document-markdown@0.0.1 }
+  - { id: 67wjvza9wg19owmr6k8f8fgyg, file: architecture.md, name: "architecture", kind: adp/document-markdown@0.0.1 }
+  - { id: 25o6vxtblffxo02vekyvqdjak, file: etalii.adp.speckit.yaml, name: "etalii.adp", kind: adp/github-spec-kit@0.0.1 }
+  - { id: 1wtw6mihohbaclxfmz8ttck4i, file: goal-and-requirements.md, name: "goal-and-requirements", kind: adp/document-markdown@0.0.1 }
+  - { id: 6ao8zv8c6xlztdlup3a1nozqf, file: prompt-queue.prompts.md, name: "Prompt queue", kind: adp/ai-prompt-queue@0.0.1 }
