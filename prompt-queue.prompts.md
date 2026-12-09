@@ -157,7 +157,7 @@
   In a new thread:
   - The release pipelines and quality test suite pipelines are still not showing as a diagram in the atlas demo project.
   - The current pipeline diagrams do not drag the view but rather the content. Check out how it works on the area/group canvas and re-apply it there. 
-  - The causal loop diagram designer tool is not used nor visible in the atlas project, only the text tool is used. 
+  - The causal loop diagram tool is not used nor visible in the atlas project, only the text tool is used. 
   - For the mindmap tool: Make the node colors configurable using the normal color picker principles in the property grid. Also allow for reordering of the mindmap sibblings (visually updated in realtime), and allow for nodes to be collapsed/expanded. In terms of node adding/deletion introduce a context menu as well as introduce keyboard shortcuts. Look into other ADP hosts for the mindmap keyboard shortcuts to use.
   - On the settings panel: Add an entry in which the tools that can be used for the project can be selected/deselected. In case they are deselected they also do not get loaded, and if no tool for a specific content kind is available is only viewable as text. 
   In the admin portal the toolbox "nothing can be added to the administration here" message should follow the label styles as per the user portal, which includes font color and margin to the left. Also check out the separator lines. (check out the screenshots)
