@@ -74,12 +74,6 @@
   - MCP interface.
   - Put the tool specific mcp functions in a subfolder.
   - Settings page.
-- [ ] **Tool / Advanced web WYSIWYG mockup**
-  Markdown powered UI mockup:
-
-  - With html snippets. 
-  - With links from ui element to left right descriptions. 
-  - With links to other data types.
 - [x] **Fixes**
   Apply the following small fixes:
   - The canvas (for areas and groups) should also be represented using a text editor tool. i.e. there is always a .adp file for them. This should be clear by the corresponding Text toggle button in the top-right of the document pane. 
@@ -209,10 +203,16 @@
   In terms of the open source list:
   - put it under https://plicea.net/docs/open-source/, and update the link in the about dialog and in the documentation webpage.
   - Keep the sections as-is, including the headers, but make all columns across the sections the same width.
-- [ ] **General / Hosting**
-  When running in the plicea.net hosted instance, add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
-- [ ] **Tool / Git**
-  Make the git commit window detect renames and moves.
+- [ ] **General / Architecture** (processing)
+  Improve the repository folder structure:
+  - /src/core => should be what the current /src/core contains. 
+  - /src/desktop => should be what the current /desktop contains. i.e. the electron version.
+  - /src/collaboration-relay => should be what the current /relay contains.
+  - /src/container => should be what the current /hosting contains. 
+
+  Make sure that all processes and documentations are also adequately corrected, including tests, CI/CD pipelines, user processes and npm actions. 
+
+  Do this after the whole tool architectural optimizations are done.
 - [x]
   Combine the two tools folders from src/client/tools and src/service/tools to src/tools.
   In it recreate the adp folder and then all tool specific folders. However make sure to in each tool folder put also a client and service folder, so it is clear which purpose the files serve. Anything that is shared between the service and the client should go in the root tool folder, and anything that is shared across all tools should go in the /src/service/tools folder.
@@ -225,16 +225,6 @@
 - [x]
   Check out the 'relation' toolbox option on the area/group canvas, and add it to the causal loop diagram for the links there. If code can be reused then move it to a shared / common location. 
   Also check out how "select" is implemented on the scribbles canvas, and apply that to the other canvas documents (including causal loop diagram) as well in the same way. Again move code to a shared/common location if it can be reused.
-- [ ] **Architecture** (processing)
-  Improve the repository folder structure:
-  - /src/core => should be what the current /src/core contains. 
-  - /src/desktop => should be what the current /desktop contains. i.e. the electron version.
-  - /src/collaboration-relay => should be what the current /relay contains.
-  - /src/container => should be what the current /hosting contains. 
-
-  Make sure that all processes and documentations are also adequately corrected, including tests, CI/CD pipelines, user processes and npm actions. 
-
-  Do this after the whole tool architectural optimizations are done.
 - [ ] **General / Architecture**
   Scan the solution for architectural inconsistencies
 - [ ] **General / Architecture**
@@ -244,13 +234,34 @@
   Also allow the map base layer to be configured. i.e. we currently have one but there might be more variants available + the user might want to be able to configure its own source. 
 
   Also make sure both document kinds can be used in a collaboration.
-- [ ] **Settings**
+- [ ] **General / Settings**
   In the settings tool panel, also list the real versions of the tools available, next to the latest and latest preview option.
+- [ ] **General / Hierarchy**
+  In the hierarchy:
+  - In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
+  - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
+- [ ] **General / Hosting**
+  When running in the plicea.net hosted instance, add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
+- [ ] **General / Hosting / Online**
+  With regards the online showcase:
+  - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
+  - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
+- [ ] **General / Hosting / Online**
+  In the online version of Plicea, make the clone repository work, by fetching the data into the localdb version. 
+  When the repository does not yet have a root .adp for the solution-structure, add one automagically.
+- [ ] **Tool / Advanced web WYSIWYG mockup**
+  Markdown powered UI mockup:
+
+  - With html snippets. 
+  - With links from ui element to left right descriptions. 
+  - With links to other data types.
+- [ ] **Tool / Git**
+  Make the git commit window detect renames and moves.
 - [ ] **Tool / Scribbles**
   - With links 
   - Later cleanup using AI. 
   - Copy paste of images. Stored as files relative to the sketching.
-- [ ] **Tool / Scribble**
+- [ ] **Tool / Scribbles**
   - Add grouping/ungrouping
 - [ ] **Tool / Prompt queue**
   In the prompt queue:
@@ -276,7 +287,7 @@
   - The 'Invert' option should be added to the context menu of a CLD relation.
 - [x] **Tool / Prompt queue**
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
-- [ ] **Docs / FAQ**
+- [ ] **Support / FAQ**
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
   - How can Plicea help me in managing LLM chat prompts?
@@ -284,18 +295,7 @@
   Add screenshots + make the FAQ segment collapsible and searchable. 
 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
-- [ ] **Examples**
+- [ ] **Support / Examples**
   Add the field service app example project in all its richness.
-- [ ] **Hierarchy**
-  In the hierarchy:
-  - In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
-  - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
-- [ ] **General / Hosting / Online**
-  With regards the online showcase:
-  - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
-  - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
-- [ ] **General / Hosting / Online**
-  In the online version of Plicea, make the clone repository work, by fetching the data into the localdb version. 
-  When the repository does not yet have a root .adp for the solution-structure, add one automagically.
