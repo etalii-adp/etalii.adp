@@ -9,10 +9,34 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etal
 | 1 | Plicea 82 | The git port (`src/git/port.ts`): one question for each row of the program's table, each with a typed answer. `src/git/program/answers.ts` runs a row and reads what git wrote, the one place where that is read; every module of `src/git/program/` asks the port. `test/unit/git-answers.test.ts` asks both gits the same of one repository (T003 to T007) |
 | 1 | Plicea 84 | The browser's git answers every question as what the port names for it. `src/git/browser/runner.ts` is removed, and the questions are answered in `reads.ts`, `changes.ts`, `branches.ts`, `merges.ts`, `remotes.ts` and `shelf.ts`, over `repository.ts`, `work.ts`, `index-file.ts` and `file-system.ts`. The three rules of `checks.mjs`, and the pages of the documentation (T008 to T017, T019). For part 2: the worker's file system in memory (`src/client/clone-worker/memory-fs.ts`, T020) and a fetch from and a push to a repository in the same file system (`src/git/browser/local-remote.ts`, T021 and T024) |
 | 2 | Plicea 86 | The examples as a git repository in one file: `examples/history.yaml` with its schema, `src/git/browser/made.ts` (a repository made from given commits), `src/service/examples-history.ts` (the history held to its rules), `src/service/examples-archive.ts` (a file system as one file and back), and `dist/examples.bin` written by the build (T022, T023) |
+| 2 | Plicea 98 | The one server: the showcase's worker serves every backend in the page (`memory`, `browser`, `loopback`, `hosted`) on the examples as a repository in one file, with the program's stores and git; the simulated server and its tests are removed. The walk of the pages runs on every backend, with the steps the examples refuse listed in `test/golden/examples-refused.json`. |
+| 2 | Plicea 110 | The test times brought back after part 2, as the owner asked on 9 December 2026: a step the examples refuse gets 500 ms instead of 3 s, the worker is "working" for 30 ms after reads alone, the unit tests close what they opened after a failure (a test that kept its service open had kept the whole unit run waiting), `--test-force-exit`, and a watchdog that names the files still running. |
+| 3 | Plicea 107 | `@preact/signals-core`; the members of the window's state as signals (`src/client/common/ide/state.ts`), `parts.ts` with `part`, `waitsHere` and `arrived`, and `test/unit/window-state.test.ts`. |
+| 3 | Plicea 111 | Every part of the IDE page an effect registered in `shell.ts` that reads what it shows; `repaint.ts` and its 76 calls removed; the Properties keep a typed field; `checks.mjs` refuses naming a part to draw, `keep` outside `state.ts` and a change of the state inside a part; the guards against frozen page tests. |
+| 3 | Plicea 133 | The last of naming a part to draw (`nudge`, `isPart`) removed from `parts.ts`. |
+| — | Plicea 136 | The four walks in one part of the tests in a browser, the other tests spread over the rest (the owner's ruling of 9 December 2026, section 2). |
+| — | Plicea 139 | The showcase on a clone imports its modules as `file:` addresses, so its tests start on Windows too (found by T054, section 10). |
+| — | Plicea 132 | The baseline of T002 (`test/golden/baseline-109.json`), measured on Fractal at 04d4d50, the commit before this feature's first pull request. |
+| — | etalii.adp 1104, 1106, 1124, 1130, 1140, 1141 | The plan and tasks; the record of parts 1, 2 and 3 with their ticks; SC-002 and SC-007 amended by the owner's rulings; Plicea's principles 1.2.1 (T058). |
 
 ## 2. Measures
 
-The baseline of T002 is not taken yet.
+The baseline of T002 was measured on Fractal (Windows) at Plicea 04d4d50, the commit before this feature's first pull request, and is committed as `test/golden/baseline-109.json` (Plicea PR 132); Peters-Mac-mini refused new sessions. T040 measured `develop` at 309cf5ba on the same machine on 9 December 2026 (`test/tools/measure.mjs`).
+
+| Measure (T002, T040) | Before (04d4d50) | After (309cf5ba) | Change |
+| --- | --- | --- | --- |
+| A merge of `develop` (`npm run check` and the build) | 62.1 s | 64.9 s | +4.5% |
+| Bytes the IDE page loads before it shows | 1,574,842 in 58 files | 1,198,594 in 55 files | −24% |
+| The IDE page drawn, from its address | 0.898 s | 1.054 s | +17%, within the 1 s and 1.5 s of SC-007 as amended (the first draw of the browser storage, which keeps the examples) |
+| `npm run check` | 15.7 s | 37.2 s | +137% |
+| The unit tests | 100 s | 156.9 s | +57% |
+| The tests in a browser | 449.1 s | 814.6 s | +81% |
+
+The workspace measure is not comparable: the baseline's tests of a workspace ran on the simulated server, which this feature removed.
+
+`develop` at 309cf5ba holds more than this feature: specs 110, 111 and 112, the restructure of Plicea PR 116 and the guards against frozen tests of Plicea PR 110 came after the baseline, and each added checks and tests. The owner ruled on 9 December 2026 (decision card in the project thread, "Shorten page tests, accept rest"): the growth of `npm run check` and of the unit tests is accepted as the work of those later specifications, and the tests in a browser are shortened by walking every backend in one part of the Build instead of each part walking it again (Plicea PR 136). FR-016 is amended to that.
+
+The tests in a browser run on GitHub in four parts at once, so what a pull request waits for is the longest part. Before this feature the longest was pages 1 with 497 s; after part 2 it was 585 s, and with the guards of Plicea PR 110 766 s, because each part walked the backends again. Since Plicea PR 136 the four walks run in pages 1 alone and the other tests are spread over pages 2 to 4. On the Build of `develop` after it (run 48408969495, 3b3ae23b) the parts took 462 s (pages 1, the four walks 395 s of it), 221 s, 227 s and 488 s: the longest part, 488 s, is under the 497 s before this feature.
 
 | Measure | Before | After | Asked |
 | --- | --- | --- | --- |
@@ -138,3 +162,36 @@ The walk signs in as the examples do (the sign-in page goes on by itself) and tr
 - **The document area also reads the layouts of the levels and the administration portal's own store.** A card dropped from the Toolbox is placed after the canvas was first drawn with it, so the canvas is drawn again once the layout is kept; and in the administration portal a size that is counted arrives in events of its own store, which the Explorer, the document area and the Properties read there.
 - **A tool that takes the Edit commands takes them again each time it is drawn.** The document area lets go of them before it draws, and the prompt queue had taken them only when it was first drawn, so Delete did nothing after the storage told of a change; this was found by develop's red test and fixed in the same pull request.
 - **A test that hangs ends by itself.** Beside the watchdog of the unit run, a page test of `test/e2e/run.mjs` is stopped after 7 minutes, and the Build loads `test/watchdog.mjs`, which ends a page or safety script that wrote nothing for 9 minutes and names its last line, so a frozen job fails with where it stopped instead of running into its time limit.
+
+## 9. The success criteria (T055)
+
+Each criterion with what shows it, on Plicea's `develop` of 9 December 2026 (paths after Plicea PR 116, which moved the sources under `src/core/`).
+
+| Criterion | What shows it | Met |
+| --- | --- | --- |
+| SC-001 | git is answered in two places, `src/core/git/program/` (the git on a computer) and `src/core/git/browser/` (the git in the browser), both behind the one port `src/core/git/port.ts`; the simulated server, the third, is gone (Plicea PR 98). | yes |
+| SC-002 (as amended) | `src/core/git/browser/` is 15 files and 2,504 lines, the longest `repository.ts` with 379; none of it formats git's text for a reader (section 2). | yes |
+| SC-003 | `checks.mjs` refuses an answer of the storage contract registered outside the program's stores; part 2 made the code 7,779 lines shorter (section 2). | yes |
+| SC-004 | The walk of the pages passes on `memory`, `browser`, `loopback` and behind a WebSocket, and the walk on a clone refuses exactly `test/golden/clone-refused.json`, in every Build of `develop` since Plicea PR 110 (for example run 48306783837). | yes |
+| SC-005 | No file under `src/core/client/` names a part to draw: `repaint.ts` and its 76 calls in 28 files are gone (section 8), and `checks.mjs` refuses a `repaint` name, `keep` outside `state.ts` and a change of the state inside a part. | yes |
+| SC-006 | The test "typing: a field of the Properties is typed in while another tab changes the same project, 100 times" of `test/e2e/run.mjs` passes in every Build of `develop`; it was seen to fail with the Properties drawn as before part 3 (section 8). | yes |
+| SC-007 (as amended) | The IDE page is drawn in 1.054 s on Fractal at its first draw in a browser that keeps the examples, within the 1.5 s asked; it loads 24% fewer bytes than before, the worker and the example archive included (section 2). The 10% of the build and the tests is ruled by FR-016 as amended (section 2). | yes |
+
+## 10. The quickstart, run from its first line (T054)
+
+Run on Fractal (Windows, Node.js 26.3) on Plicea's `develop` at 309cf5ba, on 9 December 2026, standing in for Peters-Mac-mini, which refused new sessions.
+
+- **Before anything changes.** `npm ci` and `npm run check` (33 s) pass. `measure.mjs` takes `--out`, not `--write` as the quickstart said; the baseline is committed by Plicea PR 132 (T002).
+- **Part 1.** `git-answers`: 6 of 7 pass; the one failure is of Windows alone (`where()` answers `C:/…` in git and `C:\…` in the browser's git). The showcase on a clone runs through `test/e2e/run.mjs`, not on its own; on Windows its ten tests could not start, because two imports took a plain `C:\` path, which Plicea PR 139 makes `file:` addresses; with that, all ten pass and the walk on a clone refuses exactly `test/golden/clone-refused.json`. `node checks.mjs` passes, and `src/core/git/browser/` holds no format of git's output.
+- **Part 2.** `dist/examples.bin` is written (570,099 bytes); `examples-archive` passes 6 of 6. `test/e2e/run.mjs` passes 96 of 109: 11 failures are the imports above, one is the walk behind a WebSocket (it fails on every Windows run), and one is a Toolbox double click on a pipeline step, which failed once on the Build of `develop` too and is open. The walks on memory, browser and loopback pass. `diff.mjs` needs a trace recorded first (the quickstart now says how); against `test/golden/stable.json.br` it finds 2,471 differences from step 2 on, because that golden still has the sign-in steps and the earlier icon: it was not recorded again after those changes, which predate this feature. By hand, `memory`, `browser`, `loopback` and `slow:read-only` open Atlas Platform with 34 items, `slow:1500` opens it within 30 s, `slow:offline` says "No connection to the storage", `empty` opens the Projects page, `administration` opens the portal with its users, none with an error on the page. The simulated server's folders are gone. The measures are in section 2.
+- **Part 3.** `window-state` 6 of 6, "typing" 3 of 3 with the 100 changes of SC-006, `page-look` 2 of 2 (612 parts each). `repaint(` appears nowhere, and `keep()` only as a function of its own in `src/core/storage/local.ts`.
+
+The quickstart is corrected for what this run found: `--out`, the showcase on a clone through `run.mjs`, a trace recorded before `diff.mjs`, and the paths under `src/core/`.
+
+## 11. What a person sees and keeps (T056, FR-023)
+
+Compared on Plicea's `develop` at cf299a8 against 04d4d50, the commit before this feature.
+
+- **The browser's storage.** The keys kept in `localStorage` are the same (`src/core/storage/local.ts`, which still moves keys of the former name `adp-hosted-`). The database of the published showcase, which holds a visitor's clone and work, is `plicea-showcase` before and after.
+- **One database is no longer read.** The address `?backend=browser`, which is not the published showcase's, kept its projects in the database `plicea` (and read the former `adp-hosted`); it now keeps them as files of the one server in `plicea-examples`, and starts from the examples. A project made under that address before this feature is not opened again. This is a consequence of the one server (FR-008) that section 3 did not name; it is listed here rather than brought back, because that address is used by the tests and by hand, and the published showcase's database did not change.
+- **The goldens.** The golden walk changed only by `test/golden/examples-refused.json` (the 16 steps of section 3, accepted by the owner) and by one line of `test/golden/allowed.json` for the prompt queue's example of spec 111, which is not this feature's. Nothing else a person sees changed outside section 3.
