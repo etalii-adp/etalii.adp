@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Approved by Peter on 2026-12-07 (13:37 Berlin, in the thread: "approved + also add the collaboration aspects."), with Collaborate added as he asked (User Story 6, FR-034 to FR-041). On a decision card at 13:34 Berlin he chose "Yes, Document becomes Markdown": the kind Document becomes the Markdown document, rather than a second Markdown kind beside it. Where the id of a document is kept (FR-033) answers his question of 13:37 Berlin
+**Status**: Completed (2026-12-07). Every task in [tasks.md](tasks.md) is ticked, and [record.md](record.md) has what was run. Approved by Peter on 2026-12-07 (13:37 Berlin, in the thread: "approved + also add the collaboration aspects."), with Collaborate added as he asked (User Story 6, FR-034 to FR-041). On a decision card at 13:34 Berlin he chose "Yes, Document becomes Markdown": the kind Document becomes the Markdown document, rather than a second Markdown kind beside it. Where the id of a document is kept (FR-033) answers his question of 13:37 Berlin
 
 **Input**: Peter, 2026-12-07: "Add two tools for html and markdown viewing and editing." Then: "where will the id and other information for a markdown file be stored?" and "approved + also add the collaboration aspects."
 

@@ -2,7 +2,7 @@
 id: feature-100-hosted-scribbles
 type: task-spec
 title: "100 Scribbles, a Drawing Canvas of the Solution IDE Concept, Kept in Its `.adp` File"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit

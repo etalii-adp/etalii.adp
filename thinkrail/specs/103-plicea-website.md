@@ -2,7 +2,7 @@
 id: feature-103-plicea-website
 type: task-spec
 title: "103 Plicea, the Hosted Experiment as Its Own Website at plicea.net"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-06
 
-**Status**: Approved by Peter on 2026-12-06 (decision card "Approve spec 103, and where should Plicea's source live?", option "Approve, move source to plicea"), with the amendment that the hosted experiment's source moves to `etalii.adp.ide.plicea` (FR-018 to FR-023). Amended the same day after Peter named the repositories (project chat, 2026-12-06 18:12 UTC): the code lives in `etalii.adp.ide.plicea`, the website is hosted from `etalii.adp.ide.plicea.site`.
+**Status**: Completed (2026-12-06). Every task in [tasks.md](../../specs/103-plicea-website/tasks.md) is ticked, and [record.md](../../specs/103-plicea-website/record.md) has what was run. Approved by Peter on 2026-12-06 (decision card "Approve spec 103, and where should Plicea's source live?", option "Approve, move source to plicea"), with the amendment that the hosted experiment's source moves to `etalii.adp.ide.plicea` (FR-018 to FR-023). Amended the same day after Peter named the repositories (project chat, 2026-12-06 18:12 UTC): the code lives in `etalii.adp.ide.plicea`, the website is hosted from `etalii.adp.ide.plicea.site`.
 
 **Input**: Peter, 2026-12-06 (thread "Name the hosted IDE host"): "I have the domain name plicea.net and want to project it onto a github pages. Can this website also be hosted in a subfolder of etalii.adp.ide.plicea?", then: "spec it, but I already created the repo: etalii.adp.ide.plicea. Make a build action for the hosted website page. simple structure should be: / => splashscreen eyecatcher as per current splashscreen, /login, /docs, /admin, /ide".
 

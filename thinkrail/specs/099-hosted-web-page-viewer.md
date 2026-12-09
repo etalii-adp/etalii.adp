@@ -2,7 +2,7 @@
 id: feature-099-hosted-web-page-viewer
 type: task-spec
 title: "099 Web Pages in a Real Workspace of the Solution IDE Concept, Shown Read-Only From Their HTML and CSS"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit

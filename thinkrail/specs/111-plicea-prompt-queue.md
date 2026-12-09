@@ -2,7 +2,7 @@
 id: feature-111-plicea-prompt-queue
 type: task-spec
 title: "111 The Prompt Queue, a Designer for the Prompts Still to Be Sent to an AI, Kept as One Markdown File"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-08
 
-**Status**: Approved by Peter on 2026-12-08 (13:54 Berlin, decision card "Approve spec 111 (Prompt queue) so I plan and build it?", option "Approve as written"). On an earlier card (13:51 Berlin) he chose "Spec first"; see [plan.md](../../specs/111-plicea-prompt-queue/plan.md). Amended on 2026-12-08 at his words: "The idea is that one .md file maps onto one queue" (13:58 Berlin), and on a card (14:13 Berlin, "Keep .prompts.md") that the file keeps its `.prompts.md` ending (FR-001, FR-004); "also make it possible to filter for prompt types and status" and "for that use the same concepts already available, for example in the knowledge designer" (14:13 Berlin), User Story 2 scenario 8 and FR-035 to FR-037.
+**Status**: Completed (2026-12-08). Every task in [tasks.md](../../specs/111-plicea-prompt-queue/tasks.md) is ticked, and [record.md](../../specs/111-plicea-prompt-queue/record.md) has what was run. Approved by Peter on 2026-12-08 (13:54 Berlin, decision card "Approve spec 111 (Prompt queue) so I plan and build it?", option "Approve as written"). On an earlier card (13:51 Berlin) he chose "Spec first"; see [plan.md](../../specs/111-plicea-prompt-queue/plan.md). Amended on 2026-12-08 at his words: "The idea is that one .md file maps onto one queue" (13:58 Berlin), and on a card (14:13 Berlin, "Keep .prompts.md") that the file keeps its `.prompts.md` ending (FR-001, FR-004); "also make it possible to filter for prompt types and status" and "for that use the same concepts already available, for example in the knowledge designer" (14:13 Berlin), User Story 2 scenario 8 and FR-035 to FR-037.
 
 **Input**: Peter, 2026-12-08: "Add a new tool that stores information in a markdown but is optimized to maintain a list of prompts that still need to be send to an AI. The tool should be a designer, not a diagram. In markdown it should be stored as a big list with a header, where the header has the meta-data. In the designer, the list is clearly separated in terms of entries (i.e. there are lines between the text). The user can add new entries and modify the previous ones. Each entry also has columns: a type column (free text, single line), and a prompt (free text, multi line). Also there is a status icon at the start: "Prepared", "Processing", "Processed". using row selection (single row and multi-row), and then using the context menu the user can also very quickly copy and paste all texts in a format on the clipboard that can be pasted into an AI prompt. In the same context menu, the user can also change the state of one or more rows, and has the option to "Copy + Set state to "Processing". This tool should also be added to other places in the ADP ecosystem + a description on why it is so useful."
 

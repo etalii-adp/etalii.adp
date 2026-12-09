@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "The Post-Incident Review Designer",
   "branch": "claude/project-thread-cj29ch",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -25,7 +25,14 @@
       "kind": "complete",
       "by": "ai",
       "at": "2026-11-23T13:20:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-11-23T23:59:00.000Z"
     }
   ],
-  "last_action": "Approved by Peter 2026-11-23 (Approve all three); plan and 42 tasks written"
+  "last_action": "Closed on 2026-12-09: every task in tasks.md ticked, its pull requests merged (completed 2026-11-23)"
 }
