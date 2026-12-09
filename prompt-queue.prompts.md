@@ -295,7 +295,7 @@
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
 - [ ] **Tool / Spec Kit**
   Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
-- [ ] **Tool / Causal loop diagram** (processing)
+- [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - A dropdown should allow each loop to be assigned with one of the loops in the diagram. The list of these need to be calculated, which should be done each time a relation is added or removed, and hence also when a node is removed. 
   - When a loop is pressed to be dragged, small dashed, pseudo transparent lines to the center of the relation links should be shown, to indicate how the loop is functioning. When the loop is released, the dashed indicator lines disappear. 
@@ -307,6 +307,9 @@
   - Bring the "Generate visualization" from VS code to Plicea as a menu item in the file and canvas context menu.
 - [x] **Tool / Prompt queue**
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
+- [ ] **Tool / Causal loop diagram**
+  In the Causal loop diagram tool:
+  - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
 - [ ] **Support / FAQ**
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
