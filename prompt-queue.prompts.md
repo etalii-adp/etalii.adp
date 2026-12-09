@@ -239,20 +239,24 @@
 
   Also make sure both document kinds can be used in a collaboration.
 - [ ] **General / Settings**
-  In the settings tool panel, also list the real versions of the tools available, next to the latest and latest preview option.
+  In the settings tool panel:
+  - Also list the real versions of the tools available, next to the latest and latest preview option.
 - [ ] **General / Hierarchy**
   In the hierarchy:
-  - In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
+  - In the electron version only: In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
+  - Add an additional "Rename file" with which the filename can be corrected.
+  - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File".
 - [ ] **General / Hosting**
-  When running in the plicea.net hosted instance, add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
+  When running in the plicea.net hosted instance
+  - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
 - [ ] **General / Hosting / Online**
   With regards the online showcase:
   - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
 - [ ] **General / Hosting / Online**
-  In the online version of Plicea, make the clone repository work, by fetching the data into the localdb version. 
-  When the repository does not yet have a root .adp for the solution-structure, add one automagically.
+  In the online version of Plicea:
+  - Make the clone repository work, by fetching the data into the localdb version. When the repository does not yet have a root .adp for the solution-structure, add one automagically.
 - [ ] **Tool / Web WYSIWYG mockup**
   Markdown powered UI mockup:
 
@@ -260,7 +264,8 @@
   - With links from ui element to left right descriptions. 
   - With links to other data types.
 - [ ] **Tool / Git**
-  Make the git commit window detect renames and moves.
+  With regards the git functionality:
+  - Make the git commit window detect renames and moves.
 - [ ] **Tool / Scribbles**
   - With links 
   - Later cleanup using AI. 
@@ -282,6 +287,7 @@
 - [ ] **Tool / Spec Kit**
   Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
 - [ ] **Tool / Causal loop diagram**
+  In the Causal loop diagram tool:
   - A dropdown should allow each loop to be assigned with one of the loops in the diagram. The list of these need to be calculated, which should be done each time a relation is added or removed, and hence also when a node is removed. 
   - When a loop is pressed to be dragged, small dashed, pseudo transparent lines to the center of the relation links should be shown, to indicate how the loop is functioning. When the loop is released, the dashed indicator lines disappear. 
   - A error should be shown when a loop no longer is defined by a continuous set of relations, i.e. when the loop is broken. 
@@ -297,8 +303,8 @@
   - How can I work with Github Spec Kit?
   - How can Plicea help me in managing LLM chat prompts?
   - How can I collaborate with others on content managed by Plicea?
-  Add screenshots + make the FAQ segment collapsible and searchable. 
 
+  Add screenshots + make the FAQ segment collapsible and searchable. 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
 - [ ] **Support / Examples**
   Add the field service app example project in all its richness.
