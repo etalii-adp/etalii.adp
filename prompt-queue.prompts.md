@@ -40,7 +40,8 @@
   - Therefore facilitate the configuration of remote git repositories, including faster configuration of the usual suspects like github, azure and the likes.
   - If a git repo is not backed by a remote origin there should be a constant warning in the bottom status bar making this very clear.
   - As with normal IntelliJ / Rebased functionalities, the user needs to be able to reconfigure the origins afterwards. If done correctly the warning goes away.
-- [ ] **Backend based errors and validations**
+- [ ] **Validation**
+  Backend based errors and validations
   - Per tool.
 - [ ] **Architecture**
   Scan the solution for architectural inconsistencies
@@ -74,11 +75,11 @@
   - All users need to provide a short name for the collaboration, and they get a simple avatar icon assigned just like how Mural works. 
   - Connectivity is arranged using WebSockets and STUN/TURN servers. Use common sense, practical defaults. 
   - Only that specific scribble canvas is shared. Nothing else.
-- [ ] **Sketching / Drawing canvas**
+- [ ] **Tool / Scribbles**
   - With links 
   - Later cleanup using AI. 
   - Copy paste of images. Stored as files relative to the sketching.
-- [ ] **External Agent connection**
+- [ ] **AI / MCP**
   - MCP interface.
   - Put the tool specific mcp functions in a subfolder.
   - Settings page.
