@@ -86,18 +86,21 @@
   - Use the icon that is specified for the document / area / group / folder.
 - [x] **AI / Agent Dialog**
   Wire the settings and the chat dialog together so that a chat dialog can happen. Do not wire any tools in it yet.
-- [ ] **AI / Agent Dialog** (processing)
+- [x] **AI / Agent Dialog**
   Improve the chat dialog:
 
   - Where possible, make the text not appear when finished, but add it incrementally as it comes through the endpoints.
   - Make sure that text is styled correctly with the information that it contains.
-- [ ] **AI / Agent Dialog** (processing)
+- [x] **AI / Agent Dialog**
   as an experiment extend the causal loop diagram tool with the agentic capabilities we described in the specification here. i.e. I want to talk with the agent about CLD's and also want it to make changes to it.
 - [ ] **AI / Agent Dialog**
   Related to the AI agent/chat dialog.
 
   - Change the send button into an enter icon, i.e. an arrow going down and left.
   - Make the "About <Something>" button above the text input hierarchically, i.e. show the whole hierarchical path, both in the hierarchy, but also when items in a document are selected.
+- [ ] **AI / Agent Dialog**
+  Related to the AI capability:
+  - Make the agent also discover content from the hierarchy, and also enable it to add new content.
 - [ ] **Cloud based GIT access + LocalDB**
 - [x] **Workspace settings panel**
   - Keyboard shortcuts.
@@ -265,6 +268,11 @@
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
   - Add an additional "Rename file" with which the filename can be corrected.
   - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File".
+- [ ] **General / Tool**
+  In terms of tools:
+  - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
+  - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
+  - Make sure that the IDE functionalities that are really a perfect fit for the tools are moved into the tool.
 - [ ] **General / Hosting** (processing)
   When running in the plicea.net hosted instance
   - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
@@ -281,11 +289,6 @@
   - With html snippets. 
   - With links from ui element to left right descriptions. 
   - With links to other data types.
-- [ ] **Tool**
-  In terms of tools:
-  - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
-  - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
-  - Make sure that the IDE functionalities that are really a perfect fit for the tools are moved into the tool.
 - [ ] **Tool / Git**
   With regards the git functionality:
   - Make the git commit window detect renames and moves.
