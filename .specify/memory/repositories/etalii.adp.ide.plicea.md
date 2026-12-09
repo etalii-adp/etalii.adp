@@ -7,7 +7,8 @@ parent: hosts
 ---
 <!--
 Sync Impact Report
-- Version: 1.1.0 → 1.2.0 (MINOR), 2026-12-07, spec 106-plicea-git-remote-origin (T001): principle IV lets the relay pass on a visitor's fetch and push of their own repository on a listed host with the visitor's credential, kept nowhere and logged nowhere; Plicea's own repository stays read-only.
+- Version: 1.2.0 → 1.2.1 (PATCH), 2026-12-09, spec 109-plicea-one-git-one-server (T058): the paths as they are now (principle I `src/client/common/tool/`, principle II `src/service/backends/_example/`, principle IV `src/git/program/run.ts`), and principle I says that every backend is the one server on files kept somewhere, as spec 109 built it; the version line of the footer is brought in line with this history.
+- Previously, 1.1.0 → 1.2.0 (MINOR), 2026-12-07, spec 106-plicea-git-remote-origin (T001): principle IV lets the relay pass on a visitor's fetch and push of their own repository on a listed host with the visitor's credential, kept nowhere and logged nowhere; Plicea's own repository stays read-only.
 - Previously, 1.0.2 → 1.1.0 (MINOR), 2026-12-07, spec 105-plicea-showcase-from-github (T038): Terminology says the published showcase is the program's stores in the browser on a clone of the repository; principle II names the example data's new folder (src/backend/backends/_example/); principle IV gains the relay's rules; Publication says the showcase is built with PLICEA_PUBLISH=1 and checked live after each publication.
 - Previously, 1.0.1 → 1.0.2 (PATCH), 2026-12-07: Terminology describes Plicea as its start page does and names it a host, as the glossary does; it is no longer called a mockup (Peter, 2026-12-07).
 - Previously, 1.0.0 → 1.0.1 (PATCH), 2026-12-07: Publishing says plicea.net is the only publication; the former showcase address forwards to it.
@@ -27,14 +28,14 @@ ADP's words are defined once, in the ADP glossary, `docs/terminology.md` in etal
 ### I. One Set of Pages
 
 - The showcase and a real workspace MUST be one set of pages. A page asks a storage for everything it shows, through the contract in `src/storage/contract`, and MUST NOT know which backend answers it.
-- What differs between the two is a backend of that storage, never a second page.
-- A tool reaches the page only through the tool contract under `src/common/tool/`; `checks.mjs` refuses any other import, and that check MUST stay part of `npm run check`.
+- What differs between the two is a backend of that storage, never a second page. Every backend is the one server of the storage on files kept somewhere (in memory, in the browser, in a folder on disk or at a host), with git run only by `src/git/`; there is no second implementation of git or of a store for one backend.
+- A tool reaches the page only through the tool contract under `src/client/common/tool/`; `checks.mjs` refuses any other import, and that check MUST stay part of `npm run check`.
 
 Rationale: two sets of pages drift apart, and the showcase then promises what the program does not do.
 
 ### II. Example Data Is Data
 
-- Every name, number and text of the example data MUST be in the YAML files of `src/backend/backends/_example/` or the files under `examples/`, and nowhere in the code.
+- Every name, number and text of the example data MUST be in the YAML files of `src/service/backends/_example/` or the files under `examples/`, and nowhere in the code.
 - The examples under `examples/` MUST be projects as `project-format.md` has them, which the program opens as it opens any clone.
 
 Rationale: an example written into code cannot be read by the program, and a change to it then needs a programmer.
@@ -50,7 +51,7 @@ Rationale: an experiment that specifies itself in its own code cannot be compare
 ### IV. Safe on a Person's Computer (NON-NEGOTIABLE)
 
 - The program MUST listen on the loopback unless a person names another address, MUST refuse a request whose host or origin it does not trust, and MUST serve its pages with a content security policy that runs no script it did not write.
-- No call MUST answer a password, a token, a key or a sign-in. git MUST be started from the one table of actions in `workspace/git/run.ts`, without a shell, with a path held inside the project's root folder.
+- No call MUST answer a password, a token, a key or a sign-in. git MUST be started from the one table of actions in `src/git/program/run.ts`, without a shell, with a path held inside the project's root folder.
 - One account MUST NOT reach another account's workspaces in a data folder.
 - The relay between the showcase and the hosting services (`relay/`) MUST only read this repository: for it, it passes on the requests of a clone or a fetch and nothing else, carries no credential either way, and the showcase MUST send nothing to it; a visitor's commits on the examples stay in their browser.
 - For a visitor's own repository on a hosting service the relay lists, the relay MAY pass on a fetch and a push with the credential the visitor gives for it. It MUST keep nothing of such a request, log no header or body of it, and pass on only the headers its contract names. A remembered credential MUST stay in the visitor's browser and never be written into a repository.
@@ -84,4 +85,4 @@ Rationale: an experiment is read more often than it is written, by people who wa
 
 These principles supersede other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in the repository's `CLAUDE.md`.
 
-**Version**: 1.0.2 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
+**Version**: 1.2.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-09
