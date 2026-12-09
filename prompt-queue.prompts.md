@@ -226,7 +226,8 @@
   Check out the 'relation' toolbox option on the area/group canvas, and add it to the causal loop diagram for the links there. If code can be reused then move it to a shared / common location. 
   Also check out how "select" is implemented on the scribbles canvas, and apply that to the other canvas documents (including causal loop diagram) as well in the same way. Again move code to a shared/common location if it can be reused.
 - [ ] **General / Architecture**
-  Scan the solution for architectural inconsistencies
+  Scan the solution for architectural inconsistencies:
+  - What are some of the anti-patterns that we use in the codebase?
 - [ ] **General / Architecture**
   UI architecture / code reuse analysis
 - [ ] **General / Architecture**
@@ -247,7 +248,7 @@
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
   - Add an additional "Rename file" with which the filename can be corrected.
   - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File".
-- [ ] **General / Hosting**
+- [ ] **General / Hosting** (processing)
   When running in the plicea.net hosted instance
   - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
 - [ ] **General / Hosting / Online**
