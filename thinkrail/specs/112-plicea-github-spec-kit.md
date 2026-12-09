@@ -2,7 +2,7 @@
 id: feature-112-plicea-github-spec-kit
 type: task-spec
 title: "112 GitHub Spec Kit, a Designer in Plicea That Shows a Repository's Spec Kit Features"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-08
 
-**Status**: Approved by Peter on 2026-12-08 (15:34 Berlin, decision card "Approve spec 112 (GitHub Spec Kit viewer) so I plan and build it?", option "Approve, and tick tasks too": as written, plus ticking and unticking a task in `tasks.md` from the designer, as spec-workflow's Mark complete did). On an earlier card (14:54 Berlin) he chose "Spec first". The ticking is FR-034 to FR-037 and User Story 7; FR-005, FR-021, SC-007 and the Assumptions were changed to match.
+**Status**: Completed (2026-12-08). Every task in [tasks.md](../../specs/112-plicea-github-spec-kit/tasks.md) is ticked, and [record.md](../../specs/112-plicea-github-spec-kit/record.md) has what was run. Approved by Peter on 2026-12-08 (15:34 Berlin, decision card "Approve spec 112 (GitHub Spec Kit viewer) so I plan and build it?", option "Approve, and tick tasks too": as written, plus ticking and unticking a task in `tasks.md` from the designer, as spec-workflow's Mark complete did). On an earlier card (14:54 Berlin) he chose "Spec first". The ticking is FR-034 to FR-037 and User Story 7; FR-005, FR-021, SC-007 and the Assumptions were changed to match.
 
 **Input**: Peter, 2026-12-08: "add a spec kit viewer, just like spec kit workflow, call it "github-spec-kit". Make it follow the spec kit workflow MCP user interface available in VS Code. Just fyi - This is a designer tool, not a diagram, and not a core 'adp' tool, so it should be added to a tool folder under the 'github' folder."
 

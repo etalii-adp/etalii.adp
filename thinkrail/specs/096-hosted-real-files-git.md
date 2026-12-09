@@ -2,7 +2,7 @@
 id: feature-096-hosted-real-files-git
 type: task-spec
 title: "096 Real Files and Real Git Repositories in the Solution IDE Concept"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit

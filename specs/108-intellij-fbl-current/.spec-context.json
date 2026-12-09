@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "IntelliJ's FBL Library at the Current FBL",
   "branch": "claude/project-thread-nbo0tk",
-  "currentStep": "tasks",
-  "status": "tasked",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -46,6 +46,14 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-07T23:30:00.000Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-08T23:59:00.000Z"
     }
-  ]
+  ],
+  "last_action": "Closed on 2026-12-09: every task in tasks.md ticked, its pull requests merged (completed 2026-12-08)"
 }

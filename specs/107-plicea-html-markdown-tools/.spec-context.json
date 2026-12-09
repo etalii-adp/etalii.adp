@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "Markdown and HTML Documents in Plicea, Shown as They Look and Edited in Place",
   "branch": "claude/project-thread-3pcfp3",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -46,6 +46,14 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-07T12:43:18.713Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-07T23:59:00.000Z"
     }
-  ]
+  ],
+  "last_action": "Closed on 2026-12-09: every task in tasks.md ticked, its pull requests merged (completed 2026-12-07)"
 }

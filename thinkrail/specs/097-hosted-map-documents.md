@@ -2,7 +2,7 @@
 id: feature-097-hosted-map-documents
 type: task-spec
 title: "097 Map Documents in a Real Workspace of the Solution IDE Concept"
-status: active
+status: done
 parent: specs-archive
 tags:
   - spec-kit

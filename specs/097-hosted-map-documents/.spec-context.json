@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "Map Documents in a Real Workspace of the Solution IDE Concept",
   "branch": "features/097-hosted-map-documents",
-  "currentStep": "tasks",
-  "status": "ready-to-implement",
+  "currentStep": "implement",
+  "status": "completed",
   "history": [
     {
       "step": "specify",
@@ -46,6 +46,13 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-04T07:33:16.119Z"
+    },
+    {
+      "step": "implement",
+      "substep": null,
+      "kind": "complete",
+      "by": "ai",
+      "at": "2026-12-05T23:59:00.000Z"
     }
   ],
   "workingBranch": "claude/project-thread-ds7a54",
@@ -57,5 +64,6 @@
       "replanned": true,
       "at": "2026-12-04T07:44:59.784Z"
     }
-  ]
+  ],
+  "last_action": "Closed on 2026-12-09: every task in tasks.md ticked, its pull requests merged (completed 2026-12-05)"
 }

@@ -103,7 +103,7 @@
 - [x] **T037** [US3] Companion: rewrite *Relations and the steps that write two files* as links, the picker (FR-021), and the one-time conversion of research R9 with its order and what happens to a target without an id [FR-021, FR-026] · etalii.adp/definitions/designers/knowledge.md
 - [x] **T038** [P] [US3] Schema: `id` in the envelope, link cells, the relation's new keys · etalii.adp/definitions/designers/knowledge.schema.json
 - [x] **T039** [P] [US3] Tool descriptions and trace with the new members · etalii.adp/definitions/designers/knowledge*.atd, knowledge.trace.json
-- [ ] **T040** [P] [US3] Convert the examples `cities.*` to the new form and keep one old-form copy in the fixture (T009) · etalii.adp/definitions/designers/examples/
+- [x] **T040** [P] [US3] Convert the examples `cities.*` to the new form and keep one old-form copy in the fixture (T009) · etalii.adp/definitions/designers/examples/ *Merged in etalii.adp #816 (phase 7, 3f23b79f): the examples write `$p7v3k9qd@provinces.yaml`, and `links-workspace/knowledge/cities.yaml` keeps the old form beside `cities.converted`; ticked 2026-12-09.*
 - [x] **T041** [US3] Add the knowledge rows to `conformance.json`, plant a conversion that drops a cell's second row, see SC-004's comparison fail, restore; run the checks, open the pull request, turn on auto-merge · etalii.adp
 
 ---
