@@ -84,6 +84,10 @@
   In the commit panel
   - reduce the space left and right of the checkbox and the icon. Take the same margins of the hierarchy as a starting point.
   - Use the icon that is specified for the document / area / group / folder.
+- [ ] **AI / Agent Dialog**
+  Related to the AI agent/chat dialog.
+
+  - Change the send button into an enter icon, i.e. an arrow going down and left.
 - [ ] **Cloud based GIT access + LocalDB**
 - [x] **Workspace settings panel**
   - Keyboard shortcuts.
@@ -310,6 +314,11 @@
 - [ ] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
+- [ ] **Tool / Causal loop diagram**
+  Add an additional tool for the causal loop diagram. 
+
+  - call it knowledge-causal-loop-visualization. 
+  - Make it show up as the "Visualize" toggle button right of the "Text" and "Diagram" buttons.
 - [ ] **Support / FAQ**
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
