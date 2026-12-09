@@ -64,6 +64,11 @@ Parts F, G and H (#127):
 - **SC-006 not met by 1 to 2 KB.** The login, projects and wizard pages grew by 1 to 2 KB (the part and sharing shims the shell now reads), and load neither tool. The IDE, admin and guest pages grew by 18 KB.
 - **SC-007 met.** `test/unit/unplaced-tools.test.ts` holds that the catalogue, wizard, starters and default accepts offer no tool without a kind.
 
-## 5. Left open
+## 5. The hand check (T050)
 
-- T050: the hand check in the desktop program (delete each tool's folder, build, `npm run application`, open a project) has not been done.
+Peter ran it in the desktop program on 9 December 2026.
+
+- Without `src/tools/base/git-storage/`: the build and the program worked. The title bar still showed the branch, Update Project, Push and Fetch all remotes. They are hidden now where no tool holds git's window, as are the status bar's branch and an empty Git dock a kept layout left open ([plicea #134](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/134)).
+- Without `src/tools/base/collaborate/`: the build failed at first, because the ten sharing tools imported collaborate's helpers. Peter ruled (card, 17:45 UTC) that the tools stay and only lose sharing. Since [plicea #129](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/129), a tool says how its document is shared as a `Sharing`: a form, or one made with what collaborate hands it (`SharingKit`: `jsonForm`, `textForm`, `ordersOf`). The tools import nothing of collaborate and no longer name it in their needs. Their tests that need it are in `tests/with-collaborate/`, which go with it. Taking collaborate away now takes no other tool with it (`MADE_OF` is empty for both tools of the base). The check passed again after that.
+
+This is a difference from the plan and from SC-005: the sharing tools do not declare collaborate as something they are made of; they say how they are shared, and collaborate makes their forms where it is there.

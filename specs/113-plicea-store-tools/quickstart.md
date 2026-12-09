@@ -19,9 +19,9 @@ Expected: both pass; `checks.layers.json` has no `git-store` group; `src/core/gi
 npm run test:tools
 ```
 
-Expected: every tool, `git-storage` and `collaborate` included, can be taken away by removing its folder; taking `collaborate` away also takes the thirteen tools that name it.
+Expected: every tool, `git-storage` and `collaborate` included, can be taken away by removing its folder; taking either away takes no other tool with it (the tools that share keep working and share nothing).
 
-By hand, once: delete `src/tools/base/git-storage/`, `npm run build`, start the program (`npm run application`), open a project: no Git window, no Git entries in the title bar, no error. Delete `src/tools/base/collaborate/` instead: no Collaborate entry anywhere, no error. Restore with `git checkout -- src/tools/base`.
+By hand, once: delete `src/tools/base/git-storage/`, `npm run build`, start the program (`npm run application`), open a project: no Git window, no Git entries in the title bar, no error. Delete `src/tools/base/collaborate/` instead: no Collaborate entry anywhere, the tools that share still open and edit their documents, no error. Restore with `git checkout -- src/tools/base`.
 
 ## 3. Never offered in the hierarchy (SC-007, FR-008)
 
