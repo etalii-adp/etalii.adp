@@ -91,6 +91,8 @@
 
   - Where possible, make the text not appear when finished, but add it incrementally as it comes through the endpoints.
   - Make sure that text is styled correctly with the information that it contains.
+- [ ] **AI / Agent Dialog** (processing)
+  as an experiment extend the causal loop diagram tool with the agentic capabilities we described in the specification here. i.e. I want to talk with the agent about CLD's and also want it to make changes to it.
 - [ ] **AI / Agent Dialog**
   Related to the AI agent/chat dialog.
 
