@@ -277,4 +277,4 @@ Someone removes a tool, or changes its document format. Today eleven tools canno
 - Recommendation R4 of the analysis (roles that a container accepts and a tool fills); C4 takes its place.
 - New tools, and changes to what an existing tool shows or keeps.
 - The hosted service and its backends.
-- A change of the storage contract.
+- A change of the storage contract, apart from one call, `SetAccepts`, with which the popup of C4 changes a container's accepted tools (amended on 9 December 2026 by the owner's ruling on the plan's decision card, "Approve, allow SetAccepts").

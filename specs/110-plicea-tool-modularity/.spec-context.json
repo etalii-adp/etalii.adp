@@ -2,10 +2,50 @@
   "workflow": "speckit",
   "specName": "Tools That Are Added and Removed by Their Folder Alone in Plicea",
   "branch": "claude/project-thread-dyedtf",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
-    { "step": "specify", "substep": null, "kind": "start", "by": "extension", "at": "2026-12-08T12:25:00.000Z" },
-    { "step": "specify", "substep": null, "kind": "complete", "by": "extension", "at": "2026-12-08T12:45:00.000Z" }
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-08T12:25:00.000Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-08T12:45:00.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-09T01:12:00.000Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-09T01:45:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-09T02:05:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-09T02:40:00.000Z"
+    }
   ]
 }
