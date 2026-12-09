@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "Git Storage and Collaboration as Tools Other Tools Depend On in Plicea",
   "branch": "claude/project-thread-d8ee3g",
-  "currentStep": "plan",
-  "status": "planned",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     {
       "step": "specify",
@@ -32,6 +32,20 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-09T13:36:42.164Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-09T13:38:16.857Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-09T13:39:32.321Z"
     }
   ]
 }
