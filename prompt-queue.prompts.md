@@ -42,7 +42,8 @@
   - As with normal IntelliJ / Rebased functionalities, the user needs to be able to reconfigure the origins afterwards. If done correctly the warning goes away.
 - [ ] **Backend based errors and validations**
   - Per tool.
-- [ ] **Scan the solution for architectural  inconsistencies**
+- [ ] **Architecture**
+  Scan the solution for architectural inconsistencies
 - [x] **Sketching / Drawing canvas**
   Create a new tool for a new .adp file document. The tool should be technically named "knowledge-scribbles", and mentioned to the user as "Scribbles".
   It should facilitate the following:
