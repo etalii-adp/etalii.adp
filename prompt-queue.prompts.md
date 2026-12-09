@@ -292,6 +292,9 @@
 - [ ] **Tool / Git**
   With regards the git functionality:
   - Make the git commit window detect renames and moves.
+- [ ] **Tool / Git**
+  With regards the git history panel:
+  - Make the icons for the commits ready to push and ready to update with the same diagonal arrows as used in the window header. Also use the same colors.
 - [ ] **Tool / Scribbles**
   - With links 
   - Later cleanup using AI. 
@@ -332,11 +335,14 @@
 - [ ] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
-- [ ] **Tool / Causal loop diagram** (processing)
+- [x] **Tool / Causal loop diagram**
   Add an additional tool for the causal loop diagram. 
 
   - call it knowledge-causal-loop-visualization. 
   - Make it show up as the "Visualize" toggle button right of the "Text" and "Diagram" buttons.
+- [ ] **Tool / Causal loop diagram**
+  For the causal loop diagram:
+  - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
 - [ ] **Support / FAQ**
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
