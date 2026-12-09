@@ -9,6 +9,13 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Every path is from `etal
 | 1 | Plicea 82 | The git port (`src/git/port.ts`): one question for each row of the program's table, each with a typed answer. `src/git/program/answers.ts` runs a row and reads what git wrote, the one place where that is read; every module of `src/git/program/` asks the port. `test/unit/git-answers.test.ts` asks both gits the same of one repository (T003 to T007) |
 | 1 | Plicea 84 | The browser's git answers every question as what the port names for it. `src/git/browser/runner.ts` is removed, and the questions are answered in `reads.ts`, `changes.ts`, `branches.ts`, `merges.ts`, `remotes.ts` and `shelf.ts`, over `repository.ts`, `work.ts`, `index-file.ts` and `file-system.ts`. The three rules of `checks.mjs`, and the pages of the documentation (T008 to T017, T019). For part 2: the worker's file system in memory (`src/client/clone-worker/memory-fs.ts`, T020) and a fetch from and a push to a repository in the same file system (`src/git/browser/local-remote.ts`, T021 and T024) |
 | 2 | Plicea 86 | The examples as a git repository in one file: `examples/history.yaml` with its schema, `src/git/browser/made.ts` (a repository made from given commits), `src/service/examples-history.ts` (the history held to its rules), `src/service/examples-archive.ts` (a file system as one file and back), and `dist/examples.bin` written by the build (T022, T023) |
+| 2 | Plicea 98 | The one server: the showcase's worker serves every backend in the page (`memory`, `browser`, `loopback`, `hosted`) on the examples as a repository in one file, with the program's stores and git; the simulated server and its tests are removed. The walk of the pages runs on every backend, with the steps the examples refuse listed in `test/golden/examples-refused.json`. |
+| 2 | Plicea 110 | The test times brought back after part 2, as the owner asked on 9 December 2026: a step the examples refuse gets 500 ms instead of 3 s, the worker is "working" for 30 ms after reads alone, the unit tests close what they opened after a failure (a test that kept its service open had kept the whole unit run waiting), `--test-force-exit`, and a watchdog that names the files still running. |
+| 3 | Plicea 107 | `@preact/signals-core`; the members of the window's state as signals (`src/client/common/ide/state.ts`), `parts.ts` with `part`, `waitsHere` and `arrived`, and `test/unit/window-state.test.ts`. |
+| 3 | Plicea 111 | Every part of the IDE page an effect registered in `shell.ts` that reads what it shows; `repaint.ts` and its 76 calls removed; the Properties keep a typed field; `checks.mjs` refuses naming a part to draw, `keep` outside `state.ts` and a change of the state inside a part; the guards against frozen page tests. |
+| 3 | Plicea 133 | The last of naming a part to draw (`nudge`, `isPart`) removed from `parts.ts`. |
+| — | Plicea 132 | The baseline of T002 (`test/golden/baseline-109.json`), measured on Fractal at 04d4d50, the commit before this feature's first pull request. |
+| — | etalii.adp 1104, 1106, 1124, 1130, 1140, 1141 | The plan and tasks; the record of parts 1, 2 and 3 with their ticks; SC-002 and SC-007 amended by the owner's rulings; Plicea's principles 1.2.1 (T058). |
 
 ## 2. Measures
 
@@ -138,3 +145,17 @@ The walk signs in as the examples do (the sign-in page goes on by itself) and tr
 - **The document area also reads the layouts of the levels and the administration portal's own store.** A card dropped from the Toolbox is placed after the canvas was first drawn with it, so the canvas is drawn again once the layout is kept; and in the administration portal a size that is counted arrives in events of its own store, which the Explorer, the document area and the Properties read there.
 - **A tool that takes the Edit commands takes them again each time it is drawn.** The document area lets go of them before it draws, and the prompt queue had taken them only when it was first drawn, so Delete did nothing after the storage told of a change; this was found by develop's red test and fixed in the same pull request.
 - **A test that hangs ends by itself.** Beside the watchdog of the unit run, a page test of `test/e2e/run.mjs` is stopped after 7 minutes, and the Build loads `test/watchdog.mjs`, which ends a page or safety script that wrote nothing for 9 minutes and names its last line, so a frozen job fails with where it stopped instead of running into its time limit.
+
+## 9. The success criteria (T055)
+
+Each criterion with what shows it, on Plicea's `develop` of 9 December 2026 (paths after Plicea PR 116, which moved the sources under `src/core/`).
+
+| Criterion | What shows it | Met |
+| --- | --- | --- |
+| SC-001 | git is answered in two places, `src/core/git/program/` (the git on a computer) and `src/core/git/browser/` (the git in the browser), both behind the one port `src/core/git/port.ts`; the simulated server, the third, is gone (Plicea PR 98). | yes |
+| SC-002 (as amended) | `src/core/git/browser/` is 15 files and 2,504 lines, the longest `repository.ts` with 379; none of it formats git's text for a reader (section 2). | yes |
+| SC-003 | `checks.mjs` refuses an answer of the storage contract registered outside the program's stores; part 2 made the code 7,779 lines shorter (section 2). | yes |
+| SC-004 | The walk of the pages passes on `memory`, `browser`, `loopback` and behind a WebSocket, and the walk on a clone refuses exactly `test/golden/clone-refused.json`, in every Build of `develop` since Plicea PR 110 (for example run 48306783837). | yes |
+| SC-005 | No file under `src/core/client/` names a part to draw: `repaint.ts` and its 76 calls in 28 files are gone (section 8), and `checks.mjs` refuses a `repaint` name, `keep` outside `state.ts` and a change of the state inside a part. | yes |
+| SC-006 | The test "typing: a field of the Properties is typed in while another tab changes the same project, 100 times" of `test/e2e/run.mjs` passes in every Build of `develop`; it was seen to fail with the Properties drawn as before part 3 (section 8). | yes |
+| SC-007 (as amended) | Section 2, from T040. | see section 2 |
