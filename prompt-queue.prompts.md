@@ -267,6 +267,11 @@
   - With html snippets. 
   - With links from ui element to left right descriptions. 
   - With links to other data types.
+- [ ] **Tool**
+  In terms of tools:
+  - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
+  - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
+  - Make sure that the IDE functionalities that are really a perfect fit for the tools are moved into the tool.
 - [ ] **Tool / Git**
   With regards the git functionality:
   - Make the git commit window detect renames and moves.
