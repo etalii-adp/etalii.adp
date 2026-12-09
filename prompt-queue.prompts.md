@@ -285,3 +285,5 @@
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
 - [ ] **Tool / Prompt queue** (processing)
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
+- [ ] **Tool / Prompt queue**
+  In the prompt queue, the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core.
