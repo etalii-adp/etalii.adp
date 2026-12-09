@@ -172,7 +172,7 @@ description: "Tasks of spec 110: tools that are added and removed by their folde
 - [ ] T063 [US5] Move `etalii.adp.ide.plicea/src/client/common/ide/tools/form.ts(x)`, `flow.ts(x)`, `check.ts(x)` and `code.ts(x)` into `etalii.adp.ide.plicea/src/tools/designers/<name>/`, with `FormDocument`, `FlowDocument`, `CheckDocument` from `etalii.adp.ide.plicea/src/storage/documents.ts`; each reaches the page only through the tool contract; add `src/tools/designers/` to the rules of `checks.mjs` as a library every set may import
 - [ ] T064 [US5] Change the 22 tools whose view calls `host.tools.form|code|check|flow` to import the designer and give their configuration in `client/tool.ts`; make the page's text editor use `designers/code`
 - [ ] T065 [US5] Remove `HostTools` from `etalii.adp.ide.plicea/src/client/common/tool/contract.ts` and `tool-host.ts`; write FR-026's rule into the contract's header; make `etalii.adp.ide.plicea/test/unit/tool-interface.test.ts` refuse a member used by one tool alone unless listed with a reason
-- [ ] T066 [US5] Guard: `npm run test:looks` and the walk show every designer as before (Peters-Mac-mini)
+- [ ] T066 [US5] Guard: `npm run test:looks` and the walk show each generic designer (form, flow, check and code) as before (Peters-Mac-mini)
 
 **Checkpoint**: SC-005 holds.
 
@@ -200,7 +200,7 @@ description: "Tasks of spec 110: tools that are added and removed by their folde
 - US3 (Phase 5) needs T032 (`placedIn` reads `accepts`).
 - US4 (Phase 6) after US1 and US2, so the statements include the wizard parts and no relations.
 - US6 (Phase 7) needs US4's gatherers for the test set (T047).
-- US5 (Phase 8) after US4 (the statements carry the designers' configuration).
+- US5 (Phase 8) after US4 (the statements carry the configuration of each generic designer).
 - Phase 9's part H last, as it touches every tool.
 
 ## Parallel work
