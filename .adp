@@ -3,7 +3,7 @@ id: 8pyj1w75p3hxpr0x0rrt3fqph
 name: "ADP Project"
 kind: adp/structure-solution@0.0.1
 icon: eye
-accepts: [adp/structure-group, adp/document-markdown, adp/github-spec-kit, adp/ai-prompt-queue]
+accepts: [adp/structure-group, adp/ai-prompt-queue, adp/knowledge-mind-map, adp/document-markdown, adp/github-spec-kit]
 children:
   - { id: d3hrap6nspwq0f4udxvhrnn51, file: CLAUDE.md, name: "CLAUDE", kind: adp/document-markdown@0.0.1 }
   - { id: 41xhla1ki0wjc828t45nkqqsk, file: README.md, name: "README", kind: adp/document-markdown@0.0.1 }
@@ -12,6 +12,7 @@ children:
   - { id: 1wtw6mihohbaclxfmz8ttck4i, file: goal-and-requirements.md, name: "goal-and-requirements", kind: adp/document-markdown@0.0.1 }
   - { id: 6ao8zv8c6xlztdlup3a1nozqf, file: prompt-queue.prompts.md, name: "Prompt queue", kind: adp/ai-prompt-queue@0.0.1, icon: chat }
   - { id: 96mdwc072gxhux9xswb81dd65, folder: hosts }
+  - { id: 50pedxhji7xh20p1hn0kqanvd, file: ideas.mm, name: "Ideas", kind: adp/knowledge-mind-map@0.0.1 }
 canvas:
   - { note: 0rggaly1ttpa9who2ry1l64af, by: "test", at: "2026-12-09T00:48:41.227Z", colour: blue, box: { x: 520, y: -485, width: 220, height: 150 }, text: "This canvas shows the primary directions to find out information related to the ADP initiative. " }
   - { from: 6ao8zv8c6xlztdlup3a1nozqf, to: 25o6vxtblffxo02vekyvqdjak }

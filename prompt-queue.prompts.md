@@ -86,18 +86,21 @@
   - Use the icon that is specified for the document / area / group / folder.
 - [x] **AI / Agent Dialog**
   Wire the settings and the chat dialog together so that a chat dialog can happen. Do not wire any tools in it yet.
-- [ ] **AI / Agent Dialog** (processing)
+- [x] **AI / Agent Dialog**
   Improve the chat dialog:
 
   - Where possible, make the text not appear when finished, but add it incrementally as it comes through the endpoints.
   - Make sure that text is styled correctly with the information that it contains.
-- [ ] **AI / Agent Dialog** (processing)
+- [x] **AI / Agent Dialog**
   as an experiment extend the causal loop diagram tool with the agentic capabilities we described in the specification here. i.e. I want to talk with the agent about CLD's and also want it to make changes to it.
 - [ ] **AI / Agent Dialog**
   Related to the AI agent/chat dialog.
 
   - Change the send button into an enter icon, i.e. an arrow going down and left.
   - Make the "About <Something>" button above the text input hierarchically, i.e. show the whole hierarchical path, both in the hierarchy, but also when items in a document are selected.
+- [ ] **AI / Agent Dialog**
+  Related to the AI capability:
+  - Make the agent also discover content from the hierarchy, and also enable it to add new content.
 - [ ] **Cloud based GIT access + LocalDB**
 - [x] **Workspace settings panel**
   - Keyboard shortcuts.
@@ -265,6 +268,11 @@
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
   - Add an additional "Rename file" with which the filename can be corrected.
   - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File".
+- [ ] **General / Tool**
+  In terms of tools:
+  - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
+  - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
+  - Make sure that the IDE functionalities that are really a perfect fit for the tools are moved into the tool.
 - [ ] **General / Hosting** (processing)
   When running in the plicea.net hosted instance
   - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
@@ -281,14 +289,12 @@
   - With html snippets. 
   - With links from ui element to left right descriptions. 
   - With links to other data types.
-- [ ] **Tool**
-  In terms of tools:
-  - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
-  - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
-  - Make sure that the IDE functionalities that are really a perfect fit for the tools are moved into the tool.
 - [ ] **Tool / Git**
   With regards the git functionality:
   - Make the git commit window detect renames and moves.
+- [ ] **Tool / Git**
+  With regards the git history panel:
+  - Make the icons for the commits ready to push and ready to update with the same diagonal arrows as used in the window header. Also use the same colors.
 - [ ] **Tool / Scribbles**
   - With links 
   - Later cleanup using AI. 
@@ -329,11 +335,14 @@
 - [ ] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
-- [ ] **Tool / Causal loop diagram**
+- [x] **Tool / Causal loop diagram**
   Add an additional tool for the causal loop diagram. 
 
   - call it knowledge-causal-loop-visualization. 
   - Make it show up as the "Visualize" toggle button right of the "Text" and "Diagram" buttons.
+- [ ] **Tool / Causal loop diagram**
+  For the causal loop diagram:
+  - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
 - [ ] **Support / FAQ**
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
@@ -346,3 +355,7 @@
   Add the field service app example project in all its richness.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
+- [ ] **Tool / Collaboration** (processing)
+  In terms of the collaboration:
+  - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
+  - When in multi-file collaboration a person is being followed, and this person switches to another document, then the person that follows should also navigate there.
