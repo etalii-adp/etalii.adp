@@ -18,6 +18,10 @@
               {
                 "id": "08c9xhpq3yo3",
                 "text": "Linkedin"
+              },
+              {
+                "id": "dnotefr8r2yo",
+                "text": "Medium"
               }
             ]
           },
@@ -46,12 +50,94 @@
         "text": "Functional",
         "children": [
           {
-            "id": "alfjp87j108r",
-            "text": "First step"
+            "id": "u61britovkjp",
+            "text": "Tools",
+            "children": [
+              {
+                "id": "fs9irl2083uv",
+                "text": "Agent Harness",
+                "children": [
+                  {
+                    "id": "ktuvn52oj5oh",
+                    "text": "Claude"
+                  },
+                  {
+                    "id": "wish02v4u97b",
+                    "text": "Claude Code"
+                  }
+                ]
+              },
+              {
+                "id": "ml81h5xb9ldc",
+                "text": "Prompt Queue"
+              },
+              {
+                "id": "g79344xjuqhn",
+                "text": "Spec Kit Viewer"
+              },
+              {
+                "id": "pqfwz39mt67b",
+                "text": "Knowledge Designer"
+              },
+              {
+                "id": "dnq9ah5x184i",
+                "text": "Mind Map"
+              },
+              {
+                "id": "gaclt0q1fdfe",
+                "text": "Timeline"
+              },
+              {
+                "id": "fttiebpgsz3x",
+                "text": "Dependency Graph"
+              }
+            ]
           },
           {
-            "id": "uz6mxarrq6xa",
-            "text": "Risks"
+            "id": "iii2u7uk7iem",
+            "text": "Administrative"
+          },
+          {
+            "id": "mpj8tbegfi4z",
+            "text": "Shared",
+            "children": [
+              {
+                "id": "yy6l4d5nfslo",
+                "text": "Collaboration"
+              },
+              {
+                "id": "x5idoopefh5u",
+                "text": "Git"
+              },
+              {
+                "id": "0rk6939ofh69",
+                "text": "Validation",
+                "children": [
+                  {
+                    "id": "icrxfivtwm12",
+                    "text": "Grammar based file validation"
+                  },
+                  {
+                    "id": "bnsvod3xptye",
+                    "text": "Validation Panel"
+                  }
+                ]
+              },
+              {
+                "id": "rr28ex9khdhr",
+                "text": "Hierarchy & Grouping",
+                "children": [
+                  {
+                    "id": "yfbc1qgi5a83",
+                    "text": "Changeable Order"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "r7klifzlj9s4",
+            "text": "Login / Startup"
           }
         ]
       },
@@ -84,6 +170,68 @@
           {
             "id": "zmg2s6tl81nk",
             "text": "Opportunity Development"
+          },
+          {
+            "id": "thuxhvrxk7xd",
+            "text": "Information Research",
+            "children": [
+              {
+                "id": "kjpvfnyyf8dc",
+                "text": "GIS Insights"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2o77j5wqfezo",
+        "text": "Development",
+        "children": [
+          {
+            "id": "lt1ebzso6aja",
+            "text": "Agentic",
+            "children": [
+              {
+                "id": "t0yvzlmq2q9q",
+                "text": "Claude",
+                "children": [
+                  {
+                    "id": "r4gwtmvnttdz",
+                    "text": "Claude Code"
+                  }
+                ]
+              },
+              {
+                "id": "tpwkvelcm3mt",
+                "text": "Local AI",
+                "children": [
+                  {
+                    "id": "omhqykor6v7w",
+                    "text": "Strata + Qwen 4 + Cline"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ikkjv7wg6n9b",
+            "text": "CI / CD + Pipelines",
+            "children": [
+              {
+                "id": "8lpaznhoslte",
+                "text": "How to improve speed"
+              },
+              {
+                "id": "a8mnjx3eywuj",
+                "text": "Testing",
+                "children": [
+                  {
+                    "id": "fr16qhdfonun",
+                    "text": "How to decide what tests are not needed?"
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
