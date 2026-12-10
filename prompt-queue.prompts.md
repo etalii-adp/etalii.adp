@@ -340,7 +340,7 @@
 
   - call it knowledge-causal-loop-visualization. 
   - Make it show up as the "Visualize" toggle button right of the "Text" and "Diagram" buttons.
-- [ ] **Tool / Causal loop diagram**
+- [ ] **Tool / Causal loop diagram** (processing)
   For the causal loop diagram:
   - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
 - [ ] **Support / FAQ**
@@ -355,7 +355,7 @@
   Add the field service app example project in all its richness.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
-- [ ] **Tool / Collaboration** (processing)
+- [x] **Tool / Collaboration**
   In terms of the collaboration:
   - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
   - When in multi-file collaboration a person is being followed, and this person switches to another document, then the person that follows should also navigate there.
