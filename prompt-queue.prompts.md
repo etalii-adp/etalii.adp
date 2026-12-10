@@ -74,6 +74,10 @@
   - [ ] MCP interface.
   - [ ] Put the tool specific mcp functions in a subfolder.
   - [X] Settings page.
+- [ ] **AI / MCP**
+  Related to the AI agent settings:
+
+  - Hide the settings when they are not relevant for the chosen options (like AI/ACP)
 - [x] **Fixes**
   Apply the following small fixes:
   - The canvas (for areas and groups) should also be represented using a text editor tool. i.e. there is always a .adp file for them. This should be clear by the corresponding Text toggle button in the top-right of the document pane. 
@@ -340,7 +344,7 @@
 
   - call it knowledge-causal-loop-visualization. 
   - Make it show up as the "Visualize" toggle button right of the "Text" and "Diagram" buttons.
-- [ ] **Tool / Causal loop diagram** (processing)
+- [x] **Tool / Causal loop diagram**
   For the causal loop diagram:
   - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
 - [ ] **Support / FAQ**
