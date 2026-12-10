@@ -359,3 +359,6 @@
   In terms of the collaboration:
   - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
   - When in multi-file collaboration a person is being followed, and this person switches to another document, then the person that follows should also navigate there.
+- [ ] **General / User Interface**
+  On Windows, the dropdowns (for example in the property grid), have the wrong style.
+  - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.

@@ -78,6 +78,18 @@
               {
                 "id": "pqfwz39mt67b",
                 "text": "Knowledge Designer"
+              },
+              {
+                "id": "dnq9ah5x184i",
+                "text": "Mind Map"
+              },
+              {
+                "id": "gaclt0q1fdfe",
+                "text": "Timeline"
+              },
+              {
+                "id": "fttiebpgsz3x",
+                "text": "Dependency Graph"
               }
             ]
           },
@@ -92,6 +104,24 @@
               {
                 "id": "yy6l4d5nfslo",
                 "text": "Collaboration"
+              },
+              {
+                "id": "x5idoopefh5u",
+                "text": "Git"
+              },
+              {
+                "id": "0rk6939ofh69",
+                "text": "Validation",
+                "children": [
+                  {
+                    "id": "icrxfivtwm12",
+                    "text": "Grammar based file validation"
+                  },
+                  {
+                    "id": "bnsvod3xptye",
+                    "text": "Validation Panel"
+                  }
+                ]
               }
             ]
           },
@@ -130,6 +160,16 @@
           {
             "id": "zmg2s6tl81nk",
             "text": "Opportunity Development"
+          },
+          {
+            "id": "thuxhvrxk7xd",
+            "text": "Information Research",
+            "children": [
+              {
+                "id": "kjpvfnyyf8dc",
+                "text": "GIS Insights"
+              }
+            ]
           }
         ]
       },
