@@ -359,6 +359,11 @@
   Add the field service app example project in all its richness.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
+- [ ] **Tool / Prompt queue**
+  For the prompt queue:
+  - Remove the filter capabilities and replace it with a header that has three tabs: "All", "Prepared", "Processing", "Processed". 
+  - Still allow for searching as per before.
+  - Make it possible to resize the Type column.
 - [x] **Tool / Collaboration**
   In terms of the collaboration:
   - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
