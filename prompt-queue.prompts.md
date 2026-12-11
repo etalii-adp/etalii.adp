@@ -74,6 +74,10 @@
   - [ ] MCP interface.
   - [ ] Put the tool specific mcp functions in a subfolder.
   - [X] Settings page.
+- [ ] **AI / MCP**
+  Related to the AI agent settings:
+
+  - Hide the settings when they are not relevant for the chosen options (like AI/ACP)
 - [x] **Fixes**
   Apply the following small fixes:
   - The canvas (for areas and groups) should also be represented using a text editor tool. i.e. there is always a .adp file for them. This should be clear by the corresponding Text toggle button in the top-right of the document pane. 
@@ -340,7 +344,7 @@
 
   - call it knowledge-causal-loop-visualization. 
   - Make it show up as the "Visualize" toggle button right of the "Text" and "Diagram" buttons.
-- [ ] **Tool / Causal loop diagram**
+- [x] **Tool / Causal loop diagram**
   For the causal loop diagram:
   - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
 - [ ] **Support / FAQ**
@@ -355,10 +359,32 @@
   Add the field service app example project in all its richness.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
-- [ ] **Tool / Collaboration** (processing)
+- [x] **Tool / Collaboration**
   In terms of the collaboration:
   - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
   - When in multi-file collaboration a person is being followed, and this person switches to another document, then the person that follows should also navigate there.
 - [ ] **General / User Interface**
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
+- [ ] **Tool / Causal loop diagram** (processing)
+  Improve the causal loop diagram using the following:
+
+  - Per variable there should be a variable property called "Inspection". It should be a dropdown with four options: "Neutral", "Full is better", "Empty is better" and "Middle is better". 
+  - To use this, the visualization should have a new heatmap option called "Inspection". In it the values of the variable should be converted into a color value for the variable, ranging from green, through orange, to red.  
+  - When the variable is better (i.e. either empty/middle/full), the simulation variable color should transition to green. 
+  - When the variable is worse (i.e. the opposite of empty/full or empty/full when it should be in the middle), it should be red. 
+  - The transition between this should be red.
+  - Neutral variables should be shown in blue, with no change.
+
+  In the property grid for the causal loop diagram canvas:
+  - There is an "External pressure" section in which the originating variables (i.e. variables only with outputs and without any inputs).
+  - In the property grid, each external pressure variable is represented by a slider and a variable that presents the initial value. Each variable value can range from 0 to 1, with increments of 0.05, default is at 0.5.
+  - These variables are stored, and also used to initialize the variables in the visualization view. 
+
+  In the property grid for the causal loop diagram canvase:
+  - In a new section called "Scenarios", the user should be able to add/remove/rename and select scenarios.
+  - When a scenario is selected the user can change variables, which are then stored per scenario as overwrites of the default values. Only when the "None" scenario is selected the values will be stored in the causal loop diagram. 
+  - The scenarios are also selectable in the dropdown of the generated visualization, as per the attached file. 
+  - When a scenario is selected, a factor can also be configured per variable (how it is used is also visible in the attached file). For this the property grid should be extended with a 'Impact' property, which values from -10x, -5x, -3x -2x, 1, +2x, +3x, +5x, +10x. These will be changed using a + button on the right and a - button on the left of the value label.
+
+  Do not commit the code, do not change anything outside of the CLD diagram tool. Just create the changes and tell me in which work tree you are doing so.
