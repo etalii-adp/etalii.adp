@@ -35,7 +35,7 @@ A person opens Settings, Agent. Nothing is set, and the page says so. At the Use
 
 1. **Given** no level sets anything about the agent, **When** the Agent page opens, **Then** every row says "Not set", and no row shows a value that nobody chose.
 2. **Given** the person sets the connection, the API, the address and the model at the User level, **When** OK is pressed and the page opens again, **Then** each row shows its value and says it holds at User.
-3. **Given** an address that is not an `https://` address, nor an `http://` address of this computer, **When** it is kept, **Then** it is refused with the reason, and nothing is kept for it.
+3. **Given** an address that is neither an `https://` nor an `http://` address, **When** it is kept, **Then** it is refused with the reason, and nothing is kept for it.
 
 ---
 
@@ -103,7 +103,7 @@ Option A, a model through its API:
 - **FR-001**: The connection setting **MUST** offer exactly "A model, through its API" (option A) and "A coding agent, through ACP" (option B).
 - **FR-002**: Option A **MUST** have a setting for the API the model is reached through, offering Anthropic Messages, OpenAI, Google Gemini and OpenAI-compatible.
 - **FR-003**: Option A **MUST** have a setting for the address of the API and one for the name of the model, both typed by the person.
-- **FR-004**: An address **MUST** be an `https://` address, or an `http://` address whose host is this computer (`localhost`, `127.0.0.1`, `[::1]`); any other is refused with the reason.
+- **FR-004**: An address **MUST** be an `https://` or an `http://` address — a model may be served on a computer of the local network, over plain http as well; any other is refused with the reason.
 - **FR-005**: Option A **MUST** have a secret setting for the API key.
 
 Option B, a coding agent through ACP:
