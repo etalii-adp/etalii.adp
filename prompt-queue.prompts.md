@@ -366,3 +366,25 @@
 - [ ] **General / User Interface**
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
+- [ ] **Tool / Causal loop diagram** (processing)
+  Improve the causal loop diagram using the following:
+
+  - Per variable there should be a variable property called "Inspection". It should be a dropdown with four options: "Neutral", "Full is better", "Empty is better" and "Middle is better". 
+  - To use this, the visualization should have a new heatmap option called "Inspection". In it the values of the variable should be converted into a color value for the variable, ranging from green, through orange, to red.  
+  - When the variable is better (i.e. either empty/middle/full), the simulation variable color should transition to green. 
+  - When the variable is worse (i.e. the opposite of empty/full or empty/full when it should be in the middle), it should be red. 
+  - The transition between this should be red.
+  - Neutral variables should be shown in blue, with no change.
+
+  In the property grid for the causal loop diagram canvas:
+  - There is an "External pressure" section in which the originating variables (i.e. variables only with outputs and without any inputs).
+  - In the property grid, each external pressure variable is represented by a slider and a variable that presents the initial value. Each variable value can range from 0 to 1, with increments of 0.05, default is at 0.5.
+  - These variables are stored, and also used to initialize the variables in the visualization view. 
+
+  In the property grid for the causal loop diagram canvase:
+  - In a new section called "Scenarios", the user should be able to add/remove/rename and select scenarios.
+  - When a scenario is selected the user can change variables, which are then stored per scenario as overwrites of the default values. Only when the "None" scenario is selected the values will be stored in the causal loop diagram. 
+  - The scenarios are also selectable in the dropdown of the generated visualization, as per the attached file. 
+  - When a scenario is selected, a factor can also be configured per variable (how it is used is also visible in the attached file). For this the property grid should be extended with a 'Impact' property, which values from -10x, -5x, -3x -2x, 1, +2x, +3x, +5x, +10x. These will be changed using a + button on the right and a - button on the left of the value label.
+
+  Do not commit the code, do not change anything outside of the CLD diagram tool. Just create the changes and tell me in which work tree you are doing so.
