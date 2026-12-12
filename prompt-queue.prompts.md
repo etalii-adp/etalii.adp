@@ -224,6 +224,11 @@
 - [ ] **General / Architecture**
   - Folder structure for tools
   - Backend based Error and warning Validation checks, based on lark grammars.
+- [ ] **General / Architecture**
+  In terms of tools and code structure:
+  - Rename the adp tools folder to adp-users, and the admin tools folder to adp-admin.
+  - Rename the client folder in the /src/tools to _client - it is a special folder. Same goes for service, which should be called _service.
+  - Rename /src/tools/designers to /src/tools/base/designers.
 - [x]
   In terms of the open source list:
   - put it under https://plicea.net/docs/open-source/, and update the link in the about dialog and in the documentation webpage.
@@ -287,7 +292,7 @@
   - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
 - [ ] **General / Hosting / Online**
   With regards the online showcase:
-  - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
+  - Rename it to the "online version of Plicea", both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
 - [ ] **General / Hosting / Online**
   In the online version of Plicea:
@@ -426,3 +431,7 @@
   Related to the settings:
 
   - Change the descriptive texts into a tooltip that shows when the user hovers over an icon
+- [ ] **Tool / Timeline** (processing)
+  Implement the timeline diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
+- [ ] **Tool / Dependency graph** (processing)
+  Implement the dependency graph diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
