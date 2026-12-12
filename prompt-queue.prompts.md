@@ -224,7 +224,7 @@
 - [ ] **General / Architecture**
   - Folder structure for tools
   - Backend based Error and warning Validation checks, based on lark grammars.
-- [ ] **General / Architecture**
+- [ ] **General / Architecture** (processing)
   In terms of tools and code structure:
   - Rename the adp tools folder to adp-users, and the admin tools folder to adp-admin.
   - Rename the client folder in the /src/tools to _client - it is a special folder. Same goes for service, which should be called _service.
@@ -290,7 +290,7 @@
 - [ ] **General / Hosting** (processing)
   When running in the plicea.net hosted instance
   - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
-- [ ] **General / Hosting / Online**
+- [ ] **General / Hosting / Online** (processing)
   With regards the online showcase:
   - Rename it to the "online version of Plicea", both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
@@ -363,7 +363,7 @@
 - [x] **Tool / Causal loop diagram**
   For the causal loop diagram:
   - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
-- [ ] **Support / FAQ** (processing)
+- [x] **Support / FAQ**
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
   - How can Plicea help me in managing LLM chat prompts?
@@ -435,8 +435,12 @@
   Implement the timeline diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
 - [ ] **Tool / Dependency graph** (processing)
   Implement the dependency graph diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
-- [ ] **General / Consistency**
+- [ ] **General / Consistency** (processing)
   Apply the following using a sonnet model:
 
   - There are menu items called "Accepted Tools...". Find everywhere menu items have multi-dots at the end and remove them. Also remember this for future implementations as we do not want them anywhere.
   - Make the settings panel resizable. Take the current size as the minimum.
+- [ ] **AI / Agents** (processing)
+  Add a logging MCP tool function that the agent is required to call to validate if a file download is ok or not. Make sure the function is configured if the web fetch checkbox is active, and make that method always return true
+- [ ] **AI / Agents** (processing)
+  Add import methods that the agent can use to bulk import data. Add it for the geojson tool, knowledge designer, mindmap, timeline and dependency graph.
