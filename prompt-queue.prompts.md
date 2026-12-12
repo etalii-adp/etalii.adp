@@ -74,8 +74,8 @@
   - [ ] MCP interface.
   - [ ] Put the tool specific mcp functions in a subfolder.
   - [X] Settings page.
-- [ ] **AI / MCP**
-  Related to the AI agent settings:
+- [ ] **AI / Agent settings** (processing)
+  Related to the AI agent networking settings:
 
   - Hide the settings when they are not relevant for the chosen options (like AI/ACP)
 - [x] **Fixes**
@@ -97,14 +97,18 @@
   - Make sure that text is styled correctly with the information that it contains.
 - [x] **AI / Agent Dialog**
   as an experiment extend the causal loop diagram tool with the agentic capabilities we described in the specification here. i.e. I want to talk with the agent about CLD's and also want it to make changes to it.
-- [ ] **AI / Agent Dialog**
+- [ ] **AI / Agent Dialog** (processing)
   Related to the AI agent/chat dialog.
 
   - Change the send button into an enter icon, i.e. an arrow going down and left.
   - Make the "About <Something>" button above the text input hierarchically, i.e. show the whole hierarchical path, both in the hierarchy, but also when items in a document are selected.
-- [ ] **AI / Agent Dialog**
+- [ ] **AI / Agent Dialog** (processing)
   Related to the AI capability:
   - Make the agent also discover content from the hierarchy, and also enable it to add new content.
+- [ ] **AI / Agent Dialog** (processing)
+  Related to the AI agent capabilities:
+  - Take the causal loop diagram agent interface as an example, and apply it to the following tools: "knowledge designer", "map view", "geojson view", "scribbles", group and area canvas, markdown.
+  - Make the system prompt configurable in the agent settings.
 - [ ] **Cloud based GIT access + LocalDB**
 - [x] **Workspace settings panel**
   - Keyboard shortcuts.
@@ -266,6 +270,7 @@
 - [ ] **General / Settings**
   In the settings tool panel:
   - Also list the real versions of the tools available, next to the latest and latest preview option.
+  - Add locations at which tools can be discovered. This can be local folders, but also remote git repositories.
 - [ ] **General / Hierarchy**
   In the hierarchy:
   - In the electron version only: In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
@@ -371,7 +376,7 @@
 - [ ] **General / User Interface**
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
-- [ ] **Tool / Causal loop diagram** (processing)
+- [x] **Tool / Causal loop diagram**
   Improve the causal loop diagram using the following:
 
   - Per variable there should be a variable property called "Inspection". It should be a dropdown with four options: "Neutral", "Full is better", "Empty is better" and "Middle is better". 
@@ -393,3 +398,12 @@
   - When a scenario is selected, a factor can also be configured per variable (how it is used is also visible in the attached file). For this the property grid should be extended with a 'Impact' property, which values from -10x, -5x, -3x -2x, 1, +2x, +3x, +5x, +10x. These will be changed using a + button on the right and a - button on the left of the value label.
 
   Do not commit the code, do not change anything outside of the CLD diagram tool. Just create the changes and tell me in which work tree you are doing so.
+- [ ]
+  The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
+- [ ] **Tool / Causal loop diagram** (processing)
+  The loop diagrams on themselves are fine. 
+
+  There are two things left wrt when working with an agent to create or modify a causal loop diagram:
+
+  * Quite often the agent does not change the diagram and finishes without a response.
+  * When changing/reviewing a causal loop diagram the agent occasionally complains that it tries to invoke a tool action without a document ID. This is wrong and should be enforced, ideally for all tool arguments.
