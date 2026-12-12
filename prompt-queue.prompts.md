@@ -74,7 +74,7 @@
   - [ ] MCP interface.
   - [ ] Put the tool specific mcp functions in a subfolder.
   - [X] Settings page.
-- [ ] **AI / Agent settings** (processing)
+- [x] **AI / Agent settings**
   Related to the AI agent networking settings:
 
   - Hide the settings when they are not relevant for the chosen options (like AI/ACP)
@@ -97,12 +97,12 @@
   - Make sure that text is styled correctly with the information that it contains.
 - [x] **AI / Agent Dialog**
   as an experiment extend the causal loop diagram tool with the agentic capabilities we described in the specification here. i.e. I want to talk with the agent about CLD's and also want it to make changes to it.
-- [ ] **AI / Agent Dialog** (processing)
+- [x] **AI / Agent Dialog**
   Related to the AI agent/chat dialog.
 
   - Change the send button into an enter icon, i.e. an arrow going down and left.
   - Make the "About <Something>" button above the text input hierarchically, i.e. show the whole hierarchical path, both in the hierarchy, but also when items in a document are selected.
-- [ ] **AI / Agent Dialog** (processing)
+- [x] **AI / Agent Dialog**
   Related to the AI capability:
   - Make the agent also discover content from the hierarchy, and also enable it to add new content.
 - [ ] **AI / Agent Dialog** (processing)
@@ -258,7 +258,7 @@
   - Is there code duplication?
 - [ ] **General / Architecture**
   UI architecture / code reuse analysis
-- [ ] **General / Architecture** (processing)
+- [x] **General / Architecture**
   In each of the the tool modules:
   - Rename the client/tool.ts to client/client.ts and service/tool.ts to service/service.ts
   - Move the disk/kind.ts and disk/settings-schema.json to the root of the tool folder.
@@ -267,7 +267,7 @@
   Also allow the map base layer to be configured. i.e. we currently have one but there might be more variants available + the user might want to be able to configure its own source. 
 
   Also make sure both document kinds can be used in a collaboration.
-- [ ] **General / Settings** (processing)
+- [x] **General / Settings**
   In the settings tool panel:
   - Also list the real versions of the tools available, next to the latest and latest preview option.
   - Add locations at which tools can be discovered. This can be local folders, but also remote git repositories.
@@ -347,7 +347,7 @@
 
   - a feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
   - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
-- [ ] **Tool / Causal loop diagram** (processing)
+- [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
 - [x] **Tool / Causal loop diagram**
@@ -358,11 +358,12 @@
 - [x] **Tool / Causal loop diagram**
   For the causal loop diagram:
   - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
-- [ ] **Support / FAQ**
+- [ ] **Support / FAQ** (processing)
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
   - How can Plicea help me in managing LLM chat prompts?
   - How can I collaborate with others on content managed by Plicea?
+  - How can LLM/agentic capabilities be used in Plicea?
 
   Add screenshots + make the FAQ segment collapsible and searchable. 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
@@ -379,7 +380,7 @@
   In terms of the collaboration:
   - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
   - When in multi-file collaboration a person is being followed, and this person switches to another document, then the person that follows should also navigate there.
-- [ ] **General / User Interface**
+- [ ] **General / User Interface** (processing)
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
   - The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
@@ -412,9 +413,16 @@
 
   * Quite often the agent does not change the diagram and finishes without a response.
   * When changing/reviewing a causal loop diagram the agent occasionally complains that it tries to invoke a tool action without a document ID. This is wrong and should be enforced, ideally for all tool arguments.
-- [ ] **Tool / Mind map** (processing)
+- [ ] **Tool / Causal loop diagram** (processing)
+  In the Causal loop visualization diagram tool:
+  - Do not show loops when no loop is assigned. Only show the ones that the user explicitly configured.
+- [x] **Tool / Mind map**
   In the mind map tool:
   - Make it possible for nodes to be moved to different parents. 
   - Allow for the agent to interact with the diagram in a similar way how it is implemented for the causal loop diagram.
-- [ ] **Tool / GIS**
+- [ ] **Tool / GIS** (processing)
   Make it possible to override the default map layer per map document.
+- [ ] **General / Settings** (processing)
+  Related to the settings:
+
+  - Change the descriptive texts into a tooltip that shows when the user hovers over an icon
