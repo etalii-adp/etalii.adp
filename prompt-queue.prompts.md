@@ -26,14 +26,14 @@
   Make an inventory first, and If there are document views that you cannot map on the above list of buttons then let me know.
 - [x] **Administration**
   Add an administration page with the page url "admin". 
-  	- By default it should be hosted on the same port as the primary user portal, however it should also be possible to host it using a different port.
-  	- The default admin username / password are mandatory to be set at first access of the portal (use the same console link code approach).
-  	- Until the admin portal is configured the user portal remains offline.
-  	- At startup the admin portal also requires a folder to be selected in which all user data is stored. This should be one .adp file for user settings + then the user workspaces and in that the folders for all git repositories.
-  	- The admin needs to be able to see and manage the users, including deletion, locking out etc.
-  	- For each user he can also see the details of the user account + the list of workspaces + below them the repositories. The admin can request size calculations on repo and workspace level. He can also see the git details like origins etc, but of course cannot access any of the authentication/authorization related data (like tokens/passwords).
-  	- In terms of implementation: Take the tools concept as available on the primary user interface and re-apply it to define and implement the admin pages. I.e. define "admin-*" tools and put them under admin/tools.
-  	- Use the same layout and panels as also used on the normal user portal. When code is shared move it to a common folder. 
+  - By default it should be hosted on the same port as the primary user portal, however it should also be possible to host it using a different port.
+  - The default admin username / password are mandatory to be set at first access of the portal (use the same console link code approach).
+  - Until the admin portal is configured the user portal remains offline.
+  - At startup the admin portal also requires a folder to be selected in which all user data is stored. This should be one .adp file for user settings + then the user workspaces and in that the folders for all git repositories.
+  - The admin needs to be able to see and manage the users, including deletion, locking out etc.
+  - For each user he can also see the details of the user account + the list of workspaces + below them the repositories. The admin can request size calculations on repo and workspace level. He can also see the git details like origins etc, but of course cannot access any of the authentication/authorization related data (like tokens/passwords).
+  - In terms of implementation: Take the tools concept as available on the primary user interface and re-apply it to define and implement the admin pages. I.e. define "admin-*" tools and put them under admin/tools.
+  - Use the same layout and panels as also used on the normal user portal. When code is shared move it to a common folder. 
   This means that the information on the admin page is also presented as a file and logical hierarchy, and therefore the content also needs to be committed to GIT when changed. Keep as much patterns and code logic the same.
 - [x] **Project creation**
   When creating a project, the user should be pushed into also configuring a remote git origin. Reason is that without it the data will only live locally which is not a good thing.
@@ -74,8 +74,8 @@
   - [ ] MCP interface.
   - [ ] Put the tool specific mcp functions in a subfolder.
   - [X] Settings page.
-- [ ] **AI / MCP**
-  Related to the AI agent settings:
+- [x] **AI / Agent settings**
+  Related to the AI agent networking settings:
 
   - Hide the settings when they are not relevant for the chosen options (like AI/ACP)
 - [x] **Fixes**
@@ -97,14 +97,18 @@
   - Make sure that text is styled correctly with the information that it contains.
 - [x] **AI / Agent Dialog**
   as an experiment extend the causal loop diagram tool with the agentic capabilities we described in the specification here. i.e. I want to talk with the agent about CLD's and also want it to make changes to it.
-- [ ] **AI / Agent Dialog**
+- [x] **AI / Agent Dialog**
   Related to the AI agent/chat dialog.
 
   - Change the send button into an enter icon, i.e. an arrow going down and left.
   - Make the "About <Something>" button above the text input hierarchically, i.e. show the whole hierarchical path, both in the hierarchy, but also when items in a document are selected.
-- [ ] **AI / Agent Dialog**
+- [x] **AI / Agent Dialog**
   Related to the AI capability:
   - Make the agent also discover content from the hierarchy, and also enable it to add new content.
+- [ ] **AI / Agent Dialog** (processing)
+  Related to the AI agent capabilities:
+  - Take the causal loop diagram agent interface as an example, and apply it to the following tools: "knowledge designer", "map view", "geojson view", "scribbles", group and area canvas, markdown.
+  - Make the system prompt configurable in the agent settings.
 - [ ] **Cloud based GIT access + LocalDB**
 - [x] **Workspace settings panel**
   - Keyboard shortcuts.
@@ -220,6 +224,11 @@
 - [ ] **General / Architecture**
   - Folder structure for tools
   - Backend based Error and warning Validation checks, based on lark grammars.
+- [ ] **General / Architecture**
+  In terms of tools and code structure:
+  - Rename the adp tools folder to adp-users, and the admin tools folder to adp-admin.
+  - Rename the client folder in the /src/tools to _client - it is a special folder. Same goes for service, which should be called _service.
+  - Rename /src/tools/designers to /src/tools/base/designers.
 - [x]
   In terms of the open source list:
   - put it under https://plicea.net/docs/open-source/, and update the link in the about dialog and in the documentation webpage.
@@ -254,7 +263,7 @@
   - Is there code duplication?
 - [ ] **General / Architecture**
   UI architecture / code reuse analysis
-- [ ] **General / Architecture**
+- [x] **General / Architecture**
   In each of the the tool modules:
   - Rename the client/tool.ts to client/client.ts and service/tool.ts to service/service.ts
   - Move the disk/kind.ts and disk/settings-schema.json to the root of the tool folder.
@@ -263,16 +272,17 @@
   Also allow the map base layer to be configured. i.e. we currently have one but there might be more variants available + the user might want to be able to configure its own source. 
 
   Also make sure both document kinds can be used in a collaboration.
-- [ ] **General / Settings**
+- [x] **General / Settings**
   In the settings tool panel:
   - Also list the real versions of the tools available, next to the latest and latest preview option.
+  - Add locations at which tools can be discovered. This can be local folders, but also remote git repositories.
 - [ ] **General / Hierarchy**
   In the hierarchy:
   - In the electron version only: In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
   - Add an additional "Rename file" with which the filename can be corrected.
   - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File".
-- [ ] **General / Tool**
+- [ ] **General / Tool** (processing)
   In terms of tools:
   - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
   - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
@@ -282,7 +292,7 @@
   - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
 - [ ] **General / Hosting / Online**
   With regards the online showcase:
-  - Rename it to the online version of Plicea, both in code as well as in the documentation and processes.
+  - Rename it to the "online version of Plicea", both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
 - [ ] **General / Hosting / Online**
   In the online version of Plicea:
@@ -305,7 +315,7 @@
   - Copy paste of images. Stored as files relative to the sketching.
 - [ ] **Tool / Scribbles**
   - Add grouping/ungrouping
-- [ ] **Tool / Prompt queue**
+- [x] **Tool / Prompt queue**
   In the prompt queue:
   - When dragging a row to a new location recalculate the vertical height of the impacted rows. Something is off when dragging multi-line rows.
   - In collapsed mode show the header as a label, not as a textbox, i.e. make the header show as a non editable label when it is collapsed. 
@@ -314,11 +324,17 @@
   - Replace the filter panel by a simple filter popup that appears on both the status and type columns. 
   - Also allow sorting for the status and type columns on the same way. 
   - Store these settings in the corresponding .adp file???
+- [ ] **Tool / Prompt queue**
+  In the prompt queue:
+  - the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core?
+  - Store these settings in the corresponding .adp file???
 - [ ] **Tool / Spec Kit** (processing)
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
 - [ ] **Tool / Spec Kit**
-  Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
+  - Update the spec kit constitution in the etalii.adp repository. 
+  - Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. 
+  - Additionally, next to C# also write down the principles we currently use for the typescript development.
 - [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - A dropdown should allow each loop to be assigned with one of the loops in the diagram. The list of these need to be calculated, which should be done each time a relation is added or removed, and hence also when a node is removed. 
@@ -336,7 +352,7 @@
 
   - a feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
   - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
-- [ ] **Tool / Causal loop diagram**
+- [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
 - [x] **Tool / Causal loop diagram**
@@ -347,11 +363,12 @@
 - [x] **Tool / Causal loop diagram**
   For the causal loop diagram:
   - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
-- [ ] **Support / FAQ**
+- [ ] **Support / FAQ** (processing)
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
   - How can Plicea help me in managing LLM chat prompts?
   - How can I collaborate with others on content managed by Plicea?
+  - How can LLM/agentic capabilities be used in Plicea?
 
   Add screenshots + make the FAQ segment collapsible and searchable. 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
@@ -359,14 +376,20 @@
   Add the field service app example project in all its richness.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
+- [x] **Tool / Prompt queue**
+  For the prompt queue:
+  - Remove the filter capabilities and replace it with a header that has three tabs: "All", "Prepared", "Processing", "Processed". 
+  - Still allow for searching as per before.
+  - Make it possible to resize the Type column.
 - [x] **Tool / Collaboration**
   In terms of the collaboration:
   - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
   - When in multi-file collaboration a person is being followed, and this person switches to another document, then the person that follows should also navigate there.
-- [ ] **General / User Interface**
+- [ ] **General / User Interface** (processing)
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
-- [ ] **Tool / Causal loop diagram** (processing)
+  - The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
+- [x] **Tool / Causal loop diagram**
   Improve the causal loop diagram using the following:
 
   - Per variable there should be a variable property called "Inspection". It should be a dropdown with four options: "Neutral", "Full is better", "Empty is better" and "Middle is better". 
@@ -388,3 +411,27 @@
   - When a scenario is selected, a factor can also be configured per variable (how it is used is also visible in the attached file). For this the property grid should be extended with a 'Impact' property, which values from -10x, -5x, -3x -2x, 1, +2x, +3x, +5x, +10x. These will be changed using a + button on the right and a - button on the left of the value label.
 
   Do not commit the code, do not change anything outside of the CLD diagram tool. Just create the changes and tell me in which work tree you are doing so.
+- [ ] **Tool / Causal loop diagram** (processing)
+  The loop diagrams on themselves are fine. 
+
+  There are two things left wrt when working with an agent to create or modify a causal loop diagram:
+
+  * Quite often the agent does not change the diagram and finishes without a response.
+  * When changing/reviewing a causal loop diagram the agent occasionally complains that it tries to invoke a tool action without a document ID. This is wrong and should be enforced, ideally for all tool arguments.
+- [ ] **Tool / Causal loop diagram** (processing)
+  In the Causal loop visualization diagram tool:
+  - Do not show loops when no loop is assigned. Only show the ones that the user explicitly configured.
+- [x] **Tool / Mind map**
+  In the mind map tool:
+  - Make it possible for nodes to be moved to different parents. 
+  - Allow for the agent to interact with the diagram in a similar way how it is implemented for the causal loop diagram.
+- [ ] **Tool / GIS** (processing)
+  Make it possible to override the default map layer per map document.
+- [ ] **General / Settings** (processing)
+  Related to the settings:
+
+  - Change the descriptive texts into a tooltip that shows when the user hovers over an icon
+- [ ] **Tool / Timeline** (processing)
+  Implement the timeline diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
+- [ ] **Tool / Dependency graph** (processing)
+  Implement the dependency graph diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
