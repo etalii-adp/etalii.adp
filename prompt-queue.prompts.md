@@ -26,14 +26,14 @@
   Make an inventory first, and If there are document views that you cannot map on the above list of buttons then let me know.
 - [x] **Administration**
   Add an administration page with the page url "admin". 
-  	- By default it should be hosted on the same port as the primary user portal, however it should also be possible to host it using a different port.
-  	- The default admin username / password are mandatory to be set at first access of the portal (use the same console link code approach).
-  	- Until the admin portal is configured the user portal remains offline.
-  	- At startup the admin portal also requires a folder to be selected in which all user data is stored. This should be one .adp file for user settings + then the user workspaces and in that the folders for all git repositories.
-  	- The admin needs to be able to see and manage the users, including deletion, locking out etc.
-  	- For each user he can also see the details of the user account + the list of workspaces + below them the repositories. The admin can request size calculations on repo and workspace level. He can also see the git details like origins etc, but of course cannot access any of the authentication/authorization related data (like tokens/passwords).
-  	- In terms of implementation: Take the tools concept as available on the primary user interface and re-apply it to define and implement the admin pages. I.e. define "admin-*" tools and put them under admin/tools.
-  	- Use the same layout and panels as also used on the normal user portal. When code is shared move it to a common folder. 
+  - By default it should be hosted on the same port as the primary user portal, however it should also be possible to host it using a different port.
+  - The default admin username / password are mandatory to be set at first access of the portal (use the same console link code approach).
+  - Until the admin portal is configured the user portal remains offline.
+  - At startup the admin portal also requires a folder to be selected in which all user data is stored. This should be one .adp file for user settings + then the user workspaces and in that the folders for all git repositories.
+  - The admin needs to be able to see and manage the users, including deletion, locking out etc.
+  - For each user he can also see the details of the user account + the list of workspaces + below them the repositories. The admin can request size calculations on repo and workspace level. He can also see the git details like origins etc, but of course cannot access any of the authentication/authorization related data (like tokens/passwords).
+  - In terms of implementation: Take the tools concept as available on the primary user interface and re-apply it to define and implement the admin pages. I.e. define "admin-*" tools and put them under admin/tools.
+  - Use the same layout and panels as also used on the normal user portal. When code is shared move it to a common folder. 
   This means that the information on the admin page is also presented as a file and logical hierarchy, and therefore the content also needs to be committed to GIT when changed. Keep as much patterns and code logic the same.
 - [x] **Project creation**
   When creating a project, the user should be pushed into also configuring a remote git origin. Reason is that without it the data will only live locally which is not a good thing.
@@ -258,7 +258,7 @@
   - Is there code duplication?
 - [ ] **General / Architecture**
   UI architecture / code reuse analysis
-- [ ] **General / Architecture**
+- [ ] **General / Architecture** (processing)
   In each of the the tool modules:
   - Rename the client/tool.ts to client/client.ts and service/tool.ts to service/service.ts
   - Move the disk/kind.ts and disk/settings-schema.json to the root of the tool folder.
@@ -267,7 +267,7 @@
   Also allow the map base layer to be configured. i.e. we currently have one but there might be more variants available + the user might want to be able to configure its own source. 
 
   Also make sure both document kinds can be used in a collaboration.
-- [ ] **General / Settings**
+- [ ] **General / Settings** (processing)
   In the settings tool panel:
   - Also list the real versions of the tools available, next to the latest and latest preview option.
   - Add locations at which tools can be discovered. This can be local folders, but also remote git repositories.
@@ -277,7 +277,7 @@
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
   - Add an additional "Rename file" with which the filename can be corrected.
   - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File".
-- [ ] **General / Tool**
+- [ ] **General / Tool** (processing)
   In terms of tools:
   - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
   - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
@@ -310,7 +310,7 @@
   - Copy paste of images. Stored as files relative to the sketching.
 - [ ] **Tool / Scribbles**
   - Add grouping/ungrouping
-- [ ] **Tool / Prompt queue**
+- [x] **Tool / Prompt queue**
   In the prompt queue:
   - When dragging a row to a new location recalculate the vertical height of the impacted rows. Something is off when dragging multi-line rows.
   - In collapsed mode show the header as a label, not as a textbox, i.e. make the header show as a non editable label when it is collapsed. 
@@ -319,11 +319,17 @@
   - Replace the filter panel by a simple filter popup that appears on both the status and type columns. 
   - Also allow sorting for the status and type columns on the same way. 
   - Store these settings in the corresponding .adp file???
+- [ ] **Tool / Prompt queue**
+  In the prompt queue:
+  - the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core?
+  - Store these settings in the corresponding .adp file???
 - [ ] **Tool / Spec Kit** (processing)
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
 - [ ] **Tool / Spec Kit**
-  Update the spec kit constitution in the etalii.adp repository. Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. Additionally, next to C# also write down the principles we currently use for the typescript development.
+  - Update the spec kit constitution in the etalii.adp repository. 
+  - Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. 
+  - Additionally, next to C# also write down the principles we currently use for the typescript development.
 - [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - A dropdown should allow each loop to be assigned with one of the loops in the diagram. The list of these need to be calculated, which should be done each time a relation is added or removed, and hence also when a node is removed. 
@@ -364,7 +370,7 @@
   Add the field service app example project in all its richness.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
-- [ ] **Tool / Prompt queue**
+- [x] **Tool / Prompt queue**
   For the prompt queue:
   - Remove the filter capabilities and replace it with a header that has three tabs: "All", "Prepared", "Processing", "Processed". 
   - Still allow for searching as per before.
@@ -406,3 +412,9 @@
 
   * Quite often the agent does not change the diagram and finishes without a response.
   * When changing/reviewing a causal loop diagram the agent occasionally complains that it tries to invoke a tool action without a document ID. This is wrong and should be enforced, ideally for all tool arguments.
+- [ ] **Tool / Mind map** (processing)
+  In the mind map tool:
+  - Make it possible for nodes to be moved to different parents. 
+  - Allow for the agent to interact with the diagram in a similar way how it is implemented for the causal loop diagram.
+- [ ] **Tool / GIS**
+  Make it possible to override the default map layer per map document.
