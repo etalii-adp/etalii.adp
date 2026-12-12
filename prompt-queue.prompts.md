@@ -435,3 +435,8 @@
   Implement the timeline diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
 - [ ] **Tool / Dependency graph** (processing)
   Implement the dependency graph diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
+- [ ] **General / Consistency**
+  Apply the following using a sonnet model:
+
+  - There are menu items called "Accepted Tools...". Find everywhere menu items have multi-dots at the end and remove them. Also remember this for future implementations as we do not want them anywhere.
+  - Make the settings panel resizable. Take the current size as the minimum.
