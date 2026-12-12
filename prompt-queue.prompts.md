@@ -341,7 +341,7 @@
 
   - a feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
   - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
-- [ ] **Tool / Causal loop diagram**
+- [ ] **Tool / Causal loop diagram** (processing)
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
 - [x] **Tool / Causal loop diagram**
@@ -376,6 +376,7 @@
 - [ ] **General / User Interface**
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
+  - The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
 - [x] **Tool / Causal loop diagram**
   Improve the causal loop diagram using the following:
 
@@ -398,8 +399,6 @@
   - When a scenario is selected, a factor can also be configured per variable (how it is used is also visible in the attached file). For this the property grid should be extended with a 'Impact' property, which values from -10x, -5x, -3x -2x, 1, +2x, +3x, +5x, +10x. These will be changed using a + button on the right and a - button on the left of the value label.
 
   Do not commit the code, do not change anything outside of the CLD diagram tool. Just create the changes and tell me in which work tree you are doing so.
-- [ ]
-  The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
 - [ ] **Tool / Causal loop diagram** (processing)
   The loop diagrams on themselves are fine. 
 
