@@ -67,10 +67,10 @@
 
 - [ ] T025 [US2] Create `etalii.adp.ide.plicea/src/tools/ide/ide-io/` (`tool.ts` `system: true`, `public.ts`) with faces `files`, `processes`, `network`, each a dependency of its own (`ide-io/files` …); implement them for the program in `etalii.adp.ide.plicea/src/core/service/workspace/io.ts`: files held inside the project's root and the calling account's data folder, processes only from the commands the tool declares, arguments as a list, no shell, working folder inside the root, network only to declared hosts (research R5)
 - [ ] T026 [US2] Offer `ide-io` per host in `etalii.adp.ide.plicea/src/core/service/workspace/service-host.ts`: program all faces; hostable download files and network, processes where configured; online version files on its clone (`core/git/browser/file-system.ts`), network through the relay, no processes (research R6)
-- [ ] T027 [US2] Export the git port, changelists, shelves and status readers as `ServiceHost.git` from `etalii.adp.ide.plicea/src/tools/ide/ide-git/public.ts` (no second way of running git, FR-009)
-- [ ] T028 [US2] Move the 91 imports of `etalii.adp.ide.plicea/src/tools/base/git-storage/service/*.ts` onto `host.git`, `host.io.files`, `host.hierarchy` and the store host; `context.ts` and `ignore.ts` use `host.io.files` instead of `node:fs`; only `src/core/log.ts` and `src/core/storage/gen/**` stay
+- [x] T027 [US2] Export the git port, changelists, shelves and status readers as `ServiceHost.git` from `etalii.adp.ide.plicea/src/tools/ide/ide-git/public.ts` (no second way of running git, FR-009)
+- [x] T028 [US2] Move the 91 imports of `etalii.adp.ide.plicea/src/tools/base/git-storage/service/*.ts` onto `host.git`, `host.io.files`, `host.hierarchy` and the store host; `context.ts` and `ignore.ts` use `host.io.files` instead of `node:fs`; only `src/core/log.ts` and `src/core/storage/gen/**` stay
 - [ ] T029 [P] [US2] Add `etalii.adp.ide.plicea/test/unit/io.test.ts`: a path outside the root, a command not declared and a host not declared are each refused; see each fail against a face that does not check
-- [ ] T030 [US2] Remove the `git-storage` entries from `etalii.adp.ide.plicea/scripts/checks.boundary.json`; run the git page walks and `src/tools/base/git-storage/tests`
+- [x] T030 [US2] Remove the `git-storage` entries from `etalii.adp.ide.plicea/scripts/checks.boundary.json`; run the git page walks and `src/tools/base/git-storage/tests`
 
 ## Phase 5: User Story 3 - The administration portal's own faces are system tools too (P2)
 
@@ -78,10 +78,10 @@
 
 **Independent test**: `ToolHost` has no `capability`; admin tools name `ide-administration`; admin tests pass unchanged.
 
-- [ ] T031 [US3] Create `etalii.adp.ide.plicea/src/tools/ide/ide-administration/` (`tool.ts` `system: true`, `public.ts`) offering `accounts` (`HostAccounts`) and `administration` (`HostAdministration`) as `host.administration`, and the repository facts (`core/disk/repository` types) as `ServiceHost.administration`
-- [ ] T032 [US3] Remove `capability`, `ToolCapabilities` and `CapabilityName` from `etalii.adp.ide.plicea/src/core/client/common/tool/contract.ts` and `kit.ts`; answer `host.administration` in `etalii.adp.ide.plicea/src/core/client/common/ide/tool-host.ts`; every page but the administration portal says it offers no administration where it is asked (FR-003)
-- [ ] T033 [P] [US3] Move `admin-portal`, `admin-users`, `admin-user`, `admin-workspace` and `admin-repository` (`client/facts.ts` included) onto `host.administration` and name `ide-administration`; remove their list entries
-- [ ] T034 [US3] Update `etalii.adp.ide.plicea/test/unit/tool-interface.test.ts` (no `ToolCapabilities` groups); run the admin page walks
+- [x] T031 [US3] Create `etalii.adp.ide.plicea/src/tools/ide/ide-administration/` (`tool.ts` `system: true`, `public.ts`) offering `accounts` (`HostAccounts`) and `administration` (`HostAdministration`) as `host.administration`, and the repository facts (`core/disk/repository` types) as `ServiceHost.administration`
+- [x] T032 [US3] Remove `capability`, `ToolCapabilities` and `CapabilityName` from `etalii.adp.ide.plicea/src/core/client/common/tool/contract.ts` and `kit.ts`; answer `host.administration` in `etalii.adp.ide.plicea/src/core/client/common/ide/tool-host.ts`; every page but the administration portal says it offers no administration where it is asked (FR-003)
+- [x] T033 [P] [US3] Move `admin-portal`, `admin-users`, `admin-user`, `admin-workspace` and `admin-repository` (`client/facts.ts` included) onto `host.administration` and name `ide-administration`; remove their list entries
+- [x] T034 [US3] Update `etalii.adp.ide.plicea/test/unit/tool-interface.test.ts` (no `ToolCapabilities` groups); run the admin page walks
 
 **Checkpoint**: `checks.boundary.json` is empty (SC-001, SC-002, SC-003).
 

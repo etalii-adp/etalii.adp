@@ -36,3 +36,10 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - Rule change: a tool that imports the public face of `ide-collaboration` or `ide-agent` needs it as a required dependency, not an optional one. Its code cannot run without that face.
 - `ServiceHost.hierarchy` (T017) is not built. The faces are modules the tools import, because the members are stateless; `ServiceHost` is kept for the faces that hold state (part B).
 - `src/tools/_service/inside.ts` and the other contracts of the tools still import core types: the `contracts` group, 6 crossings. Moving them would point a contract at a system tool, which sits in a layer above it.
+
+## Parts E and F (T027, T028, T030-T034)
+
+- Merged as plicea PR 211. The `git-storage` crossings (75) and the `administration` crossing (1) are gone. What `checks.boundary.json` still lists is the `contracts` group (6) and the `composition-root` group.
+- `ide-git/service/public.ts` offers git's runners of the program, and only the program loads it (`PROGRAM_FACES` in `scripts/checks.mjs`). `ServiceHost.git` (T027) is not built: these are stateless modules.
+- `ide-io` is a new system tool. Its files face (`files.real`, `files.about`, `files.read`) reads only by an absolute path with no `..` step, and `test/unit/io.test.ts` fails without that guard. Still open: its processes and network faces, the limit to declared commands and hosts, and the per-host offer (T025, T026, T029).
+- `host.capability(...)` became `host.administration`, the face of the new system tool `ide-administration`, and `HostAccounts` was merged into `HostAdministration`. On every page but the administration portal, asking for it is refused with "This page offers no administration". The user portal's account toasts are gone with it.
