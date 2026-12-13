@@ -26,3 +26,13 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - `coreReachesIn` in `scripts/checks.mjs` refuses a core file that imports a tool other than the tools' contracts. The 60 imports that remain are all in entry points and the start-up files listed under `composition-root` in `checks.boundary.json`.
 - PR 202 added `cyclesIn`, which refuses every import cycle, so T049's cycle rule is that check. No separate check was added for it.
 - SC-007: the core imports no tool outside the composition root, and no core-to-tool cycle remains.
+
+## Parts C and D (T013-T018, T021)
+
+- Merged as plicea PR 210, which removed 76 crossings.
+- `ide-collaboration/public.ts` offers the forms, patches and canvas, and `ide-collaboration/client/public.ts` offers the sharing engine. The plan named this file `client/engine.ts`; it became `client/public.ts` because `scripts/checks.mjs` only lets one tool import another's public faces.
+- `ide-hierarchy` offers a `disk/public.ts`, which the form on disk may import, and a `service/public.ts`. A tool's `disk/public.ts` is now a public face too.
+- `ide-settings` is a new system tool with a `disk/public.ts` and a `service/public.ts`. Its page face (T019) and the move of the page tools onto it (T020) are left open: no tool's page imports the core's settings.
+- Rule change: a tool that imports the public face of `ide-collaboration` or `ide-agent` needs it as a required dependency, not an optional one. Its code cannot run without that face.
+- `ServiceHost.hierarchy` (T017) is not built. The faces are modules the tools import, because the members are stateless; `ServiceHost` is kept for the faces that hold state (part B).
+- `src/tools/_service/inside.ts` and the other contracts of the tools still import core types: the `contracts` group, 6 crossings. Moving them would point a contract at a system tool, which sits in a layer above it.

@@ -38,18 +38,18 @@
 
 ### Part C: ide-collaboration
 
-- [ ] T013 [US1] Export `Sharing`, `SharedForm`, `SharingKit`, `JsonKind`, `Shared`, `SharedObject`, `Change`, `Lines` from `etalii.adp.ide.plicea/src/tools/ide/ide-collaboration/public.ts` (research R3)
-- [ ] T014 [P] [US1] Point the sharing imports of the 12 tools (`ai-prompt-queue`, `analysis-map`, `data-geojson`, `document-html`, `document-markdown`, `knowledge-causal-loop`, `knowledge-dependency-graph`, `knowledge-designer`, `knowledge-mind-map`, `knowledge-scribbles`, `knowledge-timeline`, `github-spec-kit`) and `etalii.adp.ide.plicea/src/tools/_service/statement.ts` at `ide-collaboration/public.ts`; name `ide-collaboration` (optional) in each tool's dependencies
-- [ ] T015 [US1] Offer the sharing engine (`protocol`, `host`, `guest`, `wire`, `link`, `canvas`, `forms`, `patch` of `src/core/storage/collaborate/`) as `etalii.adp.ide.plicea/src/tools/ide/ide-collaboration/client/engine.ts`, and import it from `etalii.adp.ide.plicea/src/tools/base/collaborate/client/*.ts` and `service/*.ts` instead of the core
-- [ ] T016 [US1] Remove the `collaborate` and sharing entries from `etalii.adp.ide.plicea/scripts/checks.boundary.json`; run the collaborate page walks and `test/unit/run.mjs collaborate`
+- [x] T013 [US1] Export `Sharing`, `SharedForm`, `SharingKit`, `JsonKind`, `Shared`, `SharedObject`, `Change`, `Lines` from `etalii.adp.ide.plicea/src/tools/ide/ide-collaboration/public.ts` (research R3)
+- [x] T014 [P] [US1] Point the sharing imports of the 12 tools (`ai-prompt-queue`, `analysis-map`, `data-geojson`, `document-html`, `document-markdown`, `knowledge-causal-loop`, `knowledge-dependency-graph`, `knowledge-designer`, `knowledge-mind-map`, `knowledge-scribbles`, `knowledge-timeline`, `github-spec-kit`) and `etalii.adp.ide.plicea/src/tools/_service/statement.ts` at `ide-collaboration/public.ts`; name `ide-collaboration` (optional) in each tool's dependencies
+- [x] T015 [US1] Offer the sharing engine (`protocol`, `host`, `guest`, `wire`, `link`, `canvas`, `forms`, `patch` of `src/core/storage/collaborate/`) as `etalii.adp.ide.plicea/src/tools/ide/ide-collaboration/client/engine.ts`, and import it from `etalii.adp.ide.plicea/src/tools/base/collaborate/client/*.ts` and `service/*.ts` instead of the core
+- [x] T016 [US1] Remove the `collaborate` and sharing entries from `etalii.adp.ide.plicea/scripts/checks.boundary.json`; run the collaborate page walks and `test/unit/run.mjs collaborate`
 
 ### Part D: ide-hierarchy service face and ide-settings
 
-- [ ] T017 [US1] Export `DocumentIdentity`, the document, text, change, merge-of-text, view and rule members the tools use from `etalii.adp.ide.plicea/src/tools/ide/ide-hierarchy/public.ts` and as `ServiceHost.hierarchy`
-- [ ] T018 [P] [US1] Point `knowledge-causal-loop`, `knowledge-designer`, `knowledge-mind-map`, `knowledge-scribbles`, `web-page`, `data-ontology`, `github-spec-kit` and `etalii.adp.ide.plicea/src/tools/_service/inside.ts` at `ide-hierarchy` instead of `core/disk/identity`, `core/storage/{documents,text,changes,merge-text,views,rules}`
+- [x] T017 [US1] Export `DocumentIdentity`, the document, text, change, merge-of-text, view and rule members the tools use from `etalii.adp.ide.plicea/src/tools/ide/ide-hierarchy/public.ts` and as `ServiceHost.hierarchy`
+- [x] T018 [P] [US1] Point `knowledge-causal-loop`, `knowledge-designer`, `knowledge-mind-map`, `knowledge-scribbles`, `web-page`, `data-ontology`, `github-spec-kit` and `etalii.adp.ide.plicea/src/tools/_service/inside.ts` at `ide-hierarchy` instead of `core/disk/identity`, `core/storage/{documents,text,changes,merge-text,views,rules}`
 - [ ] T019 [US1] Create `etalii.adp.ide.plicea/src/tools/ide/ide-settings/` (`tool.ts` with `system: true`, `public.ts`): page face `settings` taking over `host.shell.setting` and `settingsOf` in `etalii.adp.ide.plicea/src/core/client/common/tool/contract.ts`, service face reading a tool's settings by level and checking them against its `settings-schema.json` (research R4)
 - [ ] T020 [US1] Move `knowledge-designer`, `knowledge-scribbles` and `web-page` off `core/disk/settings` onto `host.settings`; every page tool that called `host.shell.setting` calls `host.settings.setting` and names `ide-settings`
-- [ ] T021 [US1] Remove the part D entries from `etalii.adp.ide.plicea/scripts/checks.boundary.json`
+- [x] T021 [US1] Remove the part D entries from `etalii.adp.ide.plicea/scripts/checks.boundary.json`
 
 ### Part G: the kit split
 
