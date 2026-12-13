@@ -389,7 +389,7 @@
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
   - The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
-- [ ] **General / User Interface** (processing)
+- [x] **General / User Interface**
   On Windows, the dropdowns (for example in the property grid), have the wrong style:
   - Make the style a bit more like the IntelliJ style, as per attached screenshot
 - [x] **Tool / Causal loop diagram**
@@ -459,9 +459,13 @@
 - [ ] **Delivery / Npm** (processing)
   add a publish for distribution using NPM.
 
-  package names should be etalii/adp-plicea-service
-  package names should be etalii/adp-plicea-desktop
+  - package names should be etalii/adp-plicea-service
+  - package names should be etalii/adp-plicea-desktop
 
   and
 
-  package names should be etalii/plicea as a proxy for the etalii/adp-plicea-desktop.
+  - package names should be etalii/plicea 
+
+  as a proxy for the etalii/adp-plicea-desktop.
+- [ ] **Support / Examples** (processing)
+  in the etalii.adp repository, add a "Package dependency" knowledge-dependency-graph of all packages and core components. Add it in a way that it can be viewed by Plicea, i.e. in the right file format and with the .adp configured correctly.
