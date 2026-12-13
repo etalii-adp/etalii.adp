@@ -303,10 +303,10 @@
   - With html snippets. 
   - With links from ui element to left right descriptions. 
   - With links to other data types.
-- [ ] **Tool / Git**
+- [ ] **Tool / Git** (processing)
   With regards the git functionality:
   - Make the git commit window detect renames and moves.
-- [ ] **Tool / Git**
+- [ ] **Tool / Git** (processing)
   With regards the git history panel:
   - Make the icons for the commits ready to push and ready to update with the same diagonal arrows as used in the window header. Also use the same colors.
 - [ ] **Tool / Scribbles**
@@ -331,7 +331,7 @@
 - [ ] **Tool / Spec Kit** (processing)
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
-- [ ] **Tool / Spec Kit**
+- [ ] **Tool / Spec Kit** (processing)
   - Update the spec kit constitution in the etalii.adp repository. 
   - Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. 
   - Additionally, next to C# also write down the principles we currently use for the typescript development.
