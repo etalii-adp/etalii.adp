@@ -43,3 +43,15 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - `ide-git/service/public.ts` offers git's runners of the program, and only the program loads it (`PROGRAM_FACES` in `scripts/checks.mjs`). `ServiceHost.git` (T027) is not built: these are stateless modules.
 - `ide-io` is a new system tool. Its files face (`files.real`, `files.about`, `files.read`) reads only by an absolute path with no `..` step, and `test/unit/io.test.ts` fails without that guard. Still open: its processes and network faces, the limit to declared commands and hosts, and the per-host offer (T025, T026, T029).
 - `host.capability(...)` became `host.administration`, the face of the new system tool `ide-administration`, and `HostAccounts` was merged into `HostAdministration`. On every page but the administration portal, asking for it is refused with "This page offers no administration". The user portal's account toasts are gone with it.
+
+## Part H (T036, T038, T040; T037 and T039 in part)
+
+- Merged as plicea PR 212.
+- `tool.json` now says what each side's code takes from the modules Plicea lends, in `imports`: for each module, the names it imports, or `*` for a module taken whole. `scripts/tool-package.mjs` reads these from the code after bundling it with the lent modules left as imports. The `dependencies` of contracts/package.md are the `needs` that PR 202 already writes. The `plicea` field is kept for packages made before this change; nothing compares it.
+- The program refuses a version before importing its `service.js` in two cases. Either its service code takes a module or a name that this Plicea does not lend, or it requires a version of a system tool that the one Plicea comes with does not fit. Each refusal is an error in the project's Problems. An optional need that does not fit is still only said, by `settleNeeds`.
+- The program sends a version's client imports with the layers snapshot (`client_imports` in `layers.proto`). The page refuses a version whose page code takes what the page does not lend, says so in Problems, and keeps the tool Plicea comes with.
+- `test/unit/packages.test.ts` is new, and `test/unit/tool-versions.test.ts` now covers this. A package that takes a name that is not lent is refused, and its code never runs; with the check removed, the test fails because the code ran.
+- Still open:
+  - T035: a version per system tool.
+  - T037: a package is not yet typechecked against declarations of the lent modules. Only `LentModules` types the lent record.
+  - T039: Settings › Tools does not yet show refusals in its rows. They show in Problems.
