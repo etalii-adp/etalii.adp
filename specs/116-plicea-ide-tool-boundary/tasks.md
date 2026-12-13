@@ -92,11 +92,11 @@
 **Independent test**: quickstart step 5.
 
 - [ ] T035 [US4] Give every system tool and library (`page-base`, the kit, the storage contract) `version: '1.0.0'` in its `tool.ts`; have `etalii.adp.ide.plicea/scripts/tools.mjs` write the generated index of system versions
-- [ ] T036 [US4] In `etalii.adp.ide.plicea/scripts/tool-package.mjs` write `dependencies` (from the tool's declarations) and `imports` (lent module → names) into `tool.json`, stop writing `plicea` (contracts/package.md)
+- [x] T036 [US4] In `etalii.adp.ide.plicea/scripts/tool-package.mjs` write `dependencies` (from the tool's declarations) and `imports` (lent module → names) into `tool.json`, stop writing `plicea` (contracts/package.md)
 - [ ] T037 [US4] Write the declaration of every lent module in the build and typecheck a tool's folder against it in `etalii.adp.ide.plicea/scripts/tool-package.mjs` before packaging; type `lendModules` in `etalii.adp.ide.plicea/src/tools/loaded.ts` by a generated record instead of `Record<string, unknown>` (research R8)
-- [ ] T038 [US4] In `etalii.adp.ide.plicea/src/tools/loaded.ts` (`packageRefused`) and `etalii.adp.ide.plicea/src/core/service/workspace/tool-loading.ts` refuse, before any code is evaluated, a package without `dependencies`, with a required range this Plicea does not offer, or importing an export a lent module lacks; an optional dependency that does not fit loads the package without it; drop the `plicea` field
+- [x] T038 [US4] In `etalii.adp.ide.plicea/src/tools/loaded.ts` (`packageRefused`) and `etalii.adp.ide.plicea/src/core/service/workspace/tool-loading.ts` refuse, before any code is evaluated, a package without `dependencies`, with a required range this Plicea does not offer, or importing an export a lent module lacks; an optional dependency that does not fit loads the package without it; drop the `plicea` field
 - [ ] T039 [US4] Show each refusal in Settings › Tools and as a Problems row (`etalii.adp.ide.plicea/src/core/client/common/ide/` settings tools page)
-- [ ] T040 [P] [US4] Add `etalii.adp.ide.plicea/test/unit/packages.test.ts`: the three refusals of contracts/package.md and a fitting package that loads; see each refusal fail with its check removed
+- [x] T040 [P] [US4] Add `etalii.adp.ide.plicea/test/unit/packages.test.ts`: the three refusals of contracts/package.md and a fitting package that loads; see each refusal fail with its check removed
 
 ## Phase 7: User Story 5 - Built-in tools are packages too (P3)
 
