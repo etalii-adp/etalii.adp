@@ -85,3 +85,17 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - Where each runs: a program on a person's own computer offers both. A deployment that others reach runs no commands unless `ADP_TOOL_PROCESSES=on`. The online version loads none of this.
 - `io.test.ts` fails with the checks removed.
 - The files face stays read-only and keeps the absolute-path guard. The plan's limit to "the project's root and the account's data folder" applies to processes through `root`, not to file reads.
+
+## Page base, typed lent modules, refusals shown, packages in the build (T022, T037, T039, T041)
+
+- Merged as plicea PR 217.
+- T022: `src/core/client/common/page-base/index.ts` hands the kit the page's primitives (`dom`, `drag`, `keys`, the menu types of `popups`). A check in `checks.mjs` refuses the kit importing them any other way.
+- T037: `tools-modules.generated.ts` writes `MODULES satisfies LentModules` and exports `type Lent`. The repository's typecheck holds every tool's folder to what is lent, so no second typecheck runs while packaging.
+- T039: a version that is not run says why in a `refused` field of the Layers snapshot (field 10). Settings › Tools shows it under the version as "Not run: …", and Problems lists it as an error.
+- T041: `scripts/tool-index.mjs`, run by the build, writes 59 packages to `dist/tools/<tool>@0.0.1/` (each with its settings schema) and writes `dist/tools/index.json`. `test/unit/tool-index.test.ts` covers it.
+
+## Part I, the page (T043, in progress)
+
+- plicea PR 218: the views of the tools that can be taken away load as chunks of their own when a page first needs a kind, and the pages no longer carry those tools' services.
+- In the IDE page's static import graph, the code of those tools went from 442 KB to 201 KB, and the whole page from 1,473 KB to 1,235 KB.
+- This uses the build's code splitting instead of each tool's package. That deviates from FR-034, which is a SHOULD. Chunks need no lending and work the same in the program, the online version and the shared view.

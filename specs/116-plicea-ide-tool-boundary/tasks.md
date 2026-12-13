@@ -53,7 +53,7 @@
 
 ### Part G: the kit split
 
-- [ ] T022 [US1] Move `dom`, `drag`, `keys` and `popups` behind the `page-base` library `etalii.adp.ide.plicea/src/core/client/common/page-base/index.ts`, named in dependencies by the tools that use it
+- [x] T022 [US1] Move `dom`, `drag`, `keys` and `popups` behind the `page-base` library `etalii.adp.ide.plicea/src/core/client/common/page-base/index.ts`, named in dependencies by the tools that use it
 - [x] T023 [US1] Take `storage/text`, `storage/rules`, `storage/remotes`, `storage/changes` and `storage/backend` out of `etalii.adp.ide.plicea/src/core/client/common/tool/kit.ts`; tools get them from `ide-hierarchy` or `ide-git`'s page faces
 - [x] T024 [US1] Update the lent modules in `etalii.adp.ide.plicea/scripts/tool-modules.mjs` and the names `test/unit/tool-interface.test.ts` reads; `npm run test:tools` passes
 
@@ -93,9 +93,9 @@
 
 - [ ] T035 [US4] Give every system tool and library (`page-base`, the kit, the storage contract) `version: '1.0.0'` in its `tool.ts`; have `etalii.adp.ide.plicea/scripts/tools.mjs` write the generated index of system versions
 - [x] T036 [US4] In `etalii.adp.ide.plicea/scripts/tool-package.mjs` write `dependencies` (from the tool's declarations) and `imports` (lent module → names) into `tool.json`, stop writing `plicea` (contracts/package.md)
-- [ ] T037 [US4] Write the declaration of every lent module in the build and typecheck a tool's folder against it in `etalii.adp.ide.plicea/scripts/tool-package.mjs` before packaging; type `lendModules` in `etalii.adp.ide.plicea/src/tools/loaded.ts` by a generated record instead of `Record<string, unknown>` (research R8)
+- [x] T037 [US4] Write the declaration of every lent module in the build and typecheck a tool's folder against it in `etalii.adp.ide.plicea/scripts/tool-package.mjs` before packaging; type `lendModules` in `etalii.adp.ide.plicea/src/tools/loaded.ts` by a generated record instead of `Record<string, unknown>` (research R8)
 - [x] T038 [US4] In `etalii.adp.ide.plicea/src/tools/loaded.ts` (`packageRefused`) and `etalii.adp.ide.plicea/src/core/service/workspace/tool-loading.ts` refuse, before any code is evaluated, a package without `dependencies`, with a required range this Plicea does not offer, or importing an export a lent module lacks; an optional dependency that does not fit loads the package without it; drop the `plicea` field
-- [ ] T039 [US4] Show each refusal in Settings › Tools and as a Problems row (`etalii.adp.ide.plicea/src/core/client/common/ide/` settings tools page)
+- [x] T039 [US4] Show each refusal in Settings › Tools and as a Problems row (`etalii.adp.ide.plicea/src/core/client/common/ide/` settings tools page)
 - [x] T040 [P] [US4] Add `etalii.adp.ide.plicea/test/unit/packages.test.ts`: the three refusals of contracts/package.md and a fitting package that loads; see each refusal fail with its check removed
 
 ## Phase 7: User Story 5 - Built-in tools are packages too (P3)
@@ -104,7 +104,7 @@
 
 **Independent test**: quickstart step 6.
 
-- [ ] T041 [US5] In `etalii.adp.ide.plicea/scripts/build.mjs` package every tool of `src/tools/adp-users` and `src/tools/github` into `dist/tools/<tool>@<version>/` and write `dist/tools/index.json` (tool, type, version, set, at, label, icon, accepts, settingsSchema, package); system tools, `base` and `adp-admin` stay bundled
+- [x] T041 [US5] In `etalii.adp.ide.plicea/scripts/build.mjs` package every tool of `src/tools/adp-users` and `src/tools/github` into `dist/tools/<tool>@<version>/` and write `dist/tools/index.json` (tool, type, version, set, at, label, icon, accepts, settingsSchema, package); system tools, `base` and `adp-admin` stay bundled
 - [ ] T042 [US5] Read the index at start for labels, icons, the catalogue, accepted parents and settings schemas, instead of the bundled gatherers, in the pages and the program
 - [ ] T043 [US5] Load a kind's `client.js` when its first document opens, and its `service.js` when a project holding the kind opens, through the same path as an added version, in `etalii.adp.ide.plicea/src/core/service/workspace/tool-loading.ts` and the page loader
 - [ ] T044 [US5] Serve `dist/tools/` as static files in the online version and load tools the same way in the shared collaborate view, the guest pages and the online version's worker
