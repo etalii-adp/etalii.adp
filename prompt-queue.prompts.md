@@ -192,6 +192,8 @@
   - Do the same for the animate/pan/zoom panel. Not impacted by animations and as a reusable component everywhere.
 - [ ] **General / User Interface**
   Change all document panel headers in an overlay just like the back/up button and zoom controls.
+- [ ] **General / User Interface**
+  In the spec kit viewer the "Show as text" button has a weird layout - see attached screenshot. Fix it.
 - [x]
   Introduce a backend 'tools' folder. Below it, put all backend specific tools logic and content in a dedicated tool folder using the same convention as applied for the frontend.
   In it introduce subfolders for each of the different capabilities that a tool can or must provide.
@@ -469,3 +471,9 @@
   as a proxy for the etalii/adp-plicea-desktop.
 - [ ] **Support / Examples** (processing)
   in the etalii.adp repository, add a "Package dependency" knowledge-dependency-graph of all packages and core components. Add it in a way that it can be viewed by Plicea, i.e. in the right file format and with the .adp configured correctly.
+- [ ] **General / User Interface** (processing)
+  make sure all tab pages have the same looks and feel.
+
+  Especially the blue selection border. Take the 'documents header' variant, centralize its style and looks and apply it everywhere.
+
+  Remember for future situations to use this centralized version.
