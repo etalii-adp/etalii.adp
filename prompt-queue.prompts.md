@@ -192,6 +192,8 @@
   - Do the same for the animate/pan/zoom panel. Not impacted by animations and as a reusable component everywhere.
 - [ ] **General / User Interface**
   Change all document panel headers in an overlay just like the back/up button and zoom controls.
+- [ ] **General / User Interface**
+  In the spec kit viewer the "Show as text" button has a weird layout - see attached screenshot. Fix it.
 - [x]
   Introduce a backend 'tools' folder. Below it, put all backend specific tools logic and content in a dedicated tool folder using the same convention as applied for the frontend.
   In it introduce subfolders for each of the different capabilities that a tool can or must provide.
@@ -347,10 +349,10 @@
   - Bring the "Generate visualization" from VS code to Plicea as a menu item in the file and canvas context menu.
 - [x] **Tool / Prompt queue**
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
-- [ ] **Tool / Spec Kit**
+- [ ] **Tool / Spec Kit** (processing)
   In the spec kit overview and features tab:
 
-  - a feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
+  - the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
   - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
 - [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
@@ -389,7 +391,7 @@
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
   - The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
-- [ ] **General / User Interface** (processing)
+- [x] **General / User Interface**
   On Windows, the dropdowns (for example in the property grid), have the wrong style:
   - Make the style a bit more like the IntelliJ style, as per attached screenshot
 - [x] **Tool / Causal loop diagram**
@@ -454,3 +456,24 @@
   - Also rename the methods and call them the method web_fetch_validate.
 - [x] **AI / Agents**
   Add import methods that the agent can use to bulk import data. Add it for the geojson tool, knowledge designer, mindmap, timeline and dependency graph.
+- [ ] **Delivery / Winget** (processing)
+  Can you also create non-preview release on winget for EtAlii.Adp.Plicea.Desktop and EtAlii.Adp.Plicea.Service?
+- [ ] **Delivery / Npm** (processing)
+  add a publish for distribution using NPM.
+
+  - package names should be etalii/adp-plicea-service
+  - package names should be etalii/adp-plicea-desktop
+
+  and
+
+  - package names should be etalii/plicea 
+
+  as a proxy for the etalii/adp-plicea-desktop.
+- [ ] **Support / Examples** (processing)
+  in the etalii.adp repository, add a "Package dependency" knowledge-dependency-graph of all packages and core components. Add it in a way that it can be viewed by Plicea, i.e. in the right file format and with the .adp configured correctly.
+- [ ] **General / User Interface** (processing)
+  make sure all tab pages have the same looks and feel.
+
+  Especially the blue selection border. Take the 'documents header' variant, centralize its style and looks and apply it everywhere.
+
+  Remember for future situations to use this centralized version.
