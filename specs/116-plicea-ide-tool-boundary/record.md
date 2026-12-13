@@ -19,3 +19,10 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - Part E: `ServiceHost` is used only for the faces that hold state (git, files, processes); the stateless members a tool imports stay public faces of the system tools, which is what FR-011 asks of them.
 - Part H: most of it (versions per tool, dependency ranges, settling at load) arrives with PR 202; what is left is the comparison of a package's `plicea` range with the running Plicea.
 - Part K (C7): the contracts of the tools (`src/tools/*.ts`, `src/tools/_client/*`, `src/tools/_service/*`, without the generated gatherers) are not a tool, so the core may import them. A cycle between the core and a tool cannot form because the core imports no tool outside the listed composition root (T049); the listed entry points import the tools but no tool imports them.
+
+## Part K (T049-T053)
+
+- Merged as plicea PR 209. The core no longer imports `ide-symbols` or the code designer's highlighter. The pages are handed the symbols by `src/core/client/common/symbols-given.ts` and the service by `src/core/service/common/catalogue/icons-given.ts`, and the IDE, admin and collaborate entries hand the highlighter through `portal.highlight`.
+- `coreReachesIn` in `scripts/checks.mjs` refuses a core file that imports a tool other than the tools' contracts. The 60 imports that remain are all in entry points and the start-up files listed under `composition-root` in `checks.boundary.json`.
+- PR 202 added `cyclesIn`, which refuses every import cycle, so T049's cycle rule is that check. No separate check was added for it.
+- SC-007: the core imports no tool outside the composition root, and no core-to-tool cycle remains.
