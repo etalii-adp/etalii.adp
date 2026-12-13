@@ -89,7 +89,7 @@ A tool engineer writes the service side of a new tool: how it is shared in a col
 
 ### User Story 2 - The storage tools reach git, files and the network through system tools (Priority: P1)
 
-`git-storage` is the tool that keeps a project in git. It runs git, reads and writes files and talks to remote repositories. After this change it does all of that through the service faces of `ide-git` and of the system tool for input and output (C2), so that another store tool could do the same without importing the core, and so that a host that offers no processes (the online version) says so in one place.
+`git-storage` is the tool that keeps a project in git. It runs git, reads and writes files and talks to remote repositories. After this change it does all of that through the service faces of `ide-git` and `ide-io` (C2), so that another store tool could do the same without importing the core, and so that a host that offers no processes (the online version) says so in one place.
 
 **Independent Test**: `git-storage` imports nothing of `src/core/` beyond the contract modules, uses no `node:fs` and no `fetch` of its own, and the program, the hostable download and the online version keep every git step they offer today.
 
@@ -144,7 +144,7 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 ### C2 - Input and output
 
 - **FR-005**: A tool **MUST NOT** read or write a file, start a process or reach the network by itself (`node:fs`, `node:child_process`, `fetch`, `WebSocket` and their kind); a check **MUST** refuse such a use under `src/tools/` outside `tests/`.
-- **FR-006**: What a tool needs of files, processes and the network **MUST** be offered through system tool faces on the service side. [NEEDS CLARIFICATION: one `ide-io` system tool with separate faces for files, processes and the network, each declared on its own in the dependencies (recommended), no `ide-io` at all with files only through `ide-hierarchy` and the network only through `ide-git`, or `ide-io` for files alone]
+- **FR-006**: What a tool needs of files, processes and the network **MUST** be offered by one system tool, `ide-io`, on the service side, through three faces (files, processes, network), each declared on its own in the tool's dependencies. (Settled 2026-12-13: `ide-io` with three declared faces.)
 - **FR-007**: Each host **MUST** say which of those faces it offers: the program all of them, the hostable download what its service allows, the online version no processes and only the files of its clone in the browser.
 - **FR-008**: A file face **MUST** reach only the files of the project and the program's data folder that the calling tool is entitled to, never a path outside them.
 - **FR-009**: All git **MUST** still go through `src/core/git/` (constitution principle VII); the faces of C2 **MUST NOT** become a second way of running git.
@@ -171,11 +171,11 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 | `disk/identity`, `storage/documents`, `storage/text`, `storage/changes`, `storage/merge-text`, `storage/views`, `storage/rules` | 4 drawing tools, `web-page`, `github-spec-kit`, `data-ontology`, `git-storage`, `_service/inside.ts` | `ide-hierarchy` (service face) |
 | `disk/settings` | `knowledge-designer`, `knowledge-scribbles`, `web-page` | the face that owns settings (FR-020) |
 | `disk/repository` | `admin-repository` | `ide-administration` (FR-001) |
-| `node:fs`, `fetch` | `git-storage` | the input and output faces (FR-006) |
+| `node:fs`, `fetch` | `git-storage` | `ide-io` (FR-006) |
 
 - **FR-019**: The tool kit **MUST** be split into what is the contract (faces and types) and what are page primitives (`dom`, `drag`, `keys`, `popups`) and storage helpers; storage helpers a tool needs **MUST** come through the face that owns them, page primitives **MAY** stay a library that tools name in their dependencies.
 - **FR-020**: A system tool for settings (`ide-settings`) **MUST** offer a tool its own settings, read through the levels (host, user, workspace, project) and checked against its `settings-schema.json`, on both sides. Today tools read them from `disk/settings` directly.
-- **FR-021**: The system tools that this specification finds missing **MUST** be added: `ide-administration` (FR-001), the input and output faces (FR-006, unless that question is settled otherwise) and `ide-settings` (FR-020). `ide-symbols` is added by other work and is taken as given.
+- **FR-021**: The system tools that this specification finds missing **MUST** be added: `ide-administration` (FR-001), `ide-io` (FR-006) and `ide-settings` (FR-020). `ide-symbols` is added by other work and is taken as given.
 - **FR-022**: Every system tool **MUST** stay non-removable, have no kind, and **MUST NOT** depend on a tool that can be taken away (as `ide-collaboration` already does not depend on `collaborate`).
 - **FR-023**: Code **MUST** move into a system tool only where it is that tool's work; code that serves several system tools stays in the core behind their faces.
 - **FR-024**: `docs/` of `etalii.adp.ide.plicea` **MUST** list every system tool with its page and service faces, and what a tool engineer imports in place of each former core module.
@@ -202,7 +202,7 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 
 ## Key Entities
 
-- **System tool**: a tool with no kind that cannot be taken away and offers faces to the other tools: `ide-*` today, `ide-administration`, the input and output faces and `ide-settings` after this change.
+- **System tool**: a tool with no kind that cannot be taken away and offers faces to the other tools: `ide-*` today, `ide-administration`, `ide-io` and `ide-settings` after this change.
 - **Face**: what a system tool offers, on the page side (a member of `ToolHost`) or the service side (a member of the host the service hands a tool), typed and versioned.
 - **Contract module**: a module of the core that a tool may import: the tool contracts, the generated storage contract, the logger.
 - **Package**: a version of a tool as `tool-package.mjs` writes it: `tool.json` with the tool, its version and its dependencies with their ranges, and its code per side.
