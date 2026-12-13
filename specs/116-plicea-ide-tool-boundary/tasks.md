@@ -110,14 +110,27 @@
 - [ ] T044 [US5] Serve `dist/tools/` as static files in the online version and load tools the same way in the shared collaborate view, the guest pages and the online version's worker
 - [ ] T045 [US5] Add `etalii.adp.ide.plicea/test/tools/packaged.mjs` (add and remove a tool through its package) and run `npm run test:tools` on the packaged path; measure SC-006
 
+## Phase 7b: The core imports no tool (part K, C7, added 2026-12-13)
+
+**Goal**: The core reaches the system tools and the code highlighter by being handed them; no core⇄tools cycle remains.
+
+**Independent test**: `node scripts/checks.mjs` refuses an import of `src/tools/ide/ide-symbols/client/icons` added to `src/core/client/common/ide/canvas.tsx`; the composition-root list names only the modules that take the gatherers.
+
+- [ ] T049 In `etalii.adp.ide.plicea/scripts/checks.mjs` refuse an import of `src/tools/` from `src/core/` unless `etalii.adp.ide.plicea/scripts/checks.boundary.json` lists it under a `composition-root` group with its reason, and refuse any import cycle between `src/core/` and `src/tools/` (type-only imports count); add the cases to `etalii.adp.ide.plicea/test/unit/boundary.test.ts` and see them fail with the check disabled (FR-039, FR-042)
+- [ ] T050 List today's core → tools imports in `etalii.adp.ide.plicea/scripts/checks.boundary.json`: the composition root with its reason, and the 28 `ide-symbols` imports and the code highlighter import as crossings to remove
+- [ ] T051 Hand `ide-symbols`' client (icons, `ico`, the picker, the menu icons) to the core at start-up through the composition root (`etalii.adp.ide.plicea/src/core/client/common/tools-given.ts` or the page's start), and replace the 28 direct imports under `etalii.adp.ide.plicea/src/core/client/` with what is handed (FR-040)
+- [ ] T052 Let the code designer hand its highlighter through its statement, and have `etalii.adp.ide.plicea/src/core/client/common/ide/tools/code.ts` use what is handed, showing plain text where the designer is not there (FR-041)
+- [ ] T053 Take the removed entries off `etalii.adp.ide.plicea/scripts/checks.boundary.json`; run `npm run check`, `npm run test:tools` and the page walks of the IDE page; measure SC-007
+
 ## Phase 8: Polish & Cross-Cutting (part J)
 
 - [ ] T046 [P] Write `etalii.adp.ide.plicea/docs/system-tools.md`: every system tool with its page and service faces, its version, and what a tool engineer imports instead of each former core module (FR-024); update `etalii.adp.ide.plicea/architecture.md` and `etalii.adp.ide.plicea/docs/where-things-are.md`
 - [ ] T047 [P] Amend constitution principle VIII's list of system tools in `.specify/memory/constitution.md` (`ide-symbols`, `ide-administration`, `ide-io`, `ide-settings`, service faces) and Plicea principle I in `.specify/memory/repositories/etalii.adp.ide.plicea.md` (tools reach Plicea through system tool faces on both sides), with their sync reports
-- [ ] T048 Measure SC-001 to SC-006 and record each, with the plicea commits, in `specs/116-plicea-ide-tool-boundary/record.md`
+- [ ] T048 Measure SC-001 to SC-007 and record each, with the plicea commits, in `specs/116-plicea-ide-tool-boundary/record.md`
 
 ## Dependencies & Execution Order
 
+- Part K (Phase 7b) needs only Phase 2's part A and can run beside Phases 3 to 5.
 - Phase 1 → Phase 2 (A, then B) → Phases 3, 4, 5 in any order (each shrinks the list) → Phase 6 (needs T002) → Phase 7 (needs Phase 6 and plicea PR 200) → Phase 8.
 - Within Phase 3, parts C, D and G are independent pull requests.
 

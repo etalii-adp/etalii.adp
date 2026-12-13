@@ -19,9 +19,10 @@ Every tool that can be taken away reaches Plicea only through the faces of the s
 | G | The kit split: the contract's names stay in the kit, page primitives become the `page-base` library, storage helpers come through the faces that own them | C4 FR-019 |
 | H | Versions and package checks: a version per system tool and library, `tool.json` names its dependencies and its imports of lent modules, loading compares both before running a package, lent modules typed by a generated declaration | C5 FR-025 to FR-030, FR-032 |
 | I | Built-in tools as packages (P3): `dist/tools/<tool>@<version>/`, a build-time index, lazy loading, the online version, the shared view, guests and the worker | C6 FR-033 to FR-038 |
+| K | The core imports no tool (C7): a check refuses an import of `src/tools/` from `src/core/` outside the listed composition root and any core⇄tools cycle; `ide-symbols` and the code highlighter are handed to the core at start-up instead of imported | C7 FR-039 to FR-043 |
 | J | Documentation, principles and record: `docs/`, `architecture.md`, constitution VIII and Plicea principle I, `record.md` with SC-001 to SC-006 measured | FR-021, FR-024 |
 
-Parts A and B come first; C to G each shrink the exception list of part A and can follow in any order; H needs the dependency declarations of the other work; I needs H and the `dist/` layout of plicea PR 200.
+Part K (added 2026-12-13) can follow part A at once, independently of the others. Parts A and B come first; C to G each shrink the exception list of part A and can follow in any order; H needs the dependency declarations of the other work; I needs H and the `dist/` layout of plicea PR 200.
 
 ## Technical Context
 
