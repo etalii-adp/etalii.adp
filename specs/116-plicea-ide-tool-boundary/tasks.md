@@ -124,7 +124,7 @@
 
 ## Phase 8: Polish & Cross-Cutting (part J)
 
-- [ ] T046 [P] Write `etalii.adp.ide.plicea/docs/system-tools.md`: every system tool with its page and service faces, its version, and what a tool engineer imports instead of each former core module (FR-024); update `etalii.adp.ide.plicea/architecture.md` and `etalii.adp.ide.plicea/docs/where-things-are.md`
+- [x] T046 [P] Write `etalii.adp.ide.plicea/docs/system-tools.md`: every system tool with its page and service faces, its version, and what a tool engineer imports instead of each former core module (FR-024); update `etalii.adp.ide.plicea/architecture.md` and `etalii.adp.ide.plicea/docs/where-things-are.md`
 - [x] T047 [P] Amend constitution principle VIII's list of system tools in `.specify/memory/constitution.md` (`ide-symbols`, `ide-administration`, `ide-io`, `ide-settings`, service faces) and Plicea principle I in `.specify/memory/repositories/etalii.adp.ide.plicea.md` (tools reach Plicea through system tool faces on both sides), with their sync reports
 - [ ] T048 Measure SC-001 to SC-007 and record each, with the plicea commits, in `specs/116-plicea-ide-tool-boundary/record.md`
 
