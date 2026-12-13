@@ -10,18 +10,18 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Record the baseline: run `npm run check` and `npm run test:tools` on plicea `develop` and write the commit, the 171 crossings (157 backend, 14 `collaborate` page) and the CI run into `specs/116-plicea-ide-tool-boundary/record.md`
-- [ ] T002 Confirm the shape of the tool dependency declarations from the other work (field names of a dependency entry, where `needs` goes) and write the mapping this plan uses into `specs/116-plicea-ide-tool-boundary/record.md` (research R7)
+- [x] T001 Record the baseline: run `npm run check` and `npm run test:tools` on plicea `develop` and write the commit, the 171 crossings (157 backend, 14 `collaborate` page) and the CI run into `specs/116-plicea-ide-tool-boundary/record.md`
+- [x] T002 Confirm the shape of the tool dependency declarations from the other work (field names of a dependency entry, where `needs` goes) and write the mapping this plan uses into `specs/116-plicea-ide-tool-boundary/record.md` (research R7)
 
 ## Phase 2: Foundational (part A: the boundary check; part B: ServiceHost)
 
 **Blocks every user story.**
 
-- [ ] T003 Write `etalii.adp.ide.plicea/scripts/checks.boundary.json` listing every import of `src/core/` from `src/tools/` outside `src/tools/ide/` and `tests/`, type-only ones included, per file, with one reason per tool ("until part C/D/E/F/G")
-- [ ] T004 In `etalii.adp.ide.plicea/scripts/checks.mjs` refuse an import of `src/core/` from a tool file that is not a system tool unless it is a contract module (`src/core/log.ts`, `src/core/storage/gen/**`) or listed in `checks.boundary.json`; refuse a listed entry that no longer crosses; drop the exemption `BACKEND_TOOL` gives from this rule (contracts/boundary-check.md rules 1 and 3)
-- [ ] T005 In `etalii.adp.ide.plicea/scripts/checks.mjs` refuse `node:fs`, `node:child_process`, `node:net`, `node:http`, `node:https`, global `fetch(`, `WebSocket` and `XMLHttpRequest` under `src/tools/` outside `tests/` unless the list names the file (rule 2); list `git-storage/service/context.ts` and `ignore.ts`
-- [ ] T006 In `etalii.adp.ide.plicea/scripts/checks.mjs` name, in each refusal, the face that offers the imported module, from a table core module → face (rule 4)
-- [ ] T007 [P] Add `etalii.adp.ide.plicea/test/unit/boundary.test.ts`: a temporary tool importing `src/core/disk/identity` and one importing `node:fs` are refused, a stale list entry is refused; see each fail with the check disabled
+- [x] T003 Write `etalii.adp.ide.plicea/scripts/checks.boundary.json` listing every import of `src/core/` from `src/tools/` outside `src/tools/ide/` and `tests/`, type-only ones included, per file, with one reason per tool ("until part C/D/E/F/G")
+- [x] T004 In `etalii.adp.ide.plicea/scripts/checks.mjs` refuse an import of `src/core/` from a tool file that is not a system tool unless it is a contract module (`src/core/log.ts`, `src/core/storage/gen/**`) or listed in `checks.boundary.json`; refuse a listed entry that no longer crosses; drop the exemption `BACKEND_TOOL` gives from this rule (contracts/boundary-check.md rules 1 and 3)
+- [x] T005 In `etalii.adp.ide.plicea/scripts/checks.mjs` refuse `node:fs`, `node:child_process`, `node:net`, `node:http`, `node:https`, global `fetch(`, `WebSocket` and `XMLHttpRequest` under `src/tools/` outside `tests/` unless the list names the file (rule 2); list `git-storage/service/context.ts` and `ignore.ts`
+- [x] T006 In `etalii.adp.ide.plicea/scripts/checks.mjs` name, in each refusal, the face that offers the imported module, from a table core module → face (rule 4)
+- [x] T007 [P] Add `etalii.adp.ide.plicea/test/unit/boundary.test.ts`: a temporary tool importing `src/core/disk/identity` and one importing `node:fs` are refused, a stale list entry is refused; see each fail with the check disabled
 - [ ] T008 Declare `ServiceHost` with members `hierarchy`, `collaboration`, `git`, `io`, `settings`, `problems`, `agent`, `administration` in `etalii.adp.ide.plicea/src/tools/_service/host.ts` (contracts/service-host.md); make `StoreHost` in `etalii.adp.ide.plicea/src/tools/_service/store-host.ts` extend it
 - [ ] T009 Add `SERVICE_FACES` and the names `IDE_ADMINISTRATION`, `IDE_IO`, `IDE_SETTINGS` to `etalii.adp.ide.plicea/src/tools/system.ts`
 - [ ] T010 Let `service/service.ts` export `service: ToolService | ((host: ServiceHost) => ToolService)` in `etalii.adp.ide.plicea/src/tools/_service/statement.ts`, and have `tools.mjs` gatherers call it with the host
