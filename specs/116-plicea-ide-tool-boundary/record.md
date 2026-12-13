@@ -108,9 +108,16 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - The test is `test/unit/tool-added.test.ts`, not `test/tools/packaged.mjs`. It packages the test tool `test-note` at three versions, finds 0.2.0 added from a folder, and finds the tool absent without that folder. It fails when `start()` does nothing.
 - `test-note` now reaches the core through the `ide-hierarchy` and `ide-settings` disk faces, so it can be packaged.
 
+## Part I, document formats on demand (T043, page side)
+
+- Merged as plicea PR 221.
+- The IDE page no longer bundles the disk forms and readers of the tools that can be taken away. The generated `tools-later.generated.ts` gives each tool's kind, and loads its form and `client/reads.ts` the first time a document of its kind is read. The form of the tool that reads files naming no kind stays in the page.
+- The content store holds such a document as on its way until its form is here, then reads it again and tells the page, which draws it.
+- The test is `test/unit/forms-later.test.ts`. The browser walks of Scribbles and the maps failed until the page was told, and pass since.
+
 ## Not done, and why
 
-- T042, T043 (program side), T044: the tools Plicea comes with are still compiled into the program and the worker, and the pages still bundle the kinds, disk forms, sharing forms and readers of the tools that can be taken away (201 KB). The page reads those synchronously when a document arrives (`src/core/disk/document.ts`, `src/core/storage/stores/content.ts`, the guest's forms). Loading them on demand needs the content store to wait for a kind's form first, which is the next step if part I continues.
+- T042, T043 (program side), T044: the tools Plicea comes with are still compiled into the program and the worker, and the pages still bundle the kinds, the sharing forms and the client operations of the tools that can be taken away (159 KB with the shared libraries). The sharing forms are read synchronously by the collaboration (`src/core/storage/collaborate/`), and the shared view and the online version's worker take the whole sets.
 - Part B (T008 to T012, `ServiceHost`): not built. Every service face is stateless and is imported from its system tool's `service/public.ts`, and the needs check holds each import to a declared need. A host object handed to a tool's service would add no check that the imports do not already give.
 - T035: superseded, as recorded under part H.
 
@@ -121,5 +128,5 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - SC-003: met. `ToolHost` has no `capability` member (part F, `host.administration`). `tool-interface.test.ts` holds every `host.<face>` on the page side, and every import of a system tool's public face on either side, to a required need.
 - SC-004: met. `packages.test.ts` and `tool-versions.test.ts` cover these cases: a required system-tool need that 0.0.1 does not fit, an export a lent module lacks (on the service side before import, and on the page through `client_imports`), and a malformed `imports` or `needs`. All are refused.
 - SC-005: met as far as the checks reach. Every PR of parts A to K and I passed the Build workflow's unit, program, pages, `plicea-large` and e2e checks, which open every example and walk the agent functions and the collaborations. The hand pass over the hostable download was not repeated.
-- SC-006: partly met. The IDE page's static import graph went from 1,473 KB to 1,235 KB, and its code of tools that can be taken away from 442 KB to 201 KB. Start-up loads no tool's view. A project's open documents bring their tools' views as separate requests. Kinds, disk forms, sharing forms and readers stay in the bundle (see above).
+- SC-006: partly met. The IDE page's static import graph went from 1,473 KB to 1,235 KB, and its code of tools that can be taken away from 442 KB to 159 KB (201 KB after PR 218, 159 KB after PR 221). Start-up loads no tool's view, disk form or reader. A project's open documents bring them as separate requests. Kinds, sharing forms and client operations stay in the bundle (see above).
 - SC-007: met. Outside the composition root (the `composition-root` group, 62 pairs), no module of `src/core/` imports `src/tools/`. The core's 28 imports of `ide-symbols` and its import of the highlighter now come only through `symbols-given.ts`, `icons-given.ts` and the pages' entry points. `coreReachesIn` finds no cycle.
