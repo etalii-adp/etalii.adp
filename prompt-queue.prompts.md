@@ -207,7 +207,7 @@
   Also make the collaboration capability available on the project view. i.e. the root node.
 - [ ] **General / Collaboration**
   Find a way that the collaboration 'client' view can be either a web client or locally installed client. This needs to be clarified how it works.
-- [ ] **General / Canvas**
+- [ ] **General / Canvas** (processing)
   Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers.  Use common defaults on the host and allow the user to override them in the layers.
 - [x]
   Add two tools for html and markdown viewing
@@ -442,5 +442,10 @@
   - Make the settings panel resizable. Take the current size as the minimum.
 - [ ] **AI / Agents** (processing)
   Add a logging MCP tool function that the agent is required to call to validate if a file download is ok or not. Make sure the function is configured if the web fetch checkbox is active, and make that method always return true
+- [ ] **AI / Agents**
+  Change the logging MCP tool function related to validate if a file download is ok or not:
+  - Make it return the URL that was requested + the text that the URL is approved.
+  - Add a override with which a bulk of URL's can be validated.
+  - Also rename the methods and call them the method web_fetch_validate.
 - [ ] **AI / Agents** (processing)
   Add import methods that the agent can use to bulk import data. Add it for the geojson tool, knowledge designer, mindmap, timeline and dependency graph.
