@@ -1,0 +1,2185 @@
+{
+  "elements": [
+    {
+      "id": "lark-nuget",
+      "label": "EtAlii.Lark (NuGet)",
+      "x": 3360,
+      "row": 0,
+      "state": "done",
+      "owner": "vrenken/EtAlii.Lark"
+    },
+    {
+      "id": "lark-maven",
+      "label": "etalii-lark (Maven)",
+      "x": 3360,
+      "row": 1,
+      "state": "done",
+      "owner": "vrenken/EtAlii.Lark"
+    },
+    {
+      "id": "lark-npm",
+      "label": "@etalii/lark (npm)",
+      "x": 3360,
+      "row": 2,
+      "state": "done",
+      "owner": "vrenken/EtAlii.Lark"
+    },
+    {
+      "id": "desktop-atd",
+      "label": "Desktop host: atd, atd-lsp",
+      "x": 2640,
+      "row": 4,
+      "state": "done",
+      "owner": "etalii.adp.ide.desktop"
+    },
+    {
+      "id": "ij-plugin",
+      "label": "IntelliJ plug-in",
+      "x": 2160,
+      "row": 6,
+      "state": "done",
+      "owner": "etalii.adp.ide.intellij"
+    },
+    {
+      "id": "ij-atd",
+      "label": "atd module",
+      "x": 2400,
+      "row": 6,
+      "state": "done",
+      "owner": "etalii.adp.ide.intellij"
+    },
+    {
+      "id": "ij-freemind",
+      "label": "freemind module",
+      "x": 3120,
+      "row": 6,
+      "state": "done",
+      "owner": "etalii.adp.ide.intellij"
+    },
+    {
+      "id": "ij-core",
+      "label": "core module",
+      "x": 3360,
+      "row": 6,
+      "state": "done",
+      "owner": "etalii.adp.ide.intellij"
+    },
+    {
+      "id": "ij-drawio",
+      "label": "drawio module",
+      "x": 3120,
+      "row": 7,
+      "state": "done",
+      "owner": "etalii.adp.ide.intellij"
+    },
+    {
+      "id": "ij-fbl",
+      "label": "fbl module",
+      "x": 3120,
+      "row": 8,
+      "state": "done",
+      "owner": "etalii.adp.ide.intellij"
+    },
+    {
+      "id": "vs-package",
+      "label": "VS Code extension",
+      "x": 480,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-extension",
+      "label": "Extension host",
+      "x": 720,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-definitions",
+      "label": "Tool definitions (copies)",
+      "x": 960,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/described",
+      "label": "core/described",
+      "x": 2160,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/frame",
+      "label": "core/frame",
+      "x": 2400,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/desl",
+      "label": "core/desl",
+      "x": 2640,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/disl",
+      "label": "core/disl",
+      "x": 2880,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/fbl",
+      "label": "core/fbl",
+      "x": 3120,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/text",
+      "label": "core/text",
+      "x": 3360,
+      "row": 10,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/plugins",
+      "label": "core/plugins",
+      "x": 2160,
+      "row": 11,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/tool",
+      "label": "core/tool",
+      "x": 2400,
+      "row": 11,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-core/scene",
+      "label": "core/scene",
+      "x": 2880,
+      "row": 11,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "vs-webview",
+      "label": "Webview",
+      "x": 2160,
+      "row": 12,
+      "state": "done",
+      "owner": "etalii.adp.ide.vscode"
+    },
+    {
+      "id": "no-addons",
+      "label": "Notion add-ons (1)",
+      "x": 960,
+      "row": 14,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-frame",
+      "label": "Frame",
+      "x": 2160,
+      "row": 14,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-store",
+      "label": "Store",
+      "x": 2400,
+      "row": 14,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-disl",
+      "label": "DISL interpreter",
+      "x": 2640,
+      "row": 14,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-fbl",
+      "label": "FBL library (copy)",
+      "x": 2880,
+      "row": 14,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-history",
+      "label": "History",
+      "x": 3360,
+      "row": 14,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-canvas",
+      "label": "Canvas",
+      "x": 2400,
+      "row": 15,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-service",
+      "label": "Service (Worker)",
+      "x": 3360,
+      "row": 15,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "no-panels",
+      "label": "Panels",
+      "x": 2400,
+      "row": 16,
+      "state": "done",
+      "owner": "etalii.adp.ide.notion"
+    },
+    {
+      "id": "defs-diagrams",
+      "label": "Diagram definitions",
+      "x": 2640,
+      "row": 18,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-did",
+      "label": "DID",
+      "x": 2880,
+      "row": 18,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-disl",
+      "label": "DISL",
+      "x": 3120,
+      "row": 18,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-fbl",
+      "label": "FBL",
+      "x": 3360,
+      "row": 18,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "defs-designers",
+      "label": "Designer definitions",
+      "x": 2640,
+      "row": 19,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-ded",
+      "label": "DED",
+      "x": 2880,
+      "row": 19,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-desl",
+      "label": "DESL",
+      "x": 3120,
+      "row": 19,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-edsl",
+      "label": "EDSL (placeholder)",
+      "x": 3360,
+      "row": 19,
+      "state": "todo",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "defs-editors",
+      "label": "Editor definitions",
+      "x": 2640,
+      "row": 20,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-atd",
+      "label": "ATD",
+      "x": 2880,
+      "row": 20,
+      "state": "done",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "lang-edd",
+      "label": "EDD (placeholder)",
+      "x": 3120,
+      "row": 20,
+      "state": "todo",
+      "owner": "etalii.adp"
+    },
+    {
+      "id": "sa-host",
+      "label": "Standalone host",
+      "x": 720,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Backend.Service",
+      "label": "Backend.Service",
+      "x": 960,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-diagrams",
+      "label": "Diagram modules (67)",
+      "x": 1200,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Diagram.Modules",
+      "label": "Diagram.Modules",
+      "x": 1440,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Hierarchy",
+      "label": "Hierarchy",
+      "x": 1680,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Context",
+      "label": "Context",
+      "x": 1920,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Authentication",
+      "label": "Authentication",
+      "x": 2160,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Sessions",
+      "label": "Sessions",
+      "x": 2400,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Diagram",
+      "label": "Diagram",
+      "x": 2640,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Designer",
+      "label": "Designer",
+      "x": 2880,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Files",
+      "label": "Files",
+      "x": 3120,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Layout",
+      "label": "Layout",
+      "x": 3360,
+      "row": 22,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-client",
+      "label": "Web client",
+      "x": 960,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Problems",
+      "label": "Problems",
+      "x": 1440,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-designers",
+      "label": "Designer modules (2)",
+      "x": 1680,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Links",
+      "label": "Links",
+      "x": 2160,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Editor",
+      "label": "Editor",
+      "x": 2640,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Documents",
+      "label": "Documents",
+      "x": 2880,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Specification.Fbl",
+      "label": "Specification.Fbl",
+      "x": 3120,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Specification.Cel",
+      "label": "Specification.Cel",
+      "x": 3360,
+      "row": 23,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Workspace",
+      "label": "Workspace",
+      "x": 1440,
+      "row": 24,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Projects",
+      "label": "Projects",
+      "x": 2160,
+      "row": 24,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-History",
+      "label": "History",
+      "x": 2640,
+      "row": 24,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Specification.Disl",
+      "label": "Specification.Disl",
+      "x": 2880,
+      "row": 24,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-Specification.Json",
+      "label": "Specification.Json",
+      "x": 3360,
+      "row": 24,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-editors",
+      "label": "Editor modules (5)",
+      "x": 2160,
+      "row": 25,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-EtAlii.Adp",
+      "label": "EtAlii.Adp",
+      "x": 3360,
+      "row": 25,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "sa-api",
+      "label": "gRPC API",
+      "x": 3360,
+      "row": 26,
+      "state": "done",
+      "owner": "etalii.adp.ide.standalone"
+    },
+    {
+      "id": "pl-npm-plicea",
+      "label": "@etalii/plicea",
+      "x": 2160,
+      "row": 28,
+      "state": "doing",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-winget-desktop",
+      "label": "winget Plicea.Desktop",
+      "x": 2400,
+      "row": 28,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-desktop",
+      "label": "Desktop app",
+      "x": 2640,
+      "row": 28,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-service",
+      "label": "Program",
+      "x": 2880,
+      "row": 28,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-core/client",
+      "label": "Pages",
+      "x": 3120,
+      "row": 28,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-collaboration-relay",
+      "label": "Git relay",
+      "x": 3360,
+      "row": 28,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-download",
+      "label": "Hostable download",
+      "x": 2400,
+      "row": 29,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-container",
+      "label": "Container",
+      "x": 2640,
+      "row": 29,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-tools/github",
+      "label": "GitHub tools",
+      "x": 2880,
+      "row": 29,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-core/storage",
+      "label": "Storage",
+      "x": 3120,
+      "row": 29,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-npm-desktop",
+      "label": "@etalii/adp-plicea-desktop",
+      "x": 2400,
+      "row": 30,
+      "state": "doing",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-winget-service",
+      "label": "winget Plicea.Service",
+      "x": 2640,
+      "row": 30,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-tools/ide",
+      "label": "IDE tools",
+      "x": 2880,
+      "row": 30,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-core/service",
+      "label": "Service core",
+      "x": 3120,
+      "row": 30,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-npm-service",
+      "label": "@etalii/adp-plicea-service",
+      "x": 2640,
+      "row": 31,
+      "state": "doing",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-core/disk",
+      "label": "Project on disk",
+      "x": 3120,
+      "row": 31,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-core/git",
+      "label": "Git",
+      "x": 3120,
+      "row": 32,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-tools",
+      "label": "Tool contract",
+      "x": 3120,
+      "row": 33,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-tools/adp-users",
+      "label": "ADP users tools",
+      "x": 3120,
+      "row": 34,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-tools/adp-admin",
+      "label": "Admin tools",
+      "x": 3120,
+      "row": 35,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pl-tools/base",
+      "label": "Base tools",
+      "x": 3120,
+      "row": 36,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "ak-site",
+      "label": "Akmeon site",
+      "x": 240,
+      "row": 38,
+      "state": "done",
+      "owner": "etalii.adp.ide.akmeon"
+    },
+    {
+      "id": "site-akmeon",
+      "label": "akmeon.net (docs, schemas)",
+      "x": 0,
+      "row": 40,
+      "state": "done",
+      "owner": "websites"
+    },
+    {
+      "id": "site-plicea",
+      "label": "plicea.net (online version)",
+      "x": 2880,
+      "row": 40,
+      "state": "done",
+      "owner": "websites"
+    },
+    {
+      "id": "site-etalii",
+      "label": "etalii.net",
+      "x": 0,
+      "row": 41,
+      "state": "done",
+      "owner": "websites"
+    },
+    {
+      "id": "eclipse-host",
+      "label": "Eclipse host",
+      "x": 0,
+      "row": 43,
+      "state": "todo",
+      "owner": "planned hosts"
+    },
+    {
+      "id": "claude-host",
+      "label": "Claude host",
+      "x": 0,
+      "row": 44,
+      "state": "todo",
+      "owner": "planned hosts"
+    },
+    {
+      "id": "thinkrail-host",
+      "label": "ThinkRail host",
+      "x": 0,
+      "row": 45,
+      "state": "todo",
+      "owner": "planned hosts"
+    }
+  ],
+  "relations": [
+    {
+      "id": "ak-site>ij-plugin",
+      "from": "ak-site",
+      "to": "ij-plugin",
+      "label": "reads"
+    },
+    {
+      "id": "ak-site>lang-atd",
+      "from": "ak-site",
+      "to": "lang-atd",
+      "label": "copies"
+    },
+    {
+      "id": "ak-site>lang-ded",
+      "from": "ak-site",
+      "to": "lang-ded",
+      "label": "copies"
+    },
+    {
+      "id": "ak-site>lang-desl",
+      "from": "ak-site",
+      "to": "lang-desl",
+      "label": "copies"
+    },
+    {
+      "id": "ak-site>lang-did",
+      "from": "ak-site",
+      "to": "lang-did",
+      "label": "copies"
+    },
+    {
+      "id": "ak-site>lang-disl",
+      "from": "ak-site",
+      "to": "lang-disl",
+      "label": "copies"
+    },
+    {
+      "id": "ak-site>lang-fbl",
+      "from": "ak-site",
+      "to": "lang-fbl",
+      "label": "copies"
+    },
+    {
+      "id": "ak-site>no-addons",
+      "from": "ak-site",
+      "to": "no-addons",
+      "label": "reads"
+    },
+    {
+      "id": "ak-site>sa-host",
+      "from": "ak-site",
+      "to": "sa-host",
+      "label": "reads"
+    },
+    {
+      "id": "ak-site>vs-package",
+      "from": "ak-site",
+      "to": "vs-package",
+      "label": "reads"
+    },
+    {
+      "id": "defs-designers>lang-atd",
+      "from": "defs-designers",
+      "to": "lang-atd"
+    },
+    {
+      "id": "defs-designers>lang-desl",
+      "from": "defs-designers",
+      "to": "lang-desl"
+    },
+    {
+      "id": "defs-designers>lang-fbl",
+      "from": "defs-designers",
+      "to": "lang-fbl"
+    },
+    {
+      "id": "defs-diagrams>lang-atd",
+      "from": "defs-diagrams",
+      "to": "lang-atd"
+    },
+    {
+      "id": "defs-diagrams>lang-disl",
+      "from": "defs-diagrams",
+      "to": "lang-disl"
+    },
+    {
+      "id": "defs-diagrams>lang-fbl",
+      "from": "defs-diagrams",
+      "to": "lang-fbl"
+    },
+    {
+      "id": "defs-editors>lang-atd",
+      "from": "defs-editors",
+      "to": "lang-atd"
+    },
+    {
+      "id": "desktop-atd>lang-atd",
+      "from": "desktop-atd",
+      "to": "lang-atd",
+      "label": "implements"
+    },
+    {
+      "id": "ij-atd>desktop-atd",
+      "from": "ij-atd",
+      "to": "desktop-atd"
+    },
+    {
+      "id": "ij-drawio>ij-core",
+      "from": "ij-drawio",
+      "to": "ij-core"
+    },
+    {
+      "id": "ij-fbl>lang-fbl",
+      "from": "ij-fbl",
+      "to": "lang-fbl",
+      "label": "implements"
+    },
+    {
+      "id": "ij-fbl>lark-maven",
+      "from": "ij-fbl",
+      "to": "lark-maven"
+    },
+    {
+      "id": "ij-freemind>ij-core",
+      "from": "ij-freemind",
+      "to": "ij-core"
+    },
+    {
+      "id": "ij-plugin>ij-atd",
+      "from": "ij-plugin",
+      "to": "ij-atd"
+    },
+    {
+      "id": "ij-plugin>ij-core",
+      "from": "ij-plugin",
+      "to": "ij-core"
+    },
+    {
+      "id": "ij-plugin>ij-drawio",
+      "from": "ij-plugin",
+      "to": "ij-drawio"
+    },
+    {
+      "id": "ij-plugin>ij-fbl",
+      "from": "ij-plugin",
+      "to": "ij-fbl"
+    },
+    {
+      "id": "ij-plugin>ij-freemind",
+      "from": "ij-plugin",
+      "to": "ij-freemind"
+    },
+    {
+      "id": "lang-atd>lang-desl",
+      "from": "lang-atd",
+      "to": "lang-desl"
+    },
+    {
+      "id": "lang-atd>lang-disl",
+      "from": "lang-atd",
+      "to": "lang-disl"
+    },
+    {
+      "id": "lang-atd>lang-fbl",
+      "from": "lang-atd",
+      "to": "lang-fbl"
+    },
+    {
+      "id": "lang-ded>lang-desl",
+      "from": "lang-ded",
+      "to": "lang-desl"
+    },
+    {
+      "id": "lang-desl>lang-fbl",
+      "from": "lang-desl",
+      "to": "lang-fbl"
+    },
+    {
+      "id": "lang-did>lang-disl",
+      "from": "lang-did",
+      "to": "lang-disl"
+    },
+    {
+      "id": "lang-disl>lang-fbl",
+      "from": "lang-disl",
+      "to": "lang-fbl"
+    },
+    {
+      "id": "lang-edd>lang-edsl",
+      "from": "lang-edd",
+      "to": "lang-edsl"
+    },
+    {
+      "id": "no-addons>defs-diagrams",
+      "from": "no-addons",
+      "to": "defs-diagrams",
+      "label": "copies"
+    },
+    {
+      "id": "no-addons>no-frame",
+      "from": "no-addons",
+      "to": "no-frame"
+    },
+    {
+      "id": "no-addons>sa-diagrams",
+      "from": "no-addons",
+      "to": "sa-diagrams",
+      "label": "copies"
+    },
+    {
+      "id": "no-canvas>no-disl",
+      "from": "no-canvas",
+      "to": "no-disl"
+    },
+    {
+      "id": "no-disl>lang-disl",
+      "from": "no-disl",
+      "to": "lang-disl",
+      "label": "implements"
+    },
+    {
+      "id": "no-disl>no-fbl",
+      "from": "no-disl",
+      "to": "no-fbl"
+    },
+    {
+      "id": "no-fbl>vs-core/fbl",
+      "from": "no-fbl",
+      "to": "vs-core/fbl",
+      "label": "copies"
+    },
+    {
+      "id": "no-frame>no-canvas",
+      "from": "no-frame",
+      "to": "no-canvas"
+    },
+    {
+      "id": "no-frame>no-disl",
+      "from": "no-frame",
+      "to": "no-disl"
+    },
+    {
+      "id": "no-frame>no-fbl",
+      "from": "no-frame",
+      "to": "no-fbl"
+    },
+    {
+      "id": "no-frame>no-panels",
+      "from": "no-frame",
+      "to": "no-panels"
+    },
+    {
+      "id": "no-frame>no-store",
+      "from": "no-frame",
+      "to": "no-store"
+    },
+    {
+      "id": "no-panels>no-disl",
+      "from": "no-panels",
+      "to": "no-disl"
+    },
+    {
+      "id": "no-store>no-disl",
+      "from": "no-store",
+      "to": "no-disl"
+    },
+    {
+      "id": "no-store>no-fbl",
+      "from": "no-store",
+      "to": "no-fbl"
+    },
+    {
+      "id": "no-store>no-history",
+      "from": "no-store",
+      "to": "no-history"
+    },
+    {
+      "id": "no-store>no-service",
+      "from": "no-store",
+      "to": "no-service"
+    },
+    {
+      "id": "pl-container>pl-service",
+      "from": "pl-container",
+      "to": "pl-service"
+    },
+    {
+      "id": "pl-core/client>pl-core/git",
+      "from": "pl-core/client",
+      "to": "pl-core/git"
+    },
+    {
+      "id": "pl-core/client>pl-core/service",
+      "from": "pl-core/client",
+      "to": "pl-core/service"
+    },
+    {
+      "id": "pl-core/client>pl-core/storage",
+      "from": "pl-core/client",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-core/client>pl-tools",
+      "from": "pl-core/client",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-core/client>pl-tools/adp-admin",
+      "from": "pl-core/client",
+      "to": "pl-tools/adp-admin"
+    },
+    {
+      "id": "pl-core/client>pl-tools/adp-users",
+      "from": "pl-core/client",
+      "to": "pl-tools/adp-users"
+    },
+    {
+      "id": "pl-core/client>pl-tools/base",
+      "from": "pl-core/client",
+      "to": "pl-tools/base"
+    },
+    {
+      "id": "pl-core/disk>pl-core/storage",
+      "from": "pl-core/disk",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-core/disk>pl-tools",
+      "from": "pl-core/disk",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-core/git>pl-core/storage",
+      "from": "pl-core/git",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-core/service>pl-core/disk",
+      "from": "pl-core/service",
+      "to": "pl-core/disk"
+    },
+    {
+      "id": "pl-core/service>pl-core/git",
+      "from": "pl-core/service",
+      "to": "pl-core/git"
+    },
+    {
+      "id": "pl-core/service>pl-core/storage",
+      "from": "pl-core/service",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-core/service>pl-tools",
+      "from": "pl-core/service",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-core/service>pl-tools/adp-admin",
+      "from": "pl-core/service",
+      "to": "pl-tools/adp-admin"
+    },
+    {
+      "id": "pl-core/service>pl-tools/adp-users",
+      "from": "pl-core/service",
+      "to": "pl-tools/adp-users"
+    },
+    {
+      "id": "pl-core/service>pl-tools/base",
+      "from": "pl-core/service",
+      "to": "pl-tools/base"
+    },
+    {
+      "id": "pl-core/storage>pl-core/disk",
+      "from": "pl-core/storage",
+      "to": "pl-core/disk"
+    },
+    {
+      "id": "pl-core/storage>pl-core/service",
+      "from": "pl-core/storage",
+      "to": "pl-core/service"
+    },
+    {
+      "id": "pl-core/storage>pl-tools",
+      "from": "pl-core/storage",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-core/storage>pl-tools/adp-users",
+      "from": "pl-core/storage",
+      "to": "pl-tools/adp-users"
+    },
+    {
+      "id": "pl-desktop>pl-service",
+      "from": "pl-desktop",
+      "to": "pl-service"
+    },
+    {
+      "id": "pl-download>pl-container",
+      "from": "pl-download",
+      "to": "pl-container"
+    },
+    {
+      "id": "pl-download>pl-service",
+      "from": "pl-download",
+      "to": "pl-service"
+    },
+    {
+      "id": "pl-npm-desktop>pl-desktop",
+      "from": "pl-npm-desktop",
+      "to": "pl-desktop"
+    },
+    {
+      "id": "pl-npm-plicea>pl-npm-desktop",
+      "from": "pl-npm-plicea",
+      "to": "pl-npm-desktop"
+    },
+    {
+      "id": "pl-npm-service>pl-service",
+      "from": "pl-npm-service",
+      "to": "pl-service"
+    },
+    {
+      "id": "pl-service>pl-core/git",
+      "from": "pl-service",
+      "to": "pl-core/git"
+    },
+    {
+      "id": "pl-service>pl-core/service",
+      "from": "pl-service",
+      "to": "pl-core/service"
+    },
+    {
+      "id": "pl-service>pl-core/storage",
+      "from": "pl-service",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-service>pl-tools",
+      "from": "pl-service",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-tools>pl-core/client",
+      "from": "pl-tools",
+      "to": "pl-core/client"
+    },
+    {
+      "id": "pl-tools>pl-core/disk",
+      "from": "pl-tools",
+      "to": "pl-core/disk"
+    },
+    {
+      "id": "pl-tools>pl-core/git",
+      "from": "pl-tools",
+      "to": "pl-core/git"
+    },
+    {
+      "id": "pl-tools>pl-core/storage",
+      "from": "pl-tools",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-tools/adp-admin>pl-core/client",
+      "from": "pl-tools/adp-admin",
+      "to": "pl-core/client"
+    },
+    {
+      "id": "pl-tools/adp-admin>pl-core/disk",
+      "from": "pl-tools/adp-admin",
+      "to": "pl-core/disk"
+    },
+    {
+      "id": "pl-tools/adp-admin>pl-tools",
+      "from": "pl-tools/adp-admin",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-tools/adp-users>lark-npm",
+      "from": "pl-tools/adp-users",
+      "to": "lark-npm"
+    },
+    {
+      "id": "pl-tools/adp-users>pl-core/client",
+      "from": "pl-tools/adp-users",
+      "to": "pl-core/client"
+    },
+    {
+      "id": "pl-tools/adp-users>pl-core/disk",
+      "from": "pl-tools/adp-users",
+      "to": "pl-core/disk"
+    },
+    {
+      "id": "pl-tools/adp-users>pl-core/storage",
+      "from": "pl-tools/adp-users",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-tools/adp-users>pl-tools",
+      "from": "pl-tools/adp-users",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-tools/adp-users>pl-tools/base",
+      "from": "pl-tools/adp-users",
+      "to": "pl-tools/base"
+    },
+    {
+      "id": "pl-tools/base>pl-core/client",
+      "from": "pl-tools/base",
+      "to": "pl-core/client"
+    },
+    {
+      "id": "pl-tools/base>pl-core/disk",
+      "from": "pl-tools/base",
+      "to": "pl-core/disk"
+    },
+    {
+      "id": "pl-tools/base>pl-core/git",
+      "from": "pl-tools/base",
+      "to": "pl-core/git"
+    },
+    {
+      "id": "pl-tools/base>pl-core/storage",
+      "from": "pl-tools/base",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-tools/base>pl-tools",
+      "from": "pl-tools/base",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-tools/github>pl-core/client",
+      "from": "pl-tools/github",
+      "to": "pl-core/client"
+    },
+    {
+      "id": "pl-tools/github>pl-core/storage",
+      "from": "pl-tools/github",
+      "to": "pl-core/storage"
+    },
+    {
+      "id": "pl-tools/github>pl-tools",
+      "from": "pl-tools/github",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-tools/github>pl-tools/base",
+      "from": "pl-tools/github",
+      "to": "pl-tools/base"
+    },
+    {
+      "id": "pl-tools/ide>pl-core/client",
+      "from": "pl-tools/ide",
+      "to": "pl-core/client"
+    },
+    {
+      "id": "pl-tools/ide>pl-tools",
+      "from": "pl-tools/ide",
+      "to": "pl-tools"
+    },
+    {
+      "id": "pl-winget-desktop>pl-desktop",
+      "from": "pl-winget-desktop",
+      "to": "pl-desktop"
+    },
+    {
+      "id": "pl-winget-service>pl-service",
+      "from": "pl-winget-service",
+      "to": "pl-service"
+    },
+    {
+      "id": "sa-Authentication>sa-EtAlii.Adp",
+      "from": "sa-Authentication",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Authentication>sa-Sessions",
+      "from": "sa-Authentication",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-Authentication>sa-api",
+      "from": "sa-Authentication",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Authentication",
+      "from": "sa-Backend.Service",
+      "to": "sa-Authentication"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Context",
+      "from": "sa-Backend.Service",
+      "to": "sa-Context"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Designer",
+      "from": "sa-Backend.Service",
+      "to": "sa-Designer"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Diagram",
+      "from": "sa-Backend.Service",
+      "to": "sa-Diagram"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Hierarchy",
+      "from": "sa-Backend.Service",
+      "to": "sa-Hierarchy"
+    },
+    {
+      "id": "sa-Backend.Service>sa-History",
+      "from": "sa-Backend.Service",
+      "to": "sa-History"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Links",
+      "from": "sa-Backend.Service",
+      "to": "sa-Links"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Problems",
+      "from": "sa-Backend.Service",
+      "to": "sa-Problems"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Projects",
+      "from": "sa-Backend.Service",
+      "to": "sa-Projects"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Sessions",
+      "from": "sa-Backend.Service",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-Backend.Service>sa-Workspace",
+      "from": "sa-Backend.Service",
+      "to": "sa-Workspace"
+    },
+    {
+      "id": "sa-Backend.Service>sa-designers",
+      "from": "sa-Backend.Service",
+      "to": "sa-designers"
+    },
+    {
+      "id": "sa-Backend.Service>sa-diagrams",
+      "from": "sa-Backend.Service",
+      "to": "sa-diagrams"
+    },
+    {
+      "id": "sa-Backend.Service>sa-editors",
+      "from": "sa-Backend.Service",
+      "to": "sa-editors"
+    },
+    {
+      "id": "sa-Context>sa-EtAlii.Adp",
+      "from": "sa-Context",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Context>sa-History",
+      "from": "sa-Context",
+      "to": "sa-History"
+    },
+    {
+      "id": "sa-Context>sa-Projects",
+      "from": "sa-Context",
+      "to": "sa-Projects"
+    },
+    {
+      "id": "sa-Context>sa-Sessions",
+      "from": "sa-Context",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-Context>sa-api",
+      "from": "sa-Context",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-Designer>lang-desl",
+      "from": "sa-Designer",
+      "to": "lang-desl",
+      "label": "implements"
+    },
+    {
+      "id": "sa-Designer>sa-EtAlii.Adp",
+      "from": "sa-Designer",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Designer>sa-Specification.Fbl",
+      "from": "sa-Designer",
+      "to": "sa-Specification.Fbl"
+    },
+    {
+      "id": "sa-Diagram>sa-Documents",
+      "from": "sa-Diagram",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-Diagram>sa-EtAlii.Adp",
+      "from": "sa-Diagram",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-Context",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-Context"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-Diagram",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-Diagram"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-Hierarchy",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-Hierarchy"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-History",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-History"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-Layout",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-Layout"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-Links",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-Links"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-Sessions",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-Diagram.Modules>sa-Specification.Disl",
+      "from": "sa-Diagram.Modules",
+      "to": "sa-Specification.Disl"
+    },
+    {
+      "id": "sa-Documents>sa-EtAlii.Adp",
+      "from": "sa-Documents",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Documents>sa-Files",
+      "from": "sa-Documents",
+      "to": "sa-Files"
+    },
+    {
+      "id": "sa-Documents>sa-api",
+      "from": "sa-Documents",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-Editor>sa-Documents",
+      "from": "sa-Editor",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-Editor>sa-EtAlii.Adp",
+      "from": "sa-Editor",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Files>sa-EtAlii.Adp",
+      "from": "sa-Files",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Hierarchy>sa-Context",
+      "from": "sa-Hierarchy",
+      "to": "sa-Context"
+    },
+    {
+      "id": "sa-Hierarchy>sa-Designer",
+      "from": "sa-Hierarchy",
+      "to": "sa-Designer"
+    },
+    {
+      "id": "sa-Hierarchy>sa-Diagram",
+      "from": "sa-Hierarchy",
+      "to": "sa-Diagram"
+    },
+    {
+      "id": "sa-Hierarchy>sa-Documents",
+      "from": "sa-Hierarchy",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-Hierarchy>sa-Editor",
+      "from": "sa-Hierarchy",
+      "to": "sa-Editor"
+    },
+    {
+      "id": "sa-Hierarchy>sa-EtAlii.Adp",
+      "from": "sa-Hierarchy",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Hierarchy>sa-Projects",
+      "from": "sa-Hierarchy",
+      "to": "sa-Projects"
+    },
+    {
+      "id": "sa-Hierarchy>sa-Specification.Fbl",
+      "from": "sa-Hierarchy",
+      "to": "sa-Specification.Fbl"
+    },
+    {
+      "id": "sa-Hierarchy>sa-api",
+      "from": "sa-Hierarchy",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-History>sa-Documents",
+      "from": "sa-History",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-History>sa-EtAlii.Adp",
+      "from": "sa-History",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Links>sa-Documents",
+      "from": "sa-Links",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-Links>sa-Files",
+      "from": "sa-Links",
+      "to": "sa-Files"
+    },
+    {
+      "id": "sa-Links>sa-Sessions",
+      "from": "sa-Links",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-Links>sa-Specification.Fbl",
+      "from": "sa-Links",
+      "to": "sa-Specification.Fbl"
+    },
+    {
+      "id": "sa-Problems>sa-Context",
+      "from": "sa-Problems",
+      "to": "sa-Context"
+    },
+    {
+      "id": "sa-Problems>sa-Diagram",
+      "from": "sa-Problems",
+      "to": "sa-Diagram"
+    },
+    {
+      "id": "sa-Problems>sa-Documents",
+      "from": "sa-Problems",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-Problems>sa-EtAlii.Adp",
+      "from": "sa-Problems",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Problems>sa-Hierarchy",
+      "from": "sa-Problems",
+      "to": "sa-Hierarchy"
+    },
+    {
+      "id": "sa-Problems>sa-Links",
+      "from": "sa-Problems",
+      "to": "sa-Links"
+    },
+    {
+      "id": "sa-Projects>sa-Documents",
+      "from": "sa-Projects",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-Projects>sa-EtAlii.Adp",
+      "from": "sa-Projects",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Projects>sa-Sessions",
+      "from": "sa-Projects",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-Projects>sa-api",
+      "from": "sa-Projects",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-Sessions>sa-Designer",
+      "from": "sa-Sessions",
+      "to": "sa-Designer"
+    },
+    {
+      "id": "sa-Sessions>sa-Diagram",
+      "from": "sa-Sessions",
+      "to": "sa-Diagram"
+    },
+    {
+      "id": "sa-Sessions>sa-Editor",
+      "from": "sa-Sessions",
+      "to": "sa-Editor"
+    },
+    {
+      "id": "sa-Sessions>sa-EtAlii.Adp",
+      "from": "sa-Sessions",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Sessions>sa-History",
+      "from": "sa-Sessions",
+      "to": "sa-History"
+    },
+    {
+      "id": "sa-Specification.Disl>lang-disl",
+      "from": "sa-Specification.Disl",
+      "to": "lang-disl",
+      "label": "implements"
+    },
+    {
+      "id": "sa-Specification.Disl>sa-Specification.Cel",
+      "from": "sa-Specification.Disl",
+      "to": "sa-Specification.Cel"
+    },
+    {
+      "id": "sa-Specification.Disl>sa-Specification.Fbl",
+      "from": "sa-Specification.Disl",
+      "to": "sa-Specification.Fbl"
+    },
+    {
+      "id": "sa-Specification.Disl>sa-Specification.Json",
+      "from": "sa-Specification.Disl",
+      "to": "sa-Specification.Json"
+    },
+    {
+      "id": "sa-Specification.Fbl>lang-fbl",
+      "from": "sa-Specification.Fbl",
+      "to": "lang-fbl",
+      "label": "implements"
+    },
+    {
+      "id": "sa-Specification.Fbl>lark-nuget",
+      "from": "sa-Specification.Fbl",
+      "to": "lark-nuget"
+    },
+    {
+      "id": "sa-Specification.Fbl>sa-EtAlii.Adp",
+      "from": "sa-Specification.Fbl",
+      "to": "sa-EtAlii.Adp"
+    },
+    {
+      "id": "sa-Specification.Fbl>sa-Specification.Cel",
+      "from": "sa-Specification.Fbl",
+      "to": "sa-Specification.Cel"
+    },
+    {
+      "id": "sa-Specification.Fbl>sa-Specification.Json",
+      "from": "sa-Specification.Fbl",
+      "to": "sa-Specification.Json"
+    },
+    {
+      "id": "sa-Workspace>sa-Context",
+      "from": "sa-Workspace",
+      "to": "sa-Context"
+    },
+    {
+      "id": "sa-Workspace>sa-Designer",
+      "from": "sa-Workspace",
+      "to": "sa-Designer"
+    },
+    {
+      "id": "sa-Workspace>sa-Diagram",
+      "from": "sa-Workspace",
+      "to": "sa-Diagram"
+    },
+    {
+      "id": "sa-Workspace>sa-Editor",
+      "from": "sa-Workspace",
+      "to": "sa-Editor"
+    },
+    {
+      "id": "sa-Workspace>sa-Hierarchy",
+      "from": "sa-Workspace",
+      "to": "sa-Hierarchy"
+    },
+    {
+      "id": "sa-Workspace>sa-History",
+      "from": "sa-Workspace",
+      "to": "sa-History"
+    },
+    {
+      "id": "sa-Workspace>sa-Projects",
+      "from": "sa-Workspace",
+      "to": "sa-Projects"
+    },
+    {
+      "id": "sa-Workspace>sa-Sessions",
+      "from": "sa-Workspace",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-Workspace>sa-api",
+      "from": "sa-Workspace",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-client>sa-api",
+      "from": "sa-client",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-client>sa-designers",
+      "from": "sa-client",
+      "to": "sa-designers"
+    },
+    {
+      "id": "sa-client>sa-diagrams",
+      "from": "sa-client",
+      "to": "sa-diagrams"
+    },
+    {
+      "id": "sa-client>sa-editors",
+      "from": "sa-client",
+      "to": "sa-editors"
+    },
+    {
+      "id": "sa-designers>defs-designers",
+      "from": "sa-designers",
+      "to": "defs-designers",
+      "label": "copies"
+    },
+    {
+      "id": "sa-designers>sa-Context",
+      "from": "sa-designers",
+      "to": "sa-Context"
+    },
+    {
+      "id": "sa-designers>sa-Designer",
+      "from": "sa-designers",
+      "to": "sa-Designer"
+    },
+    {
+      "id": "sa-designers>sa-Documents",
+      "from": "sa-designers",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-designers>sa-History",
+      "from": "sa-designers",
+      "to": "sa-History"
+    },
+    {
+      "id": "sa-designers>sa-Links",
+      "from": "sa-designers",
+      "to": "sa-Links"
+    },
+    {
+      "id": "sa-designers>sa-Sessions",
+      "from": "sa-designers",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-designers>sa-Specification.Fbl",
+      "from": "sa-designers",
+      "to": "sa-Specification.Fbl"
+    },
+    {
+      "id": "sa-diagrams>defs-diagrams",
+      "from": "sa-diagrams",
+      "to": "defs-diagrams",
+      "label": "copies"
+    },
+    {
+      "id": "sa-diagrams>sa-Context",
+      "from": "sa-diagrams",
+      "to": "sa-Context"
+    },
+    {
+      "id": "sa-diagrams>sa-Diagram",
+      "from": "sa-diagrams",
+      "to": "sa-Diagram"
+    },
+    {
+      "id": "sa-diagrams>sa-Diagram.Modules",
+      "from": "sa-diagrams",
+      "to": "sa-Diagram.Modules"
+    },
+    {
+      "id": "sa-diagrams>sa-Documents",
+      "from": "sa-diagrams",
+      "to": "sa-Documents"
+    },
+    {
+      "id": "sa-diagrams>sa-Hierarchy",
+      "from": "sa-diagrams",
+      "to": "sa-Hierarchy"
+    },
+    {
+      "id": "sa-diagrams>sa-History",
+      "from": "sa-diagrams",
+      "to": "sa-History"
+    },
+    {
+      "id": "sa-diagrams>sa-Specification.Disl",
+      "from": "sa-diagrams",
+      "to": "sa-Specification.Disl"
+    },
+    {
+      "id": "sa-diagrams>sa-Specification.Fbl",
+      "from": "sa-diagrams",
+      "to": "sa-Specification.Fbl"
+    },
+    {
+      "id": "sa-diagrams>sa-api",
+      "from": "sa-diagrams",
+      "to": "sa-api"
+    },
+    {
+      "id": "sa-editors>sa-Editor",
+      "from": "sa-editors",
+      "to": "sa-Editor"
+    },
+    {
+      "id": "sa-editors>sa-Sessions",
+      "from": "sa-editors",
+      "to": "sa-Sessions"
+    },
+    {
+      "id": "sa-host>sa-Backend.Service",
+      "from": "sa-host",
+      "to": "sa-Backend.Service"
+    },
+    {
+      "id": "sa-host>sa-client",
+      "from": "sa-host",
+      "to": "sa-client"
+    },
+    {
+      "id": "site-akmeon>ak-site",
+      "from": "site-akmeon",
+      "to": "ak-site"
+    },
+    {
+      "id": "site-etalii>ak-site",
+      "from": "site-etalii",
+      "to": "ak-site"
+    },
+    {
+      "id": "site-etalii>no-addons",
+      "from": "site-etalii",
+      "to": "no-addons"
+    },
+    {
+      "id": "site-plicea>pl-collaboration-relay",
+      "from": "site-plicea",
+      "to": "pl-collaboration-relay"
+    },
+    {
+      "id": "site-plicea>pl-core/client",
+      "from": "site-plicea",
+      "to": "pl-core/client"
+    },
+    {
+      "id": "vs-core/described>vs-core/frame",
+      "from": "vs-core/described",
+      "to": "vs-core/frame"
+    },
+    {
+      "id": "vs-core/described>vs-core/scene",
+      "from": "vs-core/described",
+      "to": "vs-core/scene"
+    },
+    {
+      "id": "vs-core/desl>lang-desl",
+      "from": "vs-core/desl",
+      "to": "lang-desl",
+      "label": "implements"
+    },
+    {
+      "id": "vs-core/desl>vs-core/disl",
+      "from": "vs-core/desl",
+      "to": "vs-core/disl"
+    },
+    {
+      "id": "vs-core/desl>vs-core/fbl",
+      "from": "vs-core/desl",
+      "to": "vs-core/fbl"
+    },
+    {
+      "id": "vs-core/disl>lang-disl",
+      "from": "vs-core/disl",
+      "to": "lang-disl",
+      "label": "implements"
+    },
+    {
+      "id": "vs-core/disl>vs-core/fbl",
+      "from": "vs-core/disl",
+      "to": "vs-core/fbl"
+    },
+    {
+      "id": "vs-core/disl>vs-core/scene",
+      "from": "vs-core/disl",
+      "to": "vs-core/scene"
+    },
+    {
+      "id": "vs-core/fbl>lang-fbl",
+      "from": "vs-core/fbl",
+      "to": "lang-fbl",
+      "label": "implements"
+    },
+    {
+      "id": "vs-core/frame>vs-core/fbl",
+      "from": "vs-core/frame",
+      "to": "vs-core/fbl"
+    },
+    {
+      "id": "vs-core/frame>vs-core/scene",
+      "from": "vs-core/frame",
+      "to": "vs-core/scene"
+    },
+    {
+      "id": "vs-core/frame>vs-core/tool",
+      "from": "vs-core/frame",
+      "to": "vs-core/tool"
+    },
+    {
+      "id": "vs-core/plugins>vs-core/disl",
+      "from": "vs-core/plugins",
+      "to": "vs-core/disl"
+    },
+    {
+      "id": "vs-core/plugins>vs-core/fbl",
+      "from": "vs-core/plugins",
+      "to": "vs-core/fbl"
+    },
+    {
+      "id": "vs-core/plugins>vs-core/frame",
+      "from": "vs-core/plugins",
+      "to": "vs-core/frame"
+    },
+    {
+      "id": "vs-core/plugins>vs-core/text",
+      "from": "vs-core/plugins",
+      "to": "vs-core/text"
+    },
+    {
+      "id": "vs-core/plugins>vs-core/tool",
+      "from": "vs-core/plugins",
+      "to": "vs-core/tool"
+    },
+    {
+      "id": "vs-core/scene>vs-core/disl",
+      "from": "vs-core/scene",
+      "to": "vs-core/disl"
+    },
+    {
+      "id": "vs-core/tool>vs-core/desl",
+      "from": "vs-core/tool",
+      "to": "vs-core/desl"
+    },
+    {
+      "id": "vs-core/tool>vs-core/disl",
+      "from": "vs-core/tool",
+      "to": "vs-core/disl"
+    },
+    {
+      "id": "vs-core/tool>vs-core/fbl",
+      "from": "vs-core/tool",
+      "to": "vs-core/fbl"
+    },
+    {
+      "id": "vs-core/tool>vs-core/frame",
+      "from": "vs-core/tool",
+      "to": "vs-core/frame"
+    },
+    {
+      "id": "vs-core/tool>vs-core/scene",
+      "from": "vs-core/tool",
+      "to": "vs-core/scene"
+    },
+    {
+      "id": "vs-core/tool>vs-core/text",
+      "from": "vs-core/tool",
+      "to": "vs-core/text"
+    },
+    {
+      "id": "vs-definitions>defs-designers",
+      "from": "vs-definitions",
+      "to": "defs-designers",
+      "label": "copies"
+    },
+    {
+      "id": "vs-definitions>defs-diagrams",
+      "from": "vs-definitions",
+      "to": "defs-diagrams",
+      "label": "copies"
+    },
+    {
+      "id": "vs-definitions>sa-diagrams",
+      "from": "vs-definitions",
+      "to": "sa-diagrams",
+      "label": "copies"
+    },
+    {
+      "id": "vs-extension>desktop-atd",
+      "from": "vs-extension",
+      "to": "desktop-atd"
+    },
+    {
+      "id": "vs-extension>vs-core/described",
+      "from": "vs-extension",
+      "to": "vs-core/described"
+    },
+    {
+      "id": "vs-extension>vs-core/disl",
+      "from": "vs-extension",
+      "to": "vs-core/disl"
+    },
+    {
+      "id": "vs-extension>vs-core/fbl",
+      "from": "vs-extension",
+      "to": "vs-core/fbl"
+    },
+    {
+      "id": "vs-extension>vs-core/frame",
+      "from": "vs-extension",
+      "to": "vs-core/frame"
+    },
+    {
+      "id": "vs-extension>vs-core/plugins",
+      "from": "vs-extension",
+      "to": "vs-core/plugins"
+    },
+    {
+      "id": "vs-extension>vs-core/scene",
+      "from": "vs-extension",
+      "to": "vs-core/scene"
+    },
+    {
+      "id": "vs-extension>vs-core/tool",
+      "from": "vs-extension",
+      "to": "vs-core/tool"
+    },
+    {
+      "id": "vs-extension>vs-definitions",
+      "from": "vs-extension",
+      "to": "vs-definitions"
+    },
+    {
+      "id": "vs-package>vs-extension",
+      "from": "vs-package",
+      "to": "vs-extension"
+    },
+    {
+      "id": "vs-package>vs-webview",
+      "from": "vs-package",
+      "to": "vs-webview"
+    },
+    {
+      "id": "vs-webview>vs-core/frame",
+      "from": "vs-webview",
+      "to": "vs-core/frame"
+    },
+    {
+      "id": "vs-webview>vs-core/scene",
+      "from": "vs-webview",
+      "to": "vs-core/scene"
+    },
+    {
+      "id": "vs-webview>vs-core/tool",
+      "from": "vs-webview",
+      "to": "vs-core/tool"
+    }
+  ]
+}
