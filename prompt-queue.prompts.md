@@ -347,10 +347,10 @@
   - Bring the "Generate visualization" from VS code to Plicea as a menu item in the file and canvas context menu.
 - [x] **Tool / Prompt queue**
   in the prompt queue, make the "Next for the agent" and the descriptions 'collapsible' and expandible. i.e. by default only the header should be shown and the rest of the items only available after the line gets expanded.
-- [ ] **Tool / Spec Kit**
+- [ ] **Tool / Spec Kit** (processing)
   In the spec kit overview and features tab:
 
-  - a feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
+  - the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
   - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
 - [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
@@ -454,3 +454,14 @@
   - Also rename the methods and call them the method web_fetch_validate.
 - [x] **AI / Agents**
   Add import methods that the agent can use to bulk import data. Add it for the geojson tool, knowledge designer, mindmap, timeline and dependency graph.
+- [ ] **Delivery / Winget** (processing)
+  Can you also create non-preview release on winget for EtAlii.Adp.Plicea.Desktop and EtAlii.Adp.Plicea.Service?
+- [ ] **Delivery / Npm** (processing)
+  add a publish for distribution using NPM.
+
+  package names should be etalii/adp-plicea-service
+  package names should be etalii/adp-plicea-desktop
+
+  and
+
+  package names should be etalii/plicea as a proxy for the etalii/adp-plicea-desktop.
