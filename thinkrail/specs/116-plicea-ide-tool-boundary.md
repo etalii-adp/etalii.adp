@@ -15,7 +15,7 @@ tags:
 
 **Created**: 2026-12-13
 
-**Status**: Draft, awaiting approval. Only the specification is written; the plan and the tasks follow once it is approved.
+**Status**: Draft, awaiting approval; its five open questions were settled on 2026-12-13. Only the specification is written; the plan and the tasks follow once it is approved.
 
 **Analysed against**: `etalii.adp.ide.plicea` `develop` at `2726b8670d18fba9ed315157efd81ace17c01435` (2026-12-13 11:49 UTC).
 
@@ -116,7 +116,9 @@ A person adds a folder or a repository that holds a version of a tool built agai
 2. **Given** a package built against a lent module that has since lost an export it uses, **When** Plicea loads it, **Then** the package is refused at load with the module and the export named, not when the export is first called.
 3. **Given** a package whose `tool.json` has no dependency declaration, **When** it is scanned, **Then** it is refused as made for no known contract.
 
-### User Story 5 - Built-in tools are packages too (Priority: P3) [NEEDS CLARIFICATION: whether this story stays in this specification or becomes a specification of its own, once the boundary and its versions exist]
+### User Story 5 - Built-in tools are packages too (Priority: P3)
+
+Settled 2026-12-13: this story stays in this specification, as its lowest priority, built after stories 1 to 4.
 
 Every tool Plicea comes with, except the system tools, is built as a package in the build output (`dist/tools/<tool>@<version>/`) and loaded the same way as a version a person added. The pages and the program carry only the core and the system tools; labels, icons, what can be placed under what, and the settings schemas come from one index written at build time, so that start-up needs no tool's code; a tool's code loads when a document of its kind is first opened. The online version reads the same packages as static files.
 
