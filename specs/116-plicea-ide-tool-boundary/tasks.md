@@ -47,8 +47,8 @@
 
 - [x] T017 [US1] Export `DocumentIdentity`, the document, text, change, merge-of-text, view and rule members the tools use from `etalii.adp.ide.plicea/src/tools/ide/ide-hierarchy/public.ts` and as `ServiceHost.hierarchy`
 - [x] T018 [P] [US1] Point `knowledge-causal-loop`, `knowledge-designer`, `knowledge-mind-map`, `knowledge-scribbles`, `web-page`, `data-ontology`, `github-spec-kit` and `etalii.adp.ide.plicea/src/tools/_service/inside.ts` at `ide-hierarchy` instead of `core/disk/identity`, `core/storage/{documents,text,changes,merge-text,views,rules}`
-- [ ] T019 [US1] Create `etalii.adp.ide.plicea/src/tools/ide/ide-settings/` (`tool.ts` with `system: true`, `public.ts`): page face `settings` taking over `host.shell.setting` and `settingsOf` in `etalii.adp.ide.plicea/src/core/client/common/tool/contract.ts`, service face reading a tool's settings by level and checking them against its `settings-schema.json` (research R4)
-- [ ] T020 [US1] Move `knowledge-designer`, `knowledge-scribbles` and `web-page` off `core/disk/settings` onto `host.settings`; every page tool that called `host.shell.setting` calls `host.settings.setting` and names `ide-settings`
+- [x] T019 [US1] Create `etalii.adp.ide.plicea/src/tools/ide/ide-settings/` (`tool.ts` with `system: true`, `public.ts`): page face `settings` taking over `host.shell.setting` and `settingsOf` in `etalii.adp.ide.plicea/src/core/client/common/tool/contract.ts`, service face reading a tool's settings by level and checking them against its `settings-schema.json` (research R4)
+- [x] T020 [US1] Move `knowledge-designer`, `knowledge-scribbles` and `web-page` off `core/disk/settings` onto `host.settings`; every page tool that called `host.shell.setting` calls `host.settings.setting` and names `ide-settings`
 - [x] T021 [US1] Remove the part D entries from `etalii.adp.ide.plicea/scripts/checks.boundary.json`
 
 ### Part G: the kit split
