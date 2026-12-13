@@ -7,7 +7,13 @@ parent: adp
 ---
 <!--
 Sync Impact Report
-- Version: 1.13.1 → 1.13.2 (PATCH), 2026-12-07
+- Version: 1.13.2 → 1.14.0 (MINOR), 2026-12-13
+- Modified: the preamble describes ADP as its three sites now do and ties them together: the thinking behind ADP at etalii.net/adp (`etalii.adp.site`), Akmeon at akmeon.net, where the specialized tools are made and documented (`etalii.adp.ide.akmeon`, published by `etalii.adp.ide.akmeon.site`), and Plicea at plicea.net, where they are brought together into one hierarchy so that structural complexity is reduced (`etalii.adp.ide.plicea`, website `etalii.adp.ide.plicea.site`). The wording follows the principles page (`principles/principles/index.html` of `etalii.adp.site`), the splash at etalii.net/adp, Akmeon's About page and Plicea's README. The preamble no longer says that standalone is changed outside this repository's Spec Kit features, which stopped being true on 2026-10-31.
+- Added: principle VII, TypeScript Code, and principle VIII, Tools That Can Be Taken Away, Asked and Checked, beside principle VI on C#. Both are taken from the TypeScript in use in `etalii.adp.ide.plicea` (its README "How the code is written", `scripts/checks.mjs`, `.oxlintrc.json`, `tsconfig.json`, `test/tools/removable.mjs`, `test/unit/agent-meta.test.ts`, `test/unit/menu-labels.test.ts`, `test/unit/tool-interface.test.ts`) and from the standing rules for tools (tool parity, the Problems panel, validation, menu labels). Development Workflow: a pull request is queued for auto-merge with a merge commit as soon as it is opened.
+- Not yet enforced everywhere: the rules of VIII on agent parameters (nested values and bounds), the Problems panel instead of notifications, and the service-side check of every tool's own file format are adopted ahead of the work in `etalii.adp.ide.plicea` that brings every tool in line and adds the checks that refuse a new deviation; until it is merged, a deviation that work lists is known, not new.
+- Rationale for MINOR: two principles added and materially expanded guidance; no principle removed or redefined.
+- Templates: plan, spec and tasks templates unchanged; a plan whose code is TypeScript now checks VII and, for a tool of Plicea, VIII in its Constitution Check.
+- Previously, 1.13.1 → 1.13.2 (PATCH), 2026-12-07
 - Modified: the preamble names Plicea as a host that is not an IDE, as the glossary does since 2026-12-07, and describes it as its start page does, "where every context unfolds", instead of as a mockup (Peter, 2026-12-07).
 - Rationale for PATCH: a correction of a description; no principle added, removed or redefined.
 - Previously, 1.13.0 → 1.13.1 (PATCH)
@@ -51,7 +57,17 @@ Sync Impact Report
 -->
 # Constitution / Principles
 
-ADP ("A Different Perspective") is a family of task-focused tools: diagrams, designers and editors. They serve (constructive) technology assessment, collaboration between humans and agents, and bringing clarity to textual data. ADP tools run in several hosts, each in its own repository: six IDE hosts (`etalii.adp.ide.standalone`, `etalii.adp.ide.desktop`, `etalii.adp.ide.intellij`, `etalii.adp.ide.vscode`, `etalii.adp.ide.eclipse`, `etalii.adp.ide.thinkrail`) and three hosts that are not IDEs, Notion (`etalii.adp.ide.notion`), Claude (`etalii.adp.ide.claude`) and Plicea. Plicea, "where every context unfolds", gathers a solution's knowledge (requirements, designs, decisions, code) into one hierarchy that people and agents work in, consistent everywhere, and opens each part in the specialized tool made for it; its code is in `etalii.adp.ide.plicea` and whose website, plicea.net, is published from `etalii.adp.ide.plicea.site`. Akmeon, at akmeon.net, is the website that documents ADP's tools and languages, whose source is `etalii.adp.ide.akmeon` and which `etalii.adp.ide.akmeon.site` publishes; `etalii.adp.site` publishes etalii.net, where the thinking behind ADP is kept. This repository holds what those hosts share: the specifications of the formats and languages a tool is built from. It also holds the Spec Kit features through which every repository but standalone is changed. Its readers are the developers of the ADP hosts, who implement the specifications; tool engineers, who write specifications and definitions in these formats; and agents working in any ADP repository, who need one place to read what a format means. The words used here (tool, diagram, designer, editor, tool engineer, specification, definition, runtime) are defined in [docs/terminology.md](../../docs/terminology.md).
+ADP ("A Different Perspective") is an effort to deal with the ever-increasing complexity of today's world of information, in which knowledge workers, technical and non-technical alike, cope with an exponential growth of data, information and knowledge. It approaches that shift with simplicity, known practices and pragmatism, along four lines of thought: specialization instead of generalization, so that each task gets a tool of its own, a diagram, a designer or an editor, that people can create, share and improve; understanding the structure, so that knowledge is not scattered over solutions and data silos and no one is locked in; keeping it simple, by distilling existing methods and experience into tools with as little friction as possible; and two worlds combined, pictures for people and text for agents and software, on the same model. The tools serve, among other things, (constructive) technology assessment, collaboration between humans and agents, and bringing clarity to textual data.
+
+ADP's work runs in two streams, grounded in that one line of thinking, and each has a place of its own:
+
+- **etalii.net/adp**, published from `etalii.adp.site`, keeps the thinking behind ADP: its splash and its principles page, which back both streams.
+- **Akmeon**, at akmeon.net, is where the specialized tools are made: each tool type is specified once, in a specification language, and shaped for its one task until it fits that task better than a general-purpose diagram or plain text would. Akmeon documents the tools, the languages in which a tool engineer specifies a new one, the reference of every specification and schema, and the research behind each tool. Its source is `etalii.adp.ide.akmeon`, and `etalii.adp.ide.akmeon.site` publishes it.
+- **Plicea**, at plicea.net, "where every context unfolds", is where the tools are brought together, so that structural complexity is reduced as well. It gathers a solution's knowledge (requirements, designs, decisions, code) into one hierarchy that people and agents work in, consistent everywhere, and opens each part in the specialized tool made for it, so that a whole solution, from a small application to a platform, is designed and developed as one hierarchy: online in the browser, and as a program on a person's own computer. Its code is in `etalii.adp.ide.plicea`, and its website is published from `etalii.adp.ide.plicea.site`.
+
+A tool type specified once runs in every host, each in its own repository: six IDE hosts (`etalii.adp.ide.standalone`, `etalii.adp.ide.desktop`, `etalii.adp.ide.intellij`, `etalii.adp.ide.vscode`, `etalii.adp.ide.eclipse`, `etalii.adp.ide.thinkrail`) and three hosts that are not IDEs: Notion (`etalii.adp.ide.notion`), Claude (`etalii.adp.ide.claude`) and Plicea, the one host built around the tools rather than around a place where people already work.
+
+This repository holds what those hosts share: the specifications of the formats and languages a tool is built from, the language Akmeon documents and Plicea runs. It also holds the Spec Kit features through which every repository of the organization is changed. Its readers are the developers of the ADP hosts, who implement the specifications; tool engineers, who write specifications and definitions in these formats; and agents working in any ADP repository, who need one place to read what a format means. The words used here (tool, diagram, designer, editor, tool engineer, specification, definition, runtime) are defined in [docs/terminology.md](../../docs/terminology.md).
 
 ## Core Principles
 
@@ -103,6 +119,34 @@ This principle holds for every C# project in every etalii-adp repository, `etali
 
 Rationale: developers work in Rider, and a list of warnings nobody corrects is the list in which the next real defect goes unread.
 
+### VII. TypeScript Code
+
+This principle holds for the TypeScript of `etalii.adp.ide.plicea`, the largest TypeScript code of the organization, and is the model for the TypeScript of every other repository as it adopts the same tools; until then such a repository keeps the checks its own principles name.
+
+- Types MUST be checked strictly: `tsc --noEmit` with `strict` on, over every project of the code (pages, tests, program, service, relay, worker), and a change MUST NOT leave a type error.
+- The linter holds what the types cannot. Oxlint, type-aware, MUST refuse a floating or misused promise, a `switch` over a union that does not name every member or say what the others do, an import cycle, an empty block, `debugger` and loose equality; a promise is awaited, handed to `.catch`, or let go by name with `void`.
+- Layout is the formatter's: Prettier lays out every script, template and style sheet, and the check refuses a file laid out otherwise.
+- There is one logger. Every record is made through `src/core/log.ts` (`debug`, `info`, `warn`, `error`, with where it was made, a few words and what it is about), and nothing else writes to the console. A record MUST NOT hold a password, a sign-in or the content of a file.
+- All git goes through `src/core/git/`: its port, the program's git and the browser's git. A row of git is run, and its output read, in one place only; no other module starts git or parses what it writes.
+- The architecture is held by checks, not by review: `scripts/checks.mjs` refuses an import across a boundary (the storage, the program, the tool contract, the layers of `checks.layers.json`), and an exception listed beside it carries its reason and only ever shrinks. These checks MUST stay part of `npm run check`.
+- A comment says what something is for or why it is as it is, not what the next line does; names are whole words that say what a thing is where it is used.
+
+Rationale: a rule that a check refuses holds in every change; a rule left to review holds until the first busy day.
+
+### VIII. Tools That Can Be Taken Away, Asked and Checked
+
+This principle holds for every tool of Plicea, and for what a tool's change brings with it in any host that has the same parts.
+
+- A tool is a self-contained folder, `src/tools/<set>/<tool>/`: what the page reads in `client/`, what the service reads in `service/`, its kind (`kind.ts`) and the JSON Schema of its settings (`settings-schema.json`) at its root, and its tests in `tests/`. Every tool that is not a system tool MUST be removable by deleting its folder: what is left still builds, passes its checks and opens every example and every new project without an error or a warning. Code that is no one tool's MUST NOT name a tool that can be taken away.
+- A tool reaches the IDE only through the tool contract and the host the page hands it, each of whose faces is one of the IDE's system tools (`ide-shell`, `ide-hierarchy`, `ide-properties`, `ide-toolbox`, `ide-problems`, `ide-agent`, `ide-git`, `ide-commit`, `ide-collaboration`); a tool names in its needs the system tools and libraries it uses, and imports of another tool only that tool's public face.
+- Tool parity: a change to a tool MUST keep what agents can do with it and its collaboration in step with what a person can do. Every function a tool offers an agent MUST carry its meta, a title and its effect (reads, adds, changes or removes), and a check refuses one without.
+- Agent parameters MUST be asserted and properly typed: every argument is checked against its parameter's schema, nested values and bounds included, before the function runs, and a structured value is a typed parameter (an object or a list), never a JSON text in a string.
+- Every error or warning a person should act on MUST be shown in the Problems panel, through the one mechanism the host offers for it (`ide-problems`), never as a notification or in any other way. A refusal of a single input and a pure confirmation are the exceptions.
+- Every tool with a file format of its own MUST have its file checked by the service whenever the file changes, and what the check finds reported in the Problems panel; a document that newly fails is shown as a problem, never refused. Where a language exists for the content, it is parsed with its Lark grammar through `@etalii/lark`; the structure of a JSON file is checked against its schema.
+- A menu item MUST NOT end in "..." or "…", in a context menu, a gear menu, a menu of the title bar or the application menu; a test refuses a label that does.
+
+Rationale: a tool that can be taken away can be replaced, and one that agents can use, that reports in one place and whose files are checked where they are kept is one a person and an agent can both trust.
+
 ## Structure and Naming
 
 - `specifications/<name>/` holds one specification: its document `<NAME>-specification.md`, its schema `<name>.schema.json`, and its examples beside them. DISL, the Diagram Specification Language, in `specifications/disl/` (`DISL-specification.md`, `disl.schema.json`, examples `*.dis`), is the model.
@@ -121,7 +165,7 @@ Rationale: developers work in Rider, and a list of warnings nobody corrects is t
 
 - Work follows GitHub Spec Kit: constitution, specify, (clarify), plan, tasks, implement. Specifications of changes state *what* and *why*; plans state *how*. One Spec Kit feature per change to a specification.
 - Each feature is developed on its own branch, `features/<number>-<name>`, in its own worktree. The one exception is `claude/<name>`, which Claude's cloud sessions are handed by their harness.
-- A feature reaches `develop`, the integration branch, only through a pull request merged with a merge commit. Nothing is merged locally into `develop` or pushed to it directly. When the pull request is merged or closed, the branch is deleted locally and on `origin`, and the worktree removed.
+- A feature reaches `develop`, the integration branch, only through a pull request merged with a merge commit. A pull request opens ready for review and is queued for auto-merge with a merge commit (or the repository's merge queue) as soon as it is opened; it MUST NOT be merged while a check is pending or failing. Nothing is merged locally into `develop` or pushed to it directly. When the pull request is merged or closed, the branch is deleted locally and on `origin`, and the worktree removed.
 - A feature is specified here whichever repository its code lands in. Its tasks name files with their repository as prefix (`etalii.adp.ide.intellij/core/...`), and each repository it touches gets its own branch, named as the feature's, and its own pull request; spec 001-ci-and-badges is the model. A feature kept under `specs/<repository>/` is continued with the companion's `--feature-dir` pointing at its folder.
 - Every plan MUST include a Constitution Check against these principles; any deviation MUST be recorded with its justification in the plan's complexity-tracking section. A plan whose code lands in another repository MUST also check that repository's principles in `.specify/memory/repositories/`, where it has them.
 - The Build workflow, `.github/workflows/build.yml`, runs on every pull request into `develop` and on every change to `develop`. It MUST at least validate every example against its schema, and its badge heads the readme (spec 001-ci-and-badges). It also checks the licence file and each specification's licence statement (spec 003-specification-licence).
@@ -130,4 +174,4 @@ Rationale: developers work in Rider, and a list of warnings nobody corrects is t
 
 This constitution supersedes other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in `CLAUDE.md`.
 
-**Version**: 1.13.2 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-07
+**Version**: 1.14.0 | **Ratified**: 2026-09-26 | **Last Amended**: 2026-12-13
