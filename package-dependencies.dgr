@@ -3,24 +3,24 @@
     {
       "id": "lark-nuget",
       "label": "EtAlii.Lark (NuGet)",
-      "x": 3360,
-      "row": 0,
+      "x": 3902.7,
+      "row": 23,
       "state": "done",
       "owner": "vrenken/EtAlii.Lark"
     },
     {
       "id": "lark-maven",
       "label": "etalii-lark (Maven)",
-      "x": 3360,
-      "row": 1,
+      "x": 3913.7,
+      "row": 8,
       "state": "done",
       "owner": "vrenken/EtAlii.Lark"
     },
     {
       "id": "lark-npm",
       "label": "@etalii/lark (npm)",
-      "x": 3360,
-      "row": 2,
+      "x": 3890,
+      "row": 31,
       "state": "done",
       "owner": "vrenken/EtAlii.Lark"
     },
@@ -83,7 +83,7 @@
     {
       "id": "vs-package",
       "label": "VS Code extension",
-      "x": 480,
+      "x": 458,
       "row": 10,
       "state": "done",
       "owner": "etalii.adp.ide.vscode"
@@ -571,7 +571,7 @@
     {
       "id": "pl-npm-plicea",
       "label": "@etalii/plicea",
-      "x": 2160,
+      "x": 733.9,
       "row": 28,
       "state": "doing",
       "owner": "etalii.adp.ide.plicea"
@@ -579,7 +579,7 @@
     {
       "id": "pl-winget-desktop",
       "label": "winget Plicea.Desktop",
-      "x": 2400,
+      "x": 973.9,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -587,7 +587,7 @@
     {
       "id": "pl-desktop",
       "label": "Desktop app",
-      "x": 2640,
+      "x": 1213.9,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -595,7 +595,7 @@
     {
       "id": "pl-service",
       "label": "Program",
-      "x": 2880,
+      "x": 1766,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -603,7 +603,7 @@
     {
       "id": "pl-core/client",
       "label": "Pages",
-      "x": 3120,
+      "x": 2438.3,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -619,7 +619,7 @@
     {
       "id": "pl-download",
       "label": "Hostable download",
-      "x": 2400,
+      "x": 973.9,
       "row": 29,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -627,7 +627,7 @@
     {
       "id": "pl-container",
       "label": "Container",
-      "x": 2640,
+      "x": 1213.9,
       "row": 29,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -635,7 +635,7 @@
     {
       "id": "pl-tools/github",
       "label": "GitHub tools",
-      "x": 2880,
+      "x": 1759.8,
       "row": 29,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -643,15 +643,15 @@
     {
       "id": "pl-core/storage",
       "label": "Storage",
-      "x": 3120,
-      "row": 29,
+      "x": 2165.2,
+      "row": 34,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-npm-desktop",
       "label": "@etalii/adp-plicea-desktop",
-      "x": 2400,
+      "x": 973.9,
       "row": 30,
       "state": "doing",
       "owner": "etalii.adp.ide.plicea"
@@ -659,7 +659,7 @@
     {
       "id": "pl-winget-service",
       "label": "winget Plicea.Service",
-      "x": 2640,
+      "x": 1213.9,
       "row": 30,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -667,23 +667,23 @@
     {
       "id": "pl-tools/ide",
       "label": "IDE tools",
-      "x": 2880,
-      "row": 30,
+      "x": 1759.8,
+      "row": 31,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-core/service",
       "label": "Service core",
-      "x": 3120,
-      "row": 30,
+      "x": 2717.7,
+      "row": 36,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-npm-service",
       "label": "@etalii/adp-plicea-service",
-      "x": 2640,
+      "x": 1213.9,
       "row": 31,
       "state": "doing",
       "owner": "etalii.adp.ide.plicea"
@@ -691,64 +691,64 @@
     {
       "id": "pl-core/disk",
       "label": "Project on disk",
-      "x": 3120,
-      "row": 31,
+      "x": 2924.1,
+      "row": 38,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-core/git",
       "label": "Git",
-      "x": 3120,
-      "row": 32,
+      "x": 2813.6,
+      "row": 30,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools",
       "label": "Tool contract",
-      "x": 3120,
-      "row": 33,
+      "x": 2088.7,
+      "row": 38,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools/adp-users",
       "label": "ADP users tools",
-      "x": 3120,
-      "row": 34,
+      "x": 2406.2,
+      "row": 31,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools/adp-admin",
       "label": "Admin tools",
-      "x": 3120,
-      "row": 35,
+      "x": 2898.6,
+      "row": 33,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools/base",
       "label": "Base tools",
-      "x": 3120,
-      "row": 36,
+      "x": 2550.4,
+      "row": 39,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "ak-site",
       "label": "Akmeon site",
-      "x": 240,
-      "row": 38,
+      "x": -163.3,
+      "row": 19,
       "state": "done",
       "owner": "etalii.adp.ide.akmeon"
     },
     {
       "id": "site-akmeon",
       "label": "akmeon.net (docs, schemas)",
-      "x": 0,
-      "row": 40,
+      "x": -578.7,
+      "row": 19,
       "state": "done",
       "owner": "websites"
     },
@@ -763,8 +763,8 @@
     {
       "id": "site-etalii",
       "label": "etalii.net",
-      "x": 0,
-      "row": 41,
+      "x": -481.4,
+      "row": 23,
       "state": "done",
       "owner": "websites"
     },
