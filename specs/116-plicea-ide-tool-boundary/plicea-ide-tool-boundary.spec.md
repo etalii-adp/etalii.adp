@@ -171,7 +171,7 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 
 ### C5 - Type safety across the boundary
 
-- **FR-025**: The boundary **MUST** have a version: every system tool and every library a package may name **MUST** carry a semantic version, raised by its major number when a face changes incompatibly. [NEEDS CLARIFICATION: a version per system tool, checked through the tool dependency declarations (recommended), or one version for the whole contract]
+- **FR-025**: The boundary **MUST** have a version: every system tool and every library a package may name **MUST** carry a semantic version, raised by its major number when a face changes incompatibly. The version is per system tool, not one for the whole contract, and a package names the range it needs of each through the tool dependency declarations, so that a change to one face refuses only the packages that use it. (Settled 2026-12-13: a version per system tool.)
 - **FR-026**: `tool-package.mjs` **MUST** write into `tool.json` the system tools and libraries the package uses, each with the version range it was built against, as the tool dependency declarations state them.
 - **FR-027**: Loading a package **MUST** compare those ranges with what this Plicea offers and refuse a package that does not fit, before any of its code runs, with the reason shown in the Problems panel and in Settings › Tools.
 - **FR-028**: The `plicea` field **MUST** either be compared or be dropped in favour of FR-026; it **MUST NOT** stay a field that is read and never compared.
