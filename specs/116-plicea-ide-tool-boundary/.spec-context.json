@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "Every Tool of Plicea Reaches Plicea Only Through Its System Tools",
+  "branch": "claude/project-thread-gr3zoc",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
+  "history": [
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-13T12:20:50.576Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-13T12:21:47.596Z"
+    }
+  ]
+}

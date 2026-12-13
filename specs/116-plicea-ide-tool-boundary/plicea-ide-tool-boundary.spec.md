@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-13
 
-**Status**: Draft, awaiting approval; its five open questions were settled on 2026-12-13. Only the specification is written; the plan and the tasks follow once it is approved.
+**Status**: Approved (2026-12-13, "Approve, plan now"), its five open questions settled the same day. Plan and tasks beside it; nothing is built before they are approved.
 
 **Analysed against**: `etalii.adp.ide.plicea` `develop` at `2726b8670d18fba9ed315157efd81ace17c01435` (2026-12-13 11:49 UTC).
 
@@ -43,14 +43,14 @@ The figures are of the commit named above, counted over every `.ts` and `.tsx` f
 | --- | --- | --- |
 | `base/git-storage` | 91 | `core/git/program` (status, update, changelists, run, shelf, remotes, log, file, push, branches, commit, conflicts, ignore: 42), the generated storage contract `storage/gen/.../git_pb` (16), `storage/backend` (15), `storage/text`, `storage/changes`, `storage/merge-text`, `log` |
 | `base/collaborate` | 17 | `storage/collaborate/*` |
-| 13 tools of `adp-users` and `github`, plus `_service/statement.ts` | 23 + 16 | `storage/collaborate/forms` and `storage/collaborate/patch`, all for types |
+| 12 tools of `adp-users` and `github`, plus `_service/statement.ts` | 23 + 16 | `storage/collaborate/forms` and `storage/collaborate/patch`, all for types |
 | 4 drawing tools | 9 | `disk/identity` (types) |
 | `knowledge-designer`, `knowledge-scribbles`, `web-page` | 10 | `disk/settings` (values), `storage/documents` (types), `storage/rules` (values) |
 | `data-ontology`, `_service/inside.ts` | 2 | `storage/views` (types) |
 | `admin-repository` | 1 | `disk/repository` (types) |
 | `_service/store-host.ts` | 1 | `git/port` (types) |
 
-- Raw input and output happen in one tool only: `git-storage` imports `node:fs` (`service/context.ts`, `service/ignore.ts`) and calls `fetch` (`service/steps-push.ts`, `service/steps-update.ts`, `service/update.ts`). No other tool reaches files, processes or the network itself.
+- Raw input and output happen in one tool only: `git-storage` imports `node:fs` (`realpath` in `service/context.ts`, `readFile` and `stat` in `service/ignore.ts`). Its `fetch` calls (`service/steps-push.ts`, `service/steps-update.ts`, `service/update.ts`) are git's fetch, imported from `core/git/program/update`, not the network's. No other tool reaches files, processes or the network itself.
 
 ### Type safety
 
@@ -80,7 +80,7 @@ A tool engineer writes the service side of a new tool: how it is shared in a col
 
 `git-storage` is the tool that keeps a project in git. It runs git, reads and writes files and talks to remote repositories. After this change it does all of that through the service faces of `ide-git` and `ide-io` (C2), so that another store tool could do the same without importing the core, and so that a host that offers no processes (the online version) says so in one place.
 
-**Independent Test**: `git-storage` imports nothing of `src/core/` beyond the contract modules, uses no `node:fs` and no `fetch` of its own, and the program, the hostable download and the online version keep every git step they offer today.
+**Independent Test**: `git-storage` imports nothing of `src/core/` beyond the contract modules, uses no `node:fs` of its own, and the program, the hostable download and the online version keep every git step they offer today.
 
 **Acceptance Scenarios**:
 
@@ -148,7 +148,7 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 - **FR-013**: The only modules of the core a tool's backend **MAY** import are the contract modules: the tool contracts themselves, the generated storage contract that a store tool answers (spec 113), and the logger (`src/core/log.ts`, constitution principle VII). Each is listed beside the check with its reason, and the list only shrinks.
 - **FR-014**: `git-storage` **MUST** reach git through a service face of `ide-git`, the storage backend through the store host of spec 113, and texts, changes and merges of texts through the face that owns documents.
 - **FR-015**: `collaborate` **MUST** reach the sharing engine through a face of `ide-collaboration`, page and service side alike; the eight modules of `src/core/storage/collaborate/` its page imports today **MUST** become that face or move into the tool.
-- **FR-016**: The 13 tools that describe how they are shared (`Sharing`, `SharedForm`, `Shared`, `Change`) **MUST** take those types from `ide-collaboration`'s face, and a tool that offers no collaboration **MUST NOT** need them.
+- **FR-016**: The 12 tools that describe how they are shared (`Sharing`, `SharedForm`, `Shared`, `Change`) **MUST** take those types from `ide-collaboration`'s face, and a tool that offers no collaboration **MUST NOT** need them.
 - **FR-017**: Removing the exemption **MUST NOT** change what any tool offers a person or an agent, and **MUST NOT** add an import cycle.
 
 ### C4 - What moves into the system tools, and what is missing
@@ -157,12 +157,12 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 
 | Today in the core | Used by | Face |
 | --- | --- | --- |
-| `storage/collaborate/forms`, `patch`, `canvas` | 13 tools, `collaborate`, `_service/statement.ts` | `ide-collaboration` |
+| `storage/collaborate/forms`, `patch`, `canvas` | 12 tools, `collaborate`, `_service/statement.ts` | `ide-collaboration` |
 | `git/program/*`, `git/port` | `git-storage`, `_service/store-host.ts` | `ide-git` (service face) |
 | `disk/identity`, `storage/documents`, `storage/text`, `storage/changes`, `storage/merge-text`, `storage/views`, `storage/rules` | 4 drawing tools, `web-page`, `github-spec-kit`, `data-ontology`, `git-storage`, `_service/inside.ts` | `ide-hierarchy` (service face) |
 | `disk/settings` | `knowledge-designer`, `knowledge-scribbles`, `web-page` | the face that owns settings (FR-020) |
 | `disk/repository` | `admin-repository` | `ide-administration` (FR-001) |
-| `node:fs`, `fetch` | `git-storage` | `ide-io` (FR-006) |
+| `node:fs` | `git-storage` | `ide-io` (FR-006) |
 
 - **FR-019**: The tool kit **MUST** be split into what is the contract (faces and types) and what are page primitives (`dom`, `drag`, `keys`, `popups`) and storage helpers; storage helpers a tool needs **MUST** come through the face that owns them, page primitives **MAY** stay a library that tools name in their dependencies.
 - **FR-020**: A system tool for settings (`ide-settings`) **MUST** offer a tool its own settings, read through the levels (host, user, workspace, project) and checked against its `settings-schema.json`, on both sides. Today tools read them from `disk/settings` directly.
