@@ -54,8 +54,8 @@
 ### Part G: the kit split
 
 - [ ] T022 [US1] Move `dom`, `drag`, `keys` and `popups` behind the `page-base` library `etalii.adp.ide.plicea/src/core/client/common/page-base/index.ts`, named in dependencies by the tools that use it
-- [ ] T023 [US1] Take `storage/text`, `storage/rules`, `storage/remotes`, `storage/changes` and `storage/backend` out of `etalii.adp.ide.plicea/src/core/client/common/tool/kit.ts`; tools get them from `ide-hierarchy` or `ide-git`'s page faces
-- [ ] T024 [US1] Update the lent modules in `etalii.adp.ide.plicea/scripts/tool-modules.mjs` and the names `test/unit/tool-interface.test.ts` reads; `npm run test:tools` passes
+- [x] T023 [US1] Take `storage/text`, `storage/rules`, `storage/remotes`, `storage/changes` and `storage/backend` out of `etalii.adp.ide.plicea/src/core/client/common/tool/kit.ts`; tools get them from `ide-hierarchy` or `ide-git`'s page faces
+- [x] T024 [US1] Update the lent modules in `etalii.adp.ide.plicea/scripts/tool-modules.mjs` and the names `test/unit/tool-interface.test.ts` reads; `npm run test:tools` passes
 
 **Checkpoint**: SC-001 holds for every tool but `git-storage` and `admin-repository`.
 
