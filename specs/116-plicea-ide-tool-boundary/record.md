@@ -62,3 +62,9 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - Only the page sides of the system tools `ide-git` and `ide-commit` used those modules. They now import them directly; `GIT_PAGE`/`GIT_READS` in `scripts/checks.mjs` allow that and nothing more, replacing `KIT_READS`.
 - `slug` stays in the kit, a deviation from T023. It turns a name into a key and does not reach the storage. The generic designers' form uses it and sits in a layer below `ide-hierarchy`. If `web-page` took `slug` from `ide-hierarchy`'s disk face, that would make a type cycle through `storage/documents.ts`.
 - T022 (the `page-base` library) is still open.
+
+## Part J (T046, T047)
+
+- T046 merged as plicea PR 214. `docs/system-tools.md` lists every system tool with its faces and what each took over. The README, `docs/architecture.md` and `docs/where-things-are.md` link to it.
+- T047 merged as etalii.adp PR 1172: constitution 1.15.0 (principle VIII) and Plicea principles 1.3.0 (principle I).
+- T035 is superseded by PR 202's design. Every tool, system tools included, is at 0.0.1 (`COMES_WITH`), and every need runs to `<1.0.0`. A version of 1.0.0 per system tool would break every need. A loaded version is refused before its code runs if it needs another version of a system tool (part H).
