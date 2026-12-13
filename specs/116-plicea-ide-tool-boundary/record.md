@@ -75,3 +75,13 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - data-geojson, the one page tool that read settings, now needs `ide-settings`.
 - No tool's own code imported `core/disk/settings`; only the tests of web-page and scribbles did. They now read settings files through `ide-settings`' disk face.
 - The `contracts` group of `checks.boundary.json` (6 crossings) is kept. Those files are the tools' contracts (`_service/inside.ts`, `statement.ts`, `store-host.ts`, `disk.ts`, `set.ts`), and they sit in a layer below the system tools. Pointing them at a system tool would reverse the layers.
+
+## ide-io processes and network (T025, T026, T029)
+
+- Merged as plicea PR 216.
+- A tool declares what it runs and asks in `ToolShared.io { commands, hosts }`.
+- `processesOf(tool).run` runs only a declared command, with its arguments as a list and no shell, in a folder inside the root.
+- `networkOf(tool).ask` asks only a declared host, over https only, with no redirects.
+- Where each runs: a program on a person's own computer offers both. A deployment that others reach runs no commands unless `ADP_TOOL_PROCESSES=on`. The online version loads none of this.
+- `io.test.ts` fails with the checks removed.
+- The files face stays read-only and keeps the absolute-path guard. The plan's limit to "the project's root and the account's data folder" applies to processes through `root`, not to file reads.
