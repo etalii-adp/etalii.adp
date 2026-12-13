@@ -12,12 +12,16 @@ the script refuses to write when such evidence is gone.
 
     python .github/scripts/package-dependency-graph.py                  writes package-dependencies.dgr
     python .github/scripts/package-dependency-graph.py --only plicea    a graph of Plicea and what it needs directly
+    python .github/scripts/package-dependency-graph.py --only plicea-tools --out tools.dgr
+                                                                        the section on Plicea's tools alone
     python .github/scripts/package-dependency-graph.py --check          exits 1 when the file differs from the clones
     python .github/scripts/package-dependency-graph.py --list           the families --only takes
 
 A node depends on the nodes to its right, as ADP's dependency graph reads: the languages stand at the right, the
 published packages at the left. Each family (a repository) keeps its own band of rows; its repository is the node's
-owner. A missing clone leaves its family out, with a warning.
+owner. A missing clone leaves its family out, with a warning. The last section, plicea-tools, is about Plicea's tools
+alone: a node for each tool of each set, for the code the tools share and for the areas of core Plicea, with the tools
+left, the shared code in the middle and core right; an arrow that goes against that is named on it.
 """
 from __future__ import annotations
 
@@ -52,6 +56,7 @@ FAMILIES = [
     ('adp', 'etalii.adp', 'etalii.adp'),
     ('standalone', 'etalii.adp.ide.standalone', STANDALONE),
     ('plicea', PLICEA, PLICEA),
+    ('plicea-tools', 'etalii.adp.ide.plicea (tools)', PLICEA),
     ('akmeon', AKMEON, AKMEON),
     ('sites', 'websites', None),
     ('planned', 'planned hosts', None),
@@ -404,6 +409,73 @@ def plicea() -> None:
     edge('pl-npm-plicea', 'pl-npm-desktop')
 
 
+# ---- the Plicea tools and the core code of Plicea they use ------------------------------------------------------
+
+# the core areas a tool reaches, by the start of their path, most precise first
+CORE_AREAS = [
+    ('src/core/client/common/tool/shared', 'Shared tool parts'),
+    ('src/core/client/common/tool', 'Tool kit'),
+    ('src/core/client', 'Pages'),
+    ('src/core/storage/collaborate', 'Collaborate store'),
+    ('src/core/storage', 'Storage'),
+    ('src/core/git', 'Git'),
+    ('src/core/disk', 'Project on disk'),
+    ('src/core/service', 'Service core'),
+    ('src/core/log', 'Logging'),
+]
+
+
+def plicea_tools() -> None:
+    """One node for each tool of each set, for the code the tools share and for the areas of core Plicea, with the
+    imports between them: a tool's on other tools, on shared tool code and on core, and core's on a tool."""
+    sets = sorted({p.split('/')[2] for p in tracked(PLICEA, 'src/tools/*/*/tool.ts')})
+
+    def unit(path: str) -> str | None:
+        for start, _ in CORE_AREAS:
+            if path == start or path.startswith(start + '/') or path.startswith(start + '.'):
+                return start
+        parts = path.split('/')
+        if len(parts) < 3 or parts[:2] != ['src', 'tools']:
+            return None
+        if len(parts) == 3 or parts[2].startswith('_'):
+            return 'src/tools'
+        if parts[2:4] == ['base', 'designers'] and len(parts) > 5:
+            return '/'.join(parts[:5])
+        if parts[2] in sets and len(parts) > 4:
+            return f'src/tools/{parts[2]}/{parts[3]}' if not parts[3].startswith('_') else f'src/tools/{parts[2]}/_'
+        return None
+
+    for start, label in CORE_AREAS:
+        node('pt-' + start.removeprefix('src/'), label, 'plicea-tools')
+        nodes['pt-' + start.removeprefix('src/')]['role'] = 'core'
+    node('pt-tools', 'Tool contract', 'plicea-tools')
+    nodes['pt-tools']['role'] = 'shared'
+    # the generic designers a tool shows its document in (base/designers), which are no tools of their own
+    for folder in sorted({p.split('/')[4] for p in tracked(PLICEA, 'src/tools/base/designers/*/*')}):
+        node(f'pt-tools/base/designers/{folder}', f'{folder} designer', 'plicea-tools')
+        nodes[f'pt-tools/base/designers/{folder}']['role'] = 'shared'
+    for kit in sets:
+        if tracked(PLICEA, f'src/tools/{kit}/_*'):
+            node(f'pt-tools/{kit}/_', f'{kit} shared', 'plicea-tools')
+            nodes[f'pt-tools/{kit}/_']['role'] = 'shared'
+        for path in tracked(PLICEA, f'src/tools/{kit}/*/tool.ts'):
+            tool = path.split('/')[3]
+            node(f'pt-tools/{kit}/{tool}', tool, 'plicea-tools')
+            nodes[f'pt-tools/{kit}/{tool}'].update(role='tool', set=kit)
+    for (source, target), _ in sorted(imports(PLICEA, 'src', unit).items()):
+        a, b = 'pt-' + source.removeprefix('src/'), 'pt-' + target.removeprefix('src/')
+        # this section is about the tools: what core reaches within itself is in the Plicea family above
+        if a in nodes and b in nodes and not (nodes[a].get('role') == 'core' and nodes[b].get('role') == 'core'):
+            edge(a, b)
+    # what goes against the layers, named on the arrow: core that imports a tool, and two tools that import each other
+    for (a, b) in list(edges):
+        if a.startswith('pt-') and b.startswith('pt-'):
+            if nodes[a].get('role') == 'core' and nodes[b].get('role') != 'core':
+                edges[(a, b)] = 'core imports it'
+            elif nodes[a].get('role') != 'core' and nodes[b].get('role') != 'core' and (b, a) in edges:
+                edges[(a, b)] = 'cycle'
+
+
 # ---- Akmeon and the websites ---------------------------------------------------------------------------------------
 
 ENTRIES = {
@@ -446,7 +518,7 @@ def gather() -> None:
     for family, _, repository in FAMILIES:
         if repository and repository != 'etalii.adp' and not have(repository):
             warnings.append(f'no clone of {repository} beside etalii.adp: its family is left out')
-    for family, read_family in (('standalone', standalone), ('intellij', intellij), ('vscode', vscode), ('notion', notion), ('plicea', plicea), ('akmeon', akmeon)):
+    for family, read_family in (('standalone', standalone), ('intellij', intellij), ('vscode', vscode), ('notion', notion), ('plicea', plicea), ('plicea-tools', plicea_tools), ('akmeon', akmeon)):
         repository = next(r for f, _, r in FAMILIES if f == family)
         if have(repository):
             read_family()
@@ -467,10 +539,10 @@ def narrowed(only: set[str]) -> None:
             del edges[key]
 
 
-def components() -> tuple[dict[str, int], list[set[int]]]:
-    """The strongly connected components of the graph (Tarjan), so that a cycle stands in one column."""
+def components(ids: set[str], pairs: list[tuple[str, str]]) -> tuple[dict[str, int], list[set[str]]]:
+    """The strongly connected components of a graph (Tarjan), so that a cycle stands in one column."""
     graph = defaultdict(list)
-    for source, target in edges:
+    for source, target in pairs:
         graph[source].append(target)
     index, low, on, stack, of, groups = {}, {}, set(), [], {}, []
     counter = [0]
@@ -498,16 +570,18 @@ def components() -> tuple[dict[str, int], list[set[int]]]:
             groups.append(group)
 
     sys.setrecursionlimit(10000)
-    for v in nodes:
+    for v in sorted(ids):
         if v not in index:
             visit(v)
     return of, groups
 
 
-def laid_out() -> list[dict]:
-    of, groups = components()
+def layered(ids: set[str], pairs: list[tuple[str, str]]) -> dict[str, int]:
+    """A column for each node, so that a node stands left of what it depends on and a cycle stands in one column:
+    the longest way from it to a node that depends on nothing, counted from the right."""
+    of, groups = components(ids, pairs)
     after = defaultdict(set)
-    for source, target in edges:
+    for source, target in pairs:
         if of[source] != of[target]:
             after[of[source]].add(of[target])
     height: dict[int, int] = {}
@@ -518,8 +592,29 @@ def laid_out() -> list[dict]:
         return height[group]
 
     tallest = max((depth(g) for g in range(len(groups))), default=0)
-    linked = {id for key in edges for id in key}
-    column = {id: (tallest - depth(of[id]) if id in linked else 0) for id in nodes}
+    linked = {id for pair in pairs for id in pair}
+    return {id: (tallest - depth(of[id]) if id in linked else 0) for id in ids}
+
+
+def section_columns(members: list[dict]) -> dict[str, int]:
+    """The Plicea tools in columns of their own: the tools left, by what they import of each other, then the code
+    they share, then core. Core importing a tool is drawn, and does not move the tool."""
+    column, at = {}, 0
+    for role in ('tool', 'shared', 'core'):
+        ids = {n['id'] for n in members if n.get('role') == role}
+        pairs = [(a, b) for (a, b) in edges if a in ids and b in ids]
+        placed = layered(ids, pairs)
+        for id, c in placed.items():
+            column[id] = at + c
+        at += max(placed.values(), default=-1) + 1
+    return column
+
+
+def laid_out() -> list[dict]:
+    sectioned = {id for id, n in nodes.items() if n['family'] == 'plicea-tools'}
+    rest = set(nodes) - sectioned
+    column = layered(rest, [(a, b) for (a, b) in edges if a in rest and b in rest])
+    column.update(section_columns([nodes[id] for id in sectioned]))
     order = [f for f, _, _ in FAMILIES]
     owners = {f: o for f, o, _ in FAMILIES}
     placed, row = [], 0
@@ -527,6 +622,8 @@ def laid_out() -> list[dict]:
         members = [n for n in nodes.values() if n['family'] == family]
         if not members:
             continue
+        if family == 'plicea-tools':
+            members.sort(key=lambda n: (n.get('set', ''), n['label']))
         by_column = defaultdict(list)
         for n in members:
             by_column[column[n['id']]].append(n)
