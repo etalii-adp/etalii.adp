@@ -39,6 +39,7 @@ This specification builds on constitution principles VII (TypeScript code) and V
 | C4 | What code can and should move into the `ide-*` tools, and which tools are missing | FR-018 to FR-024 |
 | C5 | Is type safety completely applied across the boundary, packaged versions included | FR-025 to FR-032 |
 | C6 | Built-in tools loaded as packages (from the earlier analysis) | FR-033 to FR-038 |
+| C7 | The core imports no tool: it reaches the system tools by being handed them (added 2026-12-13) | FR-039 to FR-043 |
 
 ## What the analysis found
 
@@ -203,6 +204,16 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 - **FR-037**: The online version **MUST** read the packages as static files of plicea.net; the shared collaborate view, guest pages and the online version's worker **MUST** load tools the same way.
 - **FR-038**: The tests that add and remove a tool **MUST** cover the packaged path.
 
+### C7 - The core imports no tool (added 2026-12-13)
+
+Added on 2026-12-13 after the work on tool dependency declarations found the other direction of the boundary open: since the `ide-symbols` system tool was introduced (plicea PR 201) the core imports it directly in 28 files (among them `src/core/client/common/ide/accepts.tsx`, `canvas.tsx`, `docks.tsx` and `document-area.tsx`), while `ide-symbols` imports the core (`core/storage/text`, the tool kit); and `src/core/client/common/ide/tools/code.ts` imports the code designer's highlighter (`src/tools/base/designers/code/highlight`), while `src/tools/base/designers/` imports the core. Apart from the composition root (the core reaching the generated gatherers, which reach the tools) these are the only cycles between the core and the tools.
+
+- **FR-039**: A module of `src/core/` **MUST NOT** import a module of `src/tools/`, system tools included, except the composition root: the modules that take the generated gatherers and hand what they gather to the page and the program. Each such module **MUST** be listed with its reason, and the list only shrinks.
+- **FR-040**: The core **MUST** reach a system tool's code (as `ide-symbols`' icons and picker) by being handed it at start-up, through the composition root, as the page already hands tools their `ToolHost`; it **MUST NOT** import it.
+- **FR-041**: What the core needs of a tool that can be taken away (as the code designer's highlighter) **MUST** reach it the same way, handed by the tool through its statement where the tool is present, and the core **MUST** keep working, without that part, where it is not.
+- **FR-042**: An import cycle **MUST NOT** exist between `src/core/` and `src/tools/`; a check **MUST** refuse a new one, counting type-only imports, and **MUST** be seen to fail on a deliberate cycle before it is trusted.
+- **FR-043**: A system tool **MAY** import the core (that is what makes it the boundary), so the cycles of FR-042 are closed on the core's side: the core stops importing the tool.
+
 ## Key Entities
 
 - **System tool**: a tool with no kind that cannot be taken away and offers faces to the other tools: `ide-*` today, `ide-administration`, `ide-io` and `ide-settings` after this change.
@@ -218,6 +229,7 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 - **SC-003**: `ToolHost` has no `capability` member, and every face a tool uses is named in its dependencies, on both sides.
 - **SC-004**: A package that names a system tool range this Plicea does not offer, or imports an export a lent module lacks, is refused at load in 100% of the cases the tests construct.
 - **SC-005**: Every example and every new project opens without an error or a warning, and every agent function and collaboration of every tool works as before, in the program, the hostable download and the online version.
+- **SC-007**: No module of `src/core/` outside the listed composition root imports `src/tools/`; the 28 imports of `ide-symbols` and the import of the code highlighter are gone, and the check of FR-042 finds no cycle.
 - **SC-006** (User Story 5): The pages' bundle carries no code of a tool that can be taken away, and start-up makes no request per tool.
 
 ## Assumptions
