@@ -54,8 +54,8 @@
 ### Part G: the kit split
 
 - [ ] T022 [US1] Move `dom`, `drag`, `keys` and `popups` behind the `page-base` library `etalii.adp.ide.plicea/src/core/client/common/page-base/index.ts`, named in dependencies by the tools that use it
-- [ ] T023 [US1] Take `storage/text`, `storage/rules`, `storage/remotes`, `storage/changes` and `storage/backend` out of `etalii.adp.ide.plicea/src/core/client/common/tool/kit.ts`; tools get them from `ide-hierarchy` or `ide-git`'s page faces
-- [ ] T024 [US1] Update the lent modules in `etalii.adp.ide.plicea/scripts/tool-modules.mjs` and the names `test/unit/tool-interface.test.ts` reads; `npm run test:tools` passes
+- [x] T023 [US1] Take `storage/text`, `storage/rules`, `storage/remotes`, `storage/changes` and `storage/backend` out of `etalii.adp.ide.plicea/src/core/client/common/tool/kit.ts`; tools get them from `ide-hierarchy` or `ide-git`'s page faces
+- [x] T024 [US1] Update the lent modules in `etalii.adp.ide.plicea/scripts/tool-modules.mjs` and the names `test/unit/tool-interface.test.ts` reads; `npm run test:tools` passes
 
 **Checkpoint**: SC-001 holds for every tool but `git-storage` and `admin-repository`.
 
@@ -125,7 +125,7 @@
 ## Phase 8: Polish & Cross-Cutting (part J)
 
 - [ ] T046 [P] Write `etalii.adp.ide.plicea/docs/system-tools.md`: every system tool with its page and service faces, its version, and what a tool engineer imports instead of each former core module (FR-024); update `etalii.adp.ide.plicea/architecture.md` and `etalii.adp.ide.plicea/docs/where-things-are.md`
-- [ ] T047 [P] Amend constitution principle VIII's list of system tools in `.specify/memory/constitution.md` (`ide-symbols`, `ide-administration`, `ide-io`, `ide-settings`, service faces) and Plicea principle I in `.specify/memory/repositories/etalii.adp.ide.plicea.md` (tools reach Plicea through system tool faces on both sides), with their sync reports
+- [x] T047 [P] Amend constitution principle VIII's list of system tools in `.specify/memory/constitution.md` (`ide-symbols`, `ide-administration`, `ide-io`, `ide-settings`, service faces) and Plicea principle I in `.specify/memory/repositories/etalii.adp.ide.plicea.md` (tools reach Plicea through system tool faces on both sides), with their sync reports
 - [ ] T048 Measure SC-001 to SC-007 and record each, with the plicea commits, in `specs/116-plicea-ide-tool-boundary/record.md`
 
 ## Dependencies & Execution Order

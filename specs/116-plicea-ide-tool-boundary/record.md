@@ -55,3 +55,10 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
   - T035: a version per system tool.
   - T037: a package is not yet typechecked against declarations of the lent modules. Only `LentModules` types the lent record.
   - T039: Settings › Tools does not yet show refusals in its rows. They show in Problems.
+
+## Part G, first half (T023, T024)
+
+- Merged as plicea PR 213. The tool kit no longer passes on `storage/text`, `storage/remotes`, `storage/changes` or `storage/backend`.
+- Only the page sides of the system tools `ide-git` and `ide-commit` used those modules. They now import them directly; `GIT_PAGE`/`GIT_READS` in `scripts/checks.mjs` allow that and nothing more, replacing `KIT_READS`.
+- `slug` stays in the kit, a deviation from T023. It turns a name into a key and does not reach the storage. The generic designers' form uses it and sits in a layer below `ide-hierarchy`. If `web-page` took `slug` from `ide-hierarchy`'s disk face, that would make a type cycle through `storage/documents.ts`.
+- T022 (the `page-base` library) is still open.
