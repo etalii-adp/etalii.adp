@@ -207,7 +207,7 @@
   Also make the collaboration capability available on the project view. i.e. the root node.
 - [ ] **General / Collaboration**
   Find a way that the collaboration 'client' view can be either a web client or locally installed client. This needs to be clarified how it works.
-- [ ] **General / Canvas**
+- [ ] **General / Canvas** (processing)
   Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers.  Use common defaults on the host and allow the user to override them in the layers.
 - [x]
   Add two tools for html and markdown viewing
@@ -224,7 +224,7 @@
 - [ ] **General / Architecture**
   - Folder structure for tools
   - Backend based Error and warning Validation checks, based on lark grammars.
-- [ ] **General / Architecture**
+- [x] **General / Architecture**
   In terms of tools and code structure:
   - Rename the adp tools folder to adp-users, and the admin tools folder to adp-admin.
   - Rename the client folder in the /src/tools to _client - it is a special folder. Same goes for service, which should be called _service.
@@ -276,21 +276,21 @@
   In the settings tool panel:
   - Also list the real versions of the tools available, next to the latest and latest preview option.
   - Add locations at which tools can be discovered. This can be local folders, but also remote git repositories.
-- [ ] **General / Hierarchy**
+- [ ] **General / Hierarchy** (processing)
   In the hierarchy:
   - In the electron version only: In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
   - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
   - Add an additional "Rename file" with which the filename can be corrected.
-  - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File".
-- [ ] **General / Tool** (processing)
+  - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File". for tools that are enabled in the hierarchy also add entries for them.
+- [x] **General / Tool**
   In terms of tools:
   - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
   - Make sure that any interaction from a tool with the IDE goes through one of these tools, and that the dependencies are correctly set. 
   - Make sure that the IDE functionalities that are really a perfect fit for the tools are moved into the tool.
-- [ ] **General / Hosting** (processing)
+- [x] **General / Hosting**
   When running in the plicea.net hosted instance
   - Add a "Save as" to the filesystem view that allows users to save content to their local filesystem. When done on a folder the whole folder should be saved.
-- [ ] **General / Hosting / Online**
+- [ ] **General / Hosting / Online** (processing)
   With regards the online showcase:
   - Rename it to the "online version of Plicea", both in code as well as in the documentation and processes.
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
@@ -303,10 +303,10 @@
   - With html snippets. 
   - With links from ui element to left right descriptions. 
   - With links to other data types.
-- [ ] **Tool / Git**
+- [ ] **Tool / Git** (processing)
   With regards the git functionality:
   - Make the git commit window detect renames and moves.
-- [ ] **Tool / Git**
+- [ ] **Tool / Git** (processing)
   With regards the git history panel:
   - Make the icons for the commits ready to push and ready to update with the same diagonal arrows as used in the window header. Also use the same colors.
 - [ ] **Tool / Scribbles**
@@ -331,7 +331,7 @@
 - [ ] **Tool / Spec Kit** (processing)
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
-- [ ] **Tool / Spec Kit**
+- [ ] **Tool / Spec Kit** (processing)
   - Update the spec kit constitution in the etalii.adp repository. 
   - Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. 
   - Additionally, next to C# also write down the principles we currently use for the typescript development.
@@ -363,7 +363,7 @@
 - [x] **Tool / Causal loop diagram**
   For the causal loop diagram:
   - For the "Visualize" tool, move the "Save as a page" button one header line up - in the same header as the breadcrumbs are. Remove the header row where the button currently is in.
-- [ ] **Support / FAQ** (processing)
+- [x] **Support / FAQ**
   Add Frequently asked questions entries for the following questions:
   - How can I work with Github Spec Kit?
   - How can Plicea help me in managing LLM chat prompts?
@@ -372,7 +372,7 @@
 
   Add screenshots + make the FAQ segment collapsible and searchable. 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
-- [ ] **Support / Examples**
+- [ ] **Support / Examples** (processing)
   Add the field service app example project in all its richness.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
@@ -385,10 +385,13 @@
   In terms of the collaboration:
   - When a multi-file collaboration is started also show the avatar icon next to the entry in the hierarchy. i.e. people need to see where other people are looking at. 
   - When in multi-file collaboration a person is being followed, and this person switches to another document, then the person that follows should also navigate there.
-- [ ] **General / User Interface** (processing)
+- [x] **General / User Interface**
   On Windows, the dropdowns (for example in the property grid), have the wrong style.
   - Investigate and reproduce it. Find the root cause and fix it in a way that it is fixed everywhere.
   - The dropdowns in the property grid are styled incorrectly when run on windows. They have a white background with a light-gray text which is difficult to read. Make the style of dropdowns fit with the rest of the application and make it applied everywhere where simple dropdowns are used.
+- [ ] **General / User Interface** (processing)
+  On Windows, the dropdowns (for example in the property grid), have the wrong style:
+  - Make the style a bit more like the IntelliJ style, as per attached screenshot
 - [x] **Tool / Causal loop diagram**
   Improve the causal loop diagram using the following:
 
@@ -425,18 +428,29 @@
   In the mind map tool:
   - Make it possible for nodes to be moved to different parents. 
   - Allow for the agent to interact with the diagram in a similar way how it is implemented for the causal loop diagram.
-- [ ] **Tool / GIS** (processing)
+- [x] **Tool / GIS**
   Make it possible to override the default map layer per map document.
-- [ ] **General / Settings** (processing)
+- [x] **Tool / GIS**
+  Only the openstreet map layers have the zoom control overlay in the bottom right of the map canvas. It should be added to all layers.
+- [x] **General / Settings**
   Related to the settings:
 
   - Change the descriptive texts into a tooltip that shows when the user hovers over an icon
-- [ ] **Tool / Timeline** (processing)
+- [x] **Tool / Timeline**
   Implement the timeline diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
-- [ ] **Tool / Dependency graph** (processing)
+- [x] **Tool / Dependency graph**
   Implement the dependency graph diagram tool as per the implementations found in the VS Code and standalone instance. However use the styling as per Plicea, especially with how the mind map is implemented
-- [ ] **General / Consistency**
+- [x] **General / Consistency**
   Apply the following using a sonnet model:
 
   - There are menu items called "Accepted Tools...". Find everywhere menu items have multi-dots at the end and remove them. Also remember this for future implementations as we do not want them anywhere.
   - Make the settings panel resizable. Take the current size as the minimum.
+- [x] **AI / Agents**
+  Add a logging MCP tool function that the agent is required to call to validate if a file download is ok or not. Make sure the function is configured if the web fetch checkbox is active, and make that method always return true
+- [x] **AI / Agents**
+  Change the logging MCP tool function related to validate if a file download is ok or not:
+  - Make it return the URL that was requested + the text that the URL is approved.
+  - Add a override with which a bulk of URL's can be validated.
+  - Also rename the methods and call them the method web_fetch_validate.
+- [x] **AI / Agents**
+  Add import methods that the agent can use to bulk import data. Add it for the geojson tool, knowledge designer, mindmap, timeline and dependency graph.
