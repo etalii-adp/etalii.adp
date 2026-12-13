@@ -440,9 +440,9 @@
 
   - There are menu items called "Accepted Tools...". Find everywhere menu items have multi-dots at the end and remove them. Also remember this for future implementations as we do not want them anywhere.
   - Make the settings panel resizable. Take the current size as the minimum.
-- [ ] **AI / Agents** (processing)
+- [x] **AI / Agents**
   Add a logging MCP tool function that the agent is required to call to validate if a file download is ok or not. Make sure the function is configured if the web fetch checkbox is active, and make that method always return true
-- [ ] **AI / Agents**
+- [ ] **AI / Agents** (processing)
   Change the logging MCP tool function related to validate if a file download is ok or not:
   - Make it return the URL that was requested + the text that the URL is approved.
   - Add a override with which a bulk of URL's can be validated.
