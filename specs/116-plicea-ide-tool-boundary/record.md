@@ -68,3 +68,10 @@ The other work, plicea PR 202 (head `216730a` at the time of writing), declares 
 - T046 merged as plicea PR 214. `docs/system-tools.md` lists every system tool with its faces and what each took over. The README, `docs/architecture.md` and `docs/where-things-are.md` link to it.
 - T047 merged as etalii.adp PR 1172: constitution 1.15.0 (principle VIII) and Plicea principles 1.3.0 (principle I).
 - T035 is superseded by PR 202's design. Every tool, system tools included, is at 0.0.1 (`COMES_WITH`), and every need runs to `<1.0.0`. A version of 1.0.0 per system tool would break every need. A loaded version is refused before its code runs if it needs another version of a system tool (part H).
+
+## ide-settings page face (T019, T020)
+
+- Merged as plicea PR 215. `HostSettings` is in the contract, and `host.settings.setting` replaces `host.shell.setting`.
+- data-geojson, the one page tool that read settings, now needs `ide-settings`.
+- No tool's own code imported `core/disk/settings`; only the tests of web-page and scribbles did. They now read settings files through `ide-settings`' disk face.
+- The `contracts` group of `checks.boundary.json` (6 crossings) is kept. Those files are the tools' contracts (`_service/inside.ts`, `statement.ts`, `store-host.ts`, `disk.ts`, `set.ts`), and they sit in a layer below the system tools. Pointing them at a system tool would reverse the layers.
