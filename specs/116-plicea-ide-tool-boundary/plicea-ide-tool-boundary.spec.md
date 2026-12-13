@@ -91,7 +91,7 @@ A tool engineer writes the service side of a new tool: how it is shared in a col
 
 The tools of the administration portal (users, a user, a workspace, a repository) reach accounts and administration through a face that is a system tool, named in their dependencies like every other face, instead of through `host.capability(name)`. A page that offers no administration (every page but the portal) says so where the face is asked, as a shared view says it offers no Toolbox.
 
-**Independent Test**: `ToolHost` has no `capability` member; the admin tools name the new face in their dependencies; the admin portal's tests pass unchanged.
+**Independent Test**: `ToolHost` has no `capability` member; the admin tools name `ide-administration` in their dependencies; the admin portal's tests pass unchanged.
 
 ### User Story 4 - A packaged tool that does not fit is refused before it runs (Priority: P2)
 
@@ -125,7 +125,7 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 
 ### C1 - `host.capability`
 
-- **FR-001**: The administration portal's `accounts` and `administration` **MUST** be offered to tools through a system tool, a face of `ToolHost` like the others, and `host.capability(name)` **MUST** go away. [NEEDS CLARIFICATION: one system tool for both faces (recommended: `ide-administration`, offering `accounts` and `administration`), two system tools, or keeping `capability` but holding it to the dependency check]
+- **FR-001**: The administration portal's `accounts` and `administration` **MUST** be offered to tools through one system tool, `ide-administration`, a face of `ToolHost` like the others (`host.administration`, offering both), and `host.capability(name)` **MUST** go away. (Settled 2026-12-13: one system tool for both faces.)
 - **FR-002**: A tool **MUST** name that system tool in its dependencies to reach it, and the check that holds `host.*` use against declared dependencies **MUST** cover it.
 - **FR-003**: A page that is not the administration portal **MUST** say, where the face is asked, that it offers no administration; it **MUST NOT** fail at start-up because of it.
 - **FR-004**: The tools of the administration portal **MUST** keep every function they offer today, to a person and to an agent.
@@ -159,12 +159,12 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 | `git/program/*`, `git/port` | `git-storage`, `_service/store-host.ts` | `ide-git` (service face) |
 | `disk/identity`, `storage/documents`, `storage/text`, `storage/changes`, `storage/merge-text`, `storage/views`, `storage/rules` | 4 drawing tools, `web-page`, `github-spec-kit`, `data-ontology`, `git-storage`, `_service/inside.ts` | `ide-hierarchy` (service face) |
 | `disk/settings` | `knowledge-designer`, `knowledge-scribbles`, `web-page` | the face that owns settings (FR-020) |
-| `disk/repository` | `admin-repository` | the administration face (FR-001) |
+| `disk/repository` | `admin-repository` | `ide-administration` (FR-001) |
 | `node:fs`, `fetch` | `git-storage` | the input and output faces (FR-006) |
 
 - **FR-019**: The tool kit **MUST** be split into what is the contract (faces and types) and what are page primitives (`dom`, `drag`, `keys`, `popups`) and storage helpers; storage helpers a tool needs **MUST** come through the face that owns them, page primitives **MAY** stay a library that tools name in their dependencies.
 - **FR-020**: A system tool for settings (`ide-settings`) **MUST** offer a tool its own settings, read through the levels (host, user, workspace, project) and checked against its `settings-schema.json`, on both sides. Today tools read them from `disk/settings` directly.
-- **FR-021**: The system tools that this specification finds missing **MUST** be added: the administration face (FR-001), the input and output faces (FR-006, unless that question is settled otherwise) and `ide-settings` (FR-020). `ide-symbols` is added by other work and is taken as given.
+- **FR-021**: The system tools that this specification finds missing **MUST** be added: `ide-administration` (FR-001), the input and output faces (FR-006, unless that question is settled otherwise) and `ide-settings` (FR-020). `ide-symbols` is added by other work and is taken as given.
 - **FR-022**: Every system tool **MUST** stay non-removable, have no kind, and **MUST NOT** depend on a tool that can be taken away (as `ide-collaboration` already does not depend on `collaborate`).
 - **FR-023**: Code **MUST** move into a system tool only where it is that tool's work; code that serves several system tools stays in the core behind their faces.
 - **FR-024**: `docs/` of `etalii.adp.ide.plicea` **MUST** list every system tool with its page and service faces, and what a tool engineer imports in place of each former core module.
@@ -191,7 +191,7 @@ Every tool Plicea comes with, except the system tools, is built as a package in 
 
 ## Key Entities
 
-- **System tool**: a tool with no kind that cannot be taken away and offers faces to the other tools: `ide-*` today, the administration face, the input and output faces and `ide-settings` after this change.
+- **System tool**: a tool with no kind that cannot be taken away and offers faces to the other tools: `ide-*` today, `ide-administration`, the input and output faces and `ide-settings` after this change.
 - **Face**: what a system tool offers, on the page side (a member of `ToolHost`) or the service side (a member of the host the service hands a tool), typed and versioned.
 - **Contract module**: a module of the core that a tool may import: the tool contracts, the generated storage contract, the logger.
 - **Package**: a version of a tool as `tool-package.mjs` writes it: `tool.json` with the tool, its version and its dependencies with their ranges, and its code per side.
