@@ -279,7 +279,7 @@ Peter's projects that hold GeoJSON data still open after the rename. Their items
 
 ## Assumptions
 
-- Version 2.0.2 is the one NVG version whose schema is openly licensed and available now; other versions are offered once their schema is held under a compatible licence (Peter may supply them from NATO's TIDE wiki).
+- Version 2.0.2 is the one NVG version offered (Peter, 2026-12-14 18:03 UTC, card "Which NVG versions should the version choice offer?", option "2.0.2 only, add more later"); other versions are added once their schema is held under a compatible licence.
 - NVG 2.0.0 and 2.0.2 share one namespace; a file that declares 2.0 or 2.0.0 is checked against the 2.0.2 schema, with the version warning of FR-019 only where the declared version is not one of the 2.0 family Plicea treats as one.
 - mil-sym-ts's browser package is the one that draws on the pages and its Node package (which needs a native canvas) is not used on the service; the service checks files and needs no drawing.
 - Symbols of 2525B, 2525C and APP-6A/B are not converted to the newer standards in this feature; they show as markers with a warning (FR-024).
