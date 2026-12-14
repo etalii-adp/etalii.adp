@@ -2,19 +2,19 @@
 
 **Branch**: `claude/project-thread-4gjn10` (a cloud session's branch; the feature's name is `117-plicea-nvg-data`) | **Date**: 2026-12-14 | **Spec**: [plicea-nvg-data.spec.md](plicea-nvg-data.spec.md)
 
-**Input**: Feature specification from `specs/117-plicea-nvg-data/plicea-nvg-data.spec.md`, approved on 2026-12-14 ("Approve, plus NVG in map views"; NVG "2.0.2 only, add more later"). Made against etalii.adp.ide.plicea `develop` at `b778cfb`. Nothing is built before this plan and its tasks are approved.
+**Input**: Feature specification from `specs/117-plicea-nvg-data/plicea-nvg-data.spec.md`, approved on 2026-12-14 ("Approve, plus NVG in map views"; NVG "2.0.2 only, add more later"). Made against etalii.adp.ide.plicea `develop` at `b778cfb`. Plan approved by Peter on 2026-12-14 (18:19 UTC, "Do A, but make the XSD validation into its own tool so that it can be reused": option "Approve, tasks and build", with `'wasm-unsafe-eval'` in the policy, and XSD checking as the library tool `library-xsd`, contract [library-xsd.md](contracts/library-xsd.md)).
 
 ## Summary
 
-A new designer `data-gis-nvg` in the set `adp-users` reads `.nvg` files with a reader of its own that keeps the place of every element in the text, so that every change (designer, agent, collaborator, map view) is a splice of only the element it touches. The service checks each file against the vendored NVG 2.0.2 XSD with libxml2 compiled to WebAssembly, and the findings reach Problems as errors with their line and column, which needs the checks of a tool and the Problems to carry a severity and a place. The NVG version and the base layer are kept in the item's entry of its level's `.adp`, which needs the project format to let a kind declare keys of its own on a file entry. mil-sym-ts's browser package becomes the library tool `library-mil-sym`, whose public face turns a symbol code into a picture and a tactical graphic into geometry; the map of `library-geo` learns to draw a feature's own mark, so NVG items draw on the same map as GeoJSON data and become layers of map views. GeoJSON data is renamed `data-gis-geojson`, and the catalogue learns to read a kind by a former name. The work is nine parts, each its own pull request:
+A new designer `data-gis-nvg` in the set `adp-users` reads `.nvg` files with a reader of its own that keeps the place of every element in the text, so that every change (designer, agent, collaborator, map view) is a splice of only the element it touches. The service checks each file against the vendored NVG 2.0.2 XSD through the new library tool `library-xsd`, which any tool can need to check XML against schemas it holds, with libxml2 compiled to WebAssembly, and the findings reach Problems as errors with their line and column, which needs the checks of a tool and the Problems to carry a severity and a place. The NVG version and the base layer are kept in the item's entry of its level's `.adp`, which needs the project format to let a kind declare keys of its own on a file entry. mil-sym-ts's browser package becomes the library tool `library-mil-sym`, whose public face turns a symbol code into a picture and a tactical graphic into geometry; the map of `library-geo` learns to draw a feature's own mark, so NVG items draw on the same map as GeoJSON data and become layers of map views. GeoJSON data is renamed `data-gis-geojson`, and the catalogue learns to read a kind by a former name. The work is nine parts, each its own pull request:
 
 | Part | What it does | Spec |
 | --- | --- | --- |
 | A | Rename `data-geojson` to `data-gis-geojson`: folder, kind `adp/data-gis-geojson`, schema, mentions; the catalogue reads a kind by its `formerly` names and writes the new one | C9 FR-039 to FR-042 |
 | B | Problems with a place: `DocumentChecks` may return findings with a severity, a line and a column; `Problem` carries them (status.proto fields 8 and 9); choosing one opens the Text view at that place | C3 FR-011, FR-013, FR-014 |
 | C | Keys of a kind on a file entry: a kind names them in its settings schema (`$defs/entry`), `settings.ts` reads and writes them, the `ide-hierarchy` and `ide-properties` faces read and set them as one step of Undo | C4 FR-016; C6 FR-028 |
-| D | `library-mil-sym`: the library tool around `@armyc2.c5isr.renderer/mil-sym-ts-web`, loaded only when drawn, its licence recorded | C5 FR-020 to FR-022, FR-025, FR-026 |
-| E | `data-gis-nvg`, read and checked: the reader with places, the vendored XSDs, the check on the service with libxml2-wasm, the version in the Properties, Text and Elements views, a starter | C1, C2, C3, C4 FR-001 to FR-019 |
+| D | `library-mil-sym`: the library tool around `@armyc2.c5isr.renderer/mil-sym-ts-web`, loaded only when drawn, its licence recorded; `library-xsd`: the library tool that checks XML against a set of XSDs a tool hands it, with libxml2-wasm, giving findings with places (Peter's ask at plan approval) | C5 FR-020 to FR-022, FR-025, FR-026; C3 FR-010 |
+| E | `data-gis-nvg`, read and checked: the reader with places, the vendored XSDs, the check on the service through `library-xsd`, the version in the Properties, Text and Elements views, a starter | C1, C2, C3, C4 FR-001 to FR-019 |
 | F | The Map: `library-geo` draws a feature's own mark; NVG shapes become features; symbols through `library-mil-sym`; base layer; Toolbox and Properties edits as splices | C5 FR-023, FR-024; C6 FR-027 to FR-029; FR-036 |
 | G | Agent functions, collaboration, linkable items | C7 FR-030 to FR-035 |
 | H | NVG layers in map views: a geo source face, the filter over element attributes, drawing into an NVG layer | C11 FR-049 to FR-054 |
@@ -26,7 +26,7 @@ A and B and C can go in any order and at once; D waits for plicea PR 237 (librar
 
 **Language/Version**: TypeScript 7 (`tsc --noEmit`, strict), ES modules, Node 24 for the program and the scripts, as CI.
 
-**Primary Dependencies**: Preact, `@preact/signals-core`, esbuild, `@bufbuild/protobuf`, `yaml`, Ajv, `semver` as today. New: `@armyc2.c5isr.renderer/mil-sym-ts-web` (Apache-2.0, range `>=2.11.1 <3.0.0`, only inside `library-mil-sym`), `libxml2-wasm` (MIT, libxml2 itself MIT; XSD checks on the service), `saxes` (ISC; the reader of NVG with places, on both sides). Research R2 to R4 say why each, and what was weighed.
+**Primary Dependencies**: Preact, `@preact/signals-core`, esbuild, `@bufbuild/protobuf`, `yaml`, Ajv, `semver` as today. New: `@armyc2.c5isr.renderer/mil-sym-ts-web` (Apache-2.0, range `>=2.11.1 <3.0.0`, only inside `library-mil-sym`), `libxml2-wasm` (MIT, libxml2 itself MIT; only inside `library-xsd`), `saxes` (ISC; the reader of NVG with places, on both sides). Research R2 to R4 say why each, and what was weighed.
 
 **Storage**: `.nvg` files as NVG 2.0.2 XML. A file entry of a level's `.adp` may carry keys its kind declares: `{ id, file: outage-response.nvg, name, kind: adp/data-gis-nvg@0.0.1, nvg: 2.0.2, base: opentopomap }` (contract [contracts/adp-entry.md](contracts/adp-entry.md)). Map view documents may name an NVG item as a layer's `data`. Projects naming `adp/data-geojson` keep opening.
 
@@ -49,7 +49,7 @@ A and B and C can go in any order and at once; D waits for plicea PR 237 (librar
 | Principle | How the plan holds it | Result |
 | --- | --- | --- |
 | Constitution VII, TypeScript | Strict types; checks in `checks.mjs`, not review; one logger; no git outside `src/core/git/` | Pass |
-| Constitution VIII, tools taken away | `data-gis-nvg` and `library-mil-sym` each one folder, named in needs with ranges; `analysis-map` needs `data-gis-nvg` optionally, so removing it leaves map views working with GeoJSON only; agent meta for every function; problems only through `ide-problems`; the `.nvg` file checked on the service on every change | Pass |
+| Constitution VIII, tools taken away | `data-gis-nvg`, `library-mil-sym` and `library-xsd` each one folder, named in needs with ranges; `analysis-map` needs `data-gis-nvg` optionally, so removing it leaves map views working with GeoJSON only; agent meta for every function; problems only through `ide-problems`; the `.nvg` file checked on the service on every change | Pass |
 | Plicea I, one set of pages | The reader, the splices and the check are the same code in the program, the online version and guests; the XSD check runs where the service runs, in a worker for the online version | Pass |
 | Plicea II, example data is data | The overlay's names, places and codes are in `examples/atlas-platform/data-analysis/map-data/outage-response.nvg` and its `.adp` entry | Pass |
 | Plicea III, specified here | Differences found while building go to `record.md` | Pass |
@@ -75,6 +75,7 @@ specs/117-plicea-nvg-data/
 │   ├── adp-entry.md     # keys of a kind on a file entry, and kinds read by a former name
 │   ├── findings.md      # DocumentChecks findings with a place, Problem fields 8 and 9
 │   ├── library-mil-sym.md  # the public face of the library tool
+│   ├── library-xsd.md   # the public face of the XSD checking tool
 │   ├── geo-source.md    # how a map draws a feature's mark, and what a map view layer reads
 │   └── agent.md         # the agent functions of data-gis-nvg and of map views over NVG
 ├── checklists/requirements.md
@@ -107,6 +108,7 @@ src/tools/adp-users/
 │   │   └── items/items.ts
 │   └── tests/
 ├── library-mil-sym/             # new (part D): tool.ts, public.ts, client/public.ts, symbols.ts, LICENSE notice
+├── library-xsd/                 # new (part D): tool.ts, public.ts (schema sets, findings), validate.ts (libxml2-wasm, a cache of loaded schema sets)
 ├── library-geo/                 # map.tsx gains a feature's mark (part F)
 └── analysis-map/                # layers of any geo source (part H)
 src/core/
