@@ -519,7 +519,7 @@
   - Convert the two libraries found at src/tools/adp-users/_lib into two tools.
   - Make the other tools that depend on the libraries depend on those two tools in the way how the whole tool dependency/consumption chain is envisioned. 
   - Remember that external libraries need to be packages as tools as else they cannot be consumed the right way.
-- [ ] **Tool / GIS / NVG**
+- [x] **Tool / GIS / NVG**
   Implement a new tool called "NATO Vector Graphics data" with as tool id "data-gis-nvg" using a spec kit specification.
 
   * On disk it is a XML that adheres to the NVG specification. 
@@ -537,3 +537,9 @@
   make tools also have settings panels. They show up under each tool line in the settings panel, and are by default collapsed. i.e. the tool line is collapsed but can be expanded if the tool provides a settings panel. Stored settings are again layered.
 
   Implement one for the "NATO Vector Graphics data" tool with which the symbol set can be selected. By default take the letter based variant, and allow switching to the numeric version (use the correct names).
+- [ ] **Tools / GIS / NVG** (processing)
+  * Change the NATO Vector Graphics examples to use APP6B instead of D. Also change the content accordingly.
+  * Do a investigation of mil-sym-ts and https://map.army and use it to improve the NATO Vector Graphics toolbox. Be able to place both single-point units in all of its flavors but also the more complex multi-point ones. Also facilitate formations, equipment and installations, tactical graphics, function specific symbols and METOC. 
+  * Improve the property grid to work with all different aspects of the APP6B or ABB6D symbology like coding scheme, affiliation, battle dimension, status, Function ID, Symbol Modifier, Country Code and Order of Battle. 
+  * Add a symbol/tactical graphic search option to the toolbox. 
+  * Rethink the current symbol related properties and if it is possible make the aspects drop downs with a search box, and use mil-sym-ts for the lookups / validation.
