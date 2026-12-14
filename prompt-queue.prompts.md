@@ -533,3 +533,7 @@
 - [ ] **General / User Interface**
   - In the prompt queue, make sure the counts in the All / prepared / processing / processed tabs are vertically correctly aligned with the header. i.e. their bottoms should be at the same height.
   - Check the dropdowns of the application and make sure the arrow and the text are correctly centered vertically. Also wherever possible try to reuse styles to make this consistent.
+- [ ] **Tool / Settings**
+  make tools also have settings panels. They show up under each tool line in the settings panel, and are by default collapsed. i.e. the tool line is collapsed but can be expanded if the tool provides a settings panel. Stored settings are again layered.
+
+  Implement one for the "NATO Vector Graphics data" tool with which the symbol set can be selected. By default take the letter based variant, and allow switching to the numeric version (use the correct names).
