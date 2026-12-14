@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-14
 
-**Status**: Approved by Peter on 2026-12-14 (18:04 UTC, decision card "Approve spec 117 (NATO Vector Graphics data) so I plan it?", option "Approve, plus NVG in map views": as written, plus NVG items as layers of map views, which is User Story 9 and FR-049 to FR-054). On an earlier card (18:03 UTC, "Which NVG versions should the version choice offer?") he chose "2.0.2 only, add more later".
+**Status**: Approved by Peter on 2026-12-14 (18:04 UTC, decision card "Approve spec 117 (NATO Vector Graphics data) so I plan it?", option "Approve, plus NVG in map views": as written, plus NVG items as layers of map views, which is User Story 9 and FR-049 to FR-054). On an earlier card (18:03 UTC, "Which NVG versions should the version choice offer?") he chose "2.0.2 only, add more later". Built on 2026-12-14 (plicea pull requests 242 to 256, plicea.net 28; see [record.md](record.md)); the new-user pass (T043) and the measurements on the Mac mini (T048) are open.
 
 **Input**: Peter, 2026-12-14: "Implement a new tool called "NATO Vector Graphics data" with as tool id "data-gis-nvg" using a spec kit specification. On disk it is a XML that adheres to the NVG specification. Find the XSD to validate it - validate on changes and show errors in the problems view. Make the NVG schema version selectable in the property grid - store the version in the .adp file. Make the library mil-sym-ts (from https://github.com/missioncommand/mil-sym-ts) available as a tool and use it to visualize the NVG data. Make it possible to select a base layer. Make collaboration and AI interactions possible. Add an example to the atlas showcase. Rename the "data-geojson" tool to "data-gis-geojson"."
 
