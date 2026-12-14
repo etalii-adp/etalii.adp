@@ -513,3 +513,9 @@
 
   Make sure that this diagram also can be used in collaboration setups and by the AI. 
   Also register this diagram at the ADP site.
+- [ ] **Tools / Libs** (processing)
+  Related to tools/libraries:
+
+  - Convert the two libraries found at src/tools/adp-users/_lib into two tools.
+  - Make the other tools that depend on the libraries depend on those two tools in the way how the whole tool dependency/consumption chain is envisioned. 
+  - Remember that external libraries need to be packages as tools as else they cannot be consumed the right way.
