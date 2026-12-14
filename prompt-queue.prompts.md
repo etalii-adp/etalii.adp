@@ -477,3 +477,35 @@
   Especially the blue selection border. Take the 'documents header' variant, centralize its style and looks and apply it everywhere.
 
   Remember for future situations to use this centralized version.
+- [ ] **General / User Interface** (processing)
+  Make the update button variants in the top header solid green instead of blue.
+- [ ] **General / User Interface**
+  Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers. Use common defaults on the host and allow the user to override them in the layers.
+- [ ] **General / Architecture** (processing)
+  Add a capability to remember in which documents (plural!) a specific id is used. 
+  - There is a centralized service with a cache that remembers in which documents each element is used. 
+  - This cache is persisted on disk but in a way that it is not part of the git repository. 
+  - This cache is project specific. 
+  - A id can live in multiple locations. 
+  - There is an event messaging system that signals updates of an item to all the tools documents that have the ID. The related tool will then also update the related document. 
+
+  With this, add the ability to "Link" items from different documents together.
+  - Add a context menu item on the items on all of the diagrams called "Link". => It shows a popup in which all items of the whole project can be searched using a textbox and "grouped" listbox. 
+  - In the popup the grouping is done per document, and below it the hierarchical path of the individual elements is shown. 
+  - The list also shows a small (link) icon if or not an item is already a linked item - i.e. if it is available in the cache. 
+  - When the user selects an element from the list and the names differ, then he has a radio-button option to select the name for the combined item. 
+  - If he then presses the "Link" button both items are combined together. if one of the items was already in the cache then that ID is used, else the ID of the targeted document. 
+  - Also add a main menu item Edit => Link => "Find potential duplicates". It shows a similar popup but where non-linked items are grouped by name. Of course this popup dialog can also be filtered, and when the user selects a few items they can be linked together. The style and UX of the two dialogs should be similar.
+- [ ] **Tool / Cascaded Dependency Graph** (processing)
+  Add a new tool called "Cascaded Dependency Graph".
+
+  - It is a cyclic, directional graph with (rounded) box based elements. 
+  - The content of the box has the name and a large circular "state" area. Vertically the state is above the name label, but together they are centered vertically and horizontally.  
+  - Per element two specific % values can be configured called "Knockout threshold" and "Warning threshold". Both should be configurable in the property grid using a slider based input. The Warning however is not mandatory and can also be set to "None". The "Knockout" one has a default value of 75%.
+  - When the values or relations of the diagram change the status of each element is re-calculated and expressed as the color of the state circle (green/yellow/red). 
+  - The calculation is simple, % of inputs for an item that are red, with all inputs for an item being equal to 100%. 
+  - There is one more value that needs to be stored per item: "Critical" (boolean). This is a toggle in the property grid, and also gets toggled when the user presses the State circle. When it is true the knockout value changes to 100% which automatically means that the state is always red.  
+  - Information should be stored as part of the yaml file. Build a Lark grammar to parse and validate it. 
+
+  Make sure that this diagram also can be used in collaboration setups and by the AI. 
+  Also register this diagram at the ADP site.
