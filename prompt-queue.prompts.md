@@ -105,7 +105,7 @@
 - [x] **AI / Agent Dialog**
   Related to the AI capability:
   - Make the agent also discover content from the hierarchy, and also enable it to add new content.
-- [ ] **AI / Agent Dialog** (processing)
+- [x] **AI / Agent Dialog**
   Related to the AI agent capabilities:
   - Take the causal loop diagram agent interface as an example, and apply it to the following tools: "knowledge designer", "map view", "geojson view", "scribbles", group and area canvas, markdown.
   - Make the system prompt configurable in the agent settings.
@@ -333,7 +333,7 @@
 - [ ] **Tool / Spec Kit** (processing)
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
-- [ ] **Tool / Spec Kit** (processing)
+- [x] **Tool / Spec Kit**
   - Update the spec kit constitution in the etalii.adp repository. 
   - Update the introduction with the new ADP description given in the last few days. i.e. the one that wires ADP, Plicea and Akmeon together. 
   - Additionally, next to C# also write down the principles we currently use for the typescript development.
@@ -354,6 +354,10 @@
 
   - the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
   - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
+- [ ] **Tool / Spec Kit**
+  With regards to the spec kit tool:
+  - Remove the fading effect on the progress bars.
+  - In the feature box, make the progress bar fill the space to the left. Apply the same margin right to the the n out of m numbers.
 - [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
@@ -416,14 +420,14 @@
   - When a scenario is selected, a factor can also be configured per variable (how it is used is also visible in the attached file). For this the property grid should be extended with a 'Impact' property, which values from -10x, -5x, -3x -2x, 1, +2x, +3x, +5x, +10x. These will be changed using a + button on the right and a - button on the left of the value label.
 
   Do not commit the code, do not change anything outside of the CLD diagram tool. Just create the changes and tell me in which work tree you are doing so.
-- [ ] **Tool / Causal loop diagram** (processing)
+- [x] **Tool / Causal loop diagram**
   The loop diagrams on themselves are fine. 
 
   There are two things left wrt when working with an agent to create or modify a causal loop diagram:
 
   * Quite often the agent does not change the diagram and finishes without a response.
   * When changing/reviewing a causal loop diagram the agent occasionally complains that it tries to invoke a tool action without a document ID. This is wrong and should be enforced, ideally for all tool arguments.
-- [ ] **Tool / Causal loop diagram** (processing)
+- [x] **Tool / Causal loop diagram**
   In the Causal loop visualization diagram tool:
   - Do not show loops when no loop is assigned. Only show the ones that the user explicitly configured.
 - [x] **Tool / Mind map**
@@ -456,9 +460,9 @@
   - Also rename the methods and call them the method web_fetch_validate.
 - [x] **AI / Agents**
   Add import methods that the agent can use to bulk import data. Add it for the geojson tool, knowledge designer, mindmap, timeline and dependency graph.
-- [ ] **Delivery / Winget** (processing)
+- [x] **Delivery / Winget**
   Can you also create non-preview release on winget for EtAlii.Adp.Plicea.Desktop and EtAlii.Adp.Plicea.Service?
-- [ ] **Delivery / Npm** (processing)
+- [x] **Delivery / Npm**
   add a publish for distribution using NPM.
 
   - package names should be etalii/adp-plicea-service
@@ -496,8 +500,8 @@
   - When the user selects an element from the list and the names differ, then he has a radio-button option to select the name for the combined item. 
   - If he then presses the "Link" button both items are combined together. if one of the items was already in the cache then that ID is used, else the ID of the targeted document. 
   - Also add a main menu item Edit => Link => "Find potential duplicates". It shows a similar popup but where non-linked items are grouped by name. Of course this popup dialog can also be filtered, and when the user selects a few items they can be linked together. The style and UX of the two dialogs should be similar.
-- [ ] **Tool / Cascaded Dependency Graph** (processing)
-  Add a new tool called "Cascaded Dependency Graph".
+- [ ] **Tool / Cascading Dependency Graph** (processing)
+  Add a new tool called "Cascading Dependency Graph".
 
   - It is a cyclic, directional graph with (rounded) box based elements. 
   - The content of the box has the name and a large circular "state" area. Vertically the state is above the name label, but together they are centered vertically and horizontally.  
