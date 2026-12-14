@@ -32,4 +32,4 @@
 ## Notes
 
 - The ask names its own technologies (NVG's XSD, mil-sym-ts, the `.adp` file, the tool ids), so the spec names them; how they are built in is left to the plan.
-- Open for Peter at approval: which NVG versions besides 2.0.2 are offered (no openly licensed 1.4/1.5 schema was found), and whether NVG items become layers of map views (left out here).
+- Approved by Peter 2026-12-14: NVG 2.0.2 only for now; NVG items as layers of map views added (User Story 9, FR-049 to FR-054).

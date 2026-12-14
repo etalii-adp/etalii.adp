@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-14
 
-**Status**: Draft, waiting for Peter's approval. Plan and tasks follow only after it.
+**Status**: Approved by Peter on 2026-12-14 (18:04 UTC, decision card "Approve spec 117 (NATO Vector Graphics data) so I plan it?", option "Approve, plus NVG in map views": as written, plus NVG items as layers of map views, which is User Story 9 and FR-049 to FR-054). On an earlier card (18:03 UTC, "Which NVG versions should the version choice offer?") he chose "2.0.2 only, add more later".
 
 **Input**: Peter, 2026-12-14: "Implement a new tool called "NATO Vector Graphics data" with as tool id "data-gis-nvg" using a spec kit specification. On disk it is a XML that adheres to the NVG specification. Find the XSD to validate it - validate on changes and show errors in the problems view. Make the NVG schema version selectable in the property grid - store the version in the .adp file. Make the library mil-sym-ts (from https://github.com/missioncommand/mil-sym-ts) available as a tool and use it to visualize the NVG data. Make it possible to select a base layer. Make collaboration and AI interactions possible. Add an example to the atlas showcase. Rename the "data-geojson" tool to "data-gis-geojson"."
 
@@ -28,6 +28,7 @@ The XSD of NVG 2.0 (version 2.0.2, namespace `https://tide.act.nato.int/schemas/
 | C8 | An example in the Atlas Platform example | FR-037 to FR-038 |
 | C9 | `data-geojson` renamed `data-gis-geojson` | FR-039 to FR-042 |
 | C10 | What every tool of Plicea does | FR-043 to FR-048 |
+| C11 | NVG items as layers of map views (added at approval) | FR-049 to FR-054 |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -161,6 +162,22 @@ Peter's projects that hold GeoJSON data still open after the rename. Their items
 2. **Given** such an item, **When** Plicea writes its `.adp` entry, **Then** the kind is written as `adp/data-gis-geojson`.
 3. **Given** the repository after the rename, **When** it is searched, **Then** the old name is found only where older files are read.
 
+### User Story 9 - A person shows an NVG overlay over the grid in a map view (Priority: P2)
+
+Peter opens the map view "Outages" of the Atlas Platform example and adds the NVG overlay as a layer beside the GeoJSON layers of substations and outages. Its symbols show over the grid, in the layer order of the box at the right of the map; he hides it, shows it again, moves it above the outages, and types a filter that keeps only the incidents. He draws a new point with a symbol into the NVG layer, and it lands in the NVG file.
+
+**Why this priority**: an overlay is read against the data it is about; Peter asked for it at approval.
+
+**Independent Test**: add an NVG item as a layer to a map view with GeoJSON layers, change its order, visibility, names and filter, draw into it, reopen the view, and compare the NVG file before and after.
+
+**Acceptance Scenarios**:
+
+1. **Given** a map view, **When** the person adds a layer, **Then** the NVG items of the project are offered beside the GeoJSON items, and a chosen one shows as a layer drawn as the NVG designer draws it, symbols included.
+2. **Given** an NVG layer, **When** the person shows or hides it, shows or hides its names, or moves it in the order, **Then** the map follows as for a GeoJSON layer, and the map view keeps it in its document.
+3. **Given** an NVG layer, **When** the person types a filter, **Then** only the elements whose attributes (type, label, symbol code, identifier, the names of its symbol) match it show, with the filter language map views already have.
+4. **Given** an NVG layer that is marked, **When** the person draws, moves or deletes with the map view's Toolbox, **Then** the change is made in the NVG file as the NVG designer would make it, one step of that file's history.
+5. **Given** a map view with an NVG layer, **When** the agent or a collaborator works on it, **Then** they can do with the NVG layer what they can do with a GeoJSON layer.
+
 ### Edge Cases
 
 - A `.nvg` file that is empty, or holds only `<nvg/>` without a version, opens on an empty map with the schema's findings in Problems.
@@ -171,6 +188,8 @@ Peter's projects that hold GeoJSON data still open after the rename. Their items
 - A file whose root is not NVG's `nvg` element, or is in no namespace NVG has, is an error, and the Text view still opens.
 - A file Plicea has no schema for at all (an NVG 1.4 file, while no 1.4 schema is held) opens and draws what it can, and Problems says in one warning that it cannot be checked and which versions can.
 - A level the person may not change shows the map, the Properties and Problems, and offers no change.
+- A map view whose NVG layer's item is removed or renamed reports it as it reports a missing GeoJSON layer.
+- An NVG element without its own style in a map view takes the layer's colour; a symbol keeps the colours its standard gives it.
 - The symbol library is large: it is loaded only when an NVG item or another tool that needs it is opened, never with Plicea's first page.
 
 ## Requirements *(mandatory)*
@@ -246,6 +265,15 @@ Peter's projects that hold GeoJSON data still open after the rename. Their items
 - **FR-041**: The address of the former settings schema **SHOULD** keep answering for the published version, so that files that name it stay valid.
 - **FR-042**: The person **MUST** see no difference in GeoJSON data other than its id: its items, map views over them and their base layers work as before.
 
+#### NVG items in map views
+
+- **FR-049**: A map view **MUST** take NVG items as layers beside GeoJSON items, chosen in the same way, and draw them as the NVG designer draws them (FR-023), through the same public code.
+- **FR-050**: An NVG layer **MUST** have what a GeoJSON layer has: shown or hidden, names shown or hidden, a place in the order, a colour (for elements without a style of their own), kept in the map view's document.
+- **FR-051**: The filter of an NVG layer **MUST** use the filter language map views already have, over the attributes of NVG elements (type, identifier, label, symbol code, the name of the symbol), and `within` and `near` **MUST** work against NVG elements and GeoJSON features alike.
+- **FR-052**: The map view's Toolbox **MUST** draw, move, reshape and delete in a marked NVG layer as it does in a GeoJSON layer, each change made in the NVG file as FR-007 and FR-008 ask.
+- **FR-053**: The map view's agent functions and its collaboration **MUST** cover NVG layers as they cover GeoJSON layers (FR-034).
+- **FR-054**: The map view's table, where it shows what a layer keeps, **MUST** show an NVG layer's elements as Elements does (FR-003).
+
 #### What every tool of Plicea does
 
 - **FR-043**: The tool **MUST** work the same in the online version and in a real workspace, the program included.
@@ -276,6 +304,7 @@ Peter's projects that hold GeoJSON data still open after the rename. Their items
 - **SC-006**: An edit through the designer, the agent or a collaborator changes no byte of the file outside the elements it changes, across a test set with comments and extensions.
 - **SC-007**: A person new to Plicea opens the example's NVG item in the online version, reads what a symbol stands for and changes the base layer, without help and without meeting an error.
 - **SC-008**: Every project of the examples that names `adp/data-geojson` opens after the rename with no problem, and the repository names `data-geojson` only where older files are read.
+- **SC-009**: A map view with the example's NVG overlay and its GeoJSON layers opens within 3 seconds and draws every symbol of the overlay, and an element drawn into the NVG layer changes only its own text in the NVG file.
 
 ## Assumptions
 
@@ -284,7 +313,6 @@ Peter's projects that hold GeoJSON data still open after the rename. Their items
 - mil-sym-ts's browser package is the one that draws on the pages and its Node package (which needs a native canvas) is not used on the service; the service checks files and needs no drawing.
 - Symbols of 2525B, 2525C and APP-6A/B are not converted to the newer standards in this feature; they show as markers with a warning (FR-024).
 - The Map is the same map as GeoJSON data's, from `library-geo`; NVG's shapes are turned into what that map draws.
-- Showing NVG items as layers of a map view (`analysis-map`) is not part of this feature.
 - The `.adp` entry of an item can hold further properties beside its id, name, file and kind, as the project format allows.
 
 ## Dependencies
