@@ -2,7 +2,7 @@
 id: feature-117-plicea-nvg-data
 type: task-spec
 title: "117 NATO Vector Graphics Data, a Designer in Plicea for NVG Overlays Drawn with MIL-STD Symbols"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit

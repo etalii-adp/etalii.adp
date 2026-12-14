@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "NATO Vector Graphics Data, a Designer in Plicea for NVG Overlays Drawn with MIL-STD Symbols",
   "branch": "claude/project-thread-4gjn10",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "plan",
+  "status": "planned",
   "history": [
     {
       "step": "specify",
@@ -18,6 +18,20 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-14T18:01:40.640Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-14T18:05:09.096Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-14T18:08:43.689Z"
     }
   ]
 }
