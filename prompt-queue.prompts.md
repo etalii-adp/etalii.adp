@@ -519,3 +519,17 @@
   - Convert the two libraries found at src/tools/adp-users/_lib into two tools.
   - Make the other tools that depend on the libraries depend on those two tools in the way how the whole tool dependency/consumption chain is envisioned. 
   - Remember that external libraries need to be packages as tools as else they cannot be consumed the right way.
+- [ ] **Tool / GIS / NVG**
+  Implement a new tool called "NATO Vector Graphics data" with as tool id "data-gis-nvg" using a spec kit specification.
+
+  * On disk it is a XML that adheres to the NVG specification. 
+  * Find the XSD to validate it - validate on changes and show errors in the problems view. 
+  * Make the NVG schema version selectable in the property grid - store the version in the .adp file. 
+  * Make the library mil-sym-ts (from https://github.com/missioncommand/mil-sym-ts) available as a tool and use it to visualize the NVG data.
+  * Make it possible to select a base layer. 
+  * Make collaboration and AI interactions possible. 
+  * Add an example to the atlas showcase. 
+  * Rename the "data-geojson" tool to "data-gis-geojson"
+- [ ] **General / User Interface**
+  - In the prompt queue, make sure the counts in the All / prepared / processing / processed tabs are vertically correctly aligned with the header. i.e. their bottoms should be at the same height.
+  - Check the dropdowns of the application and make sure the arrow and the text are correctly centered vertically. Also wherever possible try to reuse styles to make this consistent.
