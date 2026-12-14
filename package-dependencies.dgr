@@ -3,24 +3,24 @@
     {
       "id": "lark-nuget",
       "label": "EtAlii.Lark (NuGet)",
-      "x": 3902.7,
-      "row": 23,
+      "x": 3360,
+      "row": 0,
       "state": "done",
       "owner": "vrenken/EtAlii.Lark"
     },
     {
       "id": "lark-maven",
       "label": "etalii-lark (Maven)",
-      "x": 3913.7,
-      "row": 8,
+      "x": 3360,
+      "row": 1,
       "state": "done",
       "owner": "vrenken/EtAlii.Lark"
     },
     {
       "id": "lark-npm",
       "label": "@etalii/lark (npm)",
-      "x": 3890,
-      "row": 31,
+      "x": 3360,
+      "row": 2,
       "state": "done",
       "owner": "vrenken/EtAlii.Lark"
     },
@@ -83,7 +83,7 @@
     {
       "id": "vs-package",
       "label": "VS Code extension",
-      "x": 458,
+      "x": 480,
       "row": 10,
       "state": "done",
       "owner": "etalii.adp.ide.vscode"
@@ -571,15 +571,15 @@
     {
       "id": "pl-npm-plicea",
       "label": "@etalii/plicea",
-      "x": 733.9,
+      "x": 2160,
       "row": 28,
-      "state": "doing",
+      "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-winget-desktop",
       "label": "winget Plicea.Desktop",
-      "x": 973.9,
+      "x": 2400,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -587,7 +587,7 @@
     {
       "id": "pl-desktop",
       "label": "Desktop app",
-      "x": 1213.9,
+      "x": 2640,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -595,7 +595,7 @@
     {
       "id": "pl-service",
       "label": "Program",
-      "x": 1766,
+      "x": 2880,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -603,7 +603,7 @@
     {
       "id": "pl-core/client",
       "label": "Pages",
-      "x": 2438.3,
+      "x": 3120,
       "row": 28,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -619,7 +619,7 @@
     {
       "id": "pl-download",
       "label": "Hostable download",
-      "x": 973.9,
+      "x": 2400,
       "row": 29,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -627,7 +627,7 @@
     {
       "id": "pl-container",
       "label": "Container",
-      "x": 1213.9,
+      "x": 2640,
       "row": 29,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -635,7 +635,7 @@
     {
       "id": "pl-tools/github",
       "label": "GitHub tools",
-      "x": 1759.8,
+      "x": 2880,
       "row": 29,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
@@ -643,112 +643,848 @@
     {
       "id": "pl-core/storage",
       "label": "Storage",
-      "x": 2165.2,
-      "row": 34,
+      "x": 3120,
+      "row": 29,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-npm-desktop",
       "label": "@etalii/adp-plicea-desktop",
-      "x": 973.9,
-      "row": 30,
-      "state": "doing",
-      "owner": "etalii.adp.ide.plicea"
-    },
-    {
-      "id": "pl-winget-service",
-      "label": "winget Plicea.Service",
-      "x": 1213.9,
+      "x": 2400,
       "row": 30,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
-      "id": "pl-tools/ide",
-      "label": "IDE tools",
-      "x": 1759.8,
-      "row": 31,
+      "id": "pl-winget-service",
+      "label": "winget Plicea.Service",
+      "x": 2640,
+      "row": 30,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-core/service",
       "label": "Service core",
-      "x": 2717.7,
-      "row": 36,
+      "x": 3120,
+      "row": 30,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-npm-service",
       "label": "@etalii/adp-plicea-service",
-      "x": 1213.9,
+      "x": 2640,
       "row": 31,
-      "state": "doing",
+      "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-core/disk",
       "label": "Project on disk",
-      "x": 2924.1,
-      "row": 38,
+      "x": 3120,
+      "row": 31,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-core/git",
       "label": "Git",
-      "x": 2813.6,
-      "row": 30,
+      "x": 3120,
+      "row": 32,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools",
       "label": "Tool contract",
-      "x": 2088.7,
-      "row": 38,
+      "x": 3120,
+      "row": 33,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools/adp-users",
       "label": "ADP users tools",
-      "x": 2406.2,
-      "row": 31,
+      "x": 3120,
+      "row": 34,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools/adp-admin",
       "label": "Admin tools",
-      "x": 2898.6,
-      "row": 33,
+      "x": 3120,
+      "row": 35,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
       "id": "pl-tools/base",
       "label": "Base tools",
-      "x": 2550.4,
-      "row": 39,
+      "x": 3120,
+      "row": 36,
       "state": "done",
       "owner": "etalii.adp.ide.plicea"
     },
     {
+      "id": "pl-tools/ide",
+      "label": "IDE tools",
+      "x": 3120,
+      "row": 37,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-portal",
+      "label": "admin-portal",
+      "x": 0,
+      "row": 39,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-repository",
+      "label": "admin-repository",
+      "x": 240,
+      "row": 39,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-user",
+      "label": "admin-user",
+      "x": 480,
+      "row": 39,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/_",
+      "label": "adp-users shared",
+      "x": 720,
+      "row": 39,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools",
+      "label": "Tool contract",
+      "x": 960,
+      "row": 39,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/storage/collaborate",
+      "label": "Collaborate store",
+      "x": 1200,
+      "row": 39,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-agent",
+      "label": "ai-agent",
+      "x": 0,
+      "row": 40,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-users",
+      "label": "admin-users",
+      "x": 240,
+      "row": 40,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-query",
+      "label": "analysis-query",
+      "x": 480,
+      "row": 40,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/base/designers/check",
+      "label": "check designer",
+      "x": 720,
+      "row": 40,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/git",
+      "label": "Git",
+      "x": 1200,
+      "row": 40,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-evaluation-set",
+      "label": "ai-evaluation-set",
+      "x": 0,
+      "row": 41,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-workspace",
+      "label": "admin-workspace",
+      "x": 240,
+      "row": 41,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop",
+      "label": "knowledge-causal-loop",
+      "x": 480,
+      "row": 41,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/base/designers/code",
+      "label": "code designer",
+      "x": 720,
+      "row": 41,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/log",
+      "label": "Logging",
+      "x": 1200,
+      "row": 41,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-model",
+      "label": "ai-model",
+      "x": 0,
+      "row": 42,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt-queue",
+      "label": "ai-prompt-queue",
+      "x": 240,
+      "row": 42,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-symbols",
+      "label": "ide-symbols",
+      "x": 480,
+      "row": 42,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/base/designers/flow",
+      "label": "flow designer",
+      "x": 720,
+      "row": 42,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/client",
+      "label": "Pages",
+      "x": 1200,
+      "row": 42,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt",
+      "label": "ai-prompt",
+      "x": 0,
+      "row": 43,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-notebook",
+      "label": "analysis-notebook",
+      "x": 240,
+      "row": 43,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/base/designers/form",
+      "label": "form designer",
+      "x": 720,
+      "row": 43,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/disk",
+      "label": "Project on disk",
+      "x": 1200,
+      "row": 43,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-map",
+      "label": "analysis-map",
+      "x": 0,
+      "row": 44,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-geojson",
+      "label": "data-geojson",
+      "x": 240,
+      "row": 44,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/service",
+      "label": "Service core",
+      "x": 1200,
+      "row": 44,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-view",
+      "label": "analysis-view",
+      "x": 0,
+      "row": 45,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-knowledge-graph",
+      "label": "data-knowledge-graph",
+      "x": 240,
+      "row": 45,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/client/common/tool/shared",
+      "label": "Shared tool parts",
+      "x": 1200,
+      "row": 45,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/application-console-csharp",
+      "label": "application-console-csharp",
+      "x": 0,
+      "row": 46,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-ontology",
+      "label": "data-ontology",
+      "x": 240,
+      "row": 46,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/storage",
+      "label": "Storage",
+      "x": 1200,
+      "row": 46,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/application-mobile",
+      "label": "application-mobile",
+      "x": 0,
+      "row": 47,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-base",
+      "label": "knowledge-base",
+      "x": 240,
+      "row": 47,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-core/client/common/tool",
+      "label": "Tool kit",
+      "x": 1200,
+      "row": 47,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/application-project",
+      "label": "application-project",
+      "x": 0,
+      "row": 48,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop-visualization",
+      "label": "knowledge-causal-loop-visualization",
+      "x": 240,
+      "row": 48,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/application-project-python",
+      "label": "application-project-python",
+      "x": 0,
+      "row": 49,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-designer",
+      "label": "knowledge-designer",
+      "x": 240,
+      "row": 49,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/application-service",
+      "label": "application-service",
+      "x": 0,
+      "row": 50,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-wardley-map",
+      "label": "knowledge-wardley-map",
+      "x": 240,
+      "row": 50,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/application-web",
+      "label": "application-web",
+      "x": 0,
+      "row": 51,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/github/github-spec-kit",
+      "label": "github-spec-kit",
+      "x": 240,
+      "row": 51,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/component-tscript",
+      "label": "component-tscript",
+      "x": 0,
+      "row": 52,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-agent",
+      "label": "ide-agent",
+      "x": 240,
+      "row": 52,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/component-web",
+      "label": "component-web",
+      "x": 0,
+      "row": 53,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-git",
+      "label": "ide-git",
+      "x": 240,
+      "row": 53,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-entity",
+      "label": "data-entity",
+      "x": 0,
+      "row": 54,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-problems",
+      "label": "ide-problems",
+      "x": 240,
+      "row": 54,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-query",
+      "label": "data-graph-query",
+      "x": 0,
+      "row": 55,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-properties",
+      "label": "ide-properties",
+      "x": 240,
+      "row": 55,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-view",
+      "label": "data-graph-view",
+      "x": 0,
+      "row": 56,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-toolbox",
+      "label": "ide-toolbox",
+      "x": 240,
+      "row": 56,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-pipeline",
+      "label": "data-pipeline",
+      "x": 0,
+      "row": 57,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-schema",
+      "label": "data-schema",
+      "x": 0,
+      "row": 58,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-source",
+      "label": "data-source",
+      "x": 0,
+      "row": 59,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/data-vocabulary",
+      "label": "data-vocabulary",
+      "x": 0,
+      "row": 60,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/deployment-environment",
+      "label": "deployment-environment",
+      "x": 0,
+      "row": 61,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/deployment-release",
+      "label": "deployment-release",
+      "x": 0,
+      "row": 62,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/document-html",
+      "label": "document-html",
+      "x": 0,
+      "row": 63,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/document-markdown",
+      "label": "document-markdown",
+      "x": 0,
+      "row": 64,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-dependency-graph",
+      "label": "knowledge-dependency-graph",
+      "x": 0,
+      "row": 65,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-hype-cycle-graph",
+      "label": "knowledge-hype-cycle-graph",
+      "x": 0,
+      "row": 66,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-mind-map",
+      "label": "knowledge-mind-map",
+      "x": 0,
+      "row": 67,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-requirements",
+      "label": "knowledge-requirements",
+      "x": 0,
+      "row": 68,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-scribbles",
+      "label": "knowledge-scribbles",
+      "x": 0,
+      "row": 69,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-technology-radar",
+      "label": "knowledge-technology-radar",
+      "x": 0,
+      "row": 70,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-timeline",
+      "label": "knowledge-timeline",
+      "x": 0,
+      "row": 71,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-channel",
+      "label": "platform-channel",
+      "x": 0,
+      "row": 72,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-data-store",
+      "label": "platform-data-store",
+      "x": 0,
+      "row": 73,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-service",
+      "label": "platform-service",
+      "x": 0,
+      "row": 74,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/quality-procedure",
+      "label": "quality-procedure",
+      "x": 0,
+      "row": 75,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/quality-test-suite",
+      "label": "quality-test-suite",
+      "x": 0,
+      "row": 76,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/source-csharp",
+      "label": "source-csharp",
+      "x": 0,
+      "row": 77,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/source-file",
+      "label": "source-file",
+      "x": 0,
+      "row": 78,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/source-python",
+      "label": "source-python",
+      "x": 0,
+      "row": 79,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/source-tscript",
+      "label": "source-tscript",
+      "x": 0,
+      "row": 80,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-area",
+      "label": "structure-area",
+      "x": 0,
+      "row": 81,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-file",
+      "label": "structure-file",
+      "x": 0,
+      "row": 82,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-group",
+      "label": "structure-group",
+      "x": 0,
+      "row": 83,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-link",
+      "label": "structure-link",
+      "x": 0,
+      "row": 84,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-solution",
+      "label": "structure-solution",
+      "x": 0,
+      "row": 85,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/web-page",
+      "label": "web-page",
+      "x": 0,
+      "row": 86,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/adp-users/web-theme",
+      "label": "web-theme",
+      "x": 0,
+      "row": 87,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/base/collaborate",
+      "label": "collaborate",
+      "x": 0,
+      "row": 88,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/base/git-storage",
+      "label": "git-storage",
+      "x": 0,
+      "row": 89,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-collaboration",
+      "label": "ide-collaboration",
+      "x": 0,
+      "row": 90,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-commit",
+      "label": "ide-commit",
+      "x": 0,
+      "row": 91,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-hierarchy",
+      "label": "ide-hierarchy",
+      "x": 0,
+      "row": 92,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
+      "id": "pt-tools/ide/ide-shell",
+      "label": "ide-shell",
+      "x": 0,
+      "row": 93,
+      "state": "done",
+      "owner": "etalii.adp.ide.plicea (tools)"
+    },
+    {
       "id": "ak-site",
       "label": "Akmeon site",
-      "x": -163.3,
-      "row": 19,
+      "x": 240,
+      "row": 95,
       "state": "done",
       "owner": "etalii.adp.ide.akmeon"
     },
     {
       "id": "site-akmeon",
       "label": "akmeon.net (docs, schemas)",
-      "x": -578.7,
-      "row": 19,
+      "x": 0,
+      "row": 97,
       "state": "done",
       "owner": "websites"
     },
@@ -756,15 +1492,15 @@
       "id": "site-plicea",
       "label": "plicea.net (online version)",
       "x": 2880,
-      "row": 40,
+      "row": 97,
       "state": "done",
       "owner": "websites"
     },
     {
       "id": "site-etalii",
       "label": "etalii.net",
-      "x": -481.4,
-      "row": 23,
+      "x": 0,
+      "row": 98,
       "state": "done",
       "owner": "websites"
     },
@@ -772,7 +1508,7 @@
       "id": "eclipse-host",
       "label": "Eclipse host",
       "x": 0,
-      "row": 43,
+      "row": 100,
       "state": "todo",
       "owner": "planned hosts"
     },
@@ -780,7 +1516,7 @@
       "id": "claude-host",
       "label": "Claude host",
       "x": 0,
-      "row": 44,
+      "row": 101,
       "state": "todo",
       "owner": "planned hosts"
     },
@@ -788,7 +1524,7 @@
       "id": "thinkrail-host",
       "label": "ThinkRail host",
       "x": 0,
-      "row": 45,
+      "row": 102,
       "state": "todo",
       "owner": "planned hosts"
     }
@@ -1116,6 +1852,11 @@
       "to": "pl-tools/base"
     },
     {
+      "id": "pl-core/client>pl-tools/ide",
+      "from": "pl-core/client",
+      "to": "pl-tools/ide"
+    },
+    {
       "id": "pl-core/disk>pl-core/storage",
       "from": "pl-core/disk",
       "to": "pl-core/storage"
@@ -1124,6 +1865,11 @@
       "id": "pl-core/disk>pl-tools",
       "from": "pl-core/disk",
       "to": "pl-tools"
+    },
+    {
+      "id": "pl-core/disk>pl-tools/ide",
+      "from": "pl-core/disk",
+      "to": "pl-tools/ide"
     },
     {
       "id": "pl-core/git>pl-core/storage",
@@ -1164,6 +1910,11 @@
       "id": "pl-core/service>pl-tools/base",
       "from": "pl-core/service",
       "to": "pl-tools/base"
+    },
+    {
+      "id": "pl-core/service>pl-tools/ide",
+      "from": "pl-core/service",
+      "to": "pl-tools/ide"
     },
     {
       "id": "pl-core/storage>pl-core/disk",
@@ -1256,6 +2007,11 @@
       "to": "pl-core/storage"
     },
     {
+      "id": "pl-tools>pl-tools/ide",
+      "from": "pl-tools",
+      "to": "pl-tools/ide"
+    },
+    {
       "id": "pl-tools/adp-admin>pl-core/client",
       "from": "pl-tools/adp-admin",
       "to": "pl-core/client"
@@ -1269,6 +2025,11 @@
       "id": "pl-tools/adp-admin>pl-tools",
       "from": "pl-tools/adp-admin",
       "to": "pl-tools"
+    },
+    {
+      "id": "pl-tools/adp-admin>pl-tools/ide",
+      "from": "pl-tools/adp-admin",
+      "to": "pl-tools/ide"
     },
     {
       "id": "pl-tools/adp-users>lark-npm",
@@ -1301,6 +2062,11 @@
       "to": "pl-tools/base"
     },
     {
+      "id": "pl-tools/adp-users>pl-tools/ide",
+      "from": "pl-tools/adp-users",
+      "to": "pl-tools/ide"
+    },
+    {
       "id": "pl-tools/base>pl-core/client",
       "from": "pl-tools/base",
       "to": "pl-core/client"
@@ -1326,6 +2092,11 @@
       "to": "pl-tools"
     },
     {
+      "id": "pl-tools/base>pl-tools/ide",
+      "from": "pl-tools/base",
+      "to": "pl-tools/ide"
+    },
+    {
       "id": "pl-tools/github>pl-core/client",
       "from": "pl-tools/github",
       "to": "pl-core/client"
@@ -1346,9 +2117,19 @@
       "to": "pl-tools/base"
     },
     {
+      "id": "pl-tools/github>pl-tools/ide",
+      "from": "pl-tools/github",
+      "to": "pl-tools/ide"
+    },
+    {
       "id": "pl-tools/ide>pl-core/client",
       "from": "pl-tools/ide",
       "to": "pl-core/client"
+    },
+    {
+      "id": "pl-tools/ide>pl-core/storage",
+      "from": "pl-tools/ide",
+      "to": "pl-core/storage"
     },
     {
       "id": "pl-tools/ide>pl-tools",
@@ -1364,6 +2145,1192 @@
       "id": "pl-winget-service>pl-service",
       "from": "pl-winget-service",
       "to": "pl-service"
+    },
+    {
+      "id": "pt-core/client>pt-tools",
+      "from": "pt-core/client",
+      "to": "pt-tools",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/client>pt-tools/adp-users/_",
+      "from": "pt-core/client",
+      "to": "pt-tools/adp-users/_",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/client>pt-tools/base/designers/code",
+      "from": "pt-core/client",
+      "to": "pt-tools/base/designers/code",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/client>pt-tools/ide/ide-symbols",
+      "from": "pt-core/client",
+      "to": "pt-tools/ide/ide-symbols",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/client/common/tool>pt-tools",
+      "from": "pt-core/client/common/tool",
+      "to": "pt-tools",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/client/common/tool/shared>pt-tools/ide/ide-symbols",
+      "from": "pt-core/client/common/tool/shared",
+      "to": "pt-tools/ide/ide-symbols",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/disk>pt-tools",
+      "from": "pt-core/disk",
+      "to": "pt-tools",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/disk>pt-tools/ide/ide-symbols",
+      "from": "pt-core/disk",
+      "to": "pt-tools/ide/ide-symbols",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/service>pt-tools",
+      "from": "pt-core/service",
+      "to": "pt-tools",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/service>pt-tools/adp-users/_",
+      "from": "pt-core/service",
+      "to": "pt-tools/adp-users/_",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/service>pt-tools/ide/ide-symbols",
+      "from": "pt-core/service",
+      "to": "pt-tools/ide/ide-symbols",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-core/storage>pt-tools",
+      "from": "pt-core/storage",
+      "to": "pt-tools",
+      "label": "core imports it"
+    },
+    {
+      "id": "pt-tools>pt-core/client/common/tool",
+      "from": "pt-tools",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools>pt-core/disk",
+      "from": "pt-tools",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools>pt-core/git",
+      "from": "pt-tools",
+      "to": "pt-core/git"
+    },
+    {
+      "id": "pt-tools>pt-core/storage",
+      "from": "pt-tools",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools>pt-core/storage/collaborate",
+      "from": "pt-tools",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools>pt-tools/ide/ide-symbols",
+      "from": "pt-tools",
+      "to": "pt-tools/ide/ide-symbols",
+      "label": "cycle"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-portal>pt-tools",
+      "from": "pt-tools/adp-admin/admin-portal",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-repository>pt-core/client/common/tool",
+      "from": "pt-tools/adp-admin/admin-repository",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-repository>pt-core/disk",
+      "from": "pt-tools/adp-admin/admin-repository",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-repository>pt-tools",
+      "from": "pt-tools/adp-admin/admin-repository",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-repository>pt-tools/adp-admin/admin-user",
+      "from": "pt-tools/adp-admin/admin-repository",
+      "to": "pt-tools/adp-admin/admin-user"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-repository>pt-tools/adp-admin/admin-workspace",
+      "from": "pt-tools/adp-admin/admin-repository",
+      "to": "pt-tools/adp-admin/admin-workspace",
+      "label": "cycle"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-user>pt-core/client/common/tool",
+      "from": "pt-tools/adp-admin/admin-user",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-user>pt-tools",
+      "from": "pt-tools/adp-admin/admin-user",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-users>pt-core/client/common/tool",
+      "from": "pt-tools/adp-admin/admin-users",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-users>pt-tools",
+      "from": "pt-tools/adp-admin/admin-users",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-users>pt-tools/adp-admin/admin-user",
+      "from": "pt-tools/adp-admin/admin-users",
+      "to": "pt-tools/adp-admin/admin-user"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-users>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-admin/admin-users",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-workspace>pt-core/client/common/tool",
+      "from": "pt-tools/adp-admin/admin-workspace",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-workspace>pt-tools",
+      "from": "pt-tools/adp-admin/admin-workspace",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-workspace>pt-tools/adp-admin/admin-repository",
+      "from": "pt-tools/adp-admin/admin-workspace",
+      "to": "pt-tools/adp-admin/admin-repository",
+      "label": "cycle"
+    },
+    {
+      "id": "pt-tools/adp-admin/admin-workspace>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-admin/admin-workspace",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/_>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/_",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/_>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/_",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-agent>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/ai-agent",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-agent>pt-tools",
+      "from": "pt-tools/adp-users/ai-agent",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-evaluation-set>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/ai-evaluation-set",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-evaluation-set>pt-tools",
+      "from": "pt-tools/adp-users/ai-evaluation-set",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-model>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/ai-model",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-model>pt-tools",
+      "from": "pt-tools/adp-users/ai-model",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/ai-prompt",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt>pt-tools",
+      "from": "pt-tools/adp-users/ai-prompt",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt-queue>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/ai-prompt-queue",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt-queue>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/ai-prompt-queue",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt-queue>pt-tools",
+      "from": "pt-tools/adp-users/ai-prompt-queue",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/ai-prompt-queue>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/ai-prompt-queue",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-map>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/analysis-map",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-map>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/analysis-map",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-map>pt-tools",
+      "from": "pt-tools/adp-users/analysis-map",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-map>pt-tools/adp-users/_",
+      "from": "pt-tools/adp-users/analysis-map",
+      "to": "pt-tools/adp-users/_"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-map>pt-tools/adp-users/data-geojson",
+      "from": "pt-tools/adp-users/analysis-map",
+      "to": "pt-tools/adp-users/data-geojson"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-map>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/analysis-map",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-notebook>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/analysis-notebook",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-notebook>pt-tools",
+      "from": "pt-tools/adp-users/analysis-notebook",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-notebook>pt-tools/adp-users/analysis-query",
+      "from": "pt-tools/adp-users/analysis-notebook",
+      "to": "pt-tools/adp-users/analysis-query"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-query>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/analysis-query",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-query>pt-tools",
+      "from": "pt-tools/adp-users/analysis-query",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-view>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/analysis-view",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/analysis-view>pt-tools",
+      "from": "pt-tools/adp-users/analysis-view",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/application-console-csharp>pt-tools",
+      "from": "pt-tools/adp-users/application-console-csharp",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/application-mobile>pt-tools",
+      "from": "pt-tools/adp-users/application-mobile",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/application-project>pt-tools",
+      "from": "pt-tools/adp-users/application-project",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/application-project-python>pt-tools",
+      "from": "pt-tools/adp-users/application-project-python",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/application-service>pt-tools",
+      "from": "pt-tools/adp-users/application-service",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/application-web>pt-tools",
+      "from": "pt-tools/adp-users/application-web",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/component-tscript>pt-tools",
+      "from": "pt-tools/adp-users/component-tscript",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/component-web>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/component-web",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/component-web>pt-tools",
+      "from": "pt-tools/adp-users/component-web",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-entity>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-entity",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-entity>pt-tools",
+      "from": "pt-tools/adp-users/data-entity",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-entity>pt-tools/adp-users/data-ontology",
+      "from": "pt-tools/adp-users/data-entity",
+      "to": "pt-tools/adp-users/data-ontology"
+    },
+    {
+      "id": "pt-tools/adp-users/data-entity>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/data-entity",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/data-geojson>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-geojson",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-geojson>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/data-geojson",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/data-geojson>pt-tools",
+      "from": "pt-tools/adp-users/data-geojson",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-geojson>pt-tools/adp-users/_",
+      "from": "pt-tools/adp-users/data-geojson",
+      "to": "pt-tools/adp-users/_"
+    },
+    {
+      "id": "pt-tools/adp-users/data-geojson>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/data-geojson",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-query>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-graph-query",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-query>pt-tools",
+      "from": "pt-tools/adp-users/data-graph-query",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-query>pt-tools/adp-users/_",
+      "from": "pt-tools/adp-users/data-graph-query",
+      "to": "pt-tools/adp-users/_"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-query>pt-tools/adp-users/data-knowledge-graph",
+      "from": "pt-tools/adp-users/data-graph-query",
+      "to": "pt-tools/adp-users/data-knowledge-graph"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-query>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/data-graph-query",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-view>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-graph-view",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-view>pt-tools",
+      "from": "pt-tools/adp-users/data-graph-view",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-view>pt-tools/adp-users/_",
+      "from": "pt-tools/adp-users/data-graph-view",
+      "to": "pt-tools/adp-users/_"
+    },
+    {
+      "id": "pt-tools/adp-users/data-graph-view>pt-tools/adp-users/data-knowledge-graph",
+      "from": "pt-tools/adp-users/data-graph-view",
+      "to": "pt-tools/adp-users/data-knowledge-graph"
+    },
+    {
+      "id": "pt-tools/adp-users/data-knowledge-graph>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-knowledge-graph",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-knowledge-graph>pt-tools",
+      "from": "pt-tools/adp-users/data-knowledge-graph",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-knowledge-graph>pt-tools/adp-users/_",
+      "from": "pt-tools/adp-users/data-knowledge-graph",
+      "to": "pt-tools/adp-users/_"
+    },
+    {
+      "id": "pt-tools/adp-users/data-knowledge-graph>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/data-knowledge-graph",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/data-ontology>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-ontology",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-ontology>pt-core/storage",
+      "from": "pt-tools/adp-users/data-ontology",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/adp-users/data-ontology>pt-tools",
+      "from": "pt-tools/adp-users/data-ontology",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-ontology>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/data-ontology",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/data-pipeline>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-pipeline",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-pipeline>pt-tools",
+      "from": "pt-tools/adp-users/data-pipeline",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-schema>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-schema",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-schema>pt-tools",
+      "from": "pt-tools/adp-users/data-schema",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-source>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-source",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-source>pt-tools",
+      "from": "pt-tools/adp-users/data-source",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/data-vocabulary>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/data-vocabulary",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/data-vocabulary>pt-tools",
+      "from": "pt-tools/adp-users/data-vocabulary",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/deployment-environment>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/deployment-environment",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/deployment-environment>pt-tools",
+      "from": "pt-tools/adp-users/deployment-environment",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/deployment-release>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/deployment-release",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/deployment-release>pt-tools",
+      "from": "pt-tools/adp-users/deployment-release",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/document-html>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/document-html",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/document-html>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/document-html",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/document-html>pt-tools",
+      "from": "pt-tools/adp-users/document-html",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/document-markdown>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/document-markdown",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/document-markdown>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/document-markdown",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/document-markdown>pt-tools",
+      "from": "pt-tools/adp-users/document-markdown",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-base>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-base",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-base>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-base",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-base>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/knowledge-base",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-causal-loop",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop>pt-core/disk",
+      "from": "pt-tools/adp-users/knowledge-causal-loop",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/knowledge-causal-loop",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-causal-loop",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop-visualization>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-causal-loop-visualization",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop-visualization>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-causal-loop-visualization",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop-visualization>pt-tools/adp-users/knowledge-causal-loop",
+      "from": "pt-tools/adp-users/knowledge-causal-loop-visualization",
+      "to": "pt-tools/adp-users/knowledge-causal-loop"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-causal-loop-visualization>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/knowledge-causal-loop-visualization",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-dependency-graph>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-dependency-graph",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-dependency-graph>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/knowledge-dependency-graph",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-dependency-graph>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-dependency-graph",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-designer>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-designer",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-designer>pt-core/disk",
+      "from": "pt-tools/adp-users/knowledge-designer",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-designer>pt-core/storage",
+      "from": "pt-tools/adp-users/knowledge-designer",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-designer>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/knowledge-designer",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-designer>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-designer",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-designer>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/knowledge-designer",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-hype-cycle-graph>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-hype-cycle-graph",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-hype-cycle-graph>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-hype-cycle-graph",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-mind-map>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-mind-map",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-mind-map>pt-core/disk",
+      "from": "pt-tools/adp-users/knowledge-mind-map",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-mind-map>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/knowledge-mind-map",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-mind-map>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-mind-map",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-requirements>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-requirements",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-requirements>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-requirements",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-scribbles>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-scribbles",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-scribbles>pt-core/disk",
+      "from": "pt-tools/adp-users/knowledge-scribbles",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-scribbles>pt-core/storage",
+      "from": "pt-tools/adp-users/knowledge-scribbles",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-scribbles>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/knowledge-scribbles",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-scribbles>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-scribbles",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-technology-radar>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-technology-radar",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-technology-radar>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-technology-radar",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-timeline>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-timeline",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-timeline>pt-core/storage/collaborate",
+      "from": "pt-tools/adp-users/knowledge-timeline",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-timeline>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-timeline",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-wardley-map>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/knowledge-wardley-map",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-wardley-map>pt-tools",
+      "from": "pt-tools/adp-users/knowledge-wardley-map",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/knowledge-wardley-map>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/adp-users/knowledge-wardley-map",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-channel>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/platform-channel",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-channel>pt-tools",
+      "from": "pt-tools/adp-users/platform-channel",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-data-store>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/platform-data-store",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-data-store>pt-tools",
+      "from": "pt-tools/adp-users/platform-data-store",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-service>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/platform-service",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/platform-service>pt-tools",
+      "from": "pt-tools/adp-users/platform-service",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/quality-procedure>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/quality-procedure",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/quality-procedure>pt-tools",
+      "from": "pt-tools/adp-users/quality-procedure",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/quality-test-suite>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/quality-test-suite",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/quality-test-suite>pt-tools",
+      "from": "pt-tools/adp-users/quality-test-suite",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/source-csharp>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/source-csharp",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/source-csharp>pt-tools",
+      "from": "pt-tools/adp-users/source-csharp",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/source-file>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/source-file",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/source-file>pt-tools",
+      "from": "pt-tools/adp-users/source-file",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/source-python>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/source-python",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/source-python>pt-tools",
+      "from": "pt-tools/adp-users/source-python",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/source-tscript>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/source-tscript",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/source-tscript>pt-tools",
+      "from": "pt-tools/adp-users/source-tscript",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-area>pt-tools",
+      "from": "pt-tools/adp-users/structure-area",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-file>pt-tools",
+      "from": "pt-tools/adp-users/structure-file",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-group>pt-tools",
+      "from": "pt-tools/adp-users/structure-group",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-link>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/structure-link",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-link>pt-tools",
+      "from": "pt-tools/adp-users/structure-link",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/structure-solution>pt-tools",
+      "from": "pt-tools/adp-users/structure-solution",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/web-page>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/web-page",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/web-page>pt-core/disk",
+      "from": "pt-tools/adp-users/web-page",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/adp-users/web-page>pt-core/storage",
+      "from": "pt-tools/adp-users/web-page",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/adp-users/web-page>pt-tools",
+      "from": "pt-tools/adp-users/web-page",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/adp-users/web-theme>pt-core/client/common/tool",
+      "from": "pt-tools/adp-users/web-theme",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/adp-users/web-theme>pt-tools",
+      "from": "pt-tools/adp-users/web-theme",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/base/collaborate>pt-core/client/common/tool",
+      "from": "pt-tools/base/collaborate",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/base/collaborate>pt-core/disk",
+      "from": "pt-tools/base/collaborate",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/base/collaborate>pt-core/storage",
+      "from": "pt-tools/base/collaborate",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/base/collaborate>pt-core/storage/collaborate",
+      "from": "pt-tools/base/collaborate",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/base/collaborate>pt-tools",
+      "from": "pt-tools/base/collaborate",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/base/designers/check>pt-core/client/common/tool",
+      "from": "pt-tools/base/designers/check",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/base/designers/check>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/base/designers/check",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/base/designers/code>pt-core/client/common/tool",
+      "from": "pt-tools/base/designers/code",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/base/designers/code>pt-tools",
+      "from": "pt-tools/base/designers/code",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/base/designers/flow>pt-core/client/common/tool",
+      "from": "pt-tools/base/designers/flow",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/base/designers/flow>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/base/designers/flow",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/base/designers/form>pt-core/client/common/tool",
+      "from": "pt-tools/base/designers/form",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/base/designers/form>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/base/designers/form",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/base/git-storage>pt-core/client/common/tool",
+      "from": "pt-tools/base/git-storage",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/base/git-storage>pt-core/disk",
+      "from": "pt-tools/base/git-storage",
+      "to": "pt-core/disk"
+    },
+    {
+      "id": "pt-tools/base/git-storage>pt-core/git",
+      "from": "pt-tools/base/git-storage",
+      "to": "pt-core/git"
+    },
+    {
+      "id": "pt-tools/base/git-storage>pt-core/log",
+      "from": "pt-tools/base/git-storage",
+      "to": "pt-core/log"
+    },
+    {
+      "id": "pt-tools/base/git-storage>pt-core/storage",
+      "from": "pt-tools/base/git-storage",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/base/git-storage>pt-tools",
+      "from": "pt-tools/base/git-storage",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/github/github-spec-kit>pt-core/client/common/tool",
+      "from": "pt-tools/github/github-spec-kit",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/github/github-spec-kit>pt-core/storage",
+      "from": "pt-tools/github/github-spec-kit",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/github/github-spec-kit>pt-core/storage/collaborate",
+      "from": "pt-tools/github/github-spec-kit",
+      "to": "pt-core/storage/collaborate"
+    },
+    {
+      "id": "pt-tools/github/github-spec-kit>pt-tools",
+      "from": "pt-tools/github/github-spec-kit",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/github/github-spec-kit>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/github/github-spec-kit",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/ide/ide-agent>pt-core/client/common/tool",
+      "from": "pt-tools/ide/ide-agent",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/ide/ide-agent>pt-tools",
+      "from": "pt-tools/ide/ide-agent",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-agent>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/ide/ide-agent",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/ide/ide-collaboration>pt-tools",
+      "from": "pt-tools/ide/ide-collaboration",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-commit>pt-core/client/common/tool",
+      "from": "pt-tools/ide/ide-commit",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/ide/ide-commit>pt-tools",
+      "from": "pt-tools/ide/ide-commit",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-commit>pt-tools/ide/ide-git",
+      "from": "pt-tools/ide/ide-commit",
+      "to": "pt-tools/ide/ide-git"
+    },
+    {
+      "id": "pt-tools/ide/ide-commit>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/ide/ide-commit",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/ide/ide-git>pt-core/client/common/tool",
+      "from": "pt-tools/ide/ide-git",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/ide/ide-git>pt-tools",
+      "from": "pt-tools/ide/ide-git",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-git>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/ide/ide-git",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/ide/ide-hierarchy>pt-tools",
+      "from": "pt-tools/ide/ide-hierarchy",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-problems>pt-core/client/common/tool",
+      "from": "pt-tools/ide/ide-problems",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/ide/ide-problems>pt-tools",
+      "from": "pt-tools/ide/ide-problems",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-problems>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/ide/ide-problems",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/ide/ide-properties>pt-core/client/common/tool",
+      "from": "pt-tools/ide/ide-properties",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/ide/ide-properties>pt-tools",
+      "from": "pt-tools/ide/ide-properties",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-properties>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/ide/ide-properties",
+      "to": "pt-tools/ide/ide-symbols"
+    },
+    {
+      "id": "pt-tools/ide/ide-shell>pt-tools",
+      "from": "pt-tools/ide/ide-shell",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-symbols>pt-core/client/common/tool",
+      "from": "pt-tools/ide/ide-symbols",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/ide/ide-symbols>pt-core/storage",
+      "from": "pt-tools/ide/ide-symbols",
+      "to": "pt-core/storage"
+    },
+    {
+      "id": "pt-tools/ide/ide-symbols>pt-tools",
+      "from": "pt-tools/ide/ide-symbols",
+      "to": "pt-tools",
+      "label": "cycle"
+    },
+    {
+      "id": "pt-tools/ide/ide-toolbox>pt-core/client/common/tool",
+      "from": "pt-tools/ide/ide-toolbox",
+      "to": "pt-core/client/common/tool"
+    },
+    {
+      "id": "pt-tools/ide/ide-toolbox>pt-tools",
+      "from": "pt-tools/ide/ide-toolbox",
+      "to": "pt-tools"
+    },
+    {
+      "id": "pt-tools/ide/ide-toolbox>pt-tools/ide/ide-symbols",
+      "from": "pt-tools/ide/ide-toolbox",
+      "to": "pt-tools/ide/ide-symbols"
     },
     {
       "id": "sa-Authentication>sa-EtAlii.Adp",

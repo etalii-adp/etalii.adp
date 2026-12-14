@@ -7,7 +7,8 @@ parent: hosts
 ---
 <!--
 Sync Impact Report
-- Version: 1.2.1 → 1.2.2 (PATCH), 2026-12-09, spec 110-plicea-tool-modularity (T073): principle I says a tool is handed the page's host where the page calls it, through the contract of `src/client/common/tool/`; principle II names `examples/source/` and the tools' folders for the example data, as `src/service/backends/_example/` is gone.
+- Version: 1.2.2 → 1.3.0 (MINOR), 2026-12-13, spec 116-plicea-ide-tool-boundary (T047): principle I says that a tool reaches Plicea through the faces of the IDE's system tools on both sides (the host and public faces on the page, `service/public.ts` and `disk/public.ts` on the backend and on disk). It also says that the core imports a tool only in its composition root, as `scripts/checks.boundary.json` lists it. Paths are given as they are now (`src/core/client/common/tool/`).
+- Previously, 1.2.1 → 1.2.2 (PATCH), 2026-12-09, spec 110-plicea-tool-modularity (T073): principle I says a tool is handed the page's host where the page calls it, through the contract of `src/client/common/tool/`; principle II names `examples/source/` and the tools' folders for the example data, as `src/service/backends/_example/` is gone.
 - Previously, 1.2.0 → 1.2.1 (PATCH), 2026-12-09, spec 109-plicea-one-git-one-server (T058): the paths as they are now (principle I `src/client/common/tool/`, principle II `src/service/backends/_example/`, principle IV `src/git/program/run.ts`), and principle I says that every backend is the one server on files kept somewhere, as spec 109 built it; the version line of the footer is brought in line with this history.
 - Previously, 1.1.0 → 1.2.0 (MINOR), 2026-12-07, spec 106-plicea-git-remote-origin (T001): principle IV lets the relay pass on a visitor's fetch and push of their own repository on a listed host with the visitor's credential, kept nowhere and logged nowhere; Plicea's own repository stays read-only.
 - Previously, 1.0.2 → 1.1.0 (MINOR), 2026-12-07, spec 105-plicea-showcase-from-github (T038): Terminology says the published showcase is the program's stores in the browser on a clone of the repository; principle II names the example data's new folder (src/backend/backends/_example/); principle IV gains the relay's rules; Publication says the showcase is built with PLICEA_PUBLISH=1 and checked live after each publication.
@@ -30,7 +31,7 @@ ADP's words are defined once, in the ADP glossary, `docs/terminology.md` in etal
 
 - The showcase and a real workspace MUST be one set of pages. A page asks a storage for everything it shows, through the contract in `src/storage/contract`, and MUST NOT know which backend answers it.
 - What differs between the two is a backend of that storage, never a second page. Every backend is the one server of the storage on files kept somewhere (in memory, in the browser, in a folder on disk or at a host), with git run only by `src/git/`; there is no second implementation of git or of a store for one backend.
-- A tool reaches the page only through the tool contract under `src/client/common/tool/` and the host the page hands it where it calls it; `checks.mjs` refuses any other import, and that check MUST stay part of `npm run check`.
+- A tool reaches the page only through the tool contract under `src/core/client/common/tool/` and the host the page hands it where it calls it, each of whose faces is one of the IDE's system tools (`src/tools/ide/ide-*/`). Its backend and its form on disk reach Plicea only through the public faces of the same system tools (`service/public.ts`, `disk/public.ts`), never the core. The core imports a tool only in its composition root, as `scripts/checks.boundary.json` lists it with its reasons. `checks.mjs` refuses any other import, and that check MUST stay part of `npm run check`.
 
 Rationale: two sets of pages drift apart, and the showcase then promises what the program does not do.
 
@@ -86,4 +87,4 @@ Rationale: an experiment is read more often than it is written, by people who wa
 
 These principles supersede other practices in this repository. Amendments are made through `/speckit-constitution`, recorded in version control, and versioned semantically: MAJOR for removing or redefining a principle, MINOR for adding a principle or materially expanding guidance, PATCH for clarifications. Reviews of plans and changes MUST verify compliance with the principles above; runtime guidance for agents lives in the repository's `CLAUDE.md`.
 
-**Version**: 1.2.2 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-09
+**Version**: 1.3.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-13
