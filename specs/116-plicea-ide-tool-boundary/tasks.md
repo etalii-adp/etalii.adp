@@ -106,8 +106,8 @@
 
 - [x] T041 [US5] In `etalii.adp.ide.plicea/scripts/build.mjs` package every tool of `src/tools/adp-users` and `src/tools/github` into `dist/tools/<tool>@<version>/` and write `dist/tools/index.json` (tool, type, version, set, at, label, icon, accepts, settingsSchema, package); system tools, `base` and `adp-admin` stay bundled
 - [ ] T042 [US5] Read the index at start for labels, icons, the catalogue, accepted parents and settings schemas, instead of the bundled gatherers, in the pages and the program
-- [ ] T043 [US5] Load a kind's `client.js` when its first document opens, and its `service.js` when a project holding the kind opens, through the same path as an added version, in `etalii.adp.ide.plicea/src/core/service/workspace/tool-loading.ts` and the page loader
-- [ ] T044 [US5] Serve `dist/tools/` as static files in the online version and load tools the same way in the shared collaborate view, the guest pages and the online version's worker
+- [x] T043 [US5] Load a kind's `client.js` when its first document opens, and its `service.js` when a project holding the kind opens, through the same path as an added version, in `etalii.adp.ide.plicea/src/core/service/workspace/tool-loading.ts` and the page loader
+- [x] T044 [US5] Serve `dist/tools/` as static files in the online version and load tools the same way in the shared collaborate view, the guest pages and the online version's worker
 - [x] T045 [US5] Add `etalii.adp.ide.plicea/test/tools/packaged.mjs` (add and remove a tool through its package) and run `npm run test:tools` on the packaged path; measure SC-006
 
 ## Phase 7b: The core imports no tool (part K, C7, added 2026-12-13)
