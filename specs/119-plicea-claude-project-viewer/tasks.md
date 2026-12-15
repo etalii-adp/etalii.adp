@@ -32,23 +32,23 @@
 
 - [x] T013 [US1] `cp/client/tool-settings.ts`: the settings of data-model.md: `source` (choice local / compliance / managed, `own`; default `local` where the program runs on a person's own computer, else `compliance`; `local` offered only there), `claudeFolder` (folder, `shownWhen source=local`), `claudeCommand` (text, `own`, default `claude`), `complianceKey` (secret), `organization` (choice read from the key), `checkEvery` (choice 1 / 2 / 5 / 10, default 2), `apiKey` (secret, `shownWhen source=managed`), `showArchived` (toggle, default off), `usageToken` (secret, always) [FR-005 to FR-010c]
 - [x] T014 [P] [US1] `cp/service/sources/source.ts`: the `Source` face and `sourceFor(host, call, project)`, which reads `source` and reads `local` as `compliance` with one warning in Problems where local is not offered; the online version answers every call with the sentence of FR-041 [contracts/sources.md, FR-010, FR-041]
-- [ ] T015 [P] [US1] Fixtures in `cp/tests/fixtures/`: a Claude Code folder with two projects and four sessions (names replaced, one `summary` line, tool calls, one broken line), recorded answers of the Compliance API (projects in two pages, a classic project's chats, a coordinated project's sessions and transcript) and of Managed Agents (agents, sessions, events, a stream) [Plicea II]
+- [x] T015 [P] [US1] Fixtures in `cp/tests/fixtures/`: a Claude Code folder with two projects and four sessions (names replaced, one `summary` line, tool calls, one broken line), recorded answers of the Compliance API (projects in two pages, a classic project's chats, a coordinated project's sessions and transcript) and of Managed Agents (agents, sessions, events, a stream) [Plicea II]
 - [x] T016 [US1] Test first in `cp/tests/sources-local.test.ts`, then `cp/service/sources/local.ts`: projects are the subfolders of `projects/` named by their sessions' `cwd`; threads are `*.jsonl`, titled by `summary` or the first user words, `running` while changed in the last minute; messages are the `user` and `assistant` lines, tool use and results as folded parts; unknown lines skipped, a broken line one warning [R3, FR-014 to FR-016]
 - [x] T017 [US1] Test first in `cp/tests/sources-compliance.test.ts`, then `cp/service/sources/compliance.ts`: `GET /v1/compliance/apps/projects` paged by `next_page`, `organization_ids[]` when set, `anthropic-version` and `Authorization: Bearer`; chats or remote sessions by `is_coordinated`; messages or transcripts; `sends: false`; 401/403/429 each a sentence; the exact paths of chats, messages, sessions and transcripts checked against Anthropic's documentation and written in `record.md` [R5]
 - [x] T018 [US1] Test first in `cp/tests/sources-managed.test.ts`, then `cp/service/sources/managed.ts` and `cp/service/sources/sse.ts`: beta header `managed-agents-2026-04-01`; agents, sessions of an agent (archived only with `showArchived`), events; `send` posts one `user.message`; the model is the agent's [R6]
 - [x] T019 [US1] `cp/service/calls.ts`: the calls `projects`, `threads`, `messages`, `models`, with arguments as contracts/sources.md; wired as `calls` in `cp/service/service.ts` [contracts/sources.md]
 - [x] T020 [US1] `cp/client/properties.ts`: the Project field becomes a searchable dropdown of `projects` (name, id beside it); while the source cannot be read it says where the source and key are set; choosing keeps the skeleton's one-change write [FR-011, FR-012]
-- [ ] T021 [US1] `cp/client/view.tsx`: a project the source does not know shows one line naming the source, and one warning in Problems [FR-010d]
+- [x] T021 [US1] `cp/client/view.tsx`: a project the source does not know shows one line naming the source, and one warning in Problems [FR-010d]
 
 ## Phase 4: User Story 2, reading threads (P1), parts C and D
 
 **Goal**: the viewer lists the threads and shows a conversation, from kept data first. **Independent test**: quickstart 1 steps 3 and 7.
 
 - [x] T022 [US2] Test first in `cp/tests/kept-watch.test.ts`, then `cp/service/kept.ts`: kept data per account, source and project as data-model.md (`version: 1`), read first, written after each reading, made again when unreadable; `forget {project}` removes it; removing a source's key forgets what that source read [FR-019 to FR-021]
-- [ ] T023 [P] [US2] `cp/client/thread-list.tsx`: newest first, title, state, last change; `library-filter-bar` by text and state; fixed-height rows drawn in parts [FR-014, FR-017, FR-018]
+- [x] T023 [P] [US2] `cp/client/thread-list.tsx`: newest first, title, state, last change; `library-filter-bar` by text and state; fixed-height rows drawn in parts [FR-014, FR-017, FR-018]
 - [x] T024 [P] [US2] `cp/client/conversation.tsx`: messages in order, the person's and Claude's apart, Markdown through `library-markdown`, tool calls folded to one line that opens, measured rows drawn in parts [FR-015 to FR-017]
-- [ ] T025 [US2] `cp/client/view.tsx` and `cp/client/view.css`: the list beside the conversation with the tool kit's sash, its width kept per person; in a narrow document area the list folds above the conversation; context menu Forget Kept Data (no ellipsis) [FR-021, FR-027, FR-038]
-- [ ] T026 [US2] Page walk in `plicea/test/e2e/`: 'claude project viewer' opens an item over the local fixtures, chooses a project, a thread, filters, folds a tool call; 500 threads and 5,000 messages scroll without long frames [SC-002]
+- [x] T025 [US2] `cp/client/view.tsx` and `cp/client/view.css`: the list beside the conversation with the tool kit's sash, its width kept per person; in a narrow document area the list folds above the conversation; context menu Forget Kept Data (no ellipsis) [FR-021, FR-027, FR-038]
+- [x] T026 [US2] Page walk in `plicea/test/e2e/`: 'claude project viewer' opens an item over the local fixtures, chooses a project, a thread, filters, folds a tool call; 500 threads and 5,000 messages scroll without long frames [SC-002]
 
 ## Phase 5: User Story 3, watching a thread (P2), part C
 
@@ -56,7 +56,7 @@
 
 - [x] T027 [US3] `cp/service/watch.ts`: one watch per account, source and project, counted by `watch`/`unwatch` calls and let go when a connection closes; local through `files.watch`, Managed Agents through the chosen session's stream and sessions every 30 s, Compliance every `checkEvery` minutes with an overlapping `updated_at.gte` window, duplicates removed by id; each change `push`es `threads` or `messages:<thread>` [FR-022, FR-023, R5, R6]
 - [x] T028 [US3] The page follows `host.service.on`: the list and the chosen conversation update; a thread that changed while not chosen is marked until chosen; a source that limits asking slows down and the state line says it waits [FR-022, FR-024]
-- [ ] T029 [US3] Tests in `cp/tests/kept-watch.test.ts`: two viewers share one watch; a grown session file is read from where it was read last; within 10 s for local and Managed Agents fixtures [SC-003]
+- [x] T029 [US3] Tests in `cp/tests/kept-watch.test.ts`: two viewers share one watch; a grown session file is read from where it was read last; within 10 s for local and Managed Agents fixtures [SC-003]
 
 ## Phase 6: User Story 4, sending and limits (P2), part E
 
@@ -70,19 +70,19 @@
 
 **Goal**: links in messages lead where they say. **Independent test**: a message with an https address, a path of the project and a thread id.
 
-- [ ] T033 [US5] `cp/client/conversation.tsx`: https addresses open outside Plicea; a path of a file of the project opens it in Plicea (`host.hierarchy`); a thread's id chooses it; every thread's context menu has Open in Claude (the source's `href`; for local, none) [FR-025, FR-026]
+- [x] T033 [US5] `cp/client/conversation.tsx`: https addresses open outside Plicea; a path of a file of the project opens it in Plicea (`host.hierarchy`); a thread's id chooses it; every thread's context menu has Open in Claude (the source's `href`; for local, none) [FR-025, FR-026]
 
 ## Phase 8: Agent, collaboration, checks (part F)
 
 - [x] T034 Test first in `cp/tests/agent-claude-project.test.ts`, then `list_threads` (`state?`, `limit?` 1..200) and `read_thread` (`thread`, `last?` 1..500) in `cp/service/agent/agent.ts` with meta in `meta.ts`; `describe` names the source [FR-035, contracts/agent.md]
-- [ ] T035 [P] Collaboration stays the file (`cp/service/collaborate/collaborate.ts`); a test that two participants each read with their own key and share only the file [FR-036]
-- [ ] T036 [P] `cp/service/checks/checks.ts` unchanged in rule, a test that `source:` in the file is a warning (the source is never in the file) [FR-010d, FR-013]
+- [x] T035 [P] Collaboration stays the file (`cp/service/collaborate/collaborate.ts`); a test that two participants each read with their own key and share only the file [FR-036]
+- [x] T036 [P] `cp/service/checks/checks.ts` unchanged in rule, a test that `source:` in the file is a warning (the source is never in the file) [FR-010d, FR-013]
 
 ## Phase 9: Polish (part G)
 
 - [x] T037 `plicea/docs/tools.md` row and `plicea/docs/ide-page.md` section for the Claude Project Viewer, saying that plan usage is read through an endpoint Anthropic does not document, and that a Compliance key reads every member's data [FR-033, FR-040]
-- [ ] T038 [P] A screenshot of the viewer over the fixtures for plicea.net and the catalogue (the tool's row in the Notion "Tools" database and Akmeon's refresh), never presented as evidence [FR-040]
-- [ ] T039 `record.md` here: what each source was checked against (versions, the Compliance paths), SC-001 to SC-006, deviations from this plan
+- [x] T038 [P] A screenshot of the viewer over the fixtures for plicea.net and the catalogue (the tool's row in the Notion "Tools" database and Akmeon's refresh), never presented as evidence [FR-040]
+- [x] T039 `record.md` here: what each source was checked against (versions, the Compliance paths), SC-001 to SC-006, deviations from this plan
 
 ## Dependencies
 
