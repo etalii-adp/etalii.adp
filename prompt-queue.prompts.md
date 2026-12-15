@@ -566,3 +566,14 @@
   * When placing either a single-point or multi-point symbol on the map by both click-placing and drag placing the unit gets positions a specific distance above where the mouse is.
   * Placing multi-point symbols like for example the main attack arrow is teadiously difficult. Does mil-sym-ts not provide any assistance or documented guidance on this or something? 
   * At smaller screen space for the toolbox panel two section headers that become spread over two lines start to interfere. See screenshot). Can we use some kind of HTML/CSS 'three-dots' ... word replacement when the section header becomes too long? apply universally to toolbox section headers, not only to this NVG  toolbox.
+- [ ] **Tools / GIS / NVG**
+  * The dropdown lists that have a search box do in the NVG property grid have the wrong z-order as they fall behind the other panels (see screenshot 1).
+  * After some symbol draw actions the vertical offset is back in that the symbol is drawn a bit above the mouse position. This is a more chronical issue as there are other elements that also get drawn incorrectly (see screenshot 2 and 3)
+  * The property grid course modifier should be represented as a slider with a range from 0 to 360. 
+  * Add the unit indicator to the course and speed boxes (degrees symbol and KM/H). Also make the speed property 
+  * When a course is set the c modifier should be added, through which the symbol acquires a directional arrow (this is part of the mil-sym-ts library by adding a C:180 modifier or something similar. 
+  * For whatever reason the friendly symbols and tactical graphics are not drawn using the correct #80E0FF blueish color but using more greenish color. I have the feeling that this value is embedded in the SVG data. Please investigate and correct. 
+  * Move the multi-point drawing hint to the bottom left of the canvas. 
+  * Do not show it automatically but make it dependent on a tool specific setting on the settings panel. 
+  * Make the symbol size also configurable in the tool settings panel. 
+  * The property grid jumps each time when a value has been entered/changed. this is annoying.
