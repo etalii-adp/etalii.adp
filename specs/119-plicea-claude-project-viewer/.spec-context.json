@@ -1,0 +1,16 @@
+{
+  "workflow": "speckit",
+  "specName": "The Claude Project Viewer, a Designer That Shows a Claude Project's Threads and Conversations",
+  "branch": "claude/project-thread-3efa24",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-15T13:30:42.521Z"
+    }
+  ]
+}
