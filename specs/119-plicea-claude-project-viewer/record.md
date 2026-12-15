@@ -22,6 +22,16 @@ All three sources and the usage are covered by unit tests over a pretend ide-io 
 - Compliance: coordinated-project remote sessions are not read; their list endpoint was not found in the documentation.
 - The local send uses `--output-format json`, not `stream-json`.
 
+- The list's width is kept per person in this browser (the shell's `looked`/`look`), not in the person's settings.
+- Fixtures do not show a coordinated project's sessions of the Compliance API (not read, above).
+- A thread keeps up to 10,000 messages (the plan named none; 2,000 was too few for SC-002's 5,000).
+- The catalogue image is taken on the program over the fixtures (`test/e2e/claude-project.mjs` with `SCREENSHOT`), since the online version reads no source; the tool's row was added to the Notion "Tools" database (origin `adp/ai-anthropic-project`, Plicea Prototype). Akmeon shows it after its catalogue and screenshot refreshes.
+- Fixed beside it: the Properties' searchable dropdown showed only the last letter of a name without ` / ` in it.
+
+## Second build (plicea PR 281)
+
+T015, T021, T023, T025, T026, T029, T033, T035, T036 and T038. Measured in the page walk over the fixtures: 500 threads draw fewer than 80 rows and scroll, with a 5,000-message thread, without a frame over 200 ms (SC-002); a change to a local or Managed Agents session reaches the page within 10 s in the unit tests (SC-003).
+
 ## Not done yet
 
-T015 (fixture folder on disk; the tests use an in-memory one), T021, T023 (state filter, rows drawn in parts), T025 (list width kept per person), T026 (page walk), T029, T033 (context menu, opening project files from a message), T035, T036, T038 (screenshot and catalogue), and the success criteria SC-001 to SC-006, which need a run against real sources.
+The success criteria that need a run against real sources: SC-001, SC-004 to SC-006 (a real Claude Code folder, a Compliance key, a Managed Agents key, a sign-in token).
