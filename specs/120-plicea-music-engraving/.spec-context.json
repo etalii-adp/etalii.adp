@@ -1,0 +1,16 @@
+{
+  "workflow": "speckit",
+  "specName": "The Music Engraving Designer, a Designer That Shows and Edits LilyPond Scores as Sheet Music",
+  "branch": "claude/project-thread-o3tibt",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-15T23:20:00.000Z"
+    }
+  ]
+}
