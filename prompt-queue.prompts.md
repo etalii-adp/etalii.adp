@@ -209,7 +209,7 @@
   Also make the collaboration capability available on the project view. i.e. the root node.
 - [ ] **General / Collaboration**
   Find a way that the collaboration 'client' view can be either a web client or locally installed client. This needs to be clarified how it works.
-- [ ] **General / Canvas** (processing)
+- [x] **General / Canvas**
   Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers.  Use common defaults on the host and allow the user to override them in the layers.
 - [x]
   Add two tools for html and markdown viewing
@@ -354,7 +354,7 @@
 
   - the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
   - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
-- [ ] **Tool / Spec Kit**
+- [ ] **Tool / Spec Kit** (processing)
   With regards to the spec kit tool:
   - Remove the fading effect on the progress bars.
   - In the feature box, make the progress bar fill the space to the left. Apply the same margin right to the the n out of m numbers.
@@ -379,7 +379,7 @@
   Add screenshots + make the FAQ segment collapsible and searchable. 
   Also add a "Installation" chapter to the documentation and make sure it covers both the desktop client, service installation as well as how to get both through winget.
 - [ ] **Support / Examples** (processing)
-  Add the field service app example project in all its richness.
+  Add the field service app example project in all its richness. Also add it as an example just like the atlas and smart energy ones.
 - [x] **Tool / Prompt queue**
   In the prompt queue, keep everything as-is, only the view of the text of a prompt should be visualized as markdown. However, it's persistence should be compliant with the markdown nesting as is currently happening.
 - [x] **Tool / Prompt queue**
@@ -475,7 +475,7 @@
   as a proxy for the etalii/adp-plicea-desktop.
 - [ ] **Support / Examples** (processing)
   in the etalii.adp repository, add a "Package dependency" knowledge-dependency-graph of all packages and core components. Add it in a way that it can be viewed by Plicea, i.e. in the right file format and with the .adp configured correctly.
-- [ ] **General / User Interface** (processing)
+- [x] **General / User Interface**
   make sure all tab pages have the same looks and feel.
 
   Especially the blue selection border. Take the 'documents header' variant, centralize its style and looks and apply it everywhere.
@@ -483,7 +483,7 @@
   Remember for future situations to use this centralized version.
 - [ ] **General / User Interface** (processing)
   Make the update button variants in the top header solid green instead of blue.
-- [ ] **General / User Interface**
+- [ ] **General / User Interface** (processing)
   Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers. Use common defaults on the host and allow the user to override them in the layers.
 - [ ] **General / Architecture** (processing)
   Add a capability to remember in which documents (plural!) a specific id is used. 
@@ -500,7 +500,7 @@
   - When the user selects an element from the list and the names differ, then he has a radio-button option to select the name for the combined item. 
   - If he then presses the "Link" button both items are combined together. if one of the items was already in the cache then that ID is used, else the ID of the targeted document. 
   - Also add a main menu item Edit => Link => "Find potential duplicates". It shows a similar popup but where non-linked items are grouped by name. Of course this popup dialog can also be filtered, and when the user selects a few items they can be linked together. The style and UX of the two dialogs should be similar.
-- [ ] **Tool / Cascading Dependency Graph** (processing)
+- [x] **Tool / Cascading Dependency Graph**
   Add a new tool called "Cascading Dependency Graph".
 
   - It is a cyclic, directional graph with (rounded) box based elements. 
@@ -519,7 +519,7 @@
   - Convert the two libraries found at src/tools/adp-users/_lib into two tools.
   - Make the other tools that depend on the libraries depend on those two tools in the way how the whole tool dependency/consumption chain is envisioned. 
   - Remember that external libraries need to be packages as tools as else they cannot be consumed the right way.
-- [ ] **Tool / GIS / NVG**
+- [x] **Tool / GIS / NVG**
   Implement a new tool called "NATO Vector Graphics data" with as tool id "data-gis-nvg" using a spec kit specification.
 
   * On disk it is a XML that adheres to the NVG specification. 
@@ -530,10 +530,39 @@
   * Make collaboration and AI interactions possible. 
   * Add an example to the atlas showcase. 
   * Rename the "data-geojson" tool to "data-gis-geojson"
-- [ ] **General / User Interface**
+- [ ] **General / User Interface** (processing)
   - In the prompt queue, make sure the counts in the All / prepared / processing / processed tabs are vertically correctly aligned with the header. i.e. their bottoms should be at the same height.
   - Check the dropdowns of the application and make sure the arrow and the text are correctly centered vertically. Also wherever possible try to reuse styles to make this consistent.
-- [ ] **Tool / Settings**
+- [ ] **Tool / Settings** (processing)
   make tools also have settings panels. They show up under each tool line in the settings panel, and are by default collapsed. i.e. the tool line is collapsed but can be expanded if the tool provides a settings panel. Stored settings are again layered.
 
   Implement one for the "NATO Vector Graphics data" tool with which the symbol set can be selected. By default take the letter based variant, and allow switching to the numeric version (use the correct names).
+- [ ] **Tools / GIS / NVG** (processing)
+  * Change the NATO Vector Graphics examples to use APP6B instead of D. Also change the content accordingly.
+  * Do a investigation of mil-sym-ts and https://map.army and use it to improve the NATO Vector Graphics toolbox. Be able to place both single-point units in all of its flavors but also the more complex multi-point ones. Also facilitate formations, equipment and installations, tactical graphics, function specific symbols and METOC. 
+  * Improve the property grid to work with all different aspects of the APP6B or ABB6D symbology like coding scheme, affiliation, battle dimension, status, Function ID, Symbol Modifier, Country Code and Order of Battle. 
+  * Add a symbol/tactical graphic search option to the toolbox. 
+  * Rethink the current symbol related properties and if it is possible make the aspects drop downs with a search box, and use mil-sym-ts for the lookups / validation.
+- [ ] **Tool / GIS / NVG** (processing)
+  Related to the NATO Vector Graphics data tool:
+
+  * Pressing somewhere on the map should also allow for a deselect. The property grid should then show the properties of the document again.
+  * There is no need to show the "Standard" property for items. 
+  * When a document is configured for a specific symbol type. for example APP6B, then it should not be possible to add symbols in the APP6D version. Vice versa the same. Also as we have APP6B as default correct all example data to have APP6B data. 
+  * The function ID dropdown looks weird - see screenshot
+  * Drop the "Symbol" dropdown property as it is captured by the other properties.
+  * Move the "Code" property to the top of the "Symbol" section, drop the app6b or app6b prefix.
+  * When dragging and dropping an element from the toolbox onto the map it does not get placed on the position where it got dragged to. 
+  * When dragging and dropping tactical graphics make them smaller and more fitting to their original values. It feels like the scale corrupts their layout. 
+  * Make it that single point symbols can be dragged on the map as well as being placed by a click, but multi-point symbols and graphics cannot be dragged and need to be drawn using multi-point click actions. with the right click ending the drawing. 
+  * Changing the affiliation of a (tactical) graphic should also change the color of how it is visualized.
+  * I am missing a lot of area related visualizations in terms of minefields etc. https://map.army shows a lot of them, and also in a way that they have vector content presented inside of them. Do a search on mil-sym-ts as well as map.army and add anything that is missing. 
+  * Replace the modifiers property with dedicated properties for all the individual modifier options. For example: Speed, Course, Date & Time, Quantity of Equipment, Type, Staff comments, Altitude/Depth, Additional Information, Designation of unit / subunit, and any other modifiers. Select the correct input fields.
+- [ ] **Tool / GIS / NVG** (processing)
+  In placing single and multi-point symbols there are still some thing that need to be corrected:
+
+  * Get rid of the "Symbols" section in the toolbox. It is wrong. 
+  * When I select a symbol (single or multi-point) for placement on the map that unit is not selected in the toolbox.
+  * When placing either a single-point or multi-point symbol on the map by both click-placing and drag placing the unit gets positions a specific distance above where the mouse is.
+  * Placing multi-point symbols like for example the main attack arrow is teadiously difficult. Does mil-sym-ts not provide any assistance or documented guidance on this or something? 
+  * At smaller screen space for the toolbox panel two section headers that become spread over two lines start to interfere. See screenshot). Can we use some kind of HTML/CSS 'three-dots' ... word replacement when the section header becomes too long? apply universally to toolbox section headers, not only to this NVG  toolbox.
