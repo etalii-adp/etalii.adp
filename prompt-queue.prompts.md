@@ -584,3 +584,5 @@
   - Find open source lilypond examples (also expansive ones) and add them as examples to the atlas example. 
   - Make it possible for the user to view and edit musical compositions, using the property grid and the toolbox.
   - Make sure the visual representation is sound. Validate it from other sources. also for multi-file, multi-instrument and multi-sheet compositions.
+- [ ] **General / User Interface** (processing)
+  In both the Explorer and Commit treeviews the labels behind the elements are not correctly aligned with the text of the name label.
