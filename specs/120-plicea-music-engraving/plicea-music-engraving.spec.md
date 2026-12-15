@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-15
 
-**Status**: Draft, waiting for Peter's approval. The plan and the tasks are written only once he approves this specification. On a card (2026-12-15, 22:53 UTC, "Plicea engraves itself") Peter chose that Plicea draws the score in its own code, online and on the desktop, with no install, and that LilyPond's own output is only the reference the tests compare against (FR-020, FR-040).
+**Status**: Approved by Peter on a card (2026-12-15, 23:06 UTC, "Approve as written"). On a card (2026-12-15, 22:53 UTC, "Plicea engraves itself") Peter chose that Plicea draws the score in its own code, online and on the desktop, with no install, and that LilyPond's own output is only the reference the tests compare against (FR-020, FR-040).
 
 **Input**: Peter, 2026-12-15: "Add a specification for a new tool called Music Engraving Designer. Id is "arts-music-engraving". It should be a designer that visualizes sheets of notes, as per how Lilypond and other tools visualize musical information. Format of storage is in lilypond (.ly) files, so create a lark grammar to work with those. Find open source lilypond examples (also expansive ones) and add them as examples to the atlas example. Make it possible for the user to view and edit musical compositions, using the property grid and the toolbox. Make sure the visual representation is sound. Validate it from other sources. also for multi-file, multi-instrument and multi-sheet compositions."
 
