@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "The Claude Project Viewer, a Designer That Shows a Claude Project's Threads and Conversations",
   "branch": "claude/project-thread-3efa24",
-  "currentStep": "specify",
-  "status": "specified",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     {
       "step": "specify",
@@ -11,6 +11,34 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-15T13:30:42.521Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-15T13:56:12.177Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-15T13:59:50.726Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-15T14:01:08.645Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-15T14:02:02.382Z"
     }
   ]
 }

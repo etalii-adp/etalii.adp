@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,4 +31,4 @@
 
 ## Notes
 
-- One marker remains, FR-010 (the source of projects and threads), asked on a decision card on 2026-12-15. The spec names Anthropic's APIs only where the choice between them is what the person decides (Context, FR-010, FR-030), since each source changes what can be shown and sent.
+- FR-010 was settled by Peter on 2026-12-15 at 13:47 UTC: the source is a tool setting with three choices (FR-010 to FR-010d). The spec names Anthropic's APIs only where the choice between them is what the person decides (Context, FR-010, FR-030), since each source changes what can be shown and sent.

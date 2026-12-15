@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-15
 
-**Status**: Draft, waiting for Peter's approval. On a card (2026-12-15, 13:28 UTC, "Spec first") he chose to have this spec written before the plan and the build. On another card at the same time he chose to show plan usage and limits through Claude Code's undocumented usage endpoint (FR-030 to FR-033). The source of the projects and their threads is still open on a card (FR-010).
+**Status**: Approved by Peter on a card (2026-12-15, 13:55 UTC, "Approve as written"). On a card (2026-12-15, 13:28 UTC, "Spec first") he chose to have this spec written before the plan and the build. On another card at the same time he chose to show plan usage and limits through Claude Code's undocumented usage endpoint (FR-030 to FR-033). On 2026-12-15 at 13:47 UTC he answered the question of the source in words: the person chooses it in the tool's settings, among the Claude Compliance API, Managed Agents sessions and local Claude Code projects, each with the settings it needs (FR-010 to FR-010d); at 13:54 UTC he made local Claude Code projects the default.
 
 **Input**: Peter, 2026-12-15: "Build a new tool called "Claude Project Viewer" with id "ai-anthropic-project". It's a designer tool. In its settings panel the user needs to provide the API key to access the API with, if possible create a "Connect" button that authenticates the user and then returns the API key, i.e. how other systems also work. If this is not possible ignore it. When a document is added it shows nothing, until a project is selected in the property grid. This project is stored in the corresponding file. When open, the document shows the different threads and conversations in the project. The data from the different threads is cached, so that it does not need to be retrieved constantly, however it is not stored in a way that it becomes part of the git filesystem. The different threads are also monitored, so that if response updates happen these are also reflected in the document view. Also make sure links can be followed, and that layouting aspects are handled adequately. If possible also introduce a prompt panel with which a message can be send. Also make sure that the correct model is visualized / selectable and that the plan usage and limits are visible, just like how it is now in Claude code."
 
@@ -19,7 +19,7 @@ This feature is that window: the **Claude Project Viewer**, a designer by ADP's 
 Research on 2026-12-15 (thread "Build the Claude Project Viewer tool") found:
 
 - No sign-in that hands an app a key: the only OAuth Anthropic offers to other apps bills a business customer's organization and needs the app's own identity provider. The **Connect** button Peter asked for "if possible" is therefore out of scope; the key is typed into the settings panel.
-- Claude projects, their chats and the sessions of their threads can be read through Anthropic's Compliance API, read-only, by polling, for Claude Enterprise organizations, with a key the organization's owner creates. Other sources are Managed Agents sessions (any API key, not claude.ai's projects) and the Claude Code sessions on the person's own computer. Which one is used is FR-010.
+- Claude projects, their chats and the sessions of their threads can be read through Anthropic's Compliance API, read-only, by polling, for Claude Enterprise organizations, with a key the organization's owner creates. Other sources are Managed Agents sessions (any API key, not claude.ai's projects) and the Claude Code sessions on the person's own computer. The person chooses which one in the tool's settings (FR-010).
 - Plan usage and limits (the five-hour and weekly limits Claude Code shows) are reached only through an endpoint Anthropic does not document, with a claude.ai sign-in token. Peter chose to use it (card, 2026-12-15 13:28 UTC), knowing it can change or stop without notice.
 
 | Id | What is asked | Requirement |
@@ -34,6 +34,7 @@ Research on 2026-12-15 (thread "Build the Claude Project Viewer tool") found:
 | C8 | A prompt panel, the model shown and chosen | FR-028, FR-029, FR-034 |
 | C9 | Plan usage and limits as in Claude Code | FR-030 to FR-033 |
 | C10 | Everything a tool of Plicea does | FR-035 to FR-041 |
+| C11 | The source chosen in the tool settings (Compliance API, Managed Agents sessions or local Claude Code projects, the local one by default), with the settings each needs (Peter, 13:47 and 13:54 UTC) | FR-010 to FR-010d |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -142,16 +143,20 @@ A message names a web page, a file of the Plicea project, and another thread. Cl
 
 **Keys and secrets**
 
-- **FR-005**: The tool's settings panel (Settings, Tools, its row) MUST hold an API key, the key the source is read with.
-- **FR-006**: The panel MUST hold a second secret, a claude.ai sign-in token, used for the plan usage alone (FR-030).
-- **FR-007**: Both MUST be kept by the Plicea program, for the person or for the host instance, as the agent's key is: never in a project, a workspace, a browser or a log, never shown again once set, and never sent anywhere but to Anthropic.
+- **FR-005**: The tool's settings panel (Settings, Tools, its row) MUST hold the key the chosen source is read with, where it needs one (FR-010a to FR-010c).
+- **FR-006**: The panel MUST hold, whatever the source, a claude.ai sign-in token, used for the plan usage alone (FR-030).
+- **FR-007**: Every key and token of the panel MUST be kept by the Plicea program, for the person or for the host instance, as the agent's key is: never in a project, a workspace, a browser or a log, never shown again once set, and never sent anywhere but to Anthropic.
 - **FR-008**: There MUST be no Connect button: Anthropic offers no sign-in that hands such an app a key (Context).
 
 **Choosing a project**
 
 - **FR-009**: A new item MUST show nothing but one line that says a project is chosen in the Properties.
-- **FR-010**: The projects and threads MUST be read from [NEEDS CLARIFICATION: which source, asked on a card on 2026-12-15: (a) Anthropic's Compliance API, which reads claude.ai's projects (classic and new), their chats and the transcripts of their threads, read-only, by polling, for Claude Enterprise organizations; (b) Managed Agents, where a project is an agent and its threads are its sessions, live, any API key, but not claude.ai's projects; (c) the Claude Code sessions on the person's own computer, desktop Plicea only].
-- **FR-011**: The Properties of an item MUST have a Project field: a searchable dropdown of the projects the key can read, by name, with the id shown beside it; it MUST say where a key is set while none is.
+- **FR-010**: The tool's settings panel MUST have a Source dropdown with three choices, and the projects and threads MUST be read from the one chosen: **Claude Compliance API** (claude.ai's projects, classic and new, their chats and the transcripts of their threads), **Managed Agents sessions** (a project is an agent of the Claude Platform, its threads are its sessions) and **Local Claude Code projects** (a project is a folder Claude Code worked in on the person's computer, its threads are its sessions). Local Claude Code projects is chosen until the person chooses otherwise (Peter, 2026-12-15 13:54 UTC). It MUST be offered only in the Plicea program on a person's own computer, never in the online version; where it cannot be offered on a host instance that serves Plicea to browsers, the Claude Compliance API is chosen until the person chooses otherwise, and a Local Claude Code projects that a setting names there MUST be read as the Claude Compliance API, with a warning in the Problems that says why. The online version keeps no key and reads no source at all (FR-041). The panel MUST show only the settings of the chosen source, below the dropdown. The source and its settings are layered as every tool setting is; its keys are secrets as FR-007 says.
+- **FR-010a**: With the **Claude Compliance API** the panel MUST hold: a Compliance access key (a secret, made in claude.ai by the organization's primary owner or an owner, with the scope that reads user data); an Organization, optional, for a key that covers several organizations, read from the key and chosen in a dropdown; and Check every, the minutes between two readings of an open project, 2 by default, at least 1. This source is read-only: the prompt panel says so and sends nothing (FR-028). Its documentation MUST say that the key reads the data of every member of the organization.
+- **FR-010b**: With **Managed Agents sessions** the panel MUST hold: a Claude API key (a secret, the key of the workspace whose agents are shown); and Show archived sessions, off by default. Changes MUST be followed as they happen. The prompt panel sends the message into the chosen session, and the model dropdown shows the model of the session's agent, which it does not change.
+- **FR-010c**: With **Local Claude Code projects** the panel MUST hold: Claude Code folder, the folder Claude Code keeps its sessions in, the person's own by default; and Claude Code command, the command that runs Claude Code, `claude` by default. No key is needed to read. Changes MUST be followed as the folder changes. The prompt panel sends the message by running that command to continue the chosen session in its own folder, with the model chosen in the dropdown; a session that Claude Code is running at that moment MUST NOT be sent to, and the panel says why.
+- **FR-010d**: An item's file MUST keep only the project, never the source; a project the chosen source does not know MUST show one line that says so, with the source's name, and a warning in the Problems.
+- **FR-011**: The Properties of an item MUST have a Project field: a searchable dropdown of the projects the chosen source offers, by name, with the id shown beside it; it MUST say where the source and its key are set while the source cannot be read.
 - **FR-012**: Choosing or clearing a project MUST write the file as one change, which one Undo takes back.
 - **FR-013**: The file MUST be checked by the program whenever it changes (not YAML, a key it does not read, a project that is no text), each finding a warning of the item in the Problems.
 
@@ -222,8 +227,8 @@ A message names a web page, a file of the Plicea project, and another thread. Cl
 
 ## Assumptions
 
-- Peter's organization meets what the chosen source requires (for the Compliance API, Claude Enterprise and a Compliance key made by its owner); if it does not, the source of FR-010 is chosen again.
+- A person uses the Claude Compliance API only where their organization meets what it requires (Claude Enterprise and a Compliance access key made by its owner); otherwise they choose another source.
 - A Compliance key reads every member's projects in the organization; the viewer shows only the project its file names, and the documentation says how wide the key is.
 - The sign-in token of FR-006 is taken by the person from their own Claude Code sign-in; how is said in the tool's documentation.
 - "Threads and conversations" means a project's chats for a classic project and its threads for a project of the new projects experience; both are shown alike.
-- Sending messages into a thread of claude.ai is not possible through any documented API; FR-028 covers what the chosen source allows.
+- Sending messages into a thread of claude.ai is not possible through any documented API; FR-028 and FR-010a to FR-010c cover what each source allows.
