@@ -352,12 +352,12 @@
 - [ ] **Tool / Spec Kit** (processing)
   In the spec kit overview and features tab:
 
-  - the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
-  - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
+  * [ ] the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
+  * [ ] By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
 - [ ] **Tool / Spec Kit** (processing)
   With regards to the spec kit tool:
-  - Remove the fading effect on the progress bars.
-  - In the feature box, make the progress bar fill the space to the left. Apply the same margin right to the the n out of m numbers.
+  * [ ] Remove the fading effect on the progress bars.
+  * [ ] In the feature box, make the progress bar fill the space to the left. Apply the same margin right to the the n out of m numbers.
 - [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
@@ -513,7 +513,7 @@
 
   Make sure that this diagram also can be used in collaboration setups and by the AI. 
   Also register this diagram at the ADP site.
-- [ ] **Tools / Libs** (processing)
+- [ ] **Tool / Libs** (processing)
   Related to tools/libraries:
 
   - Convert the two libraries found at src/tools/adp-users/_lib into two tools.
@@ -537,36 +537,36 @@
   make tools also have settings panels. They show up under each tool line in the settings panel, and are by default collapsed. i.e. the tool line is collapsed but can be expanded if the tool provides a settings panel. Stored settings are again layered.
 
   Implement one for the "NATO Vector Graphics data" tool with which the symbol set can be selected. By default take the letter based variant, and allow switching to the numeric version (use the correct names).
-- [ ] **Tools / GIS / NVG** (processing)
-  * Change the NATO Vector Graphics examples to use APP6B instead of D. Also change the content accordingly.
-  * Do a investigation of mil-sym-ts and https://map.army and use it to improve the NATO Vector Graphics toolbox. Be able to place both single-point units in all of its flavors but also the more complex multi-point ones. Also facilitate formations, equipment and installations, tactical graphics, function specific symbols and METOC. 
-  * Improve the property grid to work with all different aspects of the APP6B or ABB6D symbology like coding scheme, affiliation, battle dimension, status, Function ID, Symbol Modifier, Country Code and Order of Battle. 
-  * Add a symbol/tactical graphic search option to the toolbox. 
-  * Rethink the current symbol related properties and if it is possible make the aspects drop downs with a search box, and use mil-sym-ts for the lookups / validation.
+- [ ] **Tool / GIS / NVG** (processing)
+  * [X] Change the NATO Vector Graphics examples to use APP6B instead of D. Also change the content accordingly.
+  * [X] Do a investigation of mil-sym-ts and https://map.army and use it to improve the NATO Vector Graphics toolbox. Be able to place both single-point units in all of its flavors but also the more complex multi-point ones. Also facilitate formations, equipment and installations, tactical graphics, function specific symbols and METOC. 
+  * [ ] Improve the property grid to work with all different aspects of the APP6B or ABB6D symbology like coding scheme, affiliation, battle dimension, status, Function ID, Symbol Modifier, Country Code and Order of Battle. 
+  * [ ] Add a symbol/tactical graphic search option to the toolbox. 
+  * [ ] Rethink the current symbol related properties and if it is possible make the aspects drop downs with a search box, and use mil-sym-ts for the lookups / validation.
 - [ ] **Tool / GIS / NVG** (processing)
   Related to the NATO Vector Graphics data tool:
 
-  * Pressing somewhere on the map should also allow for a deselect. The property grid should then show the properties of the document again.
-  * There is no need to show the "Standard" property for items. 
-  * When a document is configured for a specific symbol type. for example APP6B, then it should not be possible to add symbols in the APP6D version. Vice versa the same. Also as we have APP6B as default correct all example data to have APP6B data. 
-  * The function ID dropdown looks weird - see screenshot
-  * Drop the "Symbol" dropdown property as it is captured by the other properties.
-  * Move the "Code" property to the top of the "Symbol" section, drop the app6b or app6b prefix.
-  * When dragging and dropping an element from the toolbox onto the map it does not get placed on the position where it got dragged to. 
-  * When dragging and dropping tactical graphics make them smaller and more fitting to their original values. It feels like the scale corrupts their layout. 
-  * Make it that single point symbols can be dragged on the map as well as being placed by a click, but multi-point symbols and graphics cannot be dragged and need to be drawn using multi-point click actions. with the right click ending the drawing. 
-  * Changing the affiliation of a (tactical) graphic should also change the color of how it is visualized.
-  * I am missing a lot of area related visualizations in terms of minefields etc. https://map.army shows a lot of them, and also in a way that they have vector content presented inside of them. Do a search on mil-sym-ts as well as map.army and add anything that is missing. 
-  * Replace the modifiers property with dedicated properties for all the individual modifier options. For example: Speed, Course, Date & Time, Quantity of Equipment, Type, Staff comments, Altitude/Depth, Additional Information, Designation of unit / subunit, and any other modifiers. Select the correct input fields.
+  * [X] Pressing somewhere on the map should also allow for a deselect. The property grid should then show the properties of the document again.
+  * [X] There is no need to show the "Standard" property for items. 
+  * [ ] When a document is configured for a specific symbol type. for example APP6B, then it should not be possible to add symbols in the APP6D version. Vice versa the same. Also as we have APP6B as default correct all example data to have APP6B data. 
+  * [X] The function ID dropdown looks weird - see screenshot
+  * [X] Drop the "Symbol" dropdown property as it is captured by the other properties.
+  * [X] Move the "Code" property to the top of the "Symbol" section, drop the app6b or app6b prefix.
+  * [ ] When dragging and dropping an element from the toolbox onto the map it does not get placed on the position where it got dragged to. 
+  * [ ] When dragging and dropping tactical graphics make them smaller and more fitting to their original values. It feels like the scale corrupts their layout. 
+  * [ ] Make it that single point symbols can be dragged on the map as well as being placed by a click, but multi-point symbols and graphics cannot be dragged and need to be drawn using multi-point click actions. with the right click ending the drawing. 
+  * [ ] Changing the affiliation of a (tactical) graphic should also change the color of how it is visualized.
+  * [ ] I am missing a lot of area related visualizations in terms of minefields etc. https://map.army shows a lot of them, and also in a way that they have vector content presented inside of them. Do a search on mil-sym-ts as well as map.army and add anything that is missing. 
+  * [ ] Replace the modifiers property with dedicated properties for all the individual modifier options. For example: Speed, Course, Date & Time, Quantity of Equipment, Type, Staff comments, Altitude/Depth, Additional Information, Designation of unit / subunit, and any other modifiers. Select the correct input fields.
 - [ ] **Tool / GIS / NVG** (processing)
   In placing single and multi-point symbols there are still some thing that need to be corrected:
 
-  * Get rid of the "Symbols" section in the toolbox. It is wrong. 
-  * When I select a symbol (single or multi-point) for placement on the map that unit is not selected in the toolbox.
-  * When placing either a single-point or multi-point symbol on the map by both click-placing and drag placing the unit gets positions a specific distance above where the mouse is.
-  * Placing multi-point symbols like for example the main attack arrow is teadiously difficult. Does mil-sym-ts not provide any assistance or documented guidance on this or something? 
-  * At smaller screen space for the toolbox panel two section headers that become spread over two lines start to interfere. See screenshot). Can we use some kind of HTML/CSS 'three-dots' ... word replacement when the section header becomes too long? apply universally to toolbox section headers, not only to this NVG  toolbox.
-- [ ] **Tools / GIS / NVG**
+  * [X] Get rid of the "Symbols" section in the toolbox. It is wrong. 
+  * [ ] When I select a symbol (single or multi-point) for placement on the map that unit is not selected in the toolbox.
+  * [ ] When placing either a single-point or multi-point symbol on the map by both click-placing and drag placing the unit gets positions a specific distance above where the mouse is.
+  * [ ] Placing multi-point symbols like for example the main attack arrow is teadiously difficult. Does mil-sym-ts not provide any assistance or documented guidance on this or something? 
+  * [X] At smaller screen space for the toolbox panel two section headers that become spread over two lines start to interfere. See screenshot). Can we use some kind of HTML/CSS 'three-dots' ... word replacement when the section header becomes too long? apply universally to toolbox section headers, not only to this NVG  toolbox.
+- [ ] **Tool / GIS / NVG** (processing)
   * The dropdown lists that have a search box do in the NVG property grid have the wrong z-order as they fall behind the other panels (see screenshot 1).
   * After some symbol draw actions the vertical offset is back in that the symbol is drawn a bit above the mouse position. This is a more chronical issue as there are other elements that also get drawn incorrectly (see screenshot 2 and 3)
   * The property grid course modifier should be represented as a slider with a range from 0 to 360. 
@@ -577,3 +577,10 @@
   * Do not show it automatically but make it dependent on a tool specific setting on the settings panel. 
   * Make the symbol size also configurable in the tool settings panel. 
   * The property grid jumps each time when a value has been entered/changed. this is annoying.
+- [ ] **Tool / Arts / Music** (processing)
+  Add a specification for a new tool called Music Engraving Designer. Id is "arts-music-engraving". 
+  - It should be a designer that visualizes sheets of notes, as per how Lilypond and other tools visualize musical information. 
+  - Format of storage is in lilypond (.ly) files, so create a lark grammar to work with those.
+  - Find open source lilypond examples (also expansive ones) and add them as examples to the atlas example. 
+  - Make it possible for the user to view and edit musical compositions, using the property grid and the toolbox.
+  - Make sure the visual representation is sound. Validate it from other sources. also for multi-file, multi-instrument and multi-sheet compositions.
