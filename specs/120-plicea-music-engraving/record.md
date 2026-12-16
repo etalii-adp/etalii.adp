@@ -1,0 +1,53 @@
+# Record: Plicea's Music Engraving Designer (spec 120)
+
+What was built, what differs from the plan and why, and how the success criteria came out. All four pull requests are merged (the last, #303, on 16 December 2026); the last section names what is still open.
+
+## 1. Where it was built
+
+In etalii.adp.ide.plicea, tool `src/tools/adp-users/arts-music-engraving`, with the library tools `library-vexflow` and `library-pdf`, in four pull requests:
+
+| Pull request | Holds |
+| --- | --- |
+| [#292](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/292) | Setup and parts A to E: the kind, the core faces (`also`, `saveFiles`, files beside a level for checks), the grammar, the reader and the model, VexFlow as a library tool, the engraver |
+| [#298](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/298) | Parts F, G, H and J: the designer, the edits, PDF and SVG, the agent, the checks, items and collaboration, the example scores |
+| [#302](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/302) | Part I: LilyPond 2.26 as the reference, its job `music-reference`, the construct scores |
+| [#303](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/303) | Part K and what the earlier parts left open: documentation, screenshot, speed, every edit engraved by LilyPond, page walks, lyrics, files of parts |
+
+The tasks were taken from etalii.adp commit `bf7d8f72`.
+
+## 2. Success criteria
+
+| Criterion | Outcome |
+| --- | --- |
+| SC-001 | Met. All 2237 files of LilyPond 2.26's `input/regression/` and every file of the examples read without a parse error (`music-grammar`, the regression inputs fetched, never committed). The designer never writes a score from its model: an edit is a splice of the text, so a file read and not edited is never written, and what an edit leaves is byte for byte the text outside the splice. |
+| SC-002 | Met for the score T054 names: the first page of Haydn's Op. 76 No. 1 is engraved in about 0.3 to 0.7 s, and a note's duration changed, read again and engraved again in about 150 ms (median of seven, `music-speed`). Not met for the largest example: in Mozart's KV 488 (49 pages) the first page takes about 0.7 s but an edit 300 to 500 ms, since the whole book is read and engraved again (T018, incremental engraving, is not built). |
+| SC-003 | Met for notes and rests: every note, chord and rest of the six examples and the seven construct scores is on the same staff, in the same bar, at the same moment, with the same pitch and duration as in LilyPond 2.26's engraving (`music-reference`, 14 tests). Rests that `\partCombine` hides are counted rather than matched: 70 in Mendelssohn's Op. 42, under the 1% the test allows. Marks, words and lyrics are not compared yet. |
+| SC-004 | Amended 2026-12-16 (Peter's card "Close: within 10%"): systems and pages within 10% of LilyPond's. Systems met since [plicea#306](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/306), held by `music-breaks`: Pathétique 63 against 59, Haydn 80/80, Mendelssohn 86/91, KV 488 101/97, KV 525 70/70, Schubert 8/9. Pages not yet: 9/9, 16/14, 60/69, 52/44, 17/17, 2/2; LilyPond packs systems by their skylines, which the engraver follows only in part. Exact system starts agree for 22% to 61%. |
+| SC-005 | Open: a person's comparison of three pages per example with LilyPond's engraving and the printed source (T055) is Peter's. |
+| SC-006 | Met: every kind of edit of the Toolbox, the Properties, the keys and the agent, and a new score, leaves files LilyPond 2.26 engraves without an error (`music-edits-lilypond`, run by `music-reference`). |
+| SC-007 | Shown by a page walk, not yet by a person: in the online version the Pathétique opens, a note is marked, its pitch and duration are changed in the Properties and taken back, with nothing in Problems (`test/e2e/run.mjs`, "music:"). |
+| SC-008 | Met: two participants changing notes on different staves both keep what they changed (`music-collaborate`). |
+
+## 3. Differences from the plan
+
+- **The grammar** is a lexer of LilyPond's modes (`format/lexer.ts`: music, lyrics, figures, markup with the number of arguments of each markup command, Scheme as one token) feeding a structural Lark grammar on `@etalii/lark` (`format/grammar.ts`), not a `lilypond.lark` with a post-lexer (T009). The modes depend on what came before, which a post-lexer over Lark's own tokens could not follow.
+- **No writer** (T010, T011): the model is never written back; every edit is a splice at the place the music is written, in that place's form, checked by reading the score again. So there is no `write.ts` and no round-trip test; SC-001's second half holds by construction.
+- **Asks of Peter during the build (2026-12-16 01:24 and 01:29 UTC)**: a play and stop button that previews the music with the browser's own sound (`client/play.ts`); the book, the page indicator, the way the pages show and the play button in the row of the breadcrumbs, not in a toolbar of their own; the title and the rest of the header as a "Score" group in the Properties, not as a row above the pages.
+- **The examples**: Tchaikovsky's Op. 35 was left out, since checking it made opening a project too slow for CI. Mozart's KV 488 and Mendelssohn's Op. 42 went to a new example, Orchestral Scores, since opening a project awaits every tool's check. The Atlas keeps Beethoven, Schubert, the Haydn quartet and KV 525, without the single parts and MIDI files no score includes. A file of parts (`.ily`, or no `\score`) is checked only by what it includes.
+- **The reference**: LilyPond 2.26 engraves copies of the examples made current with `convert-ly` (some are written for 2.18), a stand-in for one missing EPS picture, and a shim for Haydn's `\deprecatedcresc`. The dump takes printed bar numbers (`currentBarNumber`), since LilyPond's own count of bars differs from what is printed.
+- **The licence check** of the examples (T050) is a unit test (`music-examples`), not a step of `npm run check`.
+- **Speed**: scores read from texts are kept (the last eight), so an edit and the drawing after it read each score once; a duration edit writes the next note's implied duration at once.
+- **Documentation** (T052): Plicea's `docs/tools.md` says how a tool is made and has no row per tool, so the designer is described in `docs/ide-page.md` alone.
+- **The catalogue** (T053): the Notion "Tools" database has a row for the designer (origin `lilypond/ly`), and akmeon.net takes it and the screenshot of KV 525 in through [etalii.adp.ide.akmeon#25](https://github.com/etalii-adp/etalii.adp.ide.akmeon/pull/25).
+- **Lyrics** (T043) are typed in the Properties of a note, under its staff, as there is no staff sheet of its own; one more verse is added as `\addlyrics` where the staff's music is written right after `\new Staff`. The agent has `set_lyrics`. The reader now lets `\addlyrics` follow the whole music before it, as LilyPond does.
+- **The bar beside the breadcrumbs** gave way to them on a window of 1440 pixels, losing the book and the play button; a side marked `whole` now gives way to nothing (core `document.css`).
+
+## 4. Open
+
+- T018: incremental engraving (SC-002 for the largest example).
+- T025: the page walk through the Tchaikovsky concerto's solo part, whose score was left out (see above).
+- T030: page counts within 10% of LilyPond's (SC-004 as amended); systems are within.
+- T031: comparison with Mutopia's PDFs.
+- T034: the sheets of a staff, a bar, a tuplet and a slur or hairpin of their own (the note's sheet names its staff and verses).
+- T036: Make Chord and Split into Voices in the context menu.
+- T055: Peter's comparison of three pages per example (SC-005).

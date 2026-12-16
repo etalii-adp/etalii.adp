@@ -1,0 +1,8 @@
+# Contract: The Language (part B)
+
+- **Grammar**: `format/lilypond.lark`, LALR(1), read by `@etalii/lark` 0.4.0 with the contextual lexer and the mode post-lexer of research R1. It reads LilyPond 2.26 input and the older forms the examples use (2.5 to 2.18), including `\version`, `\include`, `\language`, `\header`, `\paper`, `\layout`, `\midi`, `\book`, `\bookpart`, `\score`, assignments, music expressions in every mode, `\new`/`\context`/`\with`, `<< >>` and `\\`, markups, and Scheme as opaque S-expressions.
+- **Tree**: every node has `type`, `children`, `from` (file, offset, length, line, column); tokens carry their leading trivia (space and comments) so text between two tokens belongs to exactly one.
+- **Resolver**: includes (research R3), variables, `\language`, `\relative`, `\fixed`, `\transpose`, `\repeat`, `\partial`, `\times`/`\tuplet`, `\grace` family, lyrics attachment; outputs the model of data-model.md with gaps for anything else.
+- **Writer**: `edit(score, change) -> Splice[]` where `Splice = { file, offset, length, text }`; splices of one change are applied together (`saveFiles` where they span files). An edit writes in the form the place uses (pitch language, relative or absolute, duration shown or implied, spacing). `write(read(text)) === text` for every file of the examples and of the regression inputs.
+- **Problems**: syntax error (error), unknown command (warning), unresolved variable (error), missing or outside include (warning), include cycle (warning), bar that does not add up (warning), construct not drawn (warning), unknown `\version` (warning). Each with file, line and column.
+- **Public face** (`public.ts`): `readScore(files)`, `modelOf(tree)`, the pitch and duration helpers, for other tools (FR-015).
