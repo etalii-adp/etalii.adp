@@ -95,7 +95,7 @@
 ## Phase 10: Polish, part K
 
 - [x] T052 `plicea/docs/tools.md` row and a section in `plicea/docs/ide-page.md`: what the designer draws and edits of LilyPond, what it keeps without drawing [FR-006]
-- [ ] T053 [P] A screenshot of KV 525 for plicea.net and the akmeon.net catalogue (the tool's row in the Notion "Tools" database and Akmeon's refresh), an illustration and never evidence [FR-058]
+- [x] T053 [P] A screenshot of KV 525 for plicea.net and the akmeon.net catalogue (the tool's row in the Notion "Tools" database and Akmeon's refresh), an illustration and never evidence [FR-058]
 - [x] T054 SC-002 speed test (first page of Haydn Op. 76 within 3 s, one-note edit within 200 ms) in `me/tests/speed.test.ts`
 - [ ] T055 A person's comparison of three pages per example with LilyPond's engraving and with the printed source, recorded in `record.md` here with SC-001 to SC-008 and the deviations from this plan [FR-041, SC-005]
 
