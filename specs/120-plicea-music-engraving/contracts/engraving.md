@@ -12,4 +12,4 @@
   "bars": [ { "number": 1, "staff": "Violino I", "events": [ { "kind": "note", "pitch": "g'", "duration": "4", "x": 12.4, "y": 1.0, "marks": ["f"] } ] } ] }
 ```
 
-- **Comparison**: content of `bars` equal (kinds, pitches, durations, order, staff, marks, words); `firstBar` of each system equal for at least 95% of systems and page count equal (SC-004); `x` within 0.5 staff space and `y` within 0.25 staff space, else recorded in `record.md` (FR-043). A content difference fails (FR-044).
+- **Comparison**: content of `bars` equal (kinds, pitches, durations, order, staff, marks, words); number of systems and number of pages each within 10% of LilyPond's (SC-004, amended 2026-12-16); `x` within 0.5 staff space and `y` within 0.25 staff space, else recorded in `record.md` (FR-043). A content difference fails (FR-044).

@@ -22,7 +22,7 @@ The tasks were taken from etalii.adp commit `bf7d8f72`.
 | SC-001 | Met. All 2237 files of LilyPond 2.26's `input/regression/` and every file of the examples read without a parse error (`music-grammar`, the regression inputs fetched, never committed). The designer never writes a score from its model: an edit is a splice of the text, so a file read and not edited is never written, and what an edit leaves is byte for byte the text outside the splice. |
 | SC-002 | Met for the score T054 names: the first page of Haydn's Op. 76 No. 1 is engraved in about 0.3 to 0.7 s, and a note's duration changed, read again and engraved again in about 150 ms (median of seven, `music-speed`). Not met for the largest example: in Mozart's KV 488 (49 pages) the first page takes about 0.7 s but an edit 300 to 500 ms, since the whole book is read and engraved again (T018, incremental engraving, is not built). |
 | SC-003 | Met for notes and rests: every note, chord and rest of the six examples and the seven construct scores is on the same staff, in the same bar, at the same moment, with the same pitch and duration as in LilyPond 2.26's engraving (`music-reference`, 14 tests). Rests that `\partCombine` hides are counted rather than matched: 70 in Mendelssohn's Op. 42, under the 1% the test allows. Marks, words and lyrics are not compared yet. |
-| SC-004 | Not met. The engraver breaks systems at the same bars as LilyPond for 29% (Beethoven) to 64% (Mendelssohn) of the systems, and makes more pages (Beethoven 13 against 9, KV 488 64 against 44); `system-count` is not honoured. Peter has a card on whether to work on breaks next. |
+| SC-004 | Amended 2026-12-16 (Peter's card "Close: within 10%"): systems and pages within 10% of LilyPond's. Systems met since [plicea#306](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/306), held by `music-breaks`: Pathétique 63 against 59, Haydn 80/80, Mendelssohn 86/91, KV 488 101/97, KV 525 70/70, Schubert 8/9. Pages not yet: 9/9, 16/14, 60/69, 52/44, 17/17, 2/2; LilyPond packs systems by their skylines, which the engraver follows only in part. Exact system starts agree for 22% to 61%. |
 | SC-005 | Open: a person's comparison of three pages per example with LilyPond's engraving and the printed source (T055) is Peter's. |
 | SC-006 | Met: every kind of edit of the Toolbox, the Properties, the keys and the agent, and a new score, leaves files LilyPond 2.26 engraves without an error (`music-edits-lilypond`, run by `music-reference`). |
 | SC-007 | Shown by a page walk, not yet by a person: in the online version the Pathétique opens, a note is marked, its pitch and duration are changed in the Properties and taken back, with nothing in Problems (`test/e2e/run.mjs`, "music:"). |
@@ -46,7 +46,7 @@ The tasks were taken from etalii.adp commit `bf7d8f72`.
 
 - T018: incremental engraving (SC-002 for the largest example).
 - T025: the page walk through the Tchaikovsky concerto's solo part, whose score was left out (see above).
-- T030: system starts, page counts and positions against LilyPond (SC-004), waiting on Peter's card.
+- T030: page counts within 10% of LilyPond's (SC-004 as amended); systems are within.
 - T031: comparison with Mutopia's PDFs.
 - T034: the sheets of a staff, a bar, a tuplet and a slur or hairpin of their own (the note's sheet names its staff and verses).
 - T036: Make Chord and Split into Voices in the context menu.
