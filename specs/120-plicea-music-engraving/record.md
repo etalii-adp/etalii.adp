@@ -1,6 +1,6 @@
 # Record: Plicea's Music Engraving Designer (spec 120)
 
-What was built, what differs from the plan and why, and how the success criteria came out. Written while part K was in review; the last section names what is still open.
+What was built, what differs from the plan and why, and how the success criteria came out. All four pull requests are merged (the last, #303, on 16 December 2026); the last section names what is still open.
 
 ## 1. Where it was built
 
@@ -37,6 +37,8 @@ The tasks were taken from etalii.adp commit `bf7d8f72`.
 - **The reference**: LilyPond 2.26 engraves copies of the examples made current with `convert-ly` (some are written for 2.18), a stand-in for one missing EPS picture, and a shim for Haydn's `\deprecatedcresc`. The dump takes printed bar numbers (`currentBarNumber`), since LilyPond's own count of bars differs from what is printed.
 - **The licence check** of the examples (T050) is a unit test (`music-examples`), not a step of `npm run check`.
 - **Speed**: scores read from texts are kept (the last eight), so an edit and the drawing after it read each score once; a duration edit writes the next note's implied duration at once.
+- **Documentation** (T052): Plicea's `docs/tools.md` says how a tool is made and has no row per tool, so the designer is described in `docs/ide-page.md` alone.
+- **The catalogue** (T053): the Notion "Tools" database has a row for the designer (origin `lilypond/ly`), and akmeon.net takes it and the screenshot of KV 525 in through [etalii.adp.ide.akmeon#25](https://github.com/etalii-adp/etalii.adp.ide.akmeon/pull/25).
 - **Lyrics** (T043) are typed in the Properties of a note, under its staff, as there is no staff sheet of its own; one more verse is added as `\addlyrics` where the staff's music is written right after `\new Staff`. The agent has `set_lyrics`. The reader now lets `\addlyrics` follow the whole music before it, as LilyPond does.
 - **The bar beside the breadcrumbs** gave way to them on a window of 1440 pixels, losing the book and the play button; a side marked `whole` now gives way to nothing (core `document.css`).
 
