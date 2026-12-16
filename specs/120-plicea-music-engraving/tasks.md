@@ -55,7 +55,7 @@
 - [x] T027 `me/tests/reference/make.mjs`: runs LilyPond 2.26.0 with `-dinclude-settings=dump.ly` on every example book and construct score and writes `me/tests/reference/*.json`; run on the Mac mini and committed [FR-040]
 - [x] T028 [P] `me/tests/constructs/*.ly`: one short score per construct of FR-016 and the cases of FR-042 (ten instruments, more than twenty pages, a part, a grand staff, voices on one staff, several verses, each clef, key and time) [FR-042]
 - [x] T029 Job `music-reference` in `plicea/.github/workflows/build.yml`: installs LilyPond 2.26.0 from its gitlab.com release, runs `make.mjs`, fails where the JSON differs from the committed one; runs where anything under `me/tests/` or `arts/` changed [FR-040, Complexity Tracking]
-- [ ] T030 `me/tests/reference.test.ts`: content per bar equal (fails on any difference a musician would read), system starts equal for at least 95% and page count equal, positions within 0.5 and 0.25 staff space, differences written to a report that `record.md` takes [FR-043, FR-044, SC-003, SC-004]
+- [X] T030 `me/tests/reference.test.ts`: content per bar equal (fails on any difference a musician would read), system starts equal for at least 95% and page count equal, positions within 0.5 and 0.25 staff space, differences written to a report that `record.md` takes [FR-043, FR-044, SC-003, SC-004]
 - [ ] T031 [P] `me/tests/mutopia-pdf.test.ts`: the committed text of Mutopia's PDFs (made once with `pdftotext -layout` and kept as fixtures with their source address) gives page count and the bar numbers that start systems, compared with the designer's for the same paper [FR-041]
 
 ## Phase 6: User Story 3, editing through the Properties and the Toolbox (P1), part G
