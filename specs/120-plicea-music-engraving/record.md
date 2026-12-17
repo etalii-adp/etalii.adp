@@ -48,9 +48,11 @@ The tasks were taken from etalii.adp commit `bf7d8f72`.
 
 - **Make Chord and Split into Voices (T036)**: Make Chord joins notes and chords written one after another in one voice into one chord in the first one's place, with its duration and marks; Split into Voices makes chords written one after another two voices at once, the highest note of each above with its marks. A selection of other music is refused with why. The agent has `group_notes` ([etalii.adp.ide.plicea#322](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/322)).
 
+- **The Properties of staff, bar and spans (T034)** are groups of the sheet of a marked note, not sheets of their own: Staff sets the instrument name, the short name and the clef; Bar sets the key and the time from that bar on; Spans places each slur, phrasing slur, hairpin, text and fingering starting on the note above, below or where LilyPond puts it, and shows the ratio of a tuplet. Not built from FR-030: transposition, bar line, repeat, rehearsal mark, tempo, break, and changing a tuplet's ratio. The agent has `set_staff`, `set_bar` and `place_mark` ([etalii.adp.ide.plicea#324](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/324)).
+
 ## 4. Open
 
 - T025: the page walk through the Tchaikovsky concerto's solo part, whose score was left out (see above).
 - T031: comparison with Mutopia's PDFs.
-- T034: the sheets of a staff, a bar, a tuplet and a slur or hairpin of their own (the note's sheet names its staff and verses).
+- FR-030's transposition, bar line, repeat, rehearsal mark, tempo, break and tuplet ratio fields, and sheets of a staff or bar picked on its own (T034 built the rest).
 - T055: Peter's comparison of three pages per example (SC-005).
