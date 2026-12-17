@@ -66,7 +66,7 @@
 - [x] T033 [US3] `me/client/selection.ts`: click selects, left-drag frame selects notes and rests, Shift adds, right-drag moves the view (Plicea's mouse map); the selection marked in the drawing and the text view, the text cursor selecting in the drawing [FR-025, FR-028, FR-054]
 - [ ] T034 [US3] `me/client/properties.ts`: the sheets of score, staff, bar, note and chord, rest, tuplet, slur/hairpin/text, and of a mixed selection, with the shared editors and dropdowns; "Defined in" row naming the file or variable [FR-029, FR-030, FR-036]
 - [x] T035 [US3] `me/client/toolbox.tsx`: the groups of FR-031, placed by drag or choose-and-click at the pitch the vertical position gives, applied to the selection where that is how it applies [FR-031, FR-032]
-- [ ] T036 [US3] `me/client/menu.ts`: Transpose, Change Duration, Add Tie, Add Slur, Make Chord, Split into Voices, Delete, Export as SVG, Export as PDF; no ellipsis [FR-034, FR-053]
+- [X] T036 [US3] `me/client/menu.ts`: Transpose, Change Duration, Add Tie, Add Slur, Make Chord, Split into Voices, Delete, Export as SVG, Export as PDF; no ellipsis [FR-034, FR-053]
 - [x] T037 [US3] `me/client/operations.ts`: every edit one command through `saveFile` or `saveFiles`, one step of Undo; edits refused with a reason in the Problems on a syntax error or a kept-but-not-drawn construct [FR-035, FR-038, FR-039]
 - [x] T038 [P] [US3] `pdf/` library tool (jspdf, svg2pdf.js, licences, provenance) and `me/client/export.ts`: SVG per page and one PDF of the shown book [FR-026, R8]
 - [x] T039 [P] [US3] Page walk: select a note, change its duration in the Properties, drag a forte and a slur from the Toolbox, Undo each; the file's text changed only there [User Story 3]
