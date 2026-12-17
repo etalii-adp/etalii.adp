@@ -35,7 +35,7 @@
 - [x] T015 [P] [US1] `vf/`: `tool.ts` (no kind, needs none), `client/public.ts` (draw one system's staves and events at the engraver's positions into SVG with Bravura; every sign gets `data-from`), `LICENSE` texts of VexFlow (MIT) and Bravura (OFL-1.1), `PROVENANCE.md`; `test/tools/removable.mjs` holds it [FR-022, FR-056, R2]
 - [x] T016 [US1] Test first in `me/tests/spacing.test.ts` and `breaking.test.ts` with construct scores: spacing by duration, forced breaks honoured, optimal breaks over a whole book, page filling with the file's paper or A4 [FR-018, R4]
 - [x] T017 [US1] `me/engrave/spacing.ts`, `breaking.ts`, `pages.ts`, `vertical.ts`, `placement.ts`, `system.ts` [FR-018, FR-021, R4]
-- [ ] T018 [US1] `me/engrave/` incremental: re-engrave from the changed system until breaks agree; pages out of view keep only their breaks; test that one note's edit re-engraves one system [FR-023, SC-002]
+- [X] T018 [US1] `me/engrave/` incremental: re-engrave from the changed system until breaks agree; pages out of view keep only their breaks; test that one note's edit re-engraves one system [FR-023, SC-002]
 - [x] T019 [US1] `me/client/client.ts`, `opened.ts`, `view.tsx`, `view.css`, `pages.tsx`, `toolbar.tsx`: pages, zoom, fit page, fit width, page indicator, one page / side by side / continuous; paper and ink from Plicea's appearance; gaps drawn hatched with the construct's name [FR-018, FR-024, FR-026, FR-017]
 - [x] T020 [US1] Text view of the item with LilyPond's syntax coloured from the grammar's tokens, in the row of views [FR-004]
 - [x] T021 [P] [US1] Page walk `plicea/test/e2e/music-engraving-open.walk.mjs`: open KV 525 in the online build, four braced staves, page through, zoom, Problems empty [User Story 1, SC-007]
