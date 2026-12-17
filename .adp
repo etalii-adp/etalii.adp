@@ -3,7 +3,7 @@ id: 8pyj1w75p3hxpr0x0rrt3fqph
 name: "ADP Project"
 kind: adp/structure-solution@0.0.1
 icon: eye
-accepts: [adp/structure-group, adp/ai-prompt-queue, adp/ai-anthropic-project, adp/knowledge-mind-map, adp/knowledge-dependency-graph, adp/document-markdown, adp/github-spec-kit]
+accepts: [adp/structure-group, adp/data-ontology-owl, adp/data-gis-geojson, adp/data-gis-nvg, adp/analysis-map, adp/ai-model, adp/ai-prompt-queue, adp/ai-anthropic-project, adp/ai-agent, adp/analysis-view, adp/web-page, adp/component-web, adp/application-project-python, adp/quality-test-suite, adp/knowledge-mind-map, adp/knowledge-dependency-graph, adp/knowledge-designer, adp/knowledge-scribbles, adp/arts-music-engraving, adp/document-markdown, adp/content-bookmark-website, adp/analysis-query, adp/application-web, adp/application-service, adp/platform-data-store, adp/github-spec-kit]
 children:
   - { id: d3hrap6nspwq0f4udxvhrnn51, file: CLAUDE.md, name: "CLAUDE", kind: adp/document-markdown@0.0.1 }
   - { id: 41xhla1ki0wjc828t45nkqqsk, file: README.md, name: "README", kind: adp/document-markdown@0.0.1 }
