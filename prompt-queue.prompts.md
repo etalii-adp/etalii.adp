@@ -70,9 +70,9 @@
   - All users need to provide a short name for the collaboration, and they get a simple avatar icon assigned just like how Mural works. 
   - Connectivity is arranged using WebSockets and STUN/TURN servers. Use common sense, practical defaults. 
   - Only that specific scribble canvas is shared. Nothing else.
-- [ ] **AI / MCP**
-  - [ ] MCP interface.
-  - [ ] Put the tool specific mcp functions in a subfolder.
+- [x] **AI / MCP**
+  - [X] MCP interface.
+  - [X] Put the tool specific mcp functions in a subfolder.
   - [X] Settings page.
 - [x] **AI / Agent settings**
   Related to the AI agent networking settings:
@@ -127,7 +127,7 @@
   The pipeline canvas cannot be panned / zoomed using the mouse.
 - [ ] **General / Validation**
   Backend based errors and validations
-  - Per tool.
+  - [ ] Per tool.
 - [ ] **General / Security**
   The only file actions should be git based. Anything that runs any other command should be ignored/halted.
 - [x] **Panel positioning**
@@ -224,8 +224,8 @@
   - Search for "Collaborate…", "Rename…", "Move…", "Change Icon…", and any other location where three dots are appended after a menu item or context menu item or action. Remove the dots as that looks very ugly. 
   - Make sure that all menu items and context menu items have the right icon assigned.
 - [ ] **General / Architecture**
-  - Folder structure for tools
-  - Backend based Error and warning Validation checks, based on lark grammars.
+  - [ ] Folder structure for tools
+  - [ ] Backend based Error and warning Validation checks, based on lark grammars.
 - [x] **General / Architecture**
   In terms of tools and code structure:
   - Rename the adp tools folder to adp-users, and the admin tools folder to adp-admin.
@@ -259,10 +259,10 @@
   Also check out how "select" is implemented on the scribbles canvas, and apply that to the other canvas documents (including causal loop diagram) as well in the same way. Again move code to a shared/common location if it can be reused.
 - [ ] **General / Architecture**
   Scan the solution for architectural inconsistencies:
-  - What are some of the anti-patterns that we use in the codebase?
-  - Walk through the application and make sure that the HTML and JavaScript never throws errors on the developer console.
-  - Are there any god-objects? If so what should we do with them?
-  - Is there code duplication?
+  - [ ] What are some of the anti-patterns that we use in the codebase?
+  - [ ] Walk through the application and make sure that the HTML and JavaScript never throws errors on the developer console.
+  - [ ] Are there any god-objects? If so what should we do with them?
+  - [ ] Is there code duplication?
 - [ ] **General / Architecture**
   UI architecture / code reuse analysis
 - [x] **General / Architecture**
@@ -278,12 +278,12 @@
   In the settings tool panel:
   - Also list the real versions of the tools available, next to the latest and latest preview option.
   - Add locations at which tools can be discovered. This can be local folders, but also remote git repositories.
-- [ ] **General / Hierarchy** (processing)
+- [x] **General / Hierarchy**
   In the hierarchy:
-  - In the electron version only: In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
-  - When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
-  - Add an additional "Rename file" with which the filename can be corrected.
-  - In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File". for tools that are enabled in the hierarchy also add entries for them.
+  - [ ] In the electron version only: In the filesystem view, add a context menu action on folders and files called "Open in", with submenu items called "Explorer" and "Open in Associated Application". Make the behaviors function how it works in IntelliJ and in Rebased.
+  - [ ] When renaming an item in the logical hierarchy, only the name in the corresponding .adp file should be renamed.
+  - [ ] Add an additional "Rename file" with which the filename can be corrected.
+  - [X] In the filesystem hierarchy add a context menu option called "New", and below it a menu option called "File". for tools that are enabled in the hierarchy also add entries for them.
 - [x] **General / Tool**
   In terms of tools:
   - Add system tools for the following IDE capabilities: ide-properties, ide-toolbox, ide-hierarchy, ide-problems, ide-agent, ide-git, ide-commit, ide-collaboration, ide-shell. 
@@ -298,13 +298,13 @@
   - Make the online Plicea remember what project was last open, and re-open that the next time the user logs in.
 - [ ] **General / Hosting / Online**
   In the online version of Plicea:
-  - Make the clone repository work, by fetching the data into the localdb version. When the repository does not yet have a root .adp for the solution-structure, add one automagically.
+  - [ ] Make the clone repository work, by fetching the data into the localdb version. When the repository does not yet have a root .adp for the solution-structure, add one automagically.
 - [ ] **Tool / Web WYSIWYG mockup**
   Markdown powered UI mockup:
 
-  - With html snippets. 
-  - With links from ui element to left right descriptions. 
-  - With links to other data types.
+  - [ ] With html snippets. 
+  - [ ] With links from ui element to left right descriptions. 
+  - [ ] With links to other data types.
 - [ ] **Tool / Git** (processing)
   With regards the git functionality:
   - Make the git commit window detect renames and moves.
@@ -312,11 +312,11 @@
   With regards the git history panel:
   - Make the icons for the commits ready to push and ready to update with the same diagonal arrows as used in the window header. Also use the same colors.
 - [ ] **Tool / Scribbles**
-  - With links 
-  - Later cleanup using AI. 
-  - Copy paste of images. Stored as files relative to the sketching.
+  - [ ] With links 
+  - [ ] Later cleanup using AI. 
+  - [ ] Copy paste of images. Stored as files relative to the sketching.
 - [ ] **Tool / Scribbles**
-  - Add grouping/ungrouping
+  - [ ] Add grouping/ungrouping
 - [x] **Tool / Prompt queue**
   In the prompt queue:
   - When dragging a row to a new location recalculate the vertical height of the impacted rows. Something is off when dragging multi-line rows.
@@ -328,8 +328,8 @@
   - Store these settings in the corresponding .adp file???
 - [ ] **Tool / Prompt queue**
   In the prompt queue:
-  - the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core?
-  - Store these settings in the corresponding .adp file???
+  - [ ] the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core?
+  - [ ] Store these settings in the corresponding .adp file???
 - [ ] **Tool / Spec Kit** (processing)
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
   Also: Make the header where overview, features, tasks and constitution and the likes are placed in an overlay. no other style changes but it should not be tweened in with animations.
@@ -352,12 +352,12 @@
 - [ ] **Tool / Spec Kit** (processing)
   In the spec kit overview and features tab:
 
-  - the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
-  - By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
+  * [ ] the feature box needs a better layout in that the feature 'characters', progress and state need to be aligned to the bottom. Reason is that else they do not line up across feature boxes.
+  * [ ] By resizing the page available for the overview and feature tabs, it is possible to make the feature boxes smaller, and cause the tasks (N out of M) to be drawn over the feature box border. This should not be the case.
 - [ ] **Tool / Spec Kit** (processing)
   With regards to the spec kit tool:
-  - Remove the fading effect on the progress bars.
-  - In the feature box, make the progress bar fill the space to the left. Apply the same margin right to the the n out of m numbers.
+  * [ ] Remove the fading effect on the progress bars.
+  * [ ] In the feature box, make the progress bar fill the space to the left. Apply the same margin right to the the n out of m numbers.
 - [x] **Tool / Causal loop diagram**
   In the Causal loop diagram tool:
   - Make the errors and warnings not show up as a notification, but rather show them in the "problems" panel.
@@ -473,7 +473,7 @@
   - package names should be etalii/plicea 
 
   as a proxy for the etalii/adp-plicea-desktop.
-- [ ] **Support / Examples** (processing)
+- [x] **Support / Examples**
   in the etalii.adp repository, add a "Package dependency" knowledge-dependency-graph of all packages and core components. Add it in a way that it can be viewed by Plicea, i.e. in the right file format and with the .adp configured correctly.
 - [x] **General / User Interface**
   make sure all tab pages have the same looks and feel.
@@ -485,21 +485,21 @@
   Make the update button variants in the top header solid green instead of blue.
 - [ ] **General / User Interface** (processing)
   Make the canvas interactions (drag/select/interact/context menu) and how they are mapped onto the mouse consistent across all canvas/diagram based tools, and make the settings configurable in the settings layers. Use common defaults on the host and allow the user to override them in the layers.
-- [ ] **General / Architecture** (processing)
+- [x] **General / Architecture**
   Add a capability to remember in which documents (plural!) a specific id is used. 
-  - There is a centralized service with a cache that remembers in which documents each element is used. 
-  - This cache is persisted on disk but in a way that it is not part of the git repository. 
-  - This cache is project specific. 
-  - A id can live in multiple locations. 
-  - There is an event messaging system that signals updates of an item to all the tools documents that have the ID. The related tool will then also update the related document. 
+  - [X] There is a centralized service with a cache that remembers in which documents each element is used. 
+  - [X] This cache is persisted on disk but in a way that it is not part of the git repository. 
+  - [X] This cache is project specific. 
+  - [X] A id can live in multiple locations. 
+  - [X] There is an event messaging system that signals updates of an item to all the tools documents that have the ID. The related tool will then also update the related document. 
 
   With this, add the ability to "Link" items from different documents together.
-  - Add a context menu item on the items on all of the diagrams called "Link". => It shows a popup in which all items of the whole project can be searched using a textbox and "grouped" listbox. 
-  - In the popup the grouping is done per document, and below it the hierarchical path of the individual elements is shown. 
-  - The list also shows a small (link) icon if or not an item is already a linked item - i.e. if it is available in the cache. 
-  - When the user selects an element from the list and the names differ, then he has a radio-button option to select the name for the combined item. 
-  - If he then presses the "Link" button both items are combined together. if one of the items was already in the cache then that ID is used, else the ID of the targeted document. 
-  - Also add a main menu item Edit => Link => "Find potential duplicates". It shows a similar popup but where non-linked items are grouped by name. Of course this popup dialog can also be filtered, and when the user selects a few items they can be linked together. The style and UX of the two dialogs should be similar.
+  - [X] Add a context menu item on the items on all of the diagrams called "Link". => It shows a popup in which all items of the whole project can be searched using a textbox and "grouped" listbox. 
+  - [X] In the popup the grouping is done per document, and below it the hierarchical path of the individual elements is shown. 
+  - [X] The list also shows a small (link) icon if or not an item is already a linked item - i.e. if it is available in the cache. 
+  - [X] When the user selects an element from the list and the names differ, then he has a radio-button option to select the name for the combined item. 
+  - [X] If he then presses the "Link" button both items are combined together. if one of the items was already in the cache then that ID is used, else the ID of the targeted document. 
+  - [X] Also add a main menu item Edit => Link => "Find potential duplicates". It shows a similar popup but where non-linked items are grouped by name. Of course this popup dialog can also be filtered, and when the user selects a few items they can be linked together. The style and UX of the two dialogs should be similar.
 - [x] **Tool / Cascading Dependency Graph**
   Add a new tool called "Cascading Dependency Graph".
 
@@ -513,7 +513,7 @@
 
   Make sure that this diagram also can be used in collaboration setups and by the AI. 
   Also register this diagram at the ADP site.
-- [ ] **Tools / Libs** (processing)
+- [x] **Tool / Libs**
   Related to tools/libraries:
 
   - Convert the two libraries found at src/tools/adp-users/_lib into two tools.
@@ -533,36 +533,56 @@
 - [ ] **General / User Interface** (processing)
   - In the prompt queue, make sure the counts in the All / prepared / processing / processed tabs are vertically correctly aligned with the header. i.e. their bottoms should be at the same height.
   - Check the dropdowns of the application and make sure the arrow and the text are correctly centered vertically. Also wherever possible try to reuse styles to make this consistent.
-- [ ] **Tool / Settings** (processing)
+- [x] **Tool / Settings**
   make tools also have settings panels. They show up under each tool line in the settings panel, and are by default collapsed. i.e. the tool line is collapsed but can be expanded if the tool provides a settings panel. Stored settings are again layered.
 
   Implement one for the "NATO Vector Graphics data" tool with which the symbol set can be selected. By default take the letter based variant, and allow switching to the numeric version (use the correct names).
-- [ ] **Tools / GIS / NVG** (processing)
-  * Change the NATO Vector Graphics examples to use APP6B instead of D. Also change the content accordingly.
-  * Do a investigation of mil-sym-ts and https://map.army and use it to improve the NATO Vector Graphics toolbox. Be able to place both single-point units in all of its flavors but also the more complex multi-point ones. Also facilitate formations, equipment and installations, tactical graphics, function specific symbols and METOC. 
-  * Improve the property grid to work with all different aspects of the APP6B or ABB6D symbology like coding scheme, affiliation, battle dimension, status, Function ID, Symbol Modifier, Country Code and Order of Battle. 
-  * Add a symbol/tactical graphic search option to the toolbox. 
-  * Rethink the current symbol related properties and if it is possible make the aspects drop downs with a search box, and use mil-sym-ts for the lookups / validation.
+- [ ] **Tool / GIS / NVG** (processing)
+  * [X] Change the NATO Vector Graphics examples to use APP6B instead of D. Also change the content accordingly.
+  * [X] Do a investigation of mil-sym-ts and https://map.army and use it to improve the NATO Vector Graphics toolbox. Be able to place both single-point units in all of its flavors but also the more complex multi-point ones. Also facilitate formations, equipment and installations, tactical graphics, function specific symbols and METOC. 
+  * [ ] Improve the property grid to work with all different aspects of the APP6B or ABB6D symbology like coding scheme, affiliation, battle dimension, status, Function ID, Symbol Modifier, Country Code and Order of Battle. 
+  * [ ] Add a symbol/tactical graphic search option to the toolbox. 
+  * [ ] Rethink the current symbol related properties and if it is possible make the aspects drop downs with a search box, and use mil-sym-ts for the lookups / validation.
 - [ ] **Tool / GIS / NVG** (processing)
   Related to the NATO Vector Graphics data tool:
 
-  * Pressing somewhere on the map should also allow for a deselect. The property grid should then show the properties of the document again.
-  * There is no need to show the "Standard" property for items. 
-  * When a document is configured for a specific symbol type. for example APP6B, then it should not be possible to add symbols in the APP6D version. Vice versa the same. Also as we have APP6B as default correct all example data to have APP6B data. 
-  * The function ID dropdown looks weird - see screenshot
-  * Drop the "Symbol" dropdown property as it is captured by the other properties.
-  * Move the "Code" property to the top of the "Symbol" section, drop the app6b or app6b prefix.
-  * When dragging and dropping an element from the toolbox onto the map it does not get placed on the position where it got dragged to. 
-  * When dragging and dropping tactical graphics make them smaller and more fitting to their original values. It feels like the scale corrupts their layout. 
-  * Make it that single point symbols can be dragged on the map as well as being placed by a click, but multi-point symbols and graphics cannot be dragged and need to be drawn using multi-point click actions. with the right click ending the drawing. 
-  * Changing the affiliation of a (tactical) graphic should also change the color of how it is visualized.
-  * I am missing a lot of area related visualizations in terms of minefields etc. https://map.army shows a lot of them, and also in a way that they have vector content presented inside of them. Do a search on mil-sym-ts as well as map.army and add anything that is missing. 
-  * Replace the modifiers property with dedicated properties for all the individual modifier options. For example: Speed, Course, Date & Time, Quantity of Equipment, Type, Staff comments, Altitude/Depth, Additional Information, Designation of unit / subunit, and any other modifiers. Select the correct input fields.
+  * [X] Pressing somewhere on the map should also allow for a deselect. The property grid should then show the properties of the document again.
+  * [X] There is no need to show the "Standard" property for items. 
+  * [ ] When a document is configured for a specific symbol type. for example APP6B, then it should not be possible to add symbols in the APP6D version. Vice versa the same. Also as we have APP6B as default correct all example data to have APP6B data. 
+  * [X] The function ID dropdown looks weird - see screenshot
+  * [X] Drop the "Symbol" dropdown property as it is captured by the other properties.
+  * [X] Move the "Code" property to the top of the "Symbol" section, drop the app6b or app6b prefix.
+  * [ ] When dragging and dropping an element from the toolbox onto the map it does not get placed on the position where it got dragged to. 
+  * [ ] When dragging and dropping tactical graphics make them smaller and more fitting to their original values. It feels like the scale corrupts their layout. 
+  * [ ] Make it that single point symbols can be dragged on the map as well as being placed by a click, but multi-point symbols and graphics cannot be dragged and need to be drawn using multi-point click actions. with the right click ending the drawing. 
+  * [ ] Changing the affiliation of a (tactical) graphic should also change the color of how it is visualized.
+  * [ ] I am missing a lot of area related visualizations in terms of minefields etc. https://map.army shows a lot of them, and also in a way that they have vector content presented inside of them. Do a search on mil-sym-ts as well as map.army and add anything that is missing. 
+  * [ ] Replace the modifiers property with dedicated properties for all the individual modifier options. For example: Speed, Course, Date & Time, Quantity of Equipment, Type, Staff comments, Altitude/Depth, Additional Information, Designation of unit / subunit, and any other modifiers. Select the correct input fields.
 - [ ] **Tool / GIS / NVG** (processing)
   In placing single and multi-point symbols there are still some thing that need to be corrected:
 
-  * Get rid of the "Symbols" section in the toolbox. It is wrong. 
-  * When I select a symbol (single or multi-point) for placement on the map that unit is not selected in the toolbox.
-  * When placing either a single-point or multi-point symbol on the map by both click-placing and drag placing the unit gets positions a specific distance above where the mouse is.
-  * Placing multi-point symbols like for example the main attack arrow is teadiously difficult. Does mil-sym-ts not provide any assistance or documented guidance on this or something? 
-  * At smaller screen space for the toolbox panel two section headers that become spread over two lines start to interfere. See screenshot). Can we use some kind of HTML/CSS 'three-dots' ... word replacement when the section header becomes too long? apply universally to toolbox section headers, not only to this NVG  toolbox.
+  * [X] Get rid of the "Symbols" section in the toolbox. It is wrong. 
+  * [ ] When I select a symbol (single or multi-point) for placement on the map that unit is not selected in the toolbox.
+  * [ ] When placing either a single-point or multi-point symbol on the map by both click-placing and drag placing the unit gets positions a specific distance above where the mouse is.
+  * [ ] Placing multi-point symbols like for example the main attack arrow is teadiously difficult. Does mil-sym-ts not provide any assistance or documented guidance on this or something? 
+  * [X] At smaller screen space for the toolbox panel two section headers that become spread over two lines start to interfere. See screenshot). Can we use some kind of HTML/CSS 'three-dots' ... word replacement when the section header becomes too long? apply universally to toolbox section headers, not only to this NVG  toolbox.
+- [ ] **Tool / GIS / NVG** (processing)
+  * The dropdown lists that have a search box do in the NVG property grid have the wrong z-order as they fall behind the other panels (see screenshot 1).
+  * After some symbol draw actions the vertical offset is back in that the symbol is drawn a bit above the mouse position. This is a more chronical issue as there are other elements that also get drawn incorrectly (see screenshot 2 and 3)
+  * The property grid course modifier should be represented as a slider with a range from 0 to 360. 
+  * Add the unit indicator to the course and speed boxes (degrees symbol and KM/H). Also make the speed property 
+  * When a course is set the c modifier should be added, through which the symbol acquires a directional arrow (this is part of the mil-sym-ts library by adding a C:180 modifier or something similar. 
+  * For whatever reason the friendly symbols and tactical graphics are not drawn using the correct #80E0FF blueish color but using more greenish color. I have the feeling that this value is embedded in the SVG data. Please investigate and correct. 
+  * Move the multi-point drawing hint to the bottom left of the canvas. 
+  * Do not show it automatically but make it dependent on a tool specific setting on the settings panel. 
+  * Make the symbol size also configurable in the tool settings panel. 
+  * The property grid jumps each time when a value has been entered/changed. this is annoying.
+- [ ] **Tool / Arts / Music** (processing)
+  Add a specification for a new tool called Music Engraving Designer. Id is "arts-music-engraving". 
+  - It should be a designer that visualizes sheets of notes, as per how Lilypond and other tools visualize musical information. 
+  - Format of storage is in lilypond (.ly) files, so create a lark grammar to work with those.
+  - Find open source lilypond examples (also expansive ones) and add them as examples to the atlas example. 
+  - Make it possible for the user to view and edit musical compositions, using the property grid and the toolbox.
+  - Make sure the visual representation is sound. Validate it from other sources. also for multi-file, multi-instrument and multi-sheet compositions.
+- [ ] **General / User Interface** (processing)
+  In both the Explorer and Commit treeviews the labels behind the elements are not correctly aligned with the text of the name label.
