@@ -46,10 +46,11 @@ The tasks were taken from etalii.adp commit `bf7d8f72`.
 
 - **Incremental engraving (T018)** was built as incremental reading rather than re-engraving from the changed system: measured, the time of an edit in KV 488 went to reading the 25 files again, not to engraving. Now a variable whose file did not change is taken as read before as long as what it reads is the same, and the grammar gathers a group's items in linear time (@etalii/lark copied an inlined repeated rule's items at every item, which a group of thousands of notes made slow; the same fix could go into @etalii/lark). The shown book is still engraved whole, with the scores whose files did not change kept. An edit in the Properties now keeps its note selected, as edits of the context menu did ([etalii.adp.ide.plicea#311](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/311)).
 
+- **Make Chord and Split into Voices (T036)**: Make Chord joins notes and chords written one after another in one voice into one chord in the first one's place, with its duration and marks; Split into Voices makes chords written one after another two voices at once, the highest note of each above with its marks. A selection of other music is refused with why. The agent has `group_notes` ([etalii.adp.ide.plicea#322](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/322)).
+
 ## 4. Open
 
 - T025: the page walk through the Tchaikovsky concerto's solo part, whose score was left out (see above).
 - T031: comparison with Mutopia's PDFs.
 - T034: the sheets of a staff, a bar, a tuplet and a slur or hairpin of their own (the note's sheet names its staff and verses).
-- T036: Make Chord and Split into Voices in the context menu.
 - T055: Peter's comparison of three pages per example (SC-005).
