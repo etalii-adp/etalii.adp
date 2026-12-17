@@ -20,7 +20,7 @@ The tasks were taken from etalii.adp commit `bf7d8f72`.
 | Criterion | Outcome |
 | --- | --- |
 | SC-001 | Met. All 2237 files of LilyPond 2.26's `input/regression/` and every file of the examples read without a parse error (`music-grammar`, the regression inputs fetched, never committed). The designer never writes a score from its model: an edit is a splice of the text, so a file read and not edited is never written, and what an edit leaves is byte for byte the text outside the splice. |
-| SC-002 | Met for the score T054 names: the first page of Haydn's Op. 76 No. 1 is engraved in about 0.3 to 0.7 s, and a note's duration changed, read again and engraved again in about 150 ms (median of seven, `music-speed`). Not met for the largest example: in Mozart's KV 488 (49 pages) the first page takes about 0.7 s but an edit 300 to 500 ms, since the whole book is read and engraved again (T018, incremental engraving, is not built). |
+| SC-002 | Met for the score T054 names and for the largest example: in Haydn's Op. 76 No. 1 the first page is engraved in about 0.3 to 0.7 s and a note's duration changed, read again and engraved again in about 150 ms; in Mozart's KV 488 (49 pages, 25 files) the same edit takes about 165 ms (was 300 to 500 ms). Both are medians held by `music-speed`. |
 | SC-003 | Met for notes and rests: every note, chord and rest of the six examples and the seven construct scores is on the same staff, in the same bar, at the same moment, with the same pitch and duration as in LilyPond 2.26's engraving (`music-reference`, 14 tests). Rests that `\partCombine` hides are counted rather than matched: 70 in Mendelssohn's Op. 42, under the 1% the test allows. Marks, words and lyrics are not compared yet. |
 | SC-004 | Met as amended on 2026-12-16 (Peter's card "Close: within 10%"): for every example score the systems and the pages are each within 10% of LilyPond's, held by `music-breaks` ([plicea#306](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/306), [plicea#307](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/307)). Systems against LilyPond: Pathétique 63/59, Haydn 80/80, Mendelssohn 86/91, KV 488 101/97, KV 525 70/70, Schubert 8/9. Pages: 10/9, 14/14, 65/69, 47/44, 16/17, 2/2. Exact system starts agree for 22% to 61%. Positions are not compared yet. |
 | SC-005 | Open: a person's comparison of three pages per example with LilyPond's engraving and the printed source (T055) is Peter's. |
@@ -44,9 +44,10 @@ The tasks were taken from etalii.adp commit `bf7d8f72`.
 - **Asks of Peter after the build (2026-12-16 10:03 UTC)**: edits in large scores are fast (file texts kept while re-read, systems that did not change kept), what plays is marked green, and every sign that can be picked is highlighted, beamed stems included.
 - **The bar beside the breadcrumbs** gave way to them on a window of 1440 pixels, losing the book and the play button; a side marked `whole` now gives way to nothing (core `document.css`).
 
+- **Incremental engraving (T018)** was built as incremental reading rather than re-engraving from the changed system: measured, the time of an edit in KV 488 went to reading the 25 files again, not to engraving. Now a variable whose file did not change is taken as read before as long as what it reads is the same, and the grammar gathers a group's items in linear time (@etalii/lark copied an inlined repeated rule's items at every item, which a group of thousands of notes made slow; the same fix could go into @etalii/lark). The shown book is still engraved whole, with the scores whose files did not change kept. An edit in the Properties now keeps its note selected, as edits of the context menu did ([etalii.adp.ide.plicea#311](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/311)).
+
 ## 4. Open
 
-- T018: incremental engraving (SC-002 for the largest example).
 - T025: the page walk through the Tchaikovsky concerto's solo part, whose score was left out (see above).
 - T031: comparison with Mutopia's PDFs.
 - T034: the sheets of a staff, a bar, a tuplet and a slur or hairpin of their own (the note's sheet names its staff and verses).
