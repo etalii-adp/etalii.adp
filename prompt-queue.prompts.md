@@ -601,3 +601,39 @@
   the function wraps the logic of invoking the overpass endpoints and finding one that works. Only if no endpoint works will the function return an error.
 
   Make it clear in the function description that this is the only way that an agent should query OSM overpass data.
+- [ ] **General / Tool Architecture** (processing)
+  - Check if the "13 tools can't be removed at all" are classified as system
+  - Investigate "Some items vanish from the Explorer.": What is the root cause?
+  - Explain what you mean with and find out why "Two tools go missing without any error"
+- [ ] **General / Tool Architecture** (processing)
+  After adding the missing dependency check run the tests again but then in a order that makes sure dependencies are honored. i.e. a tool cannot be removed when another tool depends on it. then there need to be two test, one with the dependent tool removed and one with both removed.
+
+  Classify and investigate all deviations and provide me with thorough advice on how we can resolve the final errors in this.
+- [ ] **general / Examples** (processing)
+  Change all tools in a way that when a document for them is being added by the agent it is an empty document. The base structure should still be there but no more items.
+
+  For me this means that in each of the tool starter.ts file there are two function versions:
+
+  newEmptyFile()
+  newExampleFile()
+
+  instead of the now starter() method.
+- [ ] **Tool / Gartner** (processing)
+  Give the "Gartner hype cycle graph" the id "gartner-hype-cycle-graph" and put it into the /src/tools/external/gartner-hype-cycle-graph folder.
+  Also rename "Technology radar" to "Gartner Technology radar" with id "gartner-technology-radar" and also move it into /src/tools/external/gartner-technology-radar.
+- [ ] **Tool / Chemistry** (processing)
+  Add a tool called "Chemistry Structural formula Designer" with as id "chemistry-structural-formulas".
+  It should store the data in .cml files (Chemical Markup Language), have editing capabilities using the toolbox and property designer and also have agentic support, undo/redu and can be used collaborative.
+
+  Look up structural formula tools like XDrawChem, JChemPaint, Molsketch and more for inspiration on how to assist the user best in designing the formulas.
+
+  Also add examples to the atlas showcase.
+- [ ] **Tool / Knowledge Designer** (processing)
+  Replace the knowledge-base with the knowledge-designer. remove the first completely from the codebase. Also make sure that the examples are corrected and the documentation is made up to date.
+- [ ] **Tool / Sankey** (processing)
+  Add a new tool called "Sankey diagram", with as id "process-sankey".
+  Take a look at how it is done in the standalone designer (other git repo). 
+
+  Make it work with undo/redo, editing using toolbox and property grid, collaboration and the agent.
+
+  Add examples, add this plicea tool also to the akmeon repository, including a screenshot.
