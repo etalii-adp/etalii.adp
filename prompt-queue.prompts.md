@@ -192,7 +192,7 @@
   - Do the same for the animate/pan/zoom panel. Not impacted by animations and as a reusable component everywhere.
 - [ ] **General / User Interface**
   Change all document panel headers in an overlay just like the back/up button and zoom controls.
-- [ ] **General / User Interface**
+- [x] **General / User Interface**
   In the spec kit viewer the "Show as text" button has a weird layout - see attached screenshot. Fix it.
 - [x]
   Introduce a backend 'tools' folder. Below it, put all backend specific tools logic and content in a dedicated tool folder using the same convention as applied for the frontend.
@@ -312,7 +312,7 @@
   With regards the git history panel:
   - Make the icons for the commits ready to push and ready to update with the same diagonal arrows as used in the window header. Also use the same colors.
 - [ ] **Tool / Scribbles**
-  - [ ] With links 
+  - [X] With links 
   - [ ] Later cleanup using AI. 
   - [ ] Copy paste of images. Stored as files relative to the sketching.
 - [ ] **Tool / Scribbles**
@@ -326,9 +326,9 @@
   - Replace the filter panel by a simple filter popup that appears on both the status and type columns. 
   - Also allow sorting for the status and type columns on the same way. 
   - Store these settings in the corresponding .adp file???
-- [ ] **Tool / Prompt queue**
+- [ ] **Tool / Prompt queue** (processing)
   In the prompt queue:
-  - [ ] the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core?
+  - [ ] the undo/redo does not seem to work always as it should across entries. Validate thoroughly and fix it at its core. i.e. if a line loses focus it's change should be added to the undo/redo stack as with other commands.
   - [ ] Store these settings in the corresponding .adp file???
 - [x] **Tool / Spec Kit**
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
@@ -586,3 +586,18 @@
   - [X] Make sure the visual representation is sound. Validate it from other sources. also for multi-file, multi-instrument and multi-sheet compositions.
 - [x] **General / User Interface**
   In both the Explorer and Commit treeviews the labels behind the elements are not correctly aligned with the text of the name label.
+- [ ] **Tool / GIS  / OSM / Overpass** (processing)
+  Add a new tool with the id "data-gis-osm-overpass", it has no user interface nor document, but solely provides functions to the agent with which it can query the open street map overpass API.
+
+  In the settings add the option for the user to configure multiple overpass URL's. Include as defaults:
+
+  https://overpass-api.de/api/interpreter
+  https://overpass.private.coffee/api/interpreter
+
+  add a few more.
+
+  Also make it possible to configure the user agent, and per entry also any token / additional parameters. And make it possible to change the order.
+
+  the function wraps the logic of invoking the overpass endpoints and finding one that works. Only if no endpoint works will the function return an error.
+
+  Make it clear in the function description that this is the only way that an agent should query OSM overpass data.
