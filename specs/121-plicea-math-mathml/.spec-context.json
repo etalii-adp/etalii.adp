@@ -2,8 +2,8 @@
   "workflow": "speckit",
   "specName": "The MathML Math Notation Designer, Mathematics Typed by Keyboard on an Infinite Canvas and Kept as MathML",
   "branch": "claude/project-thread-jfye4a",
-  "currentStep": "specify",
-  "status": "awaiting-approval",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
   "history": [
     { "step": "specify", "substep": null, "kind": "start", "by": "extension", "at": "2026-12-19T23:00:00.000Z" },
     { "step": "specify", "substep": null, "kind": "complete", "by": "extension", "at": "2026-12-19T23:20:00.000Z" }
