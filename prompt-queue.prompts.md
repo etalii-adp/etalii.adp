@@ -192,7 +192,7 @@
   - Do the same for the animate/pan/zoom panel. Not impacted by animations and as a reusable component everywhere.
 - [ ] **General / User Interface**
   Change all document panel headers in an overlay just like the back/up button and zoom controls.
-- [ ] **General / User Interface**
+- [x] **General / User Interface**
   In the spec kit viewer the "Show as text" button has a weird layout - see attached screenshot. Fix it.
 - [x]
   Introduce a backend 'tools' folder. Below it, put all backend specific tools logic and content in a dedicated tool folder using the same convention as applied for the frontend.
@@ -312,7 +312,7 @@
   With regards the git history panel:
   - Make the icons for the commits ready to push and ready to update with the same diagonal arrows as used in the window header. Also use the same colors.
 - [ ] **Tool / Scribbles**
-  - [ ] With links 
+  - [X] With links 
   - [ ] Later cleanup using AI. 
   - [ ] Copy paste of images. Stored as files relative to the sketching.
 - [ ] **Tool / Scribbles**
@@ -326,9 +326,9 @@
   - Replace the filter panel by a simple filter popup that appears on both the status and type columns. 
   - Also allow sorting for the status and type columns on the same way. 
   - Store these settings in the corresponding .adp file???
-- [ ] **Tool / Prompt queue**
+- [ ] **Tool / Prompt queue** (processing)
   In the prompt queue:
-  - [ ] the undo/redo does not seem to work always as it should. Validate thoroughly and fix it at its core?
+  - [ ] the undo/redo does not seem to work always as it should across entries. Validate thoroughly and fix it at its core. i.e. if a line loses focus it's change should be added to the undo/redo stack as with other commands.
   - [ ] Store these settings in the corresponding .adp file???
 - [x] **Tool / Spec Kit**
   I like the spec kit viewer, but one layouting item needs improvement. The lines and content as per below should be extended most left and most right - reason is that the other separator lines and content is also aligned this way.
@@ -586,3 +586,70 @@
   - [X] Make sure the visual representation is sound. Validate it from other sources. also for multi-file, multi-instrument and multi-sheet compositions.
 - [x] **General / User Interface**
   In both the Explorer and Commit treeviews the labels behind the elements are not correctly aligned with the text of the name label.
+- [ ] **Tool / GIS  / OSM / Overpass** (processing)
+  Add a new tool with the id "data-gis-osm-overpass", it has no user interface nor document, but solely provides functions to the agent with which it can query the open street map overpass API.
+
+  In the settings add the option for the user to configure multiple overpass URL's. Include as defaults:
+
+  https://overpass-api.de/api/interpreter
+  https://overpass.private.coffee/api/interpreter
+
+  add a few more.
+
+  Also make it possible to configure the user agent, and per entry also any token / additional parameters. And make it possible to change the order.
+
+  the function wraps the logic of invoking the overpass endpoints and finding one that works. Only if no endpoint works will the function return an error.
+
+  Make it clear in the function description that this is the only way that an agent should query OSM overpass data.
+- [ ] **General / Tool Architecture** (processing)
+  - Check if the "13 tools can't be removed at all" are classified as system
+  - Investigate "Some items vanish from the Explorer.": What is the root cause?
+  - Explain what you mean with and find out why "Two tools go missing without any error"
+- [ ] **General / Tool Architecture** (processing)
+  After adding the missing dependency check run the tests again but then in a order that makes sure dependencies are honored. i.e. a tool cannot be removed when another tool depends on it. then there need to be two test, one with the dependent tool removed and one with both removed.
+
+  Classify and investigate all deviations and provide me with thorough advice on how we can resolve the final errors in this.
+- [ ] **general / Examples** (processing)
+  Change all tools in a way that when a document for them is being added by the agent it is an empty document. The base structure should still be there but no more items.
+
+  For me this means that in each of the tool starter.ts file there are two function versions:
+
+  newEmptyFile()
+  newExampleFile()
+
+  instead of the now starter() method.
+- [ ] **Tool / Gartner** (processing)
+  Give the "Gartner hype cycle graph" the id "gartner-hype-cycle-graph" and put it into the /src/tools/external/gartner-hype-cycle-graph folder.
+  Also rename "Technology radar" to "Gartner Technology radar" with id "gartner-technology-radar" and also move it into /src/tools/external/gartner-technology-radar.
+- [ ] **Tool / Chemistry** (processing)
+  Add a tool called "Chemistry Structural formula Designer" with as id "chemistry-structural-formulas".
+  It should store the data in .cml files (Chemical Markup Language), have editing capabilities using the toolbox and property designer and also have agentic support, undo/redu and can be used collaborative.
+
+  Look up structural formula tools like XDrawChem, JChemPaint, Molsketch and more for inspiration on how to assist the user best in designing the formulas.
+
+  Also add examples to the atlas showcase.
+- [ ] **Tool / Knowledge Designer** (processing)
+  Replace the knowledge-base with the knowledge-designer. remove the first completely from the codebase. Also make sure that the examples are corrected and the documentation is made up to date.
+- [ ] **Tool / Sankey** (processing)
+  Add a new tool called "Sankey diagram", with as id "process-sankey".
+  Take a look at how it is done in the standalone designer (other git repo). 
+
+  Make it work with undo/redo, editing using toolbox and property grid, collaboration and the agent.
+
+  Add examples, add this plicea tool also to the akmeon repository, including a screenshot.
+- [x] **Tool / Hierarchical Requirement Designer**
+  take the hierarchical requirement designer from the standalone IDE (in the other repo), info here: https://akmeon.net/tools/etalii/hierarchical-requirement/
+
+  Replace the Hierarchy requirements tool in plicea with the Hierarchical Requirement Designer, with as id "requirements-hierarchical-designer".
+
+  Add collaboration, linking, agentic, editing (identical layouting and interactions as to how it worked in the standalone IDE) + make sure that the persistence is done the same as well.
+
+  Also add the right examples (same files as per the standalone IDE).
+- [ ] **Tool / Hierarchical Requirement Designer** (processing)
+  Improve the hierarchical requirement designer:
+
+  * Change the color of the gray groups to the normal background, but make sure the borders are fine in relation to the children and rest of the components.
+  * Move the requirement breadcrumbs to one row header higher after the file breadcrumbs. 
+  * Fix the margins/paddings left, bottom, right of the panel. they look ugly.
+  * Move the "N of M requirements" and "N requirements" tag to the bottom footer row. 
+  * Move the filter option buttons into the same unified breadcrumb header row, but make it more compact and work with popup panels.
