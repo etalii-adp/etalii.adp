@@ -274,7 +274,7 @@ A person opens the online version of Plicea for the first time, opens the Atlas 
 - **SC-001**: Every file of the examples and of LilyPond 2.26's input regression tests reads without a parse error, and reading and writing each without an edit gives it back byte for byte.
 - **SC-002**: The first page of the largest example shows within 3 seconds of opening it, and an edit of one note shows engraved within 200 milliseconds.
 - **SC-003**: For every example score, every bar of the designer's drawing holds the same notes, rests, signs and words, on the same staff and in the same order, as LilyPond 2.26's engraving of the same files.
-- **SC-004**: For every example score, at least 95% of the systems break at the same bars as LilyPond's engraving, and the page count is the same.
+- **SC-004**: For every example score, the number of systems and the number of pages are each within 10% of LilyPond's engraving of the same files (amended 2026-12-16 by Peter's card "Close: within 10%"; it asked 95% of the systems to break at the same bars and the same page count).
 - **SC-005**: A person comparing three pages of each example with LilyPond's engraving, side by side, finds no collision of signs and no sign a musician would read differently.
 - **SC-006**: Every edit the Toolbox, the Properties and the agent offer leaves files that LilyPond 2.26 engraves without error, checked by a test per kind of edit.
 - **SC-007**: A person new to Plicea opens an example score in the online version and changes a note's pitch and duration within two minutes, without help and without a problem in the Problems.
