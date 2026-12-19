@@ -637,3 +637,19 @@
   Make it work with undo/redo, editing using toolbox and property grid, collaboration and the agent.
 
   Add examples, add this plicea tool also to the akmeon repository, including a screenshot.
+- [x] **Tool / Hierarchical Requirement Designer**
+  take the hierarchical requirement designer from the standalone IDE (in the other repo), info here: https://akmeon.net/tools/etalii/hierarchical-requirement/
+
+  Replace the Hierarchy requirements tool in plicea with the Hierarchical Requirement Designer, with as id "requirements-hierarchical-designer".
+
+  Add collaboration, linking, agentic, editing (identical layouting and interactions as to how it worked in the standalone IDE) + make sure that the persistence is done the same as well.
+
+  Also add the right examples (same files as per the standalone IDE).
+- [ ] **Tool / Hierarchical Requirement Designer** (processing)
+  Improve the hierarchical requirement designer:
+
+  * Change the color of the gray groups to the normal background, but make sure the borders are fine in relation to the children and rest of the components.
+  * Move the requirement breadcrumbs to one row header higher after the file breadcrumbs. 
+  * Fix the margins/paddings left, bottom, right of the panel. they look ugly.
+  * Move the "N of M requirements" and "N requirements" tag to the bottom footer row. 
+  * Move the filter option buttons into the same unified breadcrumb header row, but make it more compact and work with popup panels.
