@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-19
 
-**Status**: Draft, waiting for Peter's approval on a card. Plan and tasks are made only after it.
+**Status**: Approved by Peter on a card (2026-12-19, 23:19 UTC, "Approve as written"), with `analysis-notebook` replaced ("Replace it") and the agent running cells only behind a setting that is off ("Only behind a setting, off"). FR-034 amended by his card of 23:22 UTC ("Yes, one step per run").
 
 **Input**: Peter, 2026-12-19 22:56 UTC: "in the same line of the math tools, add a tool to view or edit "Jupyter Notebook" files with. Make sure to validate to the schema. Also for this one think about how to best work with the execute part. And for all three tools add an example to the atlas showcase." Peter, 22:57 UTC: "the jupyter notebook tool should have id "science-computation-jupyter-notebook"".
 
@@ -211,7 +211,7 @@ A person opens the online version of Plicea for the first time, opens the Atlas 
 - **FR-031**: The Properties **MUST** show the fields of the selection, with Plicea's shared editors: for a cell, its type, id, tags, whether input and outputs are hidden, its attachments and its other metadata as a tree; for a code cell also its execution count and output count, with Clear Outputs; for the notebook, its kernelspec, language, nbformat version, title and authors, and its other metadata as a tree.
 - **FR-032**: The context menu of a selection of cells **MUST** offer at least Run, Run Above, Run Below, Insert Above, Insert Below, Change Type, Split, Merge, Clear Outputs, Copy Link and Delete; of the notebook, Run All, Restart Kernel, Restart and Run All, Clear All Outputs and Upgrade Notebook; none ends in "..." or "…".
 - **FR-033**: Every edit of the notebook's cells, text, order, types, metadata or outputs made by the person or the agent **MUST** be one command, undone by one Undo and written to the file at once; typing in a cell **MUST** be undone as typing is in Plicea's text editors.
-- **FR-034**: Outputs that a run produces **MUST** be written to the file and shared in a collaboration, but **MUST NOT** be steps of Undo, as in JupyterLab and VS Code; Clear Outputs **MUST** be one step of Undo.
+- **FR-034**: Outputs that a run produces **MUST** be written to the file and shared in a collaboration, and each run of a cell **MUST** be one step of Undo, named for the cell it ran, as every change in Plicea is a step of its one history (amended 2026-12-19 by Peter's card "Yes, one step per run"; it asked that outputs not be steps of Undo, as in JupyterLab and VS Code); Clear Outputs **MUST** be one step of Undo.
 - **FR-035**: A new cell **MUST** get an id valid for the schema, unique in the notebook.
 
 **Running**
