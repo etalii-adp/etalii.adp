@@ -2,7 +2,7 @@
 id: feature-122-plicea-math-openmath
 type: task-spec
 title: "122 The OpenMath Designer, a Designer That Writes the Meaning of Mathematics on an Infinite Canvas"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-19
 
-**Status**: Draft, waiting for Peter's approval. Built beside spec 121, the MathML designer (`science-math-mathml`), which it shares a core with (see "Shared with the MathML designer").
+**Status**: Approved by Peter on a card (2026-12-19, 23:20 UTC, "Approve as written"). Built beside spec 121, the MathML designer (`science-math-mathml`), which it shares a core with (see "Shared with the MathML designer").
 
 **Input**: Peter, 2026-12-19: "add a tool that allows math algebra notations to be edited and stored as MathML files (.mml extension if i remember correctly). add another tool that allows math algebra notations to be edited and stored as OpenMath files (find the extension). Do desk research on how the editing and typing can be done best for both. Both need to work on an infinite canvas. Think beyond flat, sequential lines of text in terms of layouting, and find a recipe that works in terms of writing these using the keyboard. Both need tools and editing capabilities that fit with their purpose best. Share what can be reused but specialize according to the purpose of the tools. Both need collaboration, agent, undo/redo and linking. Spec them and then build them in two threads, but keep them aligned." Then: "tool id's should be "science-math-mathml" and "science-math-openmath"", and "also grab screenshots and update the documentation accordingly."
 
