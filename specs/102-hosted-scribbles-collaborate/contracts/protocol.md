@@ -30,11 +30,16 @@ Version `1`. The messages travel as Trystero actions over the WebRTC data channe
 | `trail` | `trail` (the breadcrumb) | the document was renamed or moved |
 | `items` | `items` (the shared hierarchy, as it is now) | shows the items that were added, renamed or moved, and closes and forgets the ones that are gone |
 | `document` | `doc`, `document` (the text a guest is welcomed with, of one document of a shared hierarchy), `undo`, `redo` | holds the document, from the `seq` it last had on |
+| `tools` | `tools` (the version of the tool the host's project makes the documents of each shared kind with: each a kind and a version) | leaves, says in words which tool differs, forgets the drawing and joins no further where its page has another version of one of them |
 | `ended` | `why` (`stopped`, `disconnected`, `deleted`, `unreadable`, `away`) | says why in words, forgets the drawing (FR-013), and joins no further |
 
 ## A shared hierarchy
 
 Collaborate on an area or a group shares a hierarchy (Peter, 2026-12-07): the area or group, the canvas of each area and group under it, and every item under it whose tool collaborates, with the items above each of them that lead to it. `items` lists them, each with its `id`, the id of its `parent` (empty for the first), its `name`, `kind`, `icon` and `colour`, and `open`: false for an item a guest sees and cannot open, as one above the area or group that is shared. The host **MUST** send `items` again whenever an item under the shared one is added, removed, renamed or moved, and a `document` for each one a guest does not hold yet, after the `items` that names it; a `patch`, `undo`, `redo` or `presence` that names a document that is not shared is dropped. `seq` counts the changes of every document of the hierarchy together, and a `document` holds the changes up to the `seq` of the last `patched` before it.
+
+## The versions of the tools
+
+A project may run another version of a tool than the one Plicea comes with, and a document one version writes another may not read (Peter, 2026-12-20). The host **MUST** send `tools` to a guest before its `welcome`, and to every guest again whenever the version of one of them is another: it names each kind of document the collaboration shares whose tool's version the host's page knows, with that version. A guest whose page has another version of the tool of one of those kinds **MUST** show nothing of the collaboration: it sends `leave`, forgets what it held and says in words which tool differs and in which versions, as after `refused` with `version`. A guest whose page does not know its own version of a kind is not held to one, and a page that knows no `tools` drops the message as any it does not know.
 
 ## Timing
 
