@@ -48,4 +48,4 @@
 - [x] T024 `sci/`: the OpenMath example sheet (formulas written for it) beside the MathML designer's; atlas counts in the e2e and agent tests [FR-058, FR-059, US8]
 - [ ] T025 [P] `om/docs/readme.md` and the screenshot by `docs/screenshots/capture.mjs`, both themes; `plicea/docs/ide-page.md` entry [FR-049, FR-050]
 - [x] T026 akmeon.net: catalogue entry with the screenshot mapping and the tool's page (typing, symbols, steps, definitions, files); Notion Tools row [FR-048, FR-050]
-- [ ] T027 `record.md`: SC-001 to SC-008, differences from the spec
+- [x] T027 `record.md`: SC-001 to SC-008, differences from the spec
