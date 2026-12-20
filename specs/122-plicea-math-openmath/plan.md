@@ -83,7 +83,7 @@ specs/122-plicea-math-openmath/
 ```text
 src/tools/libraries/library-math/
 ├── meaning.ts             # part A: OpenMath objects, XML read/write with spans
-├── notation.ts            # part C: object <-> edit tree, by a table each designer supplies
+├── notation.ts            # part C: object <-> edit tree, by a table each tool supplies
 └── tests/math-meaning.test.ts, math-notation.test.ts
 
 src/tools/external/science-math-openmath/

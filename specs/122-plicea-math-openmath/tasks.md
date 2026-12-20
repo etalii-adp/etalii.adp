@@ -49,3 +49,9 @@
 - [ ] T025 [P] `om/docs/readme.md` and the screenshot by `docs/screenshots/capture.mjs`, both themes; `plicea/docs/ide-page.md` entry [FR-049, FR-050]
 - [ ] T026 akmeon.net: catalogue entry with the screenshot mapping and the tool's page (typing, symbols, steps, definitions, files); Notion Tools row [FR-048, FR-050]
 - [ ] T027 `record.md`: SC-001 to SC-008, differences from the spec
+
+## Record of the build
+
+- Plicea [PR 372](https://github.com/etalii-adp/etalii.adp.ide.plicea/pull/372) carries parts A to I; Akmeon [PR 44](https://github.com/etalii-adp/etalii.adp.ide.akmeon/pull/44) the catalogue row (Notion origin `openmath/math-notation`).
+- Left for a later change: SVG and PNG export of a card; a tooltip naming a symbol on hover (the Properties show its meaning instead); marks for an ambiguous Popcorn reading; showing a reference by the name it points to.
+- Beside the 39 official content dictionaries the Toolbox reads Plicea's own `plicea_sheet1` (sheet attributions and the empty place).
