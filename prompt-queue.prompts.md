@@ -609,7 +609,7 @@
   After adding the missing dependency check run the tests again but then in a order that makes sure dependencies are honored. i.e. a tool cannot be removed when another tool depends on it. then there need to be two test, one with the dependent tool removed and one with both removed.
 
   Classify and investigate all deviations and provide me with thorough advice on how we can resolve the final errors in this.
-- [ ] **general / Examples** (processing)
+- [ ] **General / Examples** (processing)
   Change all tools in a way that when a document for them is being added by the agent it is an empty document. The base structure should still be there but no more items.
 
   For me this means that in each of the tool starter.ts file there are two function versions:
@@ -628,7 +628,7 @@
   Look up structural formula tools like XDrawChem, JChemPaint, Molsketch and more for inspiration on how to assist the user best in designing the formulas.
 
   Also add examples to the atlas showcase.
-- [ ] **Tool / Knowledge Designer** (processing)
+- [x] **Tool / Knowledge Designer**
   Replace the knowledge-base with the knowledge-designer. remove the first completely from the codebase. Also make sure that the examples are corrected and the documentation is made up to date.
 - [ ] **Tool / Sankey** (processing)
   Add a new tool called "Sankey diagram", with as id "process-sankey".
@@ -653,3 +653,19 @@
   * Fix the margins/paddings left, bottom, right of the panel. they look ugly.
   * Move the "N of M requirements" and "N requirements" tag to the bottom footer row. 
   * Move the filter option buttons into the same unified breadcrumb header row, but make it more compact and work with popup panels.
+- [ ] **Tool / .NET Packages**
+  * For .NET also add a tool called a .NET Package Management that can be made available on Directory.Packages.props. Check out how packages got visualized in Jetbrains Rider and replicate that.
+- [ ] **Tool / Rust**
+  - implement a rust solution and project setup, just like we have for Node.JS/typescript and .NET.
+- [ ] **General / Code quality**
+  * at 03:00, run another sonarqube scan, and create a report as per before.
+- [ ] **General / Settings**
+  - using File => Settings and then switching to the tool panel are both really slow. Why?
+  - After removing/adding a tool and then using the reload button the list of tools should also be updated.
+- [ ] **General / Settings / Tools**
+  - When hovering over the name of the tool in the settings page, show the tool id in the tooltip.
+- [ ] **General / Settings / Tools**
+  - Add the wait cursor to the reload button.
+  - When unloading a tool, before doing so also close the documents that are using the tool.
+  - wrt your last remark: this unload/reload should also work for the npm run application, which is the electron/desktop build.
+  The overpass tool does not have a version number. Make it consistent.
