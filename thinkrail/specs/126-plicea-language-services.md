@@ -2,7 +2,7 @@
 id: feature-126-plicea-language-services
 type: task-spec
 title: "126 Language Services in Plicea"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-24
 
-**Status**: Draft
+**Status**: Approved by Peter on a card (2026-12-24, 14:58 UTC, "Approve, plan and build it all")
 
 **Input**: Peter, 2026-12-24: "Could we incorporate these LSP backends in our solution? As tools?", answered by the analysis [Language servers as Plicea tools](https://claude.ai/artifact/DaDvKRUXyFXv4D7WLdbPQg). On it he added: "Add these as well as editor tools + LSP services. And of course add LSP support for all .ADP formats." (about JSON, YAML, HTML and CSS), and "for each of the LSP service tools that depends on a third-party runtime that cannot be embedded: on the settings panel add a Download + Install button". Then: "Can you create a specification for this?"
 
