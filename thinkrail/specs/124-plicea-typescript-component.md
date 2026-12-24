@@ -2,7 +2,7 @@
 id: feature-124-plicea-typescript-component
 type: task-spec
 title: "124 The TypeScript Component Compiles in Plicea"
-status: draft
+status: active
 parent: specs-archive
 tags:
   - spec-kit
@@ -16,7 +16,7 @@ tags:
 
 **Created**: 2026-12-24
 
-**Status**: Draft, for Peter's review
+**Status**: Approved by Peter on a card (2026-12-24, 11:46 UTC, "Approve, write the plan")
 
 **Input**: Peter, 2026-12-24 10:44 UTC: "Can the "TypeScript component" tool be made as a compiling variant? i.e. it now defines web/client based controls, right?" On a card of the same day he chose "Yes, extend the existing tool": type-check online and locally, a real build on the person's own computer, no live preview yet.
 
