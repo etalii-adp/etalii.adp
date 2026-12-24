@@ -37,6 +37,16 @@ Version `1`. The messages travel as Trystero actions over the WebRTC data channe
 
 Collaborate on an area or a group shares a hierarchy (Peter, 2026-12-07): the area or group, the canvas of each area and group under it, and every item under it whose tool collaborates, with the items above each of them that lead to it. `items` lists them, each with its `id`, the id of its `parent` (empty for the first), its `name`, `kind`, `icon` and `colour`, and `open`: false for an item a guest sees and cannot open, as one above the area or group that is shared. The host **MUST** send `items` again whenever an item under the shared one is added, removed, renamed or moved, and a `document` for each one a guest does not hold yet, after the `items` that names it; a `patch`, `undo`, `redo` or `presence` that names a document that is not shared is dropped. `seq` counts the changes of every document of the hierarchy together, and a `document` holds the changes up to the `seq` of the last `patched` before it.
 
+## The findings of the checks
+
+What the checks of the host's project find in a shared document is told to every guest (spec 124, FR-021), so that a guest's Problems list what the host's do. One more message goes from the host to a guest:
+
+| `t` | Fields | The guest |
+| --- | --- | --- |
+| `findings` | `findings` (at most 500, each an item, a severity of `error`, `warning` or `info`, and a message, with the file, line, column and code where it has them), `checks` (each an item, a state of `off`, `waiting`, `checking`, `checked` or `failed`, the counts of errors and warnings, the missing packages, and what checked it) | shows them in place of the ones it was sent before; it checks nothing itself |
+
+The host **MUST** send `findings` after each `welcome`, and to every guest again whenever what was found is another. It **MUST** name only the items a guest opens, and **MUST NOT** send a path of its computer or of its project: the file of a finding is named from the folder of the shared item it is in, and is left out where it is in no shared item; in a message, a path is told as the name of its file. A page of an earlier version drops the message, as it drops any it does not know, so the version of the protocol stays `1`.
+
 ## The versions of the tools
 
 A project may run another version of a tool than the one Plicea comes with, and a document one version writes another may not read (Peter, 2026-12-20). The host **MUST** send `tools` to a guest before its `welcome`, and to every guest again whenever the version of one of them is another: it names each kind of document the collaboration shares whose tool's version the host's page knows, with that version. A guest whose page has another version of the tool of one of those kinds **MUST** show nothing of the collaboration: it sends `leave`, forgets what it held and says in words which tool differs and in which versions, as after `refused` with `version`. A guest whose page does not know its own version of a kind is not held to one, and a page that knows no `tools` drops the message as any it does not know.
