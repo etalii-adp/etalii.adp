@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "A Quicker New Project Wizard in Plicea",
+  "branch": "claude/project-thread-2g8zx0",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-24T12:44:13.636Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-24T12:45:48.912Z"
+    }
+  ]
+}
