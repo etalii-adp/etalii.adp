@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "The TypeScript Component Compiles in Plicea",
+  "branch": "claude/project-thread-6azqlf",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-24T10:54:06.589Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-24T10:54:06.753Z"
+    }
+  ]
+}
