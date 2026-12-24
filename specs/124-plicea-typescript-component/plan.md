@@ -2,7 +2,7 @@
 
 **Branch**: `claude/project-thread-6azqlf` (a cloud session's branch; the feature's name is `124-plicea-typescript-component`) | **Date**: 2026-12-24 | **Spec**: [plicea-typescript-component.spec.md](plicea-typescript-component.spec.md)
 
-**Input**: The feature specification, approved by Peter on 2026-12-24 ("Approve, write the plan"). Made against etalii.adp.ide.plicea `develop` at `38e608e`. This plan awaits his approval.
+**Input**: The feature specification, approved by Peter on 2026-12-24 ("Approve, write the plan"). Made against etalii.adp.ide.plicea `develop` at `38e608e`. This plan was approved by Peter on a card (2026-12-24, 12:06 UTC, "Approve, tasks and build").
 
 ## Summary
 
@@ -78,7 +78,7 @@ specs/124-plicea-typescript-component/
 │   ├── library-typescript.md
 │   └── agent.md
 ├── checklists/requirements.md
-└── tasks.md             # /speckit-tasks, after Peter's approval
+└── tasks.md             # /speckit-tasks
 ```
 
 ### Source Code (etalii.adp.ide.plicea)
