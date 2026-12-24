@@ -1,0 +1,23 @@
+{
+  "workflow": "speckit",
+  "specName": "Language Services in Plicea",
+  "branch": "claude/project-thread-ip92fz",
+  "currentStep": "specify",
+  "status": "specified",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-24T14:24:01.380Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-24T14:25:59.008Z"
+    }
+  ]
+}
