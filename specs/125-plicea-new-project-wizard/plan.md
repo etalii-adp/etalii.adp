@@ -2,7 +2,7 @@
 
 **Branch**: `claude/project-thread-2g8zx0` (a cloud session's branch; the feature's name is `125-plicea-new-project-wizard`) | **Date**: 2026-12-24 | **Spec**: [plicea-new-project-wizard.spec.md](plicea-new-project-wizard.spec.md)
 
-**Input**: The feature specification, approved by Peter on a card on 2026-12-24 ("Approve: keep steps, add short way"). Made against etalii.adp.ide.plicea `develop` at `392c39c`. This plan waits for Peter's approval; its tasks are written after it.
+**Input**: The feature specification, approved by Peter on a card on 2026-12-24 ("Approve: keep steps, add short way"). Made against etalii.adp.ide.plicea `develop` at `392c39c`. This plan was approved by Peter on a card (2026-12-24, 12:54 UTC, "Approve, write tasks and build").
 
 ## Summary
 
