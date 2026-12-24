@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-24
 
-**Status**: Draft, waiting for Peter's approval
+**Status**: Approved by Peter on a card (2026-12-24, 12:50 UTC, "Approve: keep steps, add short way")
 
 **Input**: Peter, 2026-12-24 12:40 UTC: "optimize the new project wizard. Build me a plan first as a spec."
 
@@ -35,7 +35,7 @@ What the walk-through of the wizard as it is today (develop of 24 December 2026,
 3. **Nothing lost.** Answers survive another kind of solution, leaving the wizard, and the next project.
 4. **No surprise at the end.** What will be made, and what stops it from being made, is in sight from the first step.
 
-The six steps stay, as the detailed way; what changes is that a person no longer has to walk all of them. Whether Peter wants a further-reaching change (one page in place of steps, or a project described in words to the agent) is asked on a card; this specification is written for the option recommended there.
+The six steps stay, as the detailed way; what changes is that a person no longer has to walk all of them. Two further-reaching changes, one page in place of steps and a project described in words to the agent, were put to Peter on a card beside this one; he chose this one.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -225,6 +225,6 @@ A person types the name of a project they already have. The wizard says so besid
 ## Out of scope
 
 - New kinds of solution, questions, choices, recipes or examples.
-- A wizard that is one page without steps, and a project described in words to the agent (both are on Peter's card as alternatives).
+- A wizard that is one page without steps, and a project described in words to the agent (the alternatives Peter did not choose on his card).
 - Creating the repository at a hosting service for the person, and signing in to one.
 - Templates a team shares, and making a new project from an existing project of one's own.

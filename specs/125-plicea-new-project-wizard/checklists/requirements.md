@@ -33,5 +33,5 @@
 
 - The numbers under Context were counted in the wizard as built from etalii.adp.ide.plicea's `develop` on 2026-12-24, on a window of 1280 by 800; they describe today's behaviour and are the baseline of SC-001 and SC-003.
 - SC-002 and SC-004 need a person with a clock; the others can be checked by a test.
-- No [NEEDS CLARIFICATION] markers: what "optimize" aims at was not said, so the aims chosen are stated under Context and Assumptions, and the one choice that would change the direction (keep the steps, one page, or a project described to the agent) is asked of Peter on a card. The specification is written for the recommended option, keeping the steps.
+- No [NEEDS CLARIFICATION] markers: what "optimize" aims at was not said, so the aims chosen are stated under Context and Assumptions, and the one choice that would change the direction (keep the steps, one page, or a project described to the agent) was asked of Peter on a card. He chose keeping the steps (2026-12-24, 12:50 UTC), which the specification was written for.
 - The branch `main`, the hosting services and "Not now" are named because they are what a person sees and chooses in the wizard, not how it is built.
