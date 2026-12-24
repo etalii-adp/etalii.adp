@@ -26,12 +26,12 @@
 
 ### Part B: checks of an item that is a folder (needs part A)
 
-- [ ] T009 Test first in `plicea/test/unit/folder-checks.test.ts`: findings listed on the file they are in, and on the item where the path is empty; checked again 150 ms after a file it read, or tried to read, changed, whoever changed it, also outside the item, and when a file is added or taken away; a newer change ends the one under way through `signal`; reading outside the project's folders answers undefined, and a link that leads out of them too; folders git ignores are left out of `files` and can be read; a failure is one warning of the item; opening the project does not wait for it; state `off` takes the findings away [FR-004, FR-006, contract folder-checks.md]
-- [ ] T010 `FolderChecks` and `FolderFinding` in `core/platform/service/statement.ts`, gathered in `core/loader/set.ts` and `core/loader/packaged.ts`; run by `core/service/workspace/folder-checks.ts`, which `core/service/workspace/project.ts` starts, tells of changes and takes findings of [FR-004]
-- [ ] T011 `Problem.tool_code` and the state of a check (`state` one of `off`, `waiting`, `checking`, `checked` or `failed`; `errors`, `warnings`, `missing`, `by`) in `core/storage/contract/adp/storage/v1/status.proto`, generated; carried through every backend; `core/storage/views.ts` [data-model.md]
-- [ ] T012 `host.problems.checked(item)` in `problems/client/reach.ts` and `reported.ts`, told of a change as of every change of the Problems; the Problems show the code of the tool with the message; choosing a finding opens its file at its place [FR-002, FR-006]
-- [ ] T013 A finished installation or build of an item asks for a new run of its folder check: a face on `ToolServiceHost` for the tool that did it [contract folder-checks.md, FR-008]
-- [ ] T014 `plicea/docs/tools.md` and `problems/docs/readme.md`: checks of a folder
+- [x] T009 Test first in `plicea/test/unit/folder-checks.test.ts`: findings listed on the file they are in, and on the item where the path is empty; checked again 150 ms after a file it read, or tried to read, changed, whoever changed it, also outside the item, and when a file is added or taken away; a newer change ends the one under way through `signal`; reading outside the project's folders answers undefined, and a link that leads out of them too; folders git ignores are left out of `files` and can be read; a failure is one warning of the item; opening the project does not wait for it; state `off` takes the findings away [FR-004, FR-006, contract folder-checks.md]
+- [x] T010 `FolderChecks` and `FolderFinding` in `core/platform/service/statement.ts`, gathered in `core/loader/set.ts` and `core/loader/packaged.ts`; run by `core/service/workspace/folder-checks.ts`, which `core/service/workspace/project.ts` starts, tells of changes and takes findings of [FR-004]
+- [x] T011 `Problem.tool_code` and the state of a check (`state` one of `off`, `waiting`, `checking`, `checked` or `failed`; `errors`, `warnings`, `missing`, `by`) in `core/storage/contract/adp/storage/v1/status.proto`, generated; carried through every backend; `core/storage/views.ts` [data-model.md]
+- [x] T012 `host.problems.checked(item)` in `problems/client/reach.ts` and `reported.ts`, told of a change as of every change of the Problems; the Problems show the code of the tool with the message; choosing a finding opens its file at its place [FR-002, FR-006]
+- [x] T013 A finished installation or build of an item asks for a new run of its folder check: a face on `ToolServiceHost` for the tool that did it [contract folder-checks.md, FR-008]
+- [x] T014 `plicea/docs/tools.md` and `problems/docs/readme.md`: checks of a folder
 
 ### Part C: `library-typescript` (needs part A)
 
