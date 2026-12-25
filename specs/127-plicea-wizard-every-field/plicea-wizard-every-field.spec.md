@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-25
 
-**Status**: Draft, waiting for Peter's approval
+**Status**: Approved by Peter on a card (2026-12-25, 20:07 UTC, "Approve, make the plan"); on a second card he chose "The tools' own words" for how a description is understood. The [plan](plan.md) waits for his approval
 
 **Input**: Peter, 2026-12-25 18:51 UTC: "Change the new project wizard so that it does not have a primary focus on software/IT development. Make it more intelligent so that it guides also users from other domains to the right selection of tools."
 
@@ -138,7 +138,7 @@ A tool engineer adds a tool, such as the tools for 3D scenes that are being made
 - **FR-001**: The first step **MUST** ask what the project is for and offer fields of work to choose from, of which making software is one.
 - **FR-002**: A field's name and sentence **MUST** be in words of the work, understandable without knowing software; the field of software alone may use software's words.
 - **FR-003**: The field of software **MUST NOT** stand apart from the other fields by its place, its size or its emphasis.
-- **FR-004**: The fields **MUST** be the same grouping, under the same names, as Settings > Tools shows "by what you want to do", so a person meets one set of words in both places.
+- **FR-004**: The fields **MUST** be the same grouping, under the same names, as Settings > Tools shows "by what you want to do", so a person meets one set of words in both places; its three groups about software are one field here (Assumptions).
 - **FR-005**: A person **MUST** be able to choose more than one field for one project.
 - **FR-006**: Choosing the field of software **MUST** offer the six kinds of solution of today, and a project of each **MUST** be made of the same parts as today when nothing else is changed.
 - **FR-007**: The examples **MUST** each say the field they are of, and stay on the first step.
@@ -199,7 +199,7 @@ A tool engineer adds a tool, such as the tools for 3D scenes that are being made
 ## Assumptions
 
 - "Not a primary focus on software" means software stays fully served, as one field among the others; nothing that can be made today is taken away.
-- "More intelligent" is read as guidance that works for everybody: proposals made from what the tools say of themselves, on the person's own device. Asking the agent (an LLM a person has set up) to propose tools as well is a possible addition and is put to Peter on a card; this specification does not need it.
+- "More intelligent" is read as guidance that works for everybody: proposals made from what the tools say of themselves, on the person's own device. Asking the agent (an LLM a person has set up) to propose tools as well was put to Peter on a card; he chose the tools' own words alone (2026-12-25).
 - The fields are the grouping Peter chose for Settings > Tools on 2026-12-22 ("by what you want to do"). Code, apps and websites, and services and releases together are the field of software; libraries and working together are not fields of a project.
 - The wizard and the tools' words are in English, as Plicea is.
 - What is usual for a field other than software is the tools of it that a person most often starts with, which each tool says of itself.
