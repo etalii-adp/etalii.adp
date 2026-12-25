@@ -2,7 +2,7 @@
   "workflow": "speckit",
   "specName": "A New Project Wizard for Every Field of Work in Plicea",
   "branch": "claude/project-thread-2g8zx0",
-  "currentStep": "plan",
+  "currentStep": "tasks",
   "status": "planned",
   "history": [
     {
@@ -32,6 +32,20 @@
       "kind": "complete",
       "by": "extension",
       "at": "2026-12-25T20:25:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2026-12-25T21:37:00.000Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2026-12-25T21:45:00.000Z"
     }
   ]
 }
