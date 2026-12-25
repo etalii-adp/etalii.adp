@@ -105,7 +105,7 @@
 ### Part G
 
 - [x] T038 [P] [US7] `lang/language-adp-specifications/0.0.1/`: serves `.dis`, `.did`, `.des`, `.ded`, `.fbl` with copies of their published schemas, each with a `PROVENANCE.md` (repository, path, commit, SHA-256) and a script that refreshes and checks them; `tests/` hold every example of those languages in `etalii.adp/specifications/` to no finding (read through `plicea/test/unit/etalii-adp.ts`) [FR-040, SC-005]
-- [ ] T039 [US7] `lang/language-atd/0.0.1/`: serves `.atd` with the language service of spec 035, in the online version by its build for a browser and in the program the same; where that build cannot be had from here, the task stops with a card for Peter and `record.md` says so [FR-040]
+- [x] T039 [US7] `lang/language-atd/0.0.1/`: serves `.atd` with the language service of spec 035, in the online version by its build for a browser and in the program the same; where that build cannot be had from here, the task stops with a card for Peter and `record.md` says so [FR-040]
 
 **Checkpoint**: Part G is a pull request.
 
@@ -113,8 +113,8 @@
 
 ### Part H
 
-- [ ] T040 [US8] Test first in `il/tests/rename.test.ts` and a walk: `rename` without `apply` lists the files and changes nothing; with `apply` every file changes as one step of the history, and one Undo takes all back; a file that cannot be changed refuses all of it with the reason [FR-017, FR-033, SC-011]
-- [ ] T041 [US8] `rename` in `il/calls.ts` writes through the project's history as one step; the page asks the new name beside the old one, shows the files first, and applies on OK (`core/client/common/ide/tools/code-help.ts`); `_rename` for the agent with `meta` saying that it changes files [FR-017, FR-042]
+- [x] T040 [US8] Test first in `il/tests/rename.test.ts` and a walk: `rename` without `apply` lists the files and changes nothing; with `apply` every file changes as one step of the history, and one Undo takes all back; a file that cannot be changed refuses all of it with the reason [FR-017, FR-033, SC-011]
+- [x] T041 [US8] `rename` in `il/calls.ts` writes through the project's history as one step; the page asks the new name beside the old one, shows the files first, and applies on OK (`core/client/common/ide/tools/code-help.ts`); `_rename` for the agent with `meta` saying that it changes files [FR-017, FR-042]
 
 **Checkpoint**: Part H is a pull request.
 
@@ -122,8 +122,8 @@
 
 ### Part I
 
-- [ ] T042 [US9] `plicea/test/unit/agent-language.test.ts`: with the test server, the agent reads findings, asks what a name is, where it is defined and used, renames, and is told in one sentence where a language is not installed, off or untrusted; it reaches no install and no trust [FR-042, FR-043, US9]
-- [ ] T043 [US9] Guests: the findings of language services are in a guest's Problems, and a guest's editor gets the help of the built-in services where a guest edits text; what spec 124's part F leaves open goes to `record.md` [FR-044]
+- [x] T042 [US9] `plicea/test/unit/agent-language.test.ts`: with the test server, the agent reads findings, asks what a name is, where it is defined and used, renames, and is told in one sentence where a language is not installed, off or untrusted; it reaches no install and no trust [FR-042, FR-043, US9]
+- [x] T043 [US9] Guests: the findings of language services are in a guest's Problems, and a guest's editor gets the help of the built-in services where a guest edits text; what spec 124's part F leaves open goes to `record.md` [FR-044]
 - [ ] T044 [P] Documentation: `plicea/docs/tools.md` (how a language tool is written, FR-004), each language's page with what FR-041 names, `site/docs/` pages for a person using it, and the catalogue of `akmeon` through its refresh procedure, with screenshots that only illustrate [FR-041]
 - [ ] T045 Try every installable on Windows (Fractal) and macOS (Mac mini): install, check a file, remove, nothing left; no program and no download before a press or the trust answer; no connection but those asked for while each service runs [SC-007, SC-008, SC-009]
 - [ ] T046 `specs/126-plicea-language-services/record.md`: SC-001 to SC-012 as measured, the differences found while building, and what was not tried
