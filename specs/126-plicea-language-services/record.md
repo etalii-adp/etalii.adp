@@ -82,6 +82,10 @@ Story 10 was added on 25 December 2026, on the owner's report of the C# language
 - The command is **Show Context Actions** (Alt+Enter), the first line of the editor's context menu and in the Navigate menu; Alt+Shift+Enter applies the first way.
 - Where a language service ended by itself or could not be started, the Problems name the last line it wrote that names an error, not the last line of a stack.
 
+### The catalogue (T044)
+
+The tool catalogue of akmeon.net lists three of the tools of this specification, each with an image of Plicea: the JSON editor, the YAML editor and the CSS editor. The language services themselves, the HTML language (whose editor the catalogue had already) and the languages of ADP have no row of their own: they are no tools a person opens, and the catalogue leaves out the tools of the IDE and the libraries.
+
 ## The success criteria
 
 | Criterion | Result |
@@ -92,17 +96,19 @@ Story 10 was added on 25 December 2026, on the owner's report of the C# language
 | SC-004 | Held by a walk: a key is drawn in the same turn as it is typed with a language service that never answers. |
 | SC-005 | Held by the unit tests of `language-adp` and `language-adp-specifications`, which read every example of Plicea and etalii.adp and each broken file of their sets. |
 | SC-006 | The libraries of the built-in languages are loaded when the first file of a language is shown, so a project with none loads nothing more. The first wait was not timed on a broadband connection. |
-| SC-007 | Linux: ty was installed, used and removed by its walk with the real download, and the release file of rust-analyzer was fetched; the Roslyn language server was used from its package, and the .NET runtime's download could not be reached from where this was built. Windows and macOS: not tried yet (T045). |
+| SC-007 | Linux: ty was installed, used and removed by its walk with the real download, and the release file of rust-analyzer was fetched; the Roslyn language server was used from its package, and the .NET runtime's download could not be reached from where this was built. Windows: the Roslyn language server that Plicea had installed there was used by the tests; no install or removal was tried. macOS: not tried (T045). |
 | SC-008 | Held by the walks and the unit tests of trust: nothing starts before the answer or a press. Not watched from outside the program. |
 | SC-009 | The Roslyn language server is started with its reports of use off. No connection was watched from outside (T045). |
 | SC-010 | Held by `tests/words.test.ts` of `ide-language` and the test that removes each tool folder. |
 | SC-011 | Held by the rename walk and unit test: one Undo brings every file back. |
 | SC-012 | Held by a unit test with a short idle time; not watched for an hour. |
-| SC-013 | With the real Roslyn language server on Linux a file was typed letter by letter and the language service stayed, and the example's findings were those of its build. Not an hour, and not on Windows (T051). |
+| SC-013 | With the real Roslyn language server on Linux a file was typed letter by letter and the language service stayed, and the example's findings were those of its build. Not an hour. On Windows (Fractal, 25 December 2026) the same test with the real Roslyn language server 5.11.0 that Plicea itself had installed passed six runs of six and the language service never ended by itself; the editor's part (the marks, a fix applied and taken back in Plicea's window) was not tried there, as the walks of the code languages are left out on Windows (T051). |
 
 ## What was not tried
 
-- Every installable on Windows and macOS (T045), and the C# language service on Windows after the change of part J (T051).
+- The install and the removal of every installable on Windows, and anything at all on macOS (T045).
+- On Windows, the editor's part of the C# language service after the change of part J: an hour's typing in Plicea's window, the marks and a fix applied and taken back (T051). The language service itself was tried there, as SC-013 says above.
+- The walks `language-code.mjs` and `language-python.mjs` on Windows: the language servers they stand in are shell scripts, so their main walks are left out there.
 - The install of the .NET runtime, on any system.
 - The times of SC-001, SC-003 and SC-006 with a person and a real connection.
 - A guest's editor with the help of the built-in languages, which FR-044 asks for and the build leaves open, as said above.
