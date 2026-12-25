@@ -86,7 +86,7 @@
 
 ## Phase 7: Polish, part G
 
-- [ ] T043 `comp/docs/readme.md` with a new screenshot, `ts/docs/readme.md`, `plicea/docs/kinds.md` and `plicea/docs/ide-page.md`: what is checked and built, where, with which compiler, the defaults without a `tsconfig.json`, and what is not checked when packages are missing [FR-024]
+- [x] T043 `comp/docs/readme.md` with a new screenshot, `ts/docs/readme.md`, `plicea/docs/kinds.md` and `plicea/docs/ide-page.md`: what is checked and built, where, with which compiler, the defaults without a `tsconfig.json`, and what is not checked when packages are missing [FR-024]
 - [x] T044 [P] `site/docs/`: the TypeScript component from the point of view of a person using it, with a screenshot that illustrates [FR-024]
 - [ ] T045 The build of the example compared with the same script run by hand on Windows, macOS and Linux; the walk of quickstart sections 3 to 5; results of SC-001 to SC-007 and what differed from this plan in `specs/124-plicea-typescript-component/record.md`. SC-001 needs a person who has never used Plicea, and is recorded as open until one has tried it [SC-001 to SC-007]
 
