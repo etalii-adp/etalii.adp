@@ -194,6 +194,9 @@
     "etalii.adp.ide.vscode": [
       "fixtures/disl/disl.schema.json"
     ],
+    "etalii.adp.ide.plicea": [
+      "src/tools/languages/language-adp-specifications/*/schemas/*.schema.json"
+    ],
     "etalii.adp.site": [
       "src/data/redirects.ts",
       "tests/reference/fixtures/dedl-aaef333/**",
