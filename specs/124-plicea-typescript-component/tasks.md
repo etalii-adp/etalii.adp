@@ -79,10 +79,10 @@
 
 - [x] T037 [US4] Part D: test first in `comp/tests/agent.test.ts`, then `comp/service/agent/agent.ts` and `meta.ts`: `check` with `most` (a whole number from 1 to 200, 50 where none is given), its title and effect `reads`, waiting 30 s at most for a check under way [FR-019, contract agent.md]
 - [x] T038 [US4] Part E: `build` for the agent through the call of `library-nodejs`, under the rules of the Node.js Project, with the state of the last build in the answer of `check` [FR-019, FR-020]
-- [ ] T039 [US4] Part F: test first in `plicea/test/unit/collaborate-problems.test.ts`: the host sends the findings and states of the items it shares and of no other, and each change; a message that is no list of findings is refused; no path outside what is shared is sent [FR-021]
-- [ ] T040 [US4] Part F: the findings and states in the messages of a collaboration in `core/service/common/collaborate/` or where its protocol is, with the version of the protocol raised as its rules ask, and the contract of spec 102 in etalii.adp amended [FR-021]
-- [ ] T041 [US4] Part F: `core/client/collaborate/main.ts`: the Problems window for a guest, read-only, for every tool; choosing one opens the shared item [FR-021]
-- [ ] T042 [US4] Part F: walk in `plicea/test/e2e/problems-collaborate.mjs`: a guest sees an error come and go. With part E merged: a guest is offered no Install and no Build [FR-021]
+- [x] T039 [US4] Part F: test first in `plicea/test/unit/collaborate-problems.test.ts`: the host sends the findings and states of the items it shares and of no other, and each change; a message that is no list of findings is refused; no path outside what is shared is sent [FR-021]
+- [x] T040 [US4] Part F: the findings and states in the messages of a collaboration in `core/service/common/collaborate/` or where its protocol is, with the version of the protocol raised as its rules ask, and the contract of spec 102 in etalii.adp amended [FR-021]
+- [x] T041 [US4] Part F: `core/client/collaborate/main.ts`: the Problems window for a guest, read-only, for every tool; choosing one opens the shared item [FR-021]
+- [x] T042 [US4] Part F: walk in `plicea/test/e2e/problems-collaborate.mjs`: a guest sees an error come and go. With part E merged: a guest is offered no Install and no Build [FR-021]
 
 ## Phase 7: Polish, part G
 
