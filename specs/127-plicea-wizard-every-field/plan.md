@@ -4,7 +4,7 @@
 
 **Input**: The feature specification, approved by Peter on a card on 2026-12-25 (20:07 UTC, "Approve, make the plan"). On a second card he chose that the wizard understands what a person types from "The tools' own words" (20:07 UTC), so no agent is asked. Made against etalii.adp.ide.plicea `develop` at `fe6aa279`.
 
-**Status**: Waiting for Peter's approval; no tasks are written and nothing is built before it.
+**Status**: Approved by Peter on a card on 2026-12-25 (21:36 UTC, "Approve, write tasks and build"); being built, see [tasks.md](tasks.md).
 
 ## Summary
 
