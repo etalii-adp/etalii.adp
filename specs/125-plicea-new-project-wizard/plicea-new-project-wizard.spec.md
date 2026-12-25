@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-24
 
-**Status**: Approved by Peter on a card (2026-12-24, 12:50 UTC, "Approve: keep steps, add short way")
+**Status**: Approved by Peter on a card (2026-12-24, 12:50 UTC, "Approve: keep steps, add short way"). Built on 2026-12-24 in Plicea pull requests 469, 473, 477, 478, 479 and 480 and plicea.net pull request 31; [record.md](record.md) says what was measured and what differs
 
 **Input**: Peter, 2026-12-24 12:40 UTC: "optimize the new project wizard. Build me a plan first as a spec."
 

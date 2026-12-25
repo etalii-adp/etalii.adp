@@ -4,6 +4,8 @@
 
 **Input**: The feature specification, approved by Peter on a card on 2026-12-24 ("Approve: keep steps, add short way"). Made against etalii.adp.ide.plicea `develop` at `392c39c`. This plan was approved by Peter on a card (2026-12-24, 12:54 UTC, "Approve, write tasks and build").
 
+**Status**: Built on 2026-12-24, parts A to F, in Plicea pull requests 469, 473, 477, 478, 479 and 480 and plicea.net pull request 31; see [record.md](record.md).
+
 ## Summary
 
 Today the wizard's answers are loose variables of one function in `wizard.ts`, and what a step has not asked yet does not exist. The plan makes the answers one plain value with everything usual filled in from the moment a kind of solution is chosen. Then every requirement is a small thing said of that value: the short way sends it as it is, the summary reads it, leaving the wizard writes it down, and another kind of solution is a function from one such value to the next.

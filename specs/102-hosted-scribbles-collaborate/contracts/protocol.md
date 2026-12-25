@@ -37,6 +37,19 @@ Version `1`. The messages travel as Trystero actions over the WebRTC data channe
 
 Collaborate on an area or a group shares a hierarchy (Peter, 2026-12-07): the area or group, the canvas of each area and group under it, and every item under it whose tool collaborates, with the items above each of them that lead to it. `items` lists them, each with its `id`, the id of its `parent` (empty for the first), its `name`, `kind`, `icon` and `colour`, and `open`: false for an item a guest sees and cannot open, as one above the area or group that is shared. The host **MUST** send `items` again whenever an item under the shared one is added, removed, renamed or moved, and a `document` for each one a guest does not hold yet, after the `items` that names it; a `patch`, `undo`, `redo` or `presence` that names a document that is not shared is dropped. `seq` counts the changes of every document of the hierarchy together, and a `document` holds the changes up to the `seq` of the last `patched` before it.
 
+## What a guest looks at
+
+Some of what a document shows is no part of it: the history of a repository, the last analysis of a solution, the pages of a PDF file (Peter, 2026-12-24). A guest asks the host for it, with one more message each way:
+
+| `t` | Fields | Goes |
+| --- | --- | --- |
+| `ask` | `id` (the guest's own counter), `name` (`bytes` for the bytes of a file the document names, else the call of a tool: the tool's type, a slash and the call's name), `args` (its arguments, as JSON), `doc` (the document it is asked of, in a shared hierarchy) | from a guest to the host |
+| `answer` | `id` (that of the `ask`), `part`, `parts` (which part of the answer this is, and how many there are, since a message is at most 2 MB), `text` (the part), `wrong` (why there is no answer, in words, in place of one) | from the host to that guest alone |
+
+The host **MUST** answer only what is asked of a document it shares with the guest: a call that the tool says guests may look at, of the tool of the item or of one that was added to it, and the bytes of a file that the document names as it is now, up to 8 MB. It **MUST** refuse every other `ask`, and an `ask` **MUST NOT** change anything at the host. In `items`, an item names the tools that were added to it as `tools`, so that the guest's page shows the ways they add. A host of an earlier version drops an `ask`, as it drops any message it does not know, so the version of the protocol stays `1`.
+
+A guest **MUST NOT** be offered a change of a document whose tool shares it to be looked at only, as a Spec Kit project, and the host **MUST** refuse a `patch` of one with `look`. Of the plain files under a shared area or group the host **MUST NOT** share one that git ignores, one that is hidden or in a hidden folder, or one that holds a key by its name.
+
 ## The findings of the checks
 
 What the checks of the host's project find in a shared document is told to every guest (spec 124, FR-021), so that a guest's Problems list what the host's do. One more message goes from the host to a guest:
