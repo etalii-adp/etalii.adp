@@ -126,7 +126,7 @@
 - [x] T043 [US9] Guests: the findings of language services are in a guest's Problems, and a guest's editor gets the help of the built-in services where a guest edits text; what spec 124's part F leaves open goes to `record.md` [FR-044]
 - [ ] T044 [P] Documentation: `plicea/docs/tools.md` (how a language tool is written, FR-004), each language's page with what FR-041 names, `site/docs/` pages for a person using it, and the catalogue of `akmeon` through its refresh procedure, with screenshots that only illustrate [FR-041]
 - [ ] T045 Try every installable on Windows (Fractal) and macOS (Mac mini): install, check a file, remove, nothing left; no program and no download before a press or the trust answer; no connection but those asked for while each service runs [SC-007, SC-008, SC-009]
-- [ ] T046 `specs/126-plicea-language-services/record.md`: SC-001 to SC-012 as measured, the differences found while building, and what was not tried
+- [x] T046 `specs/126-plicea-language-services/record.md`: SC-001 to SC-012 as measured, the differences found while building, and what was not tried
 
 ## Phase 11: User Story 10 - findings as in a JetBrains IDE, and context actions (P2)
 
@@ -134,10 +134,10 @@ Added 25 December 2026 on the owner's report of the C# language service.
 
 ### Part J
 
-- [ ] T047 [US10] Test first in `il/tests/typed-and-fixes.test.ts` with the test server: a language service that takes changes as pieces is told the piece that changed and stays; one that reads a project first is asked for findings only once it said so; a finding said under two names is one; the cause of an ending is the error it wrote [FR-045, FR-046, FR-048, FR-051]
-- [ ] T048 [US10] `il/sessions.ts` and `il/client/state.ts`: changes as pieces, the wait for the project, a call made for the file's own item so a file under a link has its path on disk; `lang/language-csharp/0.0.1/service/service.ts` names what Roslyn tells once it read the project [FR-045, FR-046]
-- [ ] T049 [US10] `core/client/common/ide/tools/code-marks.ts`, `code.tsx` and `core/client/common/css/tools.css`: the looks of a finding (wave by severity, dotted hint, faded, struck through), every finding of a place with its rule in the hover; `plicea/test/unit/code-marks.test.ts` [FR-047, FR-048]
-- [ ] T050 [US10] The calls `fixes` and `fix` in `il/calls.ts`, both functions of the agent with their meta; Show Context Actions in `core/client/common/ide/tools/code-help.ts` (Alt+Enter, Alt+Shift+Enter for the first, first line of the context menu, links in the hover, Navigate menu), groups as submenus; Roslyn's nested and fix-all actions in `lang/language-csharp`; the walk `plicea/test/e2e/language-code.mjs` [FR-049, FR-050]
+- [x] T047 [US10] Test first in `il/tests/typed-and-fixes.test.ts` with the test server: a language service that takes changes as pieces is told the piece that changed and stays; one that reads a project first is asked for findings only once it said so; a finding said under two names is one; the cause of an ending is the error it wrote [FR-045, FR-046, FR-048, FR-051]
+- [x] T048 [US10] `il/sessions.ts` and `il/client/state.ts`: changes as pieces, the wait for the project, a call made for the file's own item so a file under a link has its path on disk; `lang/language-csharp/0.0.1/service/service.ts` names what Roslyn tells once it read the project [FR-045, FR-046]
+- [x] T049 [US10] `core/client/common/ide/tools/code-marks.ts`, `code.tsx` and `core/client/common/css/tools.css`: the looks of a finding (wave by severity, dotted hint, faded, struck through), every finding of a place with its rule in the hover; `plicea/test/unit/code-marks.test.ts` [FR-047, FR-048]
+- [x] T050 [US10] The calls `fixes` and `fix` in `il/calls.ts`, both functions of the agent with their meta; Show Context Actions in `core/client/common/ide/tools/code-help.ts` (Alt+Enter, Alt+Shift+Enter for the first, first line of the context menu, links in the hover, Navigate menu), groups as submenus; Roslyn's nested and fix-all actions in `lang/language-csharp`; the walk `plicea/test/e2e/language-code.mjs` [FR-049, FR-050]
 - [ ] T051 [US10] Try on Windows (Fractal) with the real Roslyn language server: an hour's typing in the C# example, the marks, a fix applied and taken back [SC-013]
 
 **Checkpoint**: Part J is a pull request, after part I.
