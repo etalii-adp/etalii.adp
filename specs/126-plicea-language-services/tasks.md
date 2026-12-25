@@ -64,11 +64,11 @@
 
 ### Part D
 
-- [ ] T023 [US4] Walks first in `plicea/test/e2e/run.mjs`, online with an `.adp` file and in the program with the test server: an underline at a finding's place in its severity's colour and its message under the pointer; a description after the pointer rests; completion on Ctrl+Space and while typing, put in by Enter as one Undo of the field; Go to Definition into another file and Back; Find Usages lists and opens; nothing is offered that `offers` lacks; with a server that never answers, a typed key is drawn within 50 ms [FR-012 to FR-016, FR-018, FR-019, SC-004]
-- [ ] T024 [US4] `PageLanguage` in `core/client/common/tool/contract.ts` and `given-parts.ts` (`languagePart`), served by `il/client/part.ts` as [contracts/page-language.md](contracts/page-language.md) says [FR-012 to FR-016]
-- [ ] T025 [US4] `core/client/common/ide/tools/code.ts` and `code.tsx`: a layer of underlines over the lines, drawn from `marks`; the place of the pointer and of the cursor as line and column by the measured letter; asks made after a key was drawn, answers for an older text dropped [FR-012, FR-019]
-- [ ] T026 [US4] `core/client/common/ide/tools/code-help.ts` and `code-help.tsx`: the description popup, the completion list (arrows, Enter, Tab, Escape, typing narrows it) and the list of uses, with `tools.css`; the keys of the contract in `core/client/common/keys.ts` and the keyboard settings; the commands in the editor's context menu, no item ending in an ellipsis [FR-013 to FR-016, FR-021]
-- [ ] T027 [US4] `il/functions.ts` gains `_describe`, `_definition` and `_uses` with `meta`; tests in `il/tests/functions.test.ts`; `plicea/docs/ide-page.md` says the editor's help [FR-042]
+- [x] T023 [US4] Walks first in `plicea/test/e2e/run.mjs`, online with an `.adp` file and in the program with the test server: an underline at a finding's place in its severity's colour and its message under the pointer; a description after the pointer rests; completion on Ctrl+Space and while typing, put in by Enter as one Undo of the field; Go to Definition into another file and Back; Find Usages lists and opens; nothing is offered that `offers` lacks; with a server that never answers, a typed key is drawn within 50 ms [FR-012 to FR-016, FR-018, FR-019, SC-004]
+- [x] T024 [US4] `PageLanguage` in `core/client/common/tool/contract.ts` and `given-parts.ts` (`languagePart`), served by `il/client/part.ts` as [contracts/page-language.md](contracts/page-language.md) says [FR-012 to FR-016]
+- [x] T025 [US4] `core/client/common/ide/tools/code.ts` and `code.tsx`: a layer of underlines over the lines, drawn from `marks`; the place of the pointer and of the cursor as line and column by the measured letter; asks made after a key was drawn, answers for an older text dropped [FR-012, FR-019]
+- [x] T026 [US4] `core/client/common/ide/tools/code-help.ts` and `code-help.tsx`: the description popup, the completion list (arrows, Enter, Tab, Escape, typing narrows it) and the list of uses, with `tools.css`; the keys of the contract in `core/client/common/keys.ts` and the keyboard settings; the commands in the editor's context menu, no item ending in an ellipsis [FR-013 to FR-016, FR-021]
+- [x] T027 [US4] `il/functions.ts` gains `_describe`, `_definition` and `_uses` with `meta`; tests in `il/tests/functions.test.ts`; `plicea/docs/ide-page.md` says the editor's help [FR-042]
 
 **Checkpoint**: SC-002 to SC-004 hold online for `.adp` and with Python in the program. Part D is a pull request.
 
@@ -78,10 +78,10 @@
 
 ### Part E
 
-- [ ] T028 [P] [US5] `plicea/src/tools/adp-users/source-json/0.0.1/`, `source-yaml/0.0.1/` and `source-css/0.0.1/`: editor tools (`tool: 'code'`, `word: 'Editor'`, `files: true`, `adopts: true`) with `client/language.ts`, `disk/` starters for a person and for the agent, `discovery`, `runsOn` web and local, docs, ids and rows in `plicea/docs/tools.md`; a file another tool opens in a form of its own stays with it, with Open In for the text editor [FR-036, FR-038]
-- [ ] T029 [P] [US5] `lang/language-json/0.0.1/` and `lang/language-yaml/0.0.1/` on `library-language-data`: the schema a file names by `$schema` (JSON) or its first comment line (YAML) where it is in the project or comes with Plicea; one from the internet only with the setting `toolOwn.<language>.fetchSchemas` on, off by default, and one line that says why a file is checked for its form only [FR-037]
-- [ ] T030 [P] [US5] `lang/language-css/0.0.1/` and `lang/language-html/0.0.1/`: workers bundling `vscode-css-languageservice` and `vscode-html-languageservice`; the HTML editor (`document-html`) keeps its tool and gets the service [FR-036]
-- [ ] T031 [US5] Tests in each tool's `tests/` (a good and a broken file, completion, description, no generated code in `worker.js`) and a walk online that adds one file of each of the four, breaks and corrects it; a walk that opens a project and no served file downloads no worker [US5, SC-006]
+- [x] T028 [P] [US5] `plicea/src/tools/adp-users/source-json/0.0.1/`, `source-yaml/0.0.1/` and `source-css/0.0.1/`: editor tools (`tool: 'code'`, `word: 'Editor'`, `files: true`, `adopts: true`) with `client/language.ts`, `disk/` starters for a person and for the agent, `discovery`, `runsOn` web and local, docs, ids and rows in `plicea/docs/tools.md`; a file another tool opens in a form of its own stays with it, with Open In for the text editor [FR-036, FR-038]
+- [x] T029 [P] [US5] `lang/language-json/0.0.1/` and `lang/language-yaml/0.0.1/` on `library-language-data`: the schema a file names by `$schema` (JSON) or its first comment line (YAML) where it is in the project or comes with Plicea; one from the internet only with the setting `toolOwn.<language>.fetchSchemas` on, off by default, and one line that says why a file is checked for its form only [FR-037]
+- [x] T030 [P] [US5] `lang/language-css/0.0.1/` and `lang/language-html/0.0.1/`: workers bundling `vscode-css-languageservice` and `vscode-html-languageservice`; the HTML editor (`document-html`) keeps its tool and gets the service [FR-036]
+- [x] T031 [US5] Tests in each tool's `tests/` (a good and a broken file, completion, description, no generated code in `worker.js`) and a walk online that adds one file of each of the four, breaks and corrects it; a walk that opens a project and no served file downloads no worker [US5, SC-006]
 
 **Checkpoint**: Part E is a pull request.
 
@@ -91,12 +91,12 @@
 
 ### Part F
 
-- [ ] T032 [US6] Test first in `il/tests/trust.test.ts`: a language whose `program.runsCode` is true stays `untrusted` and starts nothing until `trust` was called with true by a page of the person; the agent's functions and a guest cannot call it; the answer is kept per person in the data folder and not in the project; a project the wizard made on this computer is trusted; trust can be taken back [FR-029, FR-030, FR-043, SC-008]
-- [ ] T033 [US6] `il/trust.ts`, `ToolServiceHost.madeHere` noted by `core/service/workspace/create.ts`, the question on the page (`il/client/trust.ts`: what trusting allows, Trust Project, Not Now) and the same from the language's row [FR-029, FR-030]
-- [ ] T034 [P] [US6] `lang/language-csharp/0.0.1/`: serves `.cs`; the Roslyn language service as an installable and the .NET runtime as a second one with a setting of its own; told the solution or project to open; started with its telemetry off; `runsCode: true`; tagged `preview` [FR-031, FR-039, US2 scenario 5]
-- [ ] T035 [P] [US6] `lang/language-rust/0.0.1/`: serves `.rs`; rust-analyzer as an installable; `runsCode: true`; the Rust tools it needs get a button only where they install into Plicea's folder with no change of the computer, and otherwise FR-028's line [FR-028, FR-039]
-- [ ] T036 [P] [US6] `lang/language-tscript/0.0.1/`: serves `.ts`, `.tsx`, `.js`, `.jsx`, `.mts`, `.cts`; TypeScript's platform package as an installable; findings equal to those of spec 124's check or of a build are listed once (T004) [FR-020, FR-039]
-- [ ] T037 [US6] Each of the three: `tests/` for the description's shape and, under `LANGUAGE_PROGRAMS=1`, the walk of quickstart 5 on its Atlas example; `docs/readme.md`; rows in `plicea/docs/tools.md` [US6]
+- [x] T032 [US6] Test first in `il/tests/trust.test.ts`: a language whose `program.runsCode` is true stays `untrusted` and starts nothing until `trust` was called with true by a page of the person; the agent's functions and a guest cannot call it; the answer is kept per person in the data folder and not in the project; a project the wizard made on this computer is trusted; trust can be taken back [FR-029, FR-030, FR-043, SC-008]
+- [x] T033 [US6] `il/trust.ts`, `ToolServiceHost.madeHere` noted by `core/service/workspace/create.ts`, the question on the page (`il/client/trust.ts`: what trusting allows, Trust Project, Not Now) and the same from the language's row [FR-029, FR-030]
+- [x] T034 [P] [US6] `lang/language-csharp/0.0.1/`: serves `.cs`; the Roslyn language service as an installable and the .NET runtime as a second one with a setting of its own; told the solution or project to open; started with its telemetry off; `runsCode: true`; tagged `preview` [FR-031, FR-039, US2 scenario 5]
+- [x] T035 [P] [US6] `lang/language-rust/0.0.1/`: serves `.rs`; rust-analyzer as an installable; `runsCode: true`; the Rust tools it needs get a button only where they install into Plicea's folder with no change of the computer, and otherwise FR-028's line [FR-028, FR-039]
+- [x] T036 [P] [US6] `lang/language-tscript/0.0.1/`: serves `.ts`, `.tsx`, `.js`, `.jsx`, `.mts`, `.cts`; TypeScript's platform package as an installable; findings equal to those of spec 124's check or of a build are listed once (T004) [FR-020, FR-039]
+- [x] T037 [US6] Each of the three: `tests/` for the description's shape and, under `LANGUAGE_PROGRAMS=1`, the walk of quickstart 5 on its Atlas example; `docs/readme.md`; rows in `plicea/docs/tools.md` [US6]
 
 **Checkpoint**: Part F is a pull request.
 
