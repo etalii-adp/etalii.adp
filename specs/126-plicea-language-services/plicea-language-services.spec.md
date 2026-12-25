@@ -183,6 +183,25 @@ The person asks the agent to add a parameter to a function. The agent asks where
 3. **Given** a collaboration, **When** one participant's edit causes a finding, **Then** every participant sees it in the Problems.
 4. **Given** a language service that is not installed, **When** the agent asks it something, **Then** the answer says that it is not installed, and the agent cannot install it.
 
+### User Story 10 - A person reads findings as in a JetBrains IDE and puts them right from a menu (Priority: P2)
+
+Added on 25 December 2026, after the owner worked in C# files with the first build: the language service ended by itself while he typed, the underlines did not look as in IntelliJ IDEA and Rider, only one warning showed at a time, a using that was needed was called unnecessary, and nothing offered to put a finding right.
+
+A person types in a C# file. The language service keeps running. An error has a red wave under it, a warning a yellow one, and a using that nothing uses is faded. The person rests the pointer on a place with two findings and reads both, each with its rule. With the cursor on an unused variable the person presses Alt+Enter, sees the ways to put it right, chooses "Remove unused variable", and the line is gone; Undo brings it back.
+
+**Why this priority**: a language service that ends while a person types, or that reports what is not so, is worse than none, and a finding a person must put right by hand each time costs what the help was meant to save.
+
+**Independent Test**: type in a file of a solution, of a linked application too, and see the language service stay; compare the marks with a JetBrains IDE on the same file; apply a fix from the menu and take it back.
+
+**Acceptance Scenarios**:
+
+1. **Given** a language service that runs, **When** the person types, deletes and pastes in a file, **Then** it keeps running and what it finds follows the text.
+2. **Given** a file of a project that was loaded, in the project itself or in an application a link brings, **When** it is checked, **Then** nothing is reported that a build of the project would not find, and a using that is needed is not called unnecessary.
+3. **Given** findings of each severity, **When** the file shows, **Then** an error, a warning and a remark each have a wave of their own colour, a hint a short dotted line, what is not needed is faded and what should not be used any more is struck through.
+4. **Given** a place with several findings, **When** the pointer rests on it, **Then** each is shown with its rule, and the Problems list each once.
+5. **Given** a finding its language service can put right, **When** the person opens the context actions with the keyboard or the right-click menu, **Then** the ways are listed, a way with several forms as a submenu, and the chosen one is applied as one step that one Undo takes back.
+6. **Given** a language service that ended by itself, **When** the Problems say so, **Then** they name the error it gave.
+
 ### Edge Cases
 
 - **A language service that ends by itself**: it is started again, at most a few times in a short while; after that the status says that it stopped, the Problems says why, and the person can start it again.
@@ -263,6 +282,16 @@ The person asks the agent to add a parameter to a function. The agent asks where
 - **FR-040**: DISL, DID, DESL, DED and FBL files **MUST** be served from their published schemas, and ATD tool descriptions by the language service of spec 035; no second definition of an ADP language is written.
 - **FR-041**: The catalogue of tools and the documentation **MUST** say, for each language, what its language service is, who publishes it, under which licence, what it needs, where it runs and what it does not do.
 
+**Reading findings and putting them right** (added 25 December 2026)
+
+- **FR-045**: A language service **MUST NOT** end because of what a person types, and the text it checks **MUST** be the text the person sees.
+- **FR-046**: A file **MUST** be named to its language service by the place it has on the computer, also where it belongs to an application a link brings, and a language service that reads a project first **MUST NOT** be asked for findings before it has.
+- **FR-047**: Findings **MUST** be marked in the text as a JetBrains IDE marks them: a wave for an error, a warning and a remark, each in its own colour, a short dotted line for a hint, faded text for what is not needed and struck-through text for what should not be used any more.
+- **FR-048**: Every finding of a place **MUST** be shown with the rule that found it where the pointer rests on it, and a finding **MUST** be listed once in the Problems.
+- **FR-049**: The person **MUST** be able to list what a language service offers to do at the cursor, from the keyboard and as the first line of the right-click menu of the text, with a way that has several forms as a submenu, and to apply one as one step of the history. Only what a language service offers is offered.
+- **FR-050**: The agent **MUST** be able to list the same ways for a place and to apply one, with the same result as a person's choice.
+- **FR-051**: Where a language service ended by itself or could not be started, the Problems **MUST** name the error it gave.
+
 **Agent and collaboration**
 
 - **FR-042**: The agent **MUST** be able to read the findings of a file or a folder, to ask what a name is, where it is defined and where it is used, and to rename it, through functions with a title, an effect and typed, validated parameters.
@@ -293,6 +322,7 @@ The person asks the agent to add a parameter to a function. The agent asks where
 - **SC-010**: A language added as a new tool needs no change to the shared part: the test that removes each tool folder still passes, and the shared part holds no name of a language.
 - **SC-011**: A rename across the files of an example is taken back completely by one Undo.
 - **SC-012**: An hour after the last use of a language, none of its programs is still running.
+- **SC-013**: An hour of typing in a C# file of an example ends its language service not once, and the example's files show no finding its build does not report.
 
 ## Assumptions
 
@@ -301,7 +331,7 @@ The person asks the agent to add a parameter to a function. The agent asks where
 - Which program serves each language is a choice of the plan. The analysis tried one for each and found them usable; it tried them on Linux only, so Windows and macOS are to be tried in this feature.
 - Programs by third parties are not part of Plicea's packages: they are downloaded on a person's press, from their publishers. Only programs whose licence allows this use are offered.
 - A runtime that a language service needs and that a person's tools already need, such as the .NET SDK for the .NET tools or the Rust tools for the Rust tools, gets its button here where its publisher offers a download that fits FR-026.
-- The help in the editor covers findings, hover, completion, going to a definition, listing uses and renaming. Formatting, colouring by meaning, quick fixes, an outline of a file and searching names across a project are left for later features.
+- The help in the editor covers findings, hover, completion, going to a definition, listing uses, renaming and, since 25 December 2026, the ways a language service offers to put a finding right. Formatting, colouring by meaning, an outline of a file and searching names across a project are left for later features.
 - Spec 124 stays as it is: the TypeScript component is type-checked by Plicea's own compiler, online too. The TypeScript language service of this feature adds the help in the editor on a person's own computer, and FR-020 keeps their findings from doubling.
 - A guest's help in the editor for programs on the host's computer is left out, as it would let a guest question programs on another person's computer.
 - The mismatch between the Scribbles schema and its example drawings, found by the analysis, is corrected by other work that Peter asked for separately; SC-005 counts on it.
