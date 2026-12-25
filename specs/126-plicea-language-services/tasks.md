@@ -124,7 +124,7 @@
 
 - [x] T042 [US9] `plicea/test/unit/agent-language.test.ts`: with the test server, the agent reads findings, asks what a name is, where it is defined and used, renames, and is told in one sentence where a language is not installed, off or untrusted; it reaches no install and no trust [FR-042, FR-043, US9]
 - [x] T043 [US9] Guests: the findings of language services are in a guest's Problems, and a guest's editor gets the help of the built-in services where a guest edits text; what spec 124's part F leaves open goes to `record.md` [FR-044]
-- [ ] T044 [P] Documentation: `plicea/docs/tools.md` (how a language tool is written, FR-004), each language's page with what FR-041 names, `site/docs/` pages for a person using it, and the catalogue of `akmeon` through its refresh procedure, with screenshots that only illustrate [FR-041]
+- [x] T044 [P] Documentation: `plicea/docs/tools.md` (how a language tool is written, FR-004), each language's page with what FR-041 names, `site/docs/` pages for a person using it, and the catalogue of `akmeon` through its refresh procedure, with screenshots that only illustrate [FR-041]
 - [ ] T045 Try every installable on Windows (Fractal) and macOS (Mac mini): install, check a file, remove, nothing left; no program and no download before a press or the trust answer; no connection but those asked for while each service runs [SC-007, SC-008, SC-009]
 - [x] T046 `specs/126-plicea-language-services/record.md`: SC-001 to SC-012 as measured, the differences found while building, and what was not tried
 
