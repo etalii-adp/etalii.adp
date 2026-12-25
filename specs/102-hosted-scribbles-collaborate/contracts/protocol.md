@@ -56,7 +56,7 @@ What the checks of the host's project find in a shared document is told to every
 
 | `t` | Fields | The guest |
 | --- | --- | --- |
-| `findings` | `findings` (at most 500, each an item, a severity of `error`, `warning` or `info`, and a message, with the file, line, column and code where it has them), `checks` (each an item, a state of `off`, `waiting`, `checking`, `checked` or `failed`, the counts of errors and warnings, the missing packages, and what checked it) | shows them in place of the ones it was sent before; it checks nothing itself |
+| `findings` | `findings` (at most 500, each an item, a severity of `error`, `warning` or `info`, and a message, with the file, line, column, code and who found it (`by`, at most 64 characters) where it has them), `checks` (each an item, a state of `off`, `waiting`, `checking`, `checked` or `failed`, the counts of errors and warnings, the missing packages, and what checked it) | shows them in place of the ones it was sent before; it checks nothing itself |
 
 The host **MUST** send `findings` after each `welcome`, and to every guest again whenever what was found is another. It **MUST** name only the items a guest opens, and **MUST NOT** send a path of its computer or of its project: the file of a finding is named from the folder of the shared item it is in, and is left out where it is in no shared item; in a message, a path is told as the name of its file. A page of an earlier version drops the message, as it drops any it does not know, so the version of the protocol stays `1`.
 
