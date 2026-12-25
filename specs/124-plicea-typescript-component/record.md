@@ -28,3 +28,14 @@ What the tasks of [tasks.md](tasks.md) ask to be noted. Paths are from `etalii.a
 - The link to the example follows the folder as it is checked out, and no longer a fixed version, so that a person can change it and build it.
 - A component is shared in a collaboration as its canvas. Its files stay with the host, so a guest reads an error and does not open the file.
 - The files of a check are answered to a guest by its own host, and the version of the protocol stays 1: a message a guest does not know is passed over (contract of spec 102, "The findings of the checks").
+- Parts C and D came in one pull request, since the check has nothing to show without the component that asks for it.
+- The browser tests of this specification run in `test:workspace:1`, and not in `test:workspace:3` as T036 says: other work added to that line at the same time, and the two conflicted.
+
+## 4. What the merge queue found
+
+A pull request runs few browser tests; the merge queue runs them all. It found four that this work touched or met:
+
+- `test/e2e/clone.mjs` counted "Live outage map" among the links that follow a branch, which it no longer is.
+- `test/e2e/tool-worker.mjs` counted every worker of the page, and the compiler's is now one of them.
+- `test/e2e/walk.mjs` gave the opening of the IDE the 3 s of a step. It takes about 3.5 s at half the speed of the container, with and without this work, and has the time of a page now.
+- `test/e2e/save-as.mjs` looked for a message after the click that causes it. The message is gone after 3.6 s, which a runner that stalls can let go by; the test looks for it from before the click now.
