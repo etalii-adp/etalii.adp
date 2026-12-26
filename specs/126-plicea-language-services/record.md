@@ -86,6 +86,10 @@ Story 10 was added on 25 December 2026, on the owner's report of the C# language
 
 The tool catalogue of akmeon.net lists three of the tools of this specification, each with an image of Plicea: the JSON editor, the YAML editor and the CSS editor. The language services themselves, the HTML language (whose editor the catalogue had already) and the languages of ADP have no row of their own: they are no tools a person opens, and the catalogue leaves out the tools of the IDE and the libraries.
 
+### Findings of the other open files
+
+After the trial of part J the owner saw that a change of one file did not check the files that use it again. A language service that is asked for its findings says nothing of a file it is not asked of, and only the file that was typed in was asked. Since then the other open files are asked again once typing rests. Files that are not open are not asked.
+
 ## The success criteria
 
 | Criterion | Result |
@@ -102,12 +106,11 @@ The tool catalogue of akmeon.net lists three of the tools of this specification,
 | SC-010 | Held by `tests/words.test.ts` of `ide-language` and the test that removes each tool folder. |
 | SC-011 | Held by the rename walk and unit test: one Undo brings every file back. |
 | SC-012 | Held by a unit test with a short idle time; not watched for an hour. |
-| SC-013 | With the real Roslyn language server on Linux a file was typed letter by letter and the language service stayed, and the example's findings were those of its build. Not an hour. On Windows (Fractal, 25 December 2026) the same test with the real Roslyn language server 5.11.0 that Plicea itself had installed passed six runs of six and the language service never ended by itself; the editor's part (the marks, a fix applied and taken back in Plicea's window) was not tried there, as the walks of the code languages are left out on Windows (T051). |
+| SC-013 | With the real Roslyn language server on Linux a file was typed letter by letter and the language service stayed, and the example's findings were those of its build. Not an hour. On Windows (Fractal, 25 December 2026) the same test with the real Roslyn language server 5.11.0 that Plicea itself had installed passed six runs of six and the language service never ended by itself; the walks of the code languages are left out on Windows, so the editor's part was tried by hand: on 26 December 2026 the owner used the C# editor in Plicea's window on Fractal and reported that the language service works (T051). How long he typed was not measured. |
 
 ## What was not tried
 
 - The install and the removal of every installable on Windows, and anything at all on macOS (T045).
-- On Windows, the editor's part of the C# language service after the change of part J: an hour's typing in Plicea's window, the marks and a fix applied and taken back (T051). The language service itself was tried there, as SC-013 says above.
 - The walks `language-code.mjs` and `language-python.mjs` on Windows: the language servers they stand in are shell scripts, so their main walks are left out there.
 - The install of the .NET runtime, on any system.
 - The times of SC-001, SC-003 and SC-006 with a person and a real connection.
