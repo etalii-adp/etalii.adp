@@ -138,7 +138,7 @@ Added 25 December 2026 on the owner's report of the C# language service.
 - [x] T048 [US10] `il/sessions.ts` and `il/client/state.ts`: changes as pieces, the wait for the project, a call made for the file's own item so a file under a link has its path on disk; `lang/language-csharp/0.0.1/service/service.ts` names what Roslyn tells once it read the project [FR-045, FR-046]
 - [x] T049 [US10] `core/client/common/ide/tools/code-marks.ts`, `code.tsx` and `core/client/common/css/tools.css`: the looks of a finding (wave by severity, dotted hint, faded, struck through), every finding of a place with its rule in the hover; `plicea/test/unit/code-marks.test.ts` [FR-047, FR-048]
 - [x] T050 [US10] The calls `fixes` and `fix` in `il/calls.ts`, both functions of the agent with their meta; Show Context Actions in `core/client/common/ide/tools/code-help.ts` (Alt+Enter, Alt+Shift+Enter for the first, first line of the context menu, links in the hover, Navigate menu), groups as submenus; Roslyn's nested and fix-all actions in `lang/language-csharp`; the walk `plicea/test/e2e/language-code.mjs` [FR-049, FR-050]
-- [ ] T051 [US10] Try on Windows (Fractal) with the real Roslyn language server: an hour's typing in the C# example, the marks, a fix applied and taken back [SC-013]
+- [x] T051 [US10] Try on Windows (Fractal) with the real Roslyn language server: an hour's typing in the C# example, the marks, a fix applied and taken back [SC-013]
 
 **Checkpoint**: Part J is a pull request, after part I.
 
