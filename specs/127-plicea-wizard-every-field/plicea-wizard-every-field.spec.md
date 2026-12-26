@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-25
 
-**Status**: Approved by Peter on a card (2026-12-25, 20:07 UTC, "Approve, make the plan"); on a second card he chose "The tools' own words" for how a description is understood. The [plan](plan.md) was approved on a card the same day (21:36 UTC); being built
+**Status**: Approved by Peter on a card (2026-12-25, 20:07 UTC, "Approve, make the plan"); on a second card he chose "The tools' own words" for how a description is understood. The [plan](plan.md) was approved on a card the same day (21:36 UTC). Built and merged on 2026-12-26, see [record.md](record.md)
 
 **Input**: Peter, 2026-12-25 18:51 UTC: "Change the new project wizard so that it does not have a primary focus on software/IT development. Make it more intelligent so that it guides also users from other domains to the right selection of tools."
 

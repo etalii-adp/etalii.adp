@@ -10,7 +10,7 @@
 4. A word that many tools have counts for less than one few have.
 5. A tool that does not run here comes after every tool that does.
 6. Equal fits keep the catalogue's order. The same arguments give the same result.
-7. A choice of the detailed way whose name is typed is proposed as that choice in the field of software.
+7. A choice of the detailed way is proposed as that choice in the field of software when a word of its name is typed.
 8. An empty description, or one nothing fits, gives no proposals; the page then says that nothing fits and shows the fields.
 9. The description is an argument only: the function keeps nothing, and the page puts it in no request, no kept answer and no log.
 
