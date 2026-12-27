@@ -13,7 +13,7 @@ Every function carries meta (title, effect, when, examples) in `service/agent/me
 | `merge_cells` | `cells[]` (adjacent) | changes |
 | `remove_cells` | `cells[]` | removes |
 | `clear_outputs` | `cells?[]` (all when not given) | changes |
-| `set_metadata` | `field` (`title`, `authors`, `kernel`), `value` (text, or a list of names for authors, a kernel name for kernel) | changes |
-| `run_cells` | `cells[]` or `all: true` | only offered when the person's setting "Let the agent run cells" is on (FR-058); otherwise its answer says running is the person's |
+| `set_metadata` | `field` (`title`, `authors`, `kernel`), `value` (the title, or a kernel's name for kernel), `names` (the list of names, for authors) | changes |
+| `run_cells` | `cells[]`, or none for every code cell | a call of the tool's service, offered to the agent always but refused while the person's setting "Let the agent run cells" is off, with an answer that says running is the person's (FR-058); it runs with Jupyter only, on this computer or at the server of the settings, and writes the outputs of one call as one step of Undo |
 
 Each change answers what it made and the findings afterwards.
