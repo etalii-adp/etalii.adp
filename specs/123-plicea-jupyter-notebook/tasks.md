@@ -36,10 +36,10 @@
 - [x] T016 [US1] `library-markdown`: math nodes as an option, drawn by a component the caller hands; test that `$a_1$` stays one formula [FR-022, FR-023, R3]
 - [x] T017 [US1] `jn/client/client.ts`, `view.ts`, `thumb.tsx`, `opened.ts`, `opened.tsx`, `view.css`, `cells.ts`, `cells.tsx`: the column of cells, prompts, Markdown with attachments and math (`library-math` `LoneFormula`), code coloured, raw cells, cells drawn in view only [FR-005, FR-020, FR-021, FR-022, FR-023, SC-002]
 - [x] T018 [US1] Test first in `jn/tests/outputs.test.ts`, then `jn/client/outputs.ts`, `outputs.tsx`, `ansi.ts`: every kind of FR-024, preference order, switch between kinds, ANSI and `\r` [FR-024]
-- [ ] T019 [US1] `jn/client/sandbox.ts`: HTML in a sandboxed frame without scripts and with its own policy, SVG as an image, JavaScript and widgets as text with a line; page walk `notebook: sandbox` with a notebook built to try scripts and network (none runs, none is asked) [FR-025, SC-007]
+- [x] T019 [US1] `jn/client/sandbox.ts`: HTML in a sandboxed frame without scripts and with its own policy, SVG as an image, JavaScript and widgets as text with a line; page walk `notebook: sandbox` with a notebook built to try scripts and network (none runs, none is asked) [FR-025, SC-007]
 - [x] T020 [P] [US1] Collapse and expand of input and outputs from and into the notebook's fields; table of contents of the headings; kernel and language shown [FR-007, FR-026]
 - [x] T021 [US1] Light and dark: outputs with transparent images readable in both [FR-059]
-- [ ] T022 [US1] Speed test `jn/tests/speed.test.ts`: 500 cells with 20 MB of outputs, first cells within 2 s on the reference machine [SC-002]
+- [x] T022 [US1] Speed test `jn/tests/speed.test.ts`: 500 cells with 20 MB of outputs, first cells within 2 s on the reference machine [SC-002]
 
 ## Phase 4: User Story 2, findings in the Problems (P1)
 
@@ -47,7 +47,7 @@
 
 - [x] T023 [US2] `jn/service/checks/checks.ts`: the checks on the service on every change of the file; the page's own check on every edit [FR-011]
 - [x] T024 [US2] Findings marked on their cells; picking one in Problems selects the cell; quick fixes in Problems; a file that is no JSON opens as a line with the text view editable [FR-014, FR-015, US2]
-- [ ] T025 [US2] An edit that would make the schema refuse the notebook is refused with its reason in Problems [FR-013]
+- [x] T025 [US2] An edit that would make the schema refuse the notebook is refused with its reason in Problems [FR-013]
 
 ## Phase 5: User Story 3, editing (P1), part E
 
@@ -60,7 +60,7 @@
 - [x] T030 [P] [US3] `jn/client/properties.ts`: cell and notebook sheets with the shared editors, metadata as a tree [FR-031]
 - [x] T031 [US3] `jn/client/menus.ts`: the context menus of FR-032, no ellipsis [FR-032, FR-054]
 - [x] T032 [US3] Typing in a cell undone as typing is in Plicea's text editors; the text view and the editor in step [FR-033, edge cases]
-- [ ] T033 [US3] Page walk `notebook: edit` over quickstart's editing steps, with the file checked by `checks` after each [SC-004]
+- [x] T033 [US3] Page walk `notebook: edit` over quickstart's editing steps, with the file checked by `checks` after each [SC-004]
 
 ## Phase 6: User Story 5, agent and collaboration (P2), part F
 
@@ -91,17 +91,17 @@
 
 ## Phase 9: User Story 6 and the examples (P2), part J
 
-- [ ] T050 [US6] `science/` area of the Atlas Platform example: `charging-load-analysis.ipynb` with Markdown, math, code, printed text, a table, a chart and an error cell, outputs saved from a real run; its data file and licence; `.adp` entries [FR-064, FR-065]
-- [ ] T051 [US6] The Science area takes the MathML and OpenMath tools' kinds and holds their examples (made by specs 121 and 122's threads), and the notebook links to one of them [FR-067]
+- [x] T050 [US6] `science/` area of the Atlas Platform example: `charging-load-analysis.ipynb` with Markdown, math, code, printed text, a table, a chart and an error cell, outputs saved from a real run; its data file and licence; `.adp` entries [FR-064, FR-065]
+- [x] T051 [US6] The Science area takes the MathML and OpenMath tools' kinds and holds their examples (made by specs 121 and 122's threads), and the notebook links to one of them [FR-067]
 - [x] T052 [US6] `data-analysis/notebooks/forecast-error-analysis.ipynb` made valid 4.5 and its entry's kind changed [FR-068]
-- [ ] T053 [US6] Page walk `notebook: first use`: the online version, Science, open, change a cell, run it, Problems empty [FR-063, SC-005]
+- [x] T053 [US6] Page walk `notebook: first use`: the online version, Science, open, change a cell, run it, Problems empty [FR-063, SC-005]
 
 ## Phase 10: Polish (part K)
 
 - [x] T054 `jn/docs/readme.md`: what it shows, edits and checks; per host, how a notebook runs and what each way needs; what the sandbox does not show; no commits, screenshots only illustrate [FR-008, FR-071, FR-072]
 - [x] T055 Screenshot `jn/docs/notebook.png` and `plicea/docs/screenshots/` by `capture.mjs` from the example [FR-069]
 - [x] T056 `etalii.adp.ide.akmeon`: catalogue row (Notion "Tools", origin `jupyter/notebook`), screenshot through the refresh procedure, documentation page; not on plicea.net [FR-070]
-- [ ] T057 `record.md` in this folder: what was built, the differences, SC-001 to SC-008 [Plicea III]
+- [x] T057 `record.md` in this folder: what was built, the differences, SC-001 to SC-008 [Plicea III]
 
 ## Dependencies
 
