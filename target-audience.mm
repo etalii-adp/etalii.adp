@@ -233,6 +233,10 @@
                 "text": "relations between items from different generations can be made"
               }
             ]
+          },
+          {
+            "id": "226wmv2gsp4rsol5rzh1cm6hu",
+            "text": "Value Compass"
           }
         ]
       }
