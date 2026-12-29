@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written"). Amendment 2 (workspaces in the showcase, C7, FR-039 to FR-047, SC-009): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 2 (workspaces: Examples, Default, add, rename, delete)?", option "Approve as written").
+**Status**: Approved by Peter on 2026-12-07 (decision card "Approve spec 105 (real git clone in the browser, Cloudflare relay) as written?", option "Approve as written"). Amendment 1 (accounts in the showcase, C6, FR-023 and FR-032 to FR-038, SC-008): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 1 (register and sign-in in the showcase)?", option "Approve as written"). Amendment 2 (workspaces in the showcase, C7, FR-039 to FR-047, SC-009): approved by Peter on 2026-12-07 (decision card "Approve spec 105 amendment 2 (workspaces: Examples, Default, add, rename, delete)?", option "Approve as written"). FR-022 changed on 2026-12-29 after Peter's choice "Yes, fix it" (decision card "Should returning visitors of plicea.net also get newly added examples?"): "New examples appear for returning visitors, and their own work stays."
 
 **Input**: Peter, 2026-12-07 (thread "Review the hosted experiment's architecture again", after the bundle-size analysis of finding N8): "Could the showcase content also be put behind the storage layer, just like how it would happen on a real host? And then lazy-loaded when needed?", then: "Could we also do it differently?: Implement a web client based git interoperability and then make that read only access the example in the github repo? Whats needed for that?". The answer compared real git in the browser, which needs a relay that lets a web page talk to GitHub's git service and is offered as a small Cloudflare Worker like the Notion add-ons' service, with reading plain files. Peter first chose plain files, then: "Stop. I've reconsidered.", and: "I want to do it with a real web based git implementation using the cloudflare approach. Read only on the repo for the web portal showcase, but with localdb commits."
 
@@ -134,7 +134,8 @@ The relay passes on requests to read Plicea's repository and nothing else: no ot
 - The browser runs out of the room it gives a site: the showcase says so, and offers to start over.
 - A private window keeps nothing: every visit clones again, and the showcase works.
 - Two tabs of the showcase are open in one browser: both work on the one clone, and a change or commit in one shows in the other, as two windows of the program do.
-- A visitor's local commits were made on version A, and version B changes the same lines: the showcase keeps the visitor's work, says that it differs from the published version, and offers to start over; it never loses the visitor's work without asking.
+- A visitor's local commits were made on version A, and version B changes the same lines: the showcase keeps the visitor's file, takes the rest of version B, says so, and offers to start over; it never loses the visitor's work without asking.
+- A browser is closed while a new version is being put under a visitor's work: the next visit finishes it.
 - The repository is made private, renamed or moved: the relay's refusal shows as in User Story 4; the published website does not break otherwise.
 - The repository grows: what a first visit fetches is bounded (SC-003), so the showcase is built to fetch only the published version, not the whole history of every branch.
 - The showcase is opened from a link that names a project other than Atlas: that example opens from the clone.
@@ -178,7 +179,7 @@ The relay passes on requests to read Plicea's repository and nothing else: no ot
 - **FR-019**: Nothing of a visit MUST ever be written to GitHub; Push and anything else that would send to the repository MUST say that the showcase keeps its commits in this browser, and send nothing.
 - **FR-020**: Local changes, commits and branches MUST be kept in the browser's own database, per site, and MUST survive a reload and a later visit in the same browser.
 - **FR-021**: A visitor MUST be able to start over, after confirming, which drops the local clone with its local changes and commits and shows the published version again.
-- **FR-022**: When a new version is published, a visitor's local commits MUST be kept; where they cannot be placed on the new version without a conflict, the showcase MUST keep the visitor's work as it was, say so, and offer to start over.
+- **FR-022**: When a new version is published, a returning visitor MUST get it, with its new examples, and the visitor's local changes and commits MUST be kept on it; where the visitor and the new version changed the same part of a file, that file MUST stay the visitor's, and the showcase MUST say so and offer to start over. An update that was broken off MUST be finished at the next visit without losing anything of the visitor's.
 - **FR-023** (amended by Amendment 1): Reading the repository MUST need no sign-in, token or credential, and none MUST be used for it.
 - **FR-024**: Two tabs of the showcase in one browser MUST see one clone, and a change, commit or branch in one MUST show in the other.
 
