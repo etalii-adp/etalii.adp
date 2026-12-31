@@ -6,8 +6,8 @@ Everything below lives in one visitor's browser, per site (`plicea.net`), in one
 
 | Path | Holds | Written by |
 | --- | --- | --- |
-| `/plicea/` | the working tree of the clone of `etalii-adp/etalii.adp.ide.plicea` | the browser runner (clone, checkout) and the program (a visitor's edits) |
-| `/plicea/.git/` | git's objects, refs, index, `shallow`, `config` (remote `origin` at the repository's GitHub address) | the browser runner |
+| `/plicea/` | the working tree of the clone of `etalii-adp/etalii.adp.ide.plicea`: the files of `examples/`, the others being in the index alone (research R4) | the browser runner (clone, checkout) and the program (a visitor's edits) |
+| `/plicea/.git/` | git's objects, refs, index, `shallow`, `info/sparse-checkout` (`/examples/`), `config` (remote `origin` at the repository's GitHub address, a promisor with the filter `blob:none`) | the browser runner |
 | `/settings/` | the program's settings folder: the one showcase account, its personal settings, its projects | the program |
 | `/settings/showcase.json` | the record of the clone, below | the worker |
 
