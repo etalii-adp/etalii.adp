@@ -1,7 +1,7 @@
 {
   "root": {
     "id": "10ihrm6lhog72pd6fzyu4f9qc",
-    "text": "New mind map",
+    "text": "Target Audience + Use cases",
     "children": [
       {
         "id": "72dl41q41qr43nowzhjf50gl0",
@@ -158,7 +158,8 @@
                 "id": "6kz4izm4bknq6qagvfc1l4src",
                 "text": "Activities"
               }
-            ]
+            ],
+            "folded": true
           }
         ]
       },
@@ -240,6 +241,7 @@
           }
         ]
       }
-    ]
+    ],
+    "mode": "multiline"
   }
 }
