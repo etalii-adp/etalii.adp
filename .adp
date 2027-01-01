@@ -15,8 +15,7 @@ children:
   - { id: 50pedxhji7xh20p1hn0kqanvd, file: ideas.mm, name: "Ideas", kind: adp/knowledge-mind-map@0.0.1 }
   - { id: kvqxaoqa0lxpziz055cvw4eyo, file: package-dependencies.dgr, name: "Package dependency", kind: adp/knowledge-dependency-graph@0.0.1 }
   - { id: 6j3pjg48kq0quh47qliblo3pe, file: claude-project.claude-project.yaml, name: "Claude Project", kind: adp/ai-anthropic-project@0.0.1 }
-  - { id: eorgokzn7nx3cu8vl9rf3s1x5, file: new-hierarchical-requirements.requirements.md, name: "New hierarchical requirements", kind: adp/requirements-hierarchical-designer@0.0.1 }
   - { id: eagmtvwp250ker1cvk2fc31c5, file: target-audience.mm, name: "Target audience + Use cases", kind: adp/knowledge-mind-map@0.0.1 }
 canvas:
-  - { note: 0rggaly1ttpa9who2ry1l64af, by: "test", at: "2026-12-09T00:48:41.227Z", colour: blue, box: { x: 520, y: -485, width: 220, height: 150 }, text: "This canvas shows the primary directions to find out information related to the ADP initiative. " }
+  - { note: 0rggaly1ttpa9who2ry1l64af, by: "test", at: "2026-12-09T00:48:41.227Z", color: blue, box: { x: 520, y: -485, width: 220, height: 150 }, text: "This canvas shows the primary directions to find out information related to the ADP initiative. " }
   - { from: 6ao8zv8c6xlztdlup3a1nozqf, to: 25o6vxtblffxo02vekyvqdjak }
