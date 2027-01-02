@@ -669,3 +669,30 @@
   - When unloading a tool, before doing so also close the documents that are using the tool.
   - wrt your last remark: this unload/reload should also work for the npm run application, which is the electron/desktop build.
   The overpass tool does not have a version number. Make it consistent.
+- [ ] **Advertisement / Tool / Target Audience Graph** (processing)
+  Create a video that teases the viewers with how easy it can be made to define, model and maintain target audience persona's for a set of products.
+  The target audience for the video are marketing people, including online/video/adds marketing. 
+
+  Investigate the target audience, and build an example for a company that works with online advertisement. Compare it how the with how the persona's are traditionally written down (in a PDF form or something similar, not dynamic and prone to become stale) 
+
+  Also:
+  - build a short + thumbnails that are exiting and invite the viewers to start using plicea. 
+  - Make sure plicea.net is pronounced correctly.
+  - Use the HPC methodology:
+    Hook
+    - Intriguing
+    - Trigger questions at target audience.
+    Progression
+    - Meet the expectations set in the intro.
+    - Show the adventure.
+    Climax
+    - Make sure there is a climax towards the end.
+    - Call to Action
+
+  Also:
+  - Make shorts always fast paced & attention grabbing
+  - No pauses in the shorts.
+  - Ensure constantly moving videos/images
+  - Apply quick and upbeat music
+  - Add captions, but not too much.
+  - Call to action is to invite users to try the concept in Plicea, to be found on plicea.net.
